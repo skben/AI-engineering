@@ -1,0 +1,90 @@
+{
+  "lesson": "02-rewoo-plan-and-execute",
+  "title": "ReWOO and Plan-and-Execute: Decoupled Planning",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il prompt di ReAct cresce in modo quadratico con la profondità?",
+      "options": [
+        "Ogni passo porta con sé l'intero contesto precedente, ogni thought e observation passata",
+        "Il modello ritokenizza da zero il proprio output precedente a ogni singolo passo",
+        "Gli schemi degli strumenti vengono duplicati per intero a ogni chiamata, il che moltiplica la dimensione del prompt",
+        "Il provider fattura per byte e non per token, quindi i prompt lunghi costano di più a ogni passo"
+      ],
+      "correct": 0,
+      "explanation": "ReAct reinserisce thought e observation precedenti a ogni passo, quindi la lunghezza totale del prompt cresce con il quadrato della profondità."
+    },
+    {
+      "stage": "pre",
+      "question": "Qual è la divisione in tre ruoli che definisce ReWOO?",
+      "options": [
+        "Planner, Workers, Solver",
+        "Reader, Writer, Reviewer",
+        "Generator, Critic, Optimizer",
+        "Actor, Evaluator, Reflector"
+      ],
+      "correct": 0,
+      "explanation": "ReWOO separa un Planner che emette un DAG, dei Workers che recuperano le evidenze e un Solver che compone la risposta finale."
+    },
+    {
+      "stage": "check",
+      "question": "Quali numeri principali riporta il paper per ReWOO rispetto a ReAct su HotpotQA?",
+      "options": [
+        "10 volte meno token e -2 di accuratezza",
+        "circa 5 volte meno token e +4 di accuratezza assoluta",
+        "Stessi token e +1 di accuratezza",
+        "circa 2 volte più token e +10 di accuratezza"
+      ],
+      "correct": 1,
+      "explanation": "ReWOO riporta una riduzione dei token di circa 5 volte e +4 di accuratezza assoluta su HotpotQA rispetto a ReAct."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa significa un segnaposto come #E1 dentro un nodo del piano ReWOO?",
+      "options": [
+        "Un riferimento sostituito al momento del dispatch dall'output di un nodo worker precedente",
+        "Un identificatore di versione del planner che dice ai worker quale revisione del piano eseguire",
+        "Un codice di errore restituito dal worker 1 quando la sua tool call non si completa",
+        "Un contatore di tentativi che limita i tentativi di recupero delle evidenze per il primo nodo"
+      ],
+      "correct": 0,
+      "explanation": "I nodi del piano usano riferimenti alle evidenze come #E1, #E2 che l'esecutore sostituisce con l'output dei worker a monte."
+    },
+    {
+      "stage": "check",
+      "question": "Perché ReWOO localizza i fallimenti meglio di ReAct?",
+      "options": [
+        "Il Planner riemette un DAG nuovo dopo ogni errore di un worker e scarta tutte le evidenze precedenti",
+        "I worker fanno crashare l'intera esecuzione a ogni errore, il che rende ovvio il nodo guasto dallo stack trace",
+        "ReWOO ritenta ogni chiamata fallita fino a dieci volte con un modello più forte prima che giri il Solver",
+        "Un errore di un worker diventa una stringa che il Solver vede accanto al piano, quindi il degrado è per nodo, non per passo"
+      ],
+      "correct": 3,
+      "explanation": "Il fallimento per nodo con il piano originale nel contesto permette al Solver di degradare con grazia invece di ragionare a metà flusso partendo da un errore."
+    },
+    {
+      "stage": "post",
+      "question": "Quale tipo di compito si adatta meglio a Plan-and-Act rispetto al semplice ReWOO?",
+      "options": [
+        "Una domanda di pura aritmetica con una sola risposta numerica",
+        "Una traiettoria di navigazione web o mobile di 40 passi",
+        "Una ricerca factoid di due passi da una sola pagina di ricerca",
+        "Una classificazione a turno singolo di un breve messaggio"
+      ],
+      "correct": 1,
+      "explanation": "Plan-and-Act è pensato per agent web e mobile a lungo orizzonte (oltre 30 passi), dove una singola traiettoria ReAct perde coerenza."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa implica per gli agent in produzione il risultato di ReWOO sulla distillazione del planner?",
+      "options": [
+        "Bisogna usare modelli frontier a ogni passo, compresa la sintesi della risposta finale",
+        "Un planner piccolo (circa 7B) può eguagliare un grande teacher perché non vede mai le observation",
+        "La qualità della pianificazione crolla bruscamente quando il planner scende sotto i 7B parametri",
+        "La distillazione richiede dati di RL basati sul gradiente raccolti da tool call reali"
+      ],
+      "correct": 1,
+      "explanation": "Poiché il planner non vede le observation, le tracce di piano di un grande teacher si trasferiscono bene a un piccolo planner sottoposto a fine-tuning."
+    }
+  ]
+}

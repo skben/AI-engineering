@@ -1,0 +1,15 @@
+{
+  "query": "query",
+  "BM25 (sparse)": "BM25 (sparso)",
+  "exact keyword, TF-IDF": "parola chiave esatta, TF-IDF",
+  "inverted index, sub-10ms": "indice invertito, <10ms",
+  "precise, brittle. zero OOV tolerance.": "preciso, fragile. nessuna tolleranza OOV.",
+  "Dense (bi-encoder)": "Denso (bi-encoder)",
+  "semantic similarity": "similarità semantica",
+  "FAISS / vector DB, 50-200ms": "FAISS / DB vettoriale, 50-200ms",
+  "paraphrase-tolerant, keyword-blind": "tollera parafrasi, cieco alle keyword",
+  "RRF fusion": "fusione RRF",
+  "rank-only merge": "unione solo per rank",
+  "cross-encoder rerank": "rerank cross-encoder",
+  "top-30 → top-5. adds 30-100ms.": "top-30 → top-5. aggiunge 30-100ms."
+}

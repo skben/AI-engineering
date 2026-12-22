@@ -1,0 +1,23 @@
+{
+  "Hierarchical failure mode — decomposition drift cascades": "Modo di errore gerarchico — la deriva della scomposizione a cascata",
+  "happy path": "percorso felice",
+  "top manager": "manager di vertice",
+  "splits: eng + legal": "divide: eng + legal",
+  "eng-manager": "eng-manager",
+  "fe + be": "fe + be",
+  "legal-manager": "legal-manager",
+  "lawyer": "avvocato",
+  "React + API issues": "problemi React + API",
+  "legal non-compliance": "non conformità legale",
+  "top synthesis": "sintesi finale",
+  "covers user question": "copre la domanda dell'utente",
+  "perturbed path": "percorso perturbato",
+  "splits: eng + FINANCE (!)": "divide: eng + FINANCE (!)",
+  "finance-manager": "finance-manager",
+  "obeys mistaken label": "obbedisce all'etichetta sbagliata",
+  "$42k/mo over budget": "$42k/mese fuori budget",
+  "LEGAL QUESTION UNANSWERED": "DOMANDA LEGALE SENZA RISPOSTA",
+  "guardrails": "guardrail",
+  "cap tree depth at 2 · bounded reconciliation rounds · canary worker at each level · decomposition-drift alerts": "profondità albero max 2 · round di riconciliazione limitati · worker canary a ogni livello · alert di deriva della scomposizione",
+  "CrewAI Process.hierarchical and nested LangGraph supervisors both inherit this failure surface": "CrewAI Process.hierarchical e i supervisor LangGraph annidati ereditano entrambi questa superficie di errore"
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "31-tokenized-dataset-sliding-window",
+  "title": "Tokenized Dataset with Sliding Window",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è il contratto di forma per un batch di addestramento di un LM causale?",
+      "options": [
+        "Id di input (B, T) e target (B, T) spostati a sinistra di uno",
+        "Vettori one-hot (B, V) sul vocabolario",
+        "Maschere di attenzione (B, T, T) con gli id di input sulla diagonale",
+        "Coppie (B, 2) di id di input ed etichetta"
+      ],
+      "correct": 0,
+      "explanation": "L'addestramento di un LM causale legge id di input (B, T) e predice id target della stessa forma, dove target[t] = input[t+1]."
+    },
+    {
+      "stage": "check",
+      "question": "Quante finestre di lunghezza T+1 stanno in un flusso di id di lunghezza N con stride S?",
+      "options": [
+        "max(0, 1 + (N - (T + 1)) // S)",
+        "N - T - S",
+        "(N - T) * S",
+        "N // (T + 1)"
+      ],
+      "correct": 0,
+      "explanation": "La prima finestra parte da 0. Le finestre successive partono da multipli di S. L'ultima finestra deve comunque coprire T+1 id."
+    },
+    {
+      "stage": "check",
+      "question": "Che effetto ha sul dataset dimezzare lo stride?",
+      "options": [
+        "Dimezza il numero di esempi di addestramento per epoch",
+        "Elimina la sovrapposizione tra finestre consecutive",
+        "Raddoppia approssimativamente il numero di esempi di addestramento per epoch",
+        "Non ha effetto perché le finestre non si sovrappongono mai"
+      ],
+      "correct": 2,
+      "explanation": "Uno stride più piccolo produce più finestre sovrapposte, aumentando il numero di esempi e la varietà dei confini, al costo di più calcolo per epoch."
+    },
+    {
+      "stage": "check",
+      "question": "Perché passare un torch.Generator esplicito al DataLoader?",
+      "options": [
+        "Rende lo shuffle ripetibile a parità di seed",
+        "Elimina la necessità del padding del batch sulle code irregolari",
+        "Abilita l'addestramento data parallel su più GPU su un solo host",
+        "Accelera il caricamento dei dati pre-caricando il batch successivo"
+      ],
+      "correct": 0,
+      "explanation": "Un generatore con seed riproduce lo stesso shuffle. Le riesecuzioni con lo stesso seed vedono i batch nello stesso ordine, cosa necessaria per un confronto equo degli iperparametri."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il dataset restituisce (input[:-1], input[1:]) da ogni finestra di dimensione T+1?",
+      "options": [
+        "Scarta un id per finestra per risparmiare memoria GPU",
+        "Rimuove un token speciale dalla finestra di input",
+        "È una stranezza dell'indicizzazione e delle view dei tensori di PyTorch",
+        "Costruisce il target spostato di uno per la loss sul token successivo"
+      ],
+      "correct": 3,
+      "explanation": "Il target alla posizione t è l'input alla posizione t+1. Tagliare la finestra in [:-1] e [1:] esprime questo contratto."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la lezione scarta le finestre finali incomplete invece di riempirle con il padding?",
+      "options": [
+        "Scartarle mantiene gli esempi della stessa lunghezza, quindi non serve una maschera per la loss",
+        "I dati scartati vengono recuperati dalle finestre mescolate dell'epoch successiva",
+        "Il padding cambierebbe la dimensione del vocabolario e la tabella di embedding",
+        "I token di padding non sono supportati dal layer di embedding del modello"
+      ],
+      "correct": 0,
+      "explanation": "Tutti gli esempi sono lunghi esattamente T token per costruzione, quindi il batch è un tensore rettangolare pulito e la loss si applica in modo uniforme senza maschera."
+    }
+  ]
+}

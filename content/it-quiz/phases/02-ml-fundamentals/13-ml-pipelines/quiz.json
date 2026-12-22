@@ -1,0 +1,67 @@
+[
+  {
+    "id": "pipeline-pre-1",
+    "stage": "pre",
+    "question": "Che cos'è il data leakage nel contesto delle pipeline di ML?",
+    "options": [
+      "Feature eliminate silenziosamente durante i passaggi di codifica categorica",
+      "Il modello troppo lento nell'elaborare i dati in arrivo in produzione",
+      "Informazioni del test set o dati futuri che trapelano nell'addestramento",
+      "Righe di dati cancellate accidentalmente durante il preprocessing"
+    ],
+    "correct": 2,
+    "explanation": "Il data leakage si verifica quando durante l'addestramento si usano informazioni che non sarebbero disponibili al momento della predizione. Esempio: calcolare media e deviazione standard dello scaler sull'intero dataset, test compreso."
+  },
+  {
+    "id": "pipeline-pre-2",
+    "stage": "pre",
+    "question": "Perché addestrare uno scaler sull'intero dataset prima di dividerlo in train/test è considerato leakage?",
+    "options": [
+      "Media e deviazione standard dello scaler includono i dati di test, quindi l'addestramento li vede indirettamente",
+      "Lo scaling cambia la distribuzione dei dati, quindi train e test non corrispondono più",
+      "Lo scaling andrebbe fatto solo sul test set, così i dati di addestramento restano grezzi",
+      "Addestrare lo scaler sull'intero dataset richiede troppo tempo con dataset grandi"
+    ],
+    "correct": 0,
+    "explanation": "Quando lo scaler viene addestrato su tutti i dati, media e deviazione standard codificano informazioni dei campioni di test. Le feature di addestramento vengono quindi traslate con statistiche del test, e informazioni future trapelano nell'addestramento."
+  },
+  {
+    "id": "pipeline-post-1",
+    "stage": "post",
+    "question": "In sklearn, qual è la differenza tra chiamare fit_transform e transform su un passo di una pipeline?",
+    "options": [
+      "Sono identici: entrambi riaddestrano i parametri sui dati passati e poi trasformano",
+      "fit_transform apprende i parametri e li applica; transform riusa quanto appreso",
+      "transform si usa per i dati di addestramento; fit_transform per i dati di test e i nuovi input",
+      "fit_transform è più lento ma più accurato perché itera fino alla convergenza"
+    ],
+    "correct": 1,
+    "explanation": "fit_transform calcola le statistiche (ad es. media, deviazione standard) dai dati E li trasforma. transform applica le statistiche già apprese senza ricalcolarle. Sui dati di test devi usare transform per evitare il leakage."
+  },
+  {
+    "id": "pipeline-post-2",
+    "stage": "post",
+    "question": "Perché un ColumnTransformer è necessario per i dataset del mondo reale?",
+    "options": [
+      "Fa eseguire ogni passo della pipeline in parallelo su più core della CPU",
+      "Converte ogni colonna in un unico tipo di dato condiviso prima della modellazione",
+      "Applica preprocessing diversi alle colonne numeriche e a quelle categoriche",
+      "Rimuove le colonne con valori mancanti e riempie le altre con zero"
+    ],
+    "correct": 2,
+    "explanation": "I dataset reali hanno tipi misti. Le colonne numeriche richiedono scaling, quelle categoriche richiedono codifica. ColumnTransformer instrada ogni sottoinsieme di colonne al trasformatore appropriato all'interno di un'unica pipeline."
+  },
+  {
+    "id": "pipeline-post-3",
+    "stage": "post",
+    "question": "Un modello in produzione riceve un valore categorico mai visto durante l'addestramento ('new_category'). Che cosa dovrebbe gestire la pipeline?",
+    "options": [
+      "Convertire la categoria sconosciuta nel numero zero e proseguire in silenzio",
+      "Gestire le categorie sconosciute in modo sicuro, ad es. con un bucket 'unknown'",
+      "Ignorare del tutto la riga e restituire un errore per quella richiesta",
+      "Riaddestrare da zero l'intero modello ogni volta che compare un nuovo valore"
+    ],
+    "correct": 1,
+    "explanation": "Le pipeline robuste prevedono categorie mai viste in produzione. Le soluzioni includono un fallback 'unknown' per la codifica one-hot, oppure usare come default la media globale per il target encoding."
+  }
+]

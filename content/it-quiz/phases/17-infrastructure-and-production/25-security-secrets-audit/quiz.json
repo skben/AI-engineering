@@ -1,0 +1,78 @@
+{
+  "lesson": "25-security-secrets-audit",
+  "title": "Security — Secrets, API Key Rotation, Audit Logs, Guardrails",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è il pattern standard del 2026 per le credenziali dei servizi LLM?",
+      "options": [
+        "Scrivere le API key nei file di configurazione e ruotarle rifacendo il deploy di ogni servizio a intervalli fissi",
+        "Inviare la chiave per email a ogni ingegnere e fargliela incollare nei file di ambiente locali che distribuiscono",
+        "Conservare le chiavi in un messaggio fissato su un canale Slack che ogni servizio legge tramite un bot token",
+        "Un vault centralizzato letto a runtime da un AI gateway tramite ruolo IAM; ruoti una volta e le app la recepiscono"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale cadenza di rotazione raccomanda la lezione per API key, root token del vault e credenziali CI/CD?",
+      "options": [
+        "Entro 90 giorni, in automatico quando possibile, registrata e tracciata quando è manuale",
+        "Quando c'è una fuga, dopo che il team di sicurezza conferma che la credenziale è stata esposta",
+        "Mai, dato che le credenziali statiche di lunga durata sono più facili da verificare di quelle ruotate",
+        "Ogni 5 anni"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché si usa la tokenizzazione coerente (approccio Mesh) per ripulire le PII?",
+      "options": [
+        "Cifra il prompt verso il modello, quindi il provider non può leggere alcun valore dentro la richiesta",
+        "È richiesta da ISO 27001",
+        "Lo stesso valore di origine corrisponde a un solo segnaposto, così l'LLM conserva la semantica del codice e delle relazioni",
+        "Usa meno memoria delle regex perché i token sono lookup a larghezza fissa invece di pattern"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale postura di egress raccomanda la lezione per le subnet dei servizi LLM?",
+      "options": [
+        "Mettere in whitelist un piccolo insieme di domini e scartare tutto il resto, con un resolver DNS a sola allowlist",
+        "Bloccare tutto l'egress, provider inclusi, così il servizio raggiunge i modelli tramite una coda di richieste approvate da un umano",
+        "Consentire il DNS ma bloccare HTTP e HTTPS, così i servizi risolvono i nomi ma non raggiungono alcun provider",
+        "Consentire tutto il traffico in uscita, poi affidarsi alle restrizioni delle API key lato provider per limitare gli abusi"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Cosa ha insegnato l'incidente di supply chain di Vercel del 2026 sulle credenziali CI/CD?",
+      "options": [
+        "Le credenziali CI/CD sono a basso rischio, quindi possono restare in file env in chiaro nel repository",
+        "I segreti CI/CD non possono essere rubati",
+        "Vercel non è stata colpita, quindi l'incidente non ha mostrato lezioni per la gestione delle credenziali in CI",
+        "Le credenziali CI/CD equivalgono a quelle di produzione: conservale nel vault, limitane l'ambito, ruotale in modo aggressivo"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quali campi del log di audit raccomanda la lezione di conservare per ogni chiamata LLM?",
+      "options": [
+        "Il costo e il tenant, scritti nel registro di fatturazione con allegato l'intero prompt grezzo",
+        "Timestamp, utente/tenant, hash del prompt, versione del modello, conteggi dei token, costo, hash della risposta, scatti dei guardrail",
+        "Solo il prompt grezzo e la risposta grezza, salvati in chiaro per il debug successivo da parte degli ingegneri",
+        "Il testo della risposta, salvato in chiaro così che gli ingegneri possano rieseguire ogni chiamata"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "12-edge-inference",
+  "title": "Edge Inference — Apple Neural Engine, Qualcomm Hexagon, WebGPU/WebLLM, Jetson",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è il vincolo di fondo che rende l'inferenza LLM su mobile più lenta che nel datacenter, secondo la lezione?",
+      "options": [
+        "La capacità di storage per tenere i pesi quantizzati del modello sulla flash",
+        "La latenza Wi-Fi tra il telefono e l'endpoint cloud",
+        "Il throughput di calcolo della NPU mobile misurato in TOPS",
+        "La banda di memoria (DRAM mobile a 50-90 GB/s contro HBM3 a 2-3 TB/s)"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché la Neural Engine di Apple evita l'overhead di copia CPU-NPU?",
+      "options": [
+        "Apple Silicon ha memoria unificata, quindi CPU e ANE condividono un unico pool",
+        "Usa PCIe 5.0",
+        "Core ML disattiva la KV cache, così nessun tensore deve mai essere copiato tra dispositivi",
+        "Transcodifica i pesi in FP4 prima della copia, riducendo il trasferimento quasi a zero"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale formato di quantizzazione raccomanda la lezione per WebGPU + WebLLM nel browser?",
+      "options": [
+        "GGUF Q4_K_M",
+        "NVFP4",
+        "FP8",
+        "Q4 MLC (q4f16_1) compilato tramite mlc_llm convert_weight"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale copertura di WebGPU su mobile riporta all'incirca la lezione per il 2026?",
+      "options": [
+        "Meno del 10%",
+        "Solo Safari su iOS, senza supporto nei browser Android",
+        "Circa il 70-75%, con Firefox per Android ancora in rincorsa",
+        "100% su tutti i browser"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché mantenere un contesto da 128K è impraticabile su un telefono tipico?",
+      "options": [
+        "I tokenizer falliscono oltre gli 8K token perché le loro tabelle di merge vanno in overflow su mobile",
+        "Pesi, una KV cache da 32K token e overhead del sistema operativo insieme superano un budget di 8 GB di RAM",
+        "WebGPU limita il contesto a 4K",
+        "iOS vieta le finestre di contesto lunghe per i modelli on-device nelle app in sandbox"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché la voce è indicata come killer app dell'inferenza edge?",
+      "options": [
+        "I modelli vocali stanno in 50 MB",
+        "I modelli vocali non hanno bisogno della KV cache",
+        "Gli agent vocali richiedono il primo token sotto i 500 ms e l'inferenza locale elimina la latenza di rete",
+        "La voce gira solo in WebAssembly, perché le API audio native bloccano qualsiasi inferenza locale"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

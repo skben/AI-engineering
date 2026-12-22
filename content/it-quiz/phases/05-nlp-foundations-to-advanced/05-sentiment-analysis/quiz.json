@@ -1,0 +1,102 @@
+{
+  "lesson": "05-sentiment-analysis",
+  "title": "Sentiment Analysis",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché 'The food was not great' è un caso difficile per i classificatori BoW ingenui?",
+      "options": [
+        "Non ha punteggiatura che marchi con chiarezza il confine del sentiment",
+        "Mescola il vocabolario inglese con una struttura grammaticale francese",
+        "Contiene troppo pochi token per costruire un vettore di conteggi stabile",
+        "La negazione ribalta il significato, ma il BoW non può collegare 'not' a 'great'"
+      ],
+      "correct": 3,
+      "explanation": "Il BoW non può legare 'not' alla parola che nega, quindi il classificatore non coglie il ribaltamento di polarità."
+    },
+    {
+      "stage": "pre",
+      "question": "Quali sono i due passaggi della sentiment analysis classica?",
+      "options": [
+        "Tradurre prima in inglese, poi classificare con un elenco di regole",
+        "Rappresentare (vettorizzare il testo) e classificare (modello lineare)",
+        "Cercare nell'indice le corrispondenze, poi ordinare i risultati per score",
+        "Calcolare gli embedding dei documenti, poi raggrupparli senza alcuna etichetta"
+      ],
+      "correct": 1,
+      "explanation": "Il sentiment classico è l'estrazione di feature seguita da un classificatore lineare."
+    },
+    {
+      "stage": "check",
+      "question": "Perché Naive Bayes funziona nonostante la sua assunzione di indipendenza 'naive'?",
+      "options": [
+        "Per classificare serve solo la direzione verso cui tende ogni parola, non le probabilità esatte",
+        "Naive Bayes apprende di nascosto le interazioni tra parole attraverso i termini di prior di classe",
+        "Lo smoothing di Laplace elimina la dipendenza tra parole vicine nel testo",
+        "L'assunzione di indipendenza è in realtà vera per il testo nelle lingue naturali"
+      ],
+      "correct": 0,
+      "explanation": "Anche con un'indipendenza sbagliata, l'informazione sulla direzione di ogni parola basta per classificare bene."
+    },
+    {
+      "stage": "check",
+      "question": "Perché includere token con prefisso 'NOT_' durante il preprocessing?",
+      "options": [
+        "Per ridurre il vocabolario unendo le forme negate e quelle semplici delle parole",
+        "Per normalizzare le maiuscole così che le parole negate coincidano con la grafia minuscola nel testo",
+        "Per rendere 'good' e 'NOT_good' due feature separate con pesi opposti",
+        "Per fare lo stemming di ogni parola che segue una negazione, unendo le varianti flesse"
+      ],
+      "correct": 2,
+      "explanation": "Lo scoping della negazione separa le forme negate in feature distinte, così un classificatore BoW può modellare il ribaltamento."
+    },
+    {
+      "stage": "check",
+      "question": "Perché rimuovere le stopword è rischioso per la sentiment analysis?",
+      "options": [
+        "La rimozione delle stopword rompe la tokenizzazione cancellando i confini delle frasi",
+        "Aumenta la sparsità perché le parole rimanenti diventano più rare nei documenti",
+        "Le liste di stopword sono troppo lunghe e cancellano la maggior parte degli aggettivi di sentiment",
+        "Parole di negazione come 'not' e 'never' stanno nelle liste di stopword ma portano sentiment"
+      ],
+      "correct": 3,
+      "explanation": "Le liste di stopword predefinite eliminano le negazioni e altri portatori di sentiment."
+    },
+    {
+      "stage": "post",
+      "question": "Quale metrica devi riportare quando le classi di sentiment sono sbilanciate?",
+      "options": [
+        "La sola accuracy, come un unico score su tutti i campioni",
+        "Macro-F1 (media degli F1 per classe, con pesi uguali)",
+        "L'errore quadratico medio delle etichette di classe previste",
+        "Solo il micro-F1"
+      ],
+      "correct": 1,
+      "explanation": "Il macro-F1 costringe la classe minoritaria a contare; accuracy o micro-F1 la nascondono."
+    },
+    {
+      "stage": "post",
+      "question": "Quando conviene lasciare i modelli classici e passare a un transformer per il sentiment?",
+      "options": [
+        "Quando hai meno di 100 esempi e ti serve una baseline veloce",
+        "Con sarcasmo, sentiment basato sugli aspetti o documenti il cui tono cambia",
+        "Quando la latenza è critica e ogni richiesta ha un budget di tempo stretto",
+        "Quando ti serve spiegare il contributo di ogni parola agli score"
+      ],
+      "correct": 1,
+      "explanation": "Sarcasmo, sentiment basato sugli aspetti e sentiment cross-lingua vanno oltre la portata dei modelli BoW classici."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la regolarizzazione L2 è importante per la regressione logistica sul testo?",
+      "options": [
+        "Senza di essa, le feature sparse permettono al modello di memorizzare il training set",
+        "Evita le unità ReLU morte nel layer nascosto della testa del classificatore",
+        "Accelera l'inversione di matrice nella soluzione in forma chiusa per i pesi",
+        "È necessaria perché il gradiente della log loss esista"
+      ],
+      "correct": 0,
+      "explanation": "La L2 previene l'overfitting nel regime ad alta dimensionalità e feature sparse del testo."
+    }
+  ]
+}

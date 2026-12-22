@@ -1,0 +1,78 @@
+{
+  "lesson": "20-model-monitoring-and-drift",
+  "title": "Monitoring Models in Production — Data Drift and Concept Drift",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Un servizio di modello risponde a ogni richiesta con HTTP 200 e latenza normale. Cosa può ancora nascondere?",
+      "options": [
+        "Niente, perché un servizio sano restituisce predizioni corrette",
+        "Memory leak, perché le risposte HTTP 200 non allocano mai nuova memoria",
+        "Predizioni sbagliate, perché i dati si sono allontanati dai dati di addestramento",
+        "Query lente, perché uno status HTTP 200 significa che la richiesta ha impiegato più di un secondo"
+      ],
+      "correct": 2,
+      "explanation": "I controlli di salute del sistema mostrano che il servizio risponde. Non dicono se le risposte siano ancora giuste per i dati di oggi."
+    },
+    {
+      "stage": "check",
+      "question": "I truffatori cambiano tattica, quindi le stesse feature di pagamento ora comportano un rischio di frode diverso. Che tipo di drift è?",
+      "options": [
+        "Covariate drift, perché P(x) è cambiata",
+        "Prior drift, perché è cambiata solo P(y)",
+        "Nessun drift, perché gli input sembrano gli stessi",
+        "Concept drift, perché P(y | x) è cambiata"
+      ],
+      "correct": 3,
+      "explanation": "La distribuzione degli input può restare la stessa mentre cambia la risposta corretta per ciascun input. Questo è il concept drift, e solo gli esiti etichettati lo rivelano."
+    },
+    {
+      "stage": "check",
+      "question": "Uno dei 10 bin a decili di riferimento contiene il 10 percento del riferimento e il 30 percento della finestra corrente. Quanto aggiunge questo bin al PSI?",
+      "options": [
+        "Circa 1.10, il logaritmo naturale del rapporto 0.30 / 0.10",
+        "Circa 0.66, tre volte la differenza tra le quote",
+        "Circa 0.22, cioè (0.30 - 0.10) per ln(3)",
+        "Circa 0.20, la differenza tra le due quote"
+      ],
+      "correct": 2,
+      "explanation": "Ogni bin aggiunge (quota corrente meno quota di riferimento) per il logaritmo del loro rapporto. Qui è 0.20 per 1.099, circa 0.22."
+    },
+    {
+      "stage": "check",
+      "question": "Un monitor di drift controlla 50 feature ogni ora con alpha 0.05 e non è cambiato nulla. Circa quanti falsi allarmi genera al giorno?",
+      "options": [
+        "Circa 2.5",
+        "Circa 60",
+        "Circa 1200",
+        "Nessuno, perché alpha protegge ogni test"
+      ],
+      "correct": 1,
+      "explanation": "Il monitor esegue 50 per 24, cioè 1200 test al giorno. Ognuno ha un tasso di falso allarme del 5 percento, quindi circa 60 scattano su dati invariati."
+    },
+    {
+      "stage": "post",
+      "question": "Con un milione di eventi in ogni finestra, il test KS riporta p = 2e-7 per una feature e D è 0.004. Cosa dovrebbe fare la policy di alert?",
+      "options": [
+        "Registrarlo al massimo come warning, perché la dimensione dell'effetto D è minuscola",
+        "Chiamare l'ingegnere di turno, perché il p-value è molto al di sotto di alpha",
+        "Riaddestrare subito, perché ogni risultato significativo indica concept drift",
+        "Ignorare KS e passare a PSI, perché KS non è valido per finestre grandi"
+      ],
+      "correct": 0,
+      "explanation": "Campioni grandi rendono significative anche differenze minime. La policy ha bisogno di una soglia sulla dimensione dell'effetto D, oltre che di una sul p-value, prima di avvisare una persona."
+    },
+    {
+      "stage": "post",
+      "question": "I monitor sugli input restano silenziosi, ma l'accuracy sugli eventi etichettati di recente scende da 0.95 a 0.78. Qual è il passo successivo giusto?",
+      "options": [
+        "Ignorarlo, perché i test di drift sugli input non hanno trovato nulla di sbagliato",
+        "Abbassare le soglie PSI finché scattano anche i monitor sugli input",
+        "Riaddestrare sui dati di addestramento originali con più epoch",
+        "Trattarlo come concept drift e raccogliere etichette recenti per riaddestrare"
+      ],
+      "correct": 3,
+      "explanation": "Input stabili con accuracy in calo indicano un cambiamento in P(y | x). Riaddestrare su etichette vecchie insegna di nuovo il vecchio concetto, quindi vengono prima le etichette recenti."
+    }
+  ]
+}

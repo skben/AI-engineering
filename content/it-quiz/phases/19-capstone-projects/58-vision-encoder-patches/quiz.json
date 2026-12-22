@@ -1,0 +1,78 @@
+{
+  "lesson": "58-vision-encoder-patches",
+  "title": "Vision Encoder Patches",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché un Vision Transformer usa le patch invece di dare in input un pixel per token?",
+      "options": [
+        "Le patch sono richieste da PyTorch perché Conv2d non può accettare un singolo pixel in input",
+        "Le sequenze con un pixel per token fanno crescere il calcolo dell'attenzione in modo quadratico nel numero di token",
+        "Le patch migliorano la qualità dell'immagine mediando i pixel vicini in un unico valore più uniforme",
+        "Evita di usare un tokenizer, dato che il vocabolario del testo non può indicizzare i valori dei pixel"
+      ],
+      "correct": 1,
+      "explanation": "Un'immagine 224x224 sono 150528 token-pixel. L'attenzione è quadratica nella lunghezza, quindi una suddivisione in patch 16x16 riduce la sequenza a 196 token e rende il modello gestibile."
+    },
+    {
+      "stage": "pre",
+      "question": "Che relazione c'è tra Conv2d con kernel = stride = patch_size e flatten seguito da linear?",
+      "options": [
+        "Conv2d aggiunge non linearità",
+        "Producono output diversi perché il kernel si sovrappone alle patch vicine",
+        "Conv2d è un modo più veloce di scrivere la stessa proiezione lineare su ogni patch",
+        "Flatten seguito da linear è impossibile perché le patch non possono essere rimodellate in vettori"
+      ],
+      "correct": 2,
+      "explanation": "Ogni posizione di output di Conv2d fa il prodotto scalare dei pixel della patch con un filtro, ed è identico a flatten seguito da linear."
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'embedding posizionale sinusoidale 2D è deterministico invece che appreso?",
+      "options": [
+        "I segnali fissi sin/cos si estendono in modo pulito a griglie mai viste dal modello quando la risoluzione cambia",
+        "Un'inizializzazione casuale farebbe differire le posizioni della griglia tra esecuzioni dello stesso modello addestrato",
+        "Garantisce una maggiore accuratezza alla risoluzione di addestramento perché sin/cos batte le tabelle apprese",
+        "Le posizioni apprese sono vietate dal paper di ViT, che impone tabelle sinusoidali fisse"
+      ],
+      "correct": 0,
+      "explanation": "Le posizioni sinusoidali fisse sono deterministiche a qualsiasi risoluzione e permettono allo stesso encoder di lavorare su input per cui non è stato addestrato."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la lunghezza della sequenza di output per un'immagine 224x224 con patch_size=16 e un token CLS?",
+      "options": [
+        "224",
+        "256",
+        "196",
+        "197"
+      ],
+      "correct": 3,
+      "explanation": "224/16 = 14, quindi 14x14 = 196 patch, più un token CLS fa 197 token in totale."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la ricostruzione (unfold e poi unflatten) è un utile controllo di sanità sul front end delle patch?",
+      "options": [
+        "Accelera l'inferenza mettendo in cache le patch spiegate per i forward pass successivi",
+        "Far passare i pixel avanti e indietro per il patch-flatten senza proiezione deve restituire l'input",
+        "Migliora l'accuratezza regolarizzando l'embedding delle patch verso la mappa identità",
+        "È richiesto dall'export ONNX, che rifiuta di tracciare un unfold senza controllo"
+      ],
+      "correct": 1,
+      "explanation": "Il passo di patch è invertibile senza proiezione. Se il round-trip si discosta, la logica dell'unfold ha un bug e il resto dell'encoder non è affidabile."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa cambia se sostituisci un embedding posizionale appreso con quello sinusoidale 2D di questa lezione?",
+      "options": [
+        "Non cambia nulla negli output, dato che entrambi gli embedding posizionali aggiungono la stessa informazione a ogni patch",
+        "Le posizioni sinusoidali vengono ricampionate a caso a ogni passo",
+        "Le posizioni apprese si adattano leggermente meglio a una risoluzione fissa; quelle sinusoidali si trasferiscono a nuove risoluzioni",
+        "Le posizioni sinusoidali costano più parametri"
+      ],
+      "correct": 2,
+      "explanation": "Le posizioni apprese sono flessibili a una singola risoluzione. Quelle sinusoidali costano zero parametri e reggono i cambi di risoluzione."
+    }
+  ]
+}

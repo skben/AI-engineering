@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa fa la trasformata di Fourier a un segnale?",
+      "options": [
+        "Converte il segnale da analogico a digitale campionandolo e quantizzandolo",
+        "Rimuove il rumore dal segnale filtrandone le componenti a bassa ampiezza",
+        "Comprime il segnale in modo che occupi meno spazio dei campioni grezzi",
+        "Scompone il segnale in sinusoidi di frequenza, ampiezza e fase diverse"
+      ],
+      "correct": 3,
+      "explanation": "La trasformata di Fourier converte un segnale dal dominio del tempo al dominio della frequenza. Ogni coefficiente di frequenza X[k] ti dice ampiezza e fase di una sinusoide alla frequenza k. Il segnale viene riespresso come somma di queste sinusoidi."
+    },
+    {
+      "stage": "pre",
+      "question": "Qual è la complessità temporale della Fast Fourier Transform (FFT) rispetto alla DFT diretta?",
+      "options": [
+        "FFT è O(log N), DFT è O(N)",
+        "FFT è O(N), DFT è O(N log N)",
+        "Entrambe sono O(N^2)",
+        "FFT è O(N log N), DFT è O(N^2)"
+      ],
+      "correct": 3,
+      "explanation": "La DFT diretta calcola N output, ciascuno sommando su N input: O(N^2). La FFT di Cooley-Tukey divide ricorsivamente il segnale in metà pari e dispari, con O(N) lavoro su ciascuno dei log2(N) livelli: O(N log N). Per N = 1 milione sono 20 milioni di operazioni contro mille miliardi."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa afferma il teorema di convoluzione?",
+      "options": [
+        "La convoluzione nel dominio del tempo equivale alla somma punto per punto nel dominio della frequenza",
+        "La convoluzione aumenta sempre la lunghezza di un segnale, quindi l'output è più lungo",
+        "Convoluzione e correlazione sono la stessa operazione, a meno di un fattore di scala costante",
+        "La convoluzione nel dominio del tempo equivale alla moltiplicazione punto per punto nel dominio della frequenza"
+      ],
+      "correct": 3,
+      "explanation": "Il teorema di convoluzione afferma che la convoluzione nel dominio del tempo equivale alla moltiplicazione punto per punto nel dominio della frequenza: x * h = IFFT(FFT(x) . FFT(h)). Per questo, con kernel grandi, la convoluzione basata su FFT costa O(N log N) invece di O(N*M)."
+    },
+    {
+      "stage": "post",
+      "question": "Perché aggiungere zeri (zero-padding) a un segnale prima della FFT NON aumenta la vera risoluzione in frequenza?",
+      "options": [
+        "Lo zero-padding interpola tra i bin esistenti; non aggiunge dettagli in frequenza che i campioni non contengono",
+        "Lo zero-padding introduce rumore che annulla il guadagno di risoluzione che altrimenti darebbe",
+        "Lo zero-padding funziona solo con lunghezze del segnale potenze di 2, quindi con altre lunghezze non si guadagna nulla",
+        "L'algoritmo FFT ignora i campioni di padding, quindi lo spettro viene calcolato come prima"
+      ],
+      "correct": 0,
+      "explanation": "La vera risoluzione in frequenza dipende dal tempo di osservazione T = N/fs. Lo zero-padding aggiunge più bin di frequenza (una griglia più fitta) ma si limita a interpolare lo spettro esistente: il risultato appare più liscio, ma non distingue frequenze più vicine di 1/T Hz."
+    },
+    {
+      "stage": "post",
+      "question": "Nelle codifiche posizionali sinusoidali del Transformer originale, perché alle diverse coppie di dimensioni si assegnano frequenze spaziate geometricamente?",
+      "options": [
+        "Garantisce che tutti i valori della codifica stiano tra 0 e 1, sulla stessa scala degli embedding",
+        "La spaziatura geometrica è richiesta dall'algoritmo FFT che calcola le codifiche sulle posizioni",
+        "Le alte frequenze distinguono la posizione fine, le basse quella grossolana, così ogni posizione è unica",
+        "Riduce il costo computazionale dell'attenzione permettendo di saltare le coppie di posizioni lontane"
+      ],
+      "correct": 2,
+      "explanation": "Le dimensioni ad alta frequenza cambiano rapidamente con la posizione (risoluzione fine), mentre quelle a bassa frequenza cambiano lentamente (risoluzione grossolana). Insieme, la codifica a più frequenze dà a ogni posizione un pattern unico, un po' come i coefficienti di Fourier identificano in modo univoco un segnale."
+    }
+  ]
+}

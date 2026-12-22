@@ -1,0 +1,78 @@
+{
+  "lesson": "10-ai-control-subversion",
+  "title": "AI Control - Safety Despite Subversion",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale frase descrive meglio la differenza tra allineamento e AI control?",
+      "options": [
+        "Sono sinonimi, perché entrambi significano far seguire a un modello le regole del suo sviluppatore",
+        "Il control riguarda la messa in sicurezza dell'hardware; l'allineamento quella dello stack software",
+        "L'allineamento chiede se U è affidabile; il control chiede se possiamo usare U in sicurezza senza fidarci",
+        "Il control sostituisce la funzione di loss mentre l'allineamento cambia le impostazioni dell'ottimizzatore"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa assume il modello di minaccia dell'AI Control?",
+      "options": [
+        "U è potente e non fidato, T è debole e fidato, H è lavoro umano fidato e limitato",
+        "Esiste solo U, e ogni controllo sui suoi output deve venire da U stesso",
+        "U e T sono entrambi avversari, e H è un singolo revisore umano fidato",
+        "Tutte e tre le risorse (U, T, H) sono fidate e hanno capacità illimitata"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il rischio chiave dell'Untrusted Monitoring che il Trusted Editing evita?",
+      "options": [
+        "T non sa modificare il testo, quindi tutti gli output segnalati devono essere riscritti da una persona",
+        "La contesa dell'hardware, perché U e T devono condividere lo stesso nodo GPU e si rallentano a vicenda",
+        "Due istanze di U possono colludere, quindi il protocollo deve spendere budget per resistere alla collusione",
+        "Gli umani non possono essere sottoposti ad audit, quindi H potrebbe lasciar passare attacchi per conto di U senza essere scoperto"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Nel compito di backdoor nel codice di Greenblatt et al. (ICML 2024), che cosa ottiene il Trusted Editing rispetto all'Untrusted Monitoring?",
+      "options": [
+        "Vince solo quando il budget di audit umano è zero, e perde altrove",
+        "Sono esattamente equivalenti a ogni budget umano e livello di sicurezza",
+        "È strettamente peggiore: minore utilità a ogni livello di sicurezza testato",
+        "Domina strettamente nel senso di Pareto: maggiore utilità a ogni livello di sicurezza"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale dei seguenti NON è uno dei tre limiti fondamentali del control indicati nella lezione?",
+      "options": [
+        "Il control produce modelli allineati come sottoprodotto",
+        "I modelli deboli fidati prima o poi restano indietro rispetto a U",
+        "Il control può fallire a livelli di capacità più alti se U riesce a manipolare T o a ragionare sulla distribuzione di audit di H",
+        "Gli umani non scalano"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa sostiene un Control Safety Case?",
+      "options": [
+        "Che U è affidabile perché ha superato ogni valutazione di allineamento che abbiamo eseguito",
+        "Che T è più capace di U, quindi T può cogliere con affidabilità qualsiasi errore di U",
+        "Che, con ipotesi di caso peggiore su U, il protocollo limita la probabilità di catastrofe",
+        "Che il modello ha superato un test di jailbreak manuale condotto da un red team esterno"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

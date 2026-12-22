@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Gli LLM possono davvero eseguire funzioni o accedere a sistemi esterni?",
+    "options": [
+      "No: gli LLM generano testo (in genere JSON) che nomina una funzione da chiamare; è il tuo codice a doverla eseguire",
+      "Gli LLM eseguono funzioni tramite embedding che associano ogni nome di funzione a una routine di codice",
+      "Solo GPT-4 può eseguire funzioni direttamente, perché gli altri modelli non hanno addestramento sulle chiamate ai tool",
+      "Sì, gli LLM possono chiamare le API direttamente dall'interno della rete del modello mentre generano i token"
+    ],
+    "correct": 0,
+    "explanation": "Gli LLM generano token. Quando 'chiama una funzione', il modello produce un JSON che specifica il nome della funzione e gli argomenti. Il codice della tua applicazione analizza questo JSON, esegue la funzione vera e rimanda il risultato al modello.",
+    "stage": "pre"
+  },
+  {
+    "question": "Che cos'è uno schema di tool nel contesto del function calling?",
+    "options": [
+      "L'URL dell'endpoint API che l'applicazione chiama per eseguire ogni tool sul server remoto",
+      "Uno schema di database che memorizza la cronologia delle chiamate ai tool per ogni turno di conversazione dell'utente",
+      "Il diagramma dell'architettura del modello che mostra quali layer gestiscono la selezione e l'instradamento dei tool",
+      "Una descrizione JSON del nome, dei parametri e dello scopo di una funzione, mostrata al modello"
+    ],
+    "correct": 3,
+    "explanation": "Gli schemi dei tool descrivono al modello le funzioni disponibili: nome della funzione, nomi e tipi dei parametri, descrizioni di cosa fa ogni parametro e cosa restituisce la funzione. Il modello li usa per decidere quando e come chiamare i tool.",
+    "stage": "pre"
+  },
+  {
+    "question": "Qual è lo schema standard per un ciclo di function calling multi-turno?",
+    "options": [
+      "Chiamare tutte le funzioni insieme prima della prima risposta, poi dare al modello i risultati combinati",
+      "Il modello esegue le funzioni internamente sui server del provider e restituisce solo la risposta finale",
+      "Invii il messaggio, il modello richiede una chiamata al tool, la esegui, restituisci il risultato, il modello risponde (si ripete se serve)",
+      "Analizzare l'intera conversazione come un unico batch, poi eseguire tutte insieme le chiamate di funzione trovate nel testo"
+    ],
+    "correct": 2,
+    "explanation": "Il ciclo: (1) invii il messaggio dell'utente + gli schemi dei tool, (2) il modello risponde con una richiesta di chiamata a un tool, (3) esegui la funzione, (4) rimandi il risultato come risposta del tool, (5) il modello genera la risposta successiva o un'altra chiamata a un tool.",
+    "stage": "post"
+  },
+  {
+    "question": "Come si evitano i cicli infiniti di chiamate ai tool?",
+    "options": [
+      "Usando un modello più veloce, così ogni iterazione finisce prima e il ciclo termina prima di crescere",
+      "Impostando un numero massimo di iterazioni di chiamate ai tool e un timeout, e interrompendo il ciclo al limite",
+      "Rimuovendo tutti gli schemi dei tool dopo la prima chiamata, così il modello non può richiederne altri in seguito",
+      "I cicli infiniti non possono verificarsi con il function calling, perché ogni tool può essere chiamato una sola volta"
+    ],
+    "correct": 1,
+    "explanation": "Senza limiti, un modello potrebbe chiamare i tool ripetutamente (per esempio cercando informazioni che non troverà mai). Un numero massimo di iterazioni (per esempio 10 giri) e un timeout totale evitano cicli fuori controllo in produzione.",
+    "stage": "post"
+  },
+  {
+    "question": "Perché nomi e descrizioni dei parametri chiari e descrittivi sono importanti negli schemi dei tool?",
+    "options": [
+      "Il modello vi si affida per scegliere un tool e compilare gli argomenti, quindi quelli vaghi causano chiamate sbagliate",
+      "Migliorano il tempo di risposta perché in inferenza il modello genera più in fretta nomi più corti",
+      "Sono richiesti dall'API, che rifiuta gli schemi privi di una descrizione per ogni parametro",
+      "Rendono il codice più leggibile per gli sviluppatori che manterranno l'applicazione in seguito"
+    ],
+    "correct": 0,
+    "explanation": "Il modello legge le descrizioni dei tool per decidere cosa chiamare e come. Un parametro descritto come 'q' contro 'search_query: i termini di ricerca dell'utente da cercare nella knowledge base' dà risultati molto diversi.",
+    "stage": "post"
+  }
+]

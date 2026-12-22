@@ -1,0 +1,78 @@
+{
+  "lesson": "27-data-provenance-training-governance",
+  "title": "Data Provenance and Training-Data Governance",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché la finestra di conformità per la governance dei dati di addestramento è al momento della raccolta e non dopo l'addestramento?",
+      "options": [
+        "Una volta che i dati entrano nei pesi, la cancellazione chirurgica è impossibile e il riaddestramento è costoso",
+        "Perché il diritto alla cancellazione del GDPR non si applica ai modelli di IA addestrati su dati web pubblici",
+        "Perché i regolatori non verificano i modelli in produzione, lasciando la raccolta come unico controllo",
+        "Perché i framework sul consenso ai cookie vietano qualsiasi uso successivo alla raccolta dei contenuti web acquisiti con lo scraping"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Circa quante voci previste per legge richiede il California AB 2013 agli sviluppatori di pubblicare in un riepilogo del dataset?",
+      "options": [
+        "12",
+        "3",
+        "7",
+        "30"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale voce dell'AB 2013 è nuova rispetto alla struttura del datasheet di Gebru et al. 2018?",
+      "options": [
+        "Fonti o proprietari dei dataset usati per sviluppare il sistema di IA",
+        "Periodo in cui i dati dei dataset sono stati raccolti per la prima volta",
+        "Se il sistema usa o continua a usare la generazione di dati sintetici",
+        "Pulizia, elaborazione o altre modifiche applicate ai dataset"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il principio convergente delle autorità per la protezione dei dati (DPA) nel 2025 per l'addestramento di LLM su contenuti propri pubblicamente disponibili?",
+      "options": [
+        "L'addestramento è vietato in ogni circostanza, a meno che un regolatore non lo approvi prima",
+        "Il legittimo interesse può giustificarlo con opt-out e garanzie; il consenso non è richiesto",
+        "È richiesto il consenso esplicito dell'utente prima che i contenuti pubblici siano usati per l'addestramento",
+        "Si possono usare solo dati sintetici e tutti i contenuti pubblici raccolti con lo scraping devono essere esclusi"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale di questi NON è un rimedio parziale al problema dell'irreversibilità elencato nella lezione?",
+      "options": [
+        "Unlearning (rimozione approssimata misurata con la MIA)",
+        "Localizzazione basata sulle influence function e aggiornamento selettivo",
+        "Cancellazione automatica dei pesi imposta dal GDPR",
+        "Soppressione tramite fine-tuning degli output derivati dai dati"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa rileva «Consent in Crisis» (luglio 2024) della Data Provenance Initiative?",
+      "options": [
+        "I tassi di consenso sono stabili in tutte le fonti, con gli editori che mantengono gli stessi termini di servizio e le stesse regole robots.txt da un anno all'altro senza alcun cambiamento",
+        "I dati sintetici hanno sostituito completamente i dati web nei principali corpora di addestramento, quindi le restrizioni degli editori non contano più per gli sviluppatori che scelgono le fonti su cui addestrare",
+        "Le restrizioni robots.txt diminuiscono di anno in anno man mano che gli editori allentano le proprie politiche di crawling, quindi il patrimonio comune apertamente addestrabile si sta espandendo tra le principali fonti di addestramento",
+        "Gli editori aggiungono restrizioni robots.txt a un ritmo crescente; il patrimonio comune apertamente addestrabile si sta contraendo rapidamente, con circa il 25% delle principali fonti di addestramento che hanno aggiunto restrizioni tra il 2023 e il 2024"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è l'intervallo approssimativo di numeri che float32 può rappresentare?",
+      "options": [
+        "+/- 1.8e308",
+        "+/- 3.4e38",
+        "+/- 1.0e10",
+        "+/- 65,504"
+      ],
+      "correct": 1,
+      "explanation": "Float32 ha un esponente a 8 bit, che dà un intervallo di circa +/- 3.4e38. Float16 è limitato a +/- 65,504, mentre float64 arriva a +/- 1.8e308."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché nell'aritmetica in virgola mobile 0.1 + 0.2 non è uguale a 0.3?",
+      "options": [
+        "La CPU ha un bug nel circuito di addizione per i decimali",
+        "0.1 e 0.2 non hanno una rappresentazione binaria esatta in virgola mobile",
+        "Python arrotonda tutti i decimali a interi prima di sommarli",
+        "0.3 non è un numero in virgola mobile valido secondo lo standard IEEE 754"
+      ],
+      "correct": 1,
+      "explanation": "Il numero 0.1 in binario è una frazione periodica (come 1/3 in decimale). Float32 lo tronca, quindi il valore memorizzato è circa 0.100000001490116. L'errore accumulato fa sì che la somma sia diversa da 0.3."
+    },
+    {
+      "stage": "post",
+      "question": "Nell'implementazione stabile di softmax, perché sottrai max(logits) prima di calcolare l'esponenziale?",
+      "options": [
+        "Normalizza i logit a media zero prima del passo esponenziale",
+        "Converte i logit da float16 a float32 prima dell'esponenziale",
+        "Rende le probabilità di output più uniformi tra tutte le classi",
+        "Impedisce a exp() di andare in overflow, perché l'esponente più grande diventa 0"
+      ],
+      "correct": 3,
+      "explanation": "Dopo aver sottratto max(logits), il valore più grande è 0 e exp(0) = 1, che non può andare in overflow. Tutti gli altri valori sono negativi, quindi i loro esponenziali sono minori di 1. Le probabilità sono matematicamente identiche a quelle della versione ingenua."
+    },
+    {
+      "stage": "post",
+      "question": "Quando usi le differenze finite centrate per il gradient checking, che cosa succede se il passo h è troppo piccolo (per esempio 1e-15)?",
+      "options": [
+        "L'approssimazione diventa molto più accurata perché l'errore di troncamento svanisce",
+        "Il gradiente diventa automaticamente zero e il controllo passa in modo banale",
+        "Cancellazione catastrofica, perché f(x+h) e f(x-h) sono quasi identici",
+        "La valutazione della funzione diventa più veloce perché si elaborano meno bit"
+      ],
+      "correct": 2,
+      "explanation": "Quando h è estremamente piccolo, f(x+h) e f(x-h) differiscono solo nelle ultime cifre significative. Sottraendoli si cancellano le cifre iniziali e resta soprattutto rumore di arrotondamento. Valori buoni tipici sono h = 1e-5 o 1e-7."
+    },
+    {
+      "stage": "post",
+      "question": "Perché per l'addestramento delle reti neurali si preferisce in genere bfloat16 a float16?",
+      "options": [
+        "bfloat16 usa meno bit per valore di float16, dimezzando il costo in memoria",
+        "bfloat16 è supportato da più architetture GPU di float16, tra tutti i produttori",
+        "bfloat16 mantiene l'intervallo dell'esponente di float32, così le attivazioni evitano l'overflow senza loss scaling",
+        "bfloat16 ha più bit di mantissa di float16, quindi offre una precisione numerica migliore"
+      ],
+      "correct": 2,
+      "explanation": "bfloat16 ha 8 bit di esponente (come float32, intervallo fino a 3.4e38), mentre float16 ne ha solo 5 (massimo ~65,504). Durante l'addestramento attivazioni e gradienti possono superare 65,504, causando l'overflow di float16. bfloat16 gestisce questi valori senza loss scaling."
+    }
+  ]
+}

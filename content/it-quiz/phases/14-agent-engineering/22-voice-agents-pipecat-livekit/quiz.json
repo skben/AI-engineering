@@ -1,0 +1,90 @@
+{
+  "lesson": "22-voice-agents-pipecat-livekit",
+  "title": "Voice Agents: Pipecat and LiveKit",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quali due direzioni di flusso usa una pipeline Pipecat?",
+      "options": [
+        "Lettura e scrittura, a seconda di quale stadio possiede il buffer",
+        "Hot e cold, a seconda che uno stadio sia già riscaldato",
+        "Inbound e outbound, in base alla direzione della linea telefonica della chiamata",
+        "DOWNSTREAM (dalla sorgente alla destinazione) e UPSTREAM (feedback, cancellazione, barge-in)"
+      ],
+      "correct": 3,
+      "explanation": "I frame scorrono downstream dalla sorgente alla destinazione e upstream per controllo e cancellazione."
+    },
+    {
+      "stage": "pre",
+      "question": "Qual è la pipeline vocale canonica di Pipecat?",
+      "options": [
+        "VAD -> STT -> LLM -> TTS -> transport",
+        "Audio -> JSON -> SQL -> risposta",
+        "LLM -> embed -> retrieve -> risposta",
+        "TTS -> STT -> LLM -> VAD"
+      ],
+      "correct": 0,
+      "explanation": "Il VAD rileva l'attività vocale, STT trascrive, l'LLM risponde, TTS parla, il transport consegna."
+    },
+    {
+      "stage": "check",
+      "question": "Quali due classi di voice agent fornisce LiveKit Agents?",
+      "options": [
+        "BatchAgent e StreamAgent, distinti in base a se l'audio è bufferizzato",
+        "TextAgent e SpeechAgent, distinti in base a se l'input è scritto o parlato",
+        "MultimodalAgent (audio diretto) e VoicePipelineAgent (cascata STT/LLM/TTS)",
+        "LocalAgent e CloudAgent, distinti in base a dove sono ospitati i pesi del modello"
+      ],
+      "correct": 2,
+      "explanation": "MultimodalAgent usa l'audio diretto (stile Realtime); VoicePipelineAgent usa STT->LLM->TTS per il controllo a livello di testo."
+    },
+    {
+      "stage": "check",
+      "question": "Cos'è il barge-in e come viene gestito?",
+      "options": [
+        "Un'interruzione del provider in una regione; sposta il traffico su un'altra regione",
+        "L'utente interrompe l'agent mentre parla; i frame di cancellazione UPSTREAM fermano il TTS",
+        "Un picco di costo dell'LLM dovuto a prompt lunghi; accorcia il prompt e limita i token in output",
+        "Un fallimento di un captcha nella chiamata dell'agent; riprova con una nuova sessione proxy"
+      ],
+      "correct": 1,
+      "explanation": "Il barge-in è l'interruzione da parte dell'utente; la cancellazione UPSTREAM è il modo in cui Pipecat la gestisce in modo pulito."
+    },
+    {
+      "stage": "check",
+      "question": "Quale latenza end-to-end descrive la lezione come premium?",
+      "options": [
+        "Circa 450-600 ms",
+        "Circa 1500 ms",
+        "Circa 50 ms",
+        "Circa 5000 ms"
+      ],
+      "correct": 0,
+      "explanation": "Gli stack premium si attestano intorno a 450-600 ms; 800-1200 ms è comune; oltre 1500 ms sembra rotto."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa va storto se si ignora la confidenza dello STT?",
+      "options": [
+        "Le chiamate costano meno: il provider STT fattura meno per l'audio rumoroso",
+        "La latenza migliora, perché la pipeline salta il passo di retry per l'audio rumoroso",
+        "Il TTS diventa più veloce perché il modello vocale parte prima della risposta dell'LLM",
+        "Le trascrizioni a bassa confidenza arrivano all'LLM come fatti; filtra in base alla confidenza o chiedi conferma"
+      ],
+      "correct": 3,
+      "explanation": "Trattare come vero uno STT a bassa confidenza è una delle principali modalità di fallimento dei voice agent."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la lezione consiglia di sommare le latenze dei componenti prima del rilascio?",
+      "options": [
+        "La latenza è richiesta da WebRTC, che rifiuta ogni chiamata sopra un totale prestabilito",
+        "Ogni componente aggiunge 50-200 ms; la somma decide se la chiamata sembra rotta",
+        "I provider fatturano in base alla latenza, quindi la somma determina il costo mensile di una chiamata",
+        "Soddisfa un requisito di compliance per la registrazione delle chiamate in alcune regioni"
+      ],
+      "correct": 1,
+      "explanation": "Somma la catena (VAD + STT + LLM + TTS + transport) prima del rilascio; gli obiettivi sono stretti."
+    }
+  ]
+}

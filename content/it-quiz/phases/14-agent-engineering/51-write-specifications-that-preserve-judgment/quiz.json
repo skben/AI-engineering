@@ -1,0 +1,78 @@
+{
+  "lesson": "51-write-specifications-that-preserve-judgment",
+  "title": "Specifications That Preserve Judgment",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è il giusto mezzo utile tra sotto-specificazione e sovra-specificazione?",
+      "options": [
+        "Nessun piano oltre a un obiettivo di una riga, così l'agent sceglie l'approccio e i controlli",
+        "Una richiesta più lunga che aggiunge dettagli finché ogni passo del lavoro è descritto",
+        "Uno script di implementazione completo che elenca in ordine ogni modifica ai file e ogni comando",
+        "Un contratto eseguibile che fissa invarianti ed evidenze, lasciando aperte le scelte reversibili"
+      ],
+      "correct": 3,
+      "explanation": "Il contratto vincola risultati e rischio senza scrivere il copione di ogni dettaglio implementativo."
+    },
+    {
+      "stage": "check",
+      "question": "Quale decisione dovrebbe di solito essere bloccata?",
+      "options": [
+        "Il nome di una variabile locale",
+        "Se il sistema può scrivere in produzione",
+        "Una divisione reversibile di un file",
+        "L'ordine delle funzioni helper private"
+      ],
+      "correct": 1,
+      "explanation": "L'autorità e i comportamenti ad alto impatto richiedono una decisione in capo a un umano."
+    },
+    {
+      "stage": "check",
+      "question": "Che cos'è una decisione delimitata?",
+      "options": [
+        "L'agent non può agire senza l'approvazione di un umano",
+        "L'agent può scegliere entro limiti sicuri espliciti",
+        "La scelta è casuale, senza alcuna regola dietro",
+        "Non c'è prova che la scelta fosse corretta"
+      ],
+      "correct": 1,
+      "explanation": "I limiti preservano il giudizio utile tenendo sotto controllo il rischio."
+    },
+    {
+      "stage": "check",
+      "question": "Perché abbinare esempi e invarianti?",
+      "options": [
+        "Riducono ogni ambiguità, perché ogni esempio elimina una possibile lettura",
+        "Gli esempi dimostrano ogni regola universale",
+        "Sostituiscono gli outcome, perché un esempio è un campione del risultato desiderato",
+        "Gli esempi mostrano l'intento mentre le invarianti stabiliscono condizioni che devono sempre valere"
+      ],
+      "correct": 3,
+      "explanation": "Casi concreti e vincoli universali svolgono ruoli diversi."
+    },
+    {
+      "stage": "post",
+      "question": "Quale prova corrisponde a un'affermazione sul percorso utente?",
+      "options": [
+        "Un'osservazione del percorso nel browser o end-to-end",
+        "Un'annotazione di tipo sul gestore della pagina",
+        "Solo uno unit test locale su una funzione",
+        "Un piano che descrive il percorso in ordine"
+      ],
+      "correct": 0,
+      "explanation": "La prova deve operare allo stesso livello dell'affermazione."
+    },
+    {
+      "stage": "post",
+      "question": "Perché registrare la motivazione delle decisioni bloccate?",
+      "options": [
+        "Per impedire ogni modifica alla decisione una volta bloccata",
+        "Per allungare il file e far sembrare il piano più accurato",
+        "Perché evidenze successive possano rivedere la scelta senza dover fare archeologia",
+        "Per nascondere l'incertezza ai reviewer che leggono il piano"
+      ],
+      "correct": 2,
+      "explanation": "Motivazioni tracciabili permettono alle specifiche di evolvere in modo deliberato."
+    }
+  ]
+}

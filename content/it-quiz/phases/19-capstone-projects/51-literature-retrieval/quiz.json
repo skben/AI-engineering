@@ -1,0 +1,78 @@
+{
+  "lesson": "51-literature-retrieval",
+  "title": "Literature Retrieval",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il client di retrieval esegue sia un passaggio BM25 sia un passaggio sul grafo delle citazioni?",
+      "options": [
+        "Perché le API mock rifiutano una richiesta se non vengono forniti sia uno score lessicale sia un arco del grafo",
+        "Perché altrimenti il parser fallisce, dato che si aspetta un campo score e un campo citation per ogni record",
+        "Perché BM25 ha bisogno del grafo delle citazioni per costruire il proprio indice invertito dei pesi dei termini sul corpus",
+        "Perché i risultati lessicali perdono i paper con vocabolario diverso, e i risultati del grafo perdono i paper senza citazioni verso il seed"
+      ],
+      "correct": 3,
+      "explanation": "Ogni passaggio cattura ciò che l'altro perde. Il lessicale copre il vocabolario condiviso; il grafo copre i paper antenati e discendenti a prescindere dal vocabolario."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché l'attraversamento del grafo delle citazioni è limitato a due salti?",
+      "options": [
+        "Perché il limite di ricorsione di Python di 1000 frame vieta tre salti nell'helper di attraversamento",
+        "Perché oltre i due salti l'insieme dei risultati tende ad allontanarsi dall'argomento e a sovraccaricare il ranking a valle",
+        "Perché BM25 assegna score ai documenti che stanno entro due salti dal paper seed",
+        "Perché il corpus memorizza solo due livelli di citazioni per ogni paper nei dati mock"
+      ],
+      "correct": 1,
+      "explanation": "Due salti sono il tetto pratico. Tre salti fanno esplodere l'insieme dei risultati su un grafo connesso e raramente restituiscono più paper pertinenti."
+    },
+    {
+      "stage": "check",
+      "question": "A quanto vale idf per un termine che compare in ogni documento?",
+      "options": [
+        "Meno infinito",
+        "Un valore positivo grande",
+        "Indefinito; l'implementazione BM25 lo salta",
+        "Un valore vicino a zero"
+      ],
+      "correct": 3,
+      "explanation": "Quando df è uguale a N, numeratore e denominatore dentro il log sono vicini, e il +1 mantiene il termine non negativo ma piccolo. Il contributo dei termini universalmente comuni è vicino a zero."
+    },
+    {
+      "stage": "check",
+      "question": "Quali chiavi usa il passo di merge per deduplicare i risultati dei due passaggi?",
+      "options": [
+        "Bucket dello score BM25",
+        "Id stabile del paper",
+        "Anno e primo autore",
+        "Testo del titolo"
+      ],
+      "correct": 1,
+      "explanation": "L'id del paper è l'identificatore stabile. Titolo e autore sono duplicati tra le versioni, e l'anno da solo è ambiguo."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa restituisce graph_score per un paper a due salti dall'insieme dei seed?",
+      "options": [
+        "Lo score BM25 diviso per dieci",
+        "0.3 per impostazione predefinita",
+        "1.0 per impostazione predefinita",
+        "Zero"
+      ],
+      "correct": 1,
+      "explanation": "La schedule predefinita del graph score è 1.0 a zero salti, 0.6 a un salto, 0.3 a due salti e zero oltre."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il corpus viene caricato una sola volta in un RetrievalClient invece di essere recuperato di nuovo a ogni query?",
+      "options": [
+        "Perché lo score di recenza richiede una singola lettura dell'orologio presa quando il client viene costruito",
+        "Perché l'indice BM25 e il grafo delle citazioni vengono costruiti una sola volta alla costruzione e riutilizzati",
+        "Perché le API mock sono lente a ogni chiamata e dominerebbero il tempo di esecuzione di ogni query",
+        "Perché il parser è uno stato globale che non può essere ricostruito senza riavviare il processo"
+      ],
+      "correct": 1,
+      "explanation": "La costruzione dell'indice è il passo costoso. Riutilizzare l'indice ammortizza quel costo su ogni query gestita dal client."
+    }
+  ]
+}

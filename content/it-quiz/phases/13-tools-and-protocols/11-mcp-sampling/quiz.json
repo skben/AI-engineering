@@ -1,0 +1,78 @@
+{
+  "lesson": "11-mcp-sampling",
+  "title": "MCP Model Input: Sampling Migration and Stateless MRTR",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Un nuovo server MCP ha bisogno di inferenza del modello. Qual è l'architettura predefinita secondo 2026-07-28?",
+      "options": [
+        "Integrarsi direttamente con un provider di modelli",
+        "Inviare sampling/createMessage prima di ogni chiamata a un tool",
+        "Salvare la chiave del modello del client in una sessione di protocollo",
+        "Aprire uno stream SSE permanente per il Sampling"
+      ],
+      "correct": 0,
+      "explanation": "Il Sampling è deprecato per i nuovi design. L'integrazione diretta con il provider è l'impostazione predefinita raccomandata quando un server ha bisogno di inferenza del modello."
+    },
+    {
+      "stage": "check",
+      "question": "Come richiede un server 2026-07-28 il Sampling di compatibilità durante tools/call?",
+      "options": [
+        "Scrive il prompt nel risultato di server/discover perché il client lo legga",
+        "Mette il prompt in un header Mcp-Session-Id nella risposta di tools/call",
+        "Restituisce resultType input_required con sampling/createMessage in inputRequests",
+        "Invia una richiesta di sampling JSON-RPC inversa sulla stessa connessione aperta"
+      ],
+      "correct": 2,
+      "explanation": "MRTR trasporta le richieste dal server al client dentro un risultato input_required, evitando un canale di richiesta inverso. Il tool summarize_repo dichiarato deve prima essere disponibile tramite un tools/list deterministico con un inputSchema valido."
+    },
+    {
+      "stage": "check",
+      "question": "Quale proprietà dimostra che un nuovo tentativo MRTR è una richiesta JSON-RPC indipendente?",
+      "options": [
+        "Omette i metadati per richiesta e riusa lo stato di sessione salvato",
+        "Usa un id nuovo e ripete il metodo e gli argomenti originali",
+        "Riusa l'id della richiesta originale e aggiunge un flag di retry",
+        "Rimuove gli argomenti originali del tool e invia soltanto le risposte"
+      ],
+      "correct": 1,
+      "explanation": "Il client ripete l'operazione originale con un nuovo id JSON-RPC, gli inputResponses correnti e il requestState rimandato indietro."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa deve proteggere requestState quando influisce sull'accesso alle risorse?",
+      "options": [
+        "HMAC o cifratura autenticata legati al principal e alla richiesta",
+        "La sola codifica Base64",
+        "Un nome e una versione di clientInfo associati al principal salvato",
+        "Una sessione di transport di lunga durata che tiene lo stato sul server"
+      ],
+      "correct": 0,
+      "explanation": "requestState passa attraverso un client non attendibile. La protezione dell'integrità e il binding impediscono manomissioni e replay tra richieste diverse."
+    },
+    {
+      "stage": "post",
+      "question": "Il client non ha dichiarato il Sampling nelle proprie capability per richiesta. Quale risposta di protocollo esatta dovrebbe usare il server?",
+      "options": [
+        "Inviare comunque la richiesta di sampling incorporata e lasciare che il client la rifiuti",
+        "Restituire -32021 con data.requiredCapabilities, oppure usare un percorso senza Sampling",
+        "Aggiungere la capability ai metadati del client prima di inviare la richiesta",
+        "Presumere la capability da una richiesta precedente dello stesso workflow"
+      ],
+      "correct": 1,
+      "explanation": "Un server non deve emettere una richiesta di input per cui il client non ha dichiarato supporto nella richiesta corrente. Il codice esatto per la capability mancante è -32021."
+    },
+    {
+      "stage": "post",
+      "question": "Quale migrazione mantiene stateless a livello di protocollo un ciclo di compatibilità a due round?",
+      "options": [
+        "Portare a ogni retry solo gli inputResponses del round corrente e lo stato di fase firmato",
+        "Salvare lo stato di fase sul server sotto Mcp-Session-Id tra i due round",
+        "Riusare l'id della richiesta originale e rieseguire i round precedenti fino al completamento",
+        "Accumulare tutte le risposte del modello in una sessione nascosta indicizzata per nome del client"
+      ],
+      "correct": 0,
+      "explanation": "Ogni retry è autosufficiente. Il requestState firmato porta lo stato intermedio validato, e gli inputResponses contengono solo il round corrente."
+    }
+  ]
+}

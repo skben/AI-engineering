@@ -1,0 +1,78 @@
+{
+  "lesson": "80-checkpoint-sharded-resume",
+  "title": "Sharded Checkpoint and Atomic Resume",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il pattern gather-poi-scrivi è sbagliato per i checkpoint su larga scala?",
+      "options": [
+        "Tutto lo stato passa dal rank 0; la banda di scrittura è un solo collegamento, non l'aggregato, quindi scrivere un TB richiede ore",
+        "Richiede hardware speciale, perché il rank 0 deve avere una scheda di rete più veloce di tutti gli altri rank del job",
+        "Usa troppa CPU, perché il rank 0 deve serializzare e comprimere lo shard del modello di ogni altro rank",
+        "Appare brutto nei log di addestramento, perché il rank 0 stampa una riga per ogni shard che raccoglie"
+      ],
+      "correct": 0,
+      "explanation": "La scrittura sharded scala con la dimensione del cluster: 64 rank che scrivono in parallelo finiscono in 1/64 del tempo di un solo rank che scrive lo stato raccolto."
+    },
+    {
+      "stage": "pre",
+      "question": "Cosa registra il manifest che i file degli shard non possono registrare?",
+      "options": [
+        "world_size, versione dello schema, sha256 per shard e proprietà degli shard, così il loader può validare prima di caricare",
+        "L'hostname del nodo che ha scritto ogni shard, così il loader può collegarsi via ssh e recuperarlo se il file manca",
+        "I numeri casuali estratti per ogni shard al momento del salvataggio, così il loader può rilevare un seed cambiato alla ripresa",
+        "Nome del filesystem e opzioni di mount per ogni shard, così il loader può scegliere una dimensione del buffer di lettura adatta"
+      ],
+      "correct": 0,
+      "explanation": "Senza il manifest il loader deve indovinare quale shard appartiene a quale rank e fidarsi che il numero di file sia giusto."
+    },
+    {
+      "stage": "check",
+      "question": "Perché scrivere su <name>.tmp e rinominare invece di scrivere direttamente?",
+      "options": [
+        "Lo richiede torch, la cui funzione di salvataggio solleva un errore se il percorso di destinazione esiste già su disco",
+        "È più veloce, perché il file temporaneo vive su un RAM disk e viene poi copiato nella destinazione",
+        "Risparmia memoria, perché la rinomina libera la page cache occupata dal file temporaneo",
+        "Il rename POSIX all'interno di un filesystem è atomico, quindi un crash a metà scrittura lascia intatto il file precedente"
+      ],
+      "correct": 3,
+      "explanation": "Senza scrittura atomica, un salvataggio parziale più un manifest aggiornato che lo referenzia corrompe lo stato al caricamento successivo."
+    },
+    {
+      "stage": "check",
+      "question": "Da cosa protegge lo sha256 per shard?",
+      "options": [
+        "Dal rallentamento del ciclo di addestramento, saltando gli shard invariati dall'ultimo salvataggio",
+        "Da attacchi di rete, perché l'hash autentica ogni shard con una chiave segreta posseduta solo dal rank 0",
+        "Da scritture parziali o corrotte; il controllo dell'hash al caricamento intercetta gli shard troncati prima che tocchino il modello",
+        "Da perdite di memoria nel loader, liberando il buffer di ogni shard dopo la lettura"
+      ],
+      "correct": 2,
+      "explanation": "Senza la verifica sha256 uno shard troncato si carica in silenzio e corrompe l'optimizer, emergendo più tardi come loss NaN."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il percorso di caricamento rifiuta in modo esplicito un world_size diverso?",
+      "options": [
+        "Caricare un layout a 4 rank su 8 rank assegna gli shard in modo errato senza avvisi, quindi l'operatore deve usare il percorso di ribilanciamento",
+        "Lo richiede l'hardware, perché il driver collega ogni GPU a un indice di shard fisso all'avvio del job",
+        "È più facile da programmare, perché il loader non ha bisogno di un ramo per il caso in cui il world size sia cambiato nel frattempo",
+        "È solo estetico; il controllo cambia la formulazione dell'errore che il loader stampa prima di uscire con un codice"
+      ],
+      "correct": 0,
+      "explanation": "Il ribilanciamento tra world size diversi è un'operazione separata; unire in silenzio shard di dimensioni sbagliate corrompe lo stato."
+    },
+    {
+      "stage": "post",
+      "question": "Perché in produzione si ruotano i checkpoint (si tengono gli ultimi K)?",
+      "options": [
+        "Compressione: i checkpoint più vecchi vengono uniti in un unico archivio compresso per risparmiare spazio sul volume",
+        "Estetica: una breve lista di checkpoint recenti è più facile da scorrere per gli operatori nella directory di output",
+        "Non si ruotano; la produzione tiene ogni checkpoint così che qualsiasi passo passato possa essere rieseguito in seguito",
+        "Senza rotazione il disco si riempie a metà esecuzione e il checkpoint successivo fallisce; eliminare il più vecchio limita l'uso del disco"
+      ],
+      "correct": 3,
+      "explanation": "Le esecuzioni reali tengono 3-5 checkpoint recenti; il più vecchio viene eliminato prima di ogni nuovo salvataggio, così il budget di disco è fisso."
+    }
+  ]
+}

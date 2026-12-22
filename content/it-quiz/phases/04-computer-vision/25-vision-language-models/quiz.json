@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Nel pattern VLM ViT-MLP-LLM, quale componente viene addestrato più comunemente mentre gli altri restano congelati durante l'allineamento?",
+      "options": [
+        "Tutti i componenti vengono sempre addestrati insieme, fin dal primo passo di allineamento",
+        "Il vision encoder, perché deve adattarsi prima allo spazio dei token del modello linguistico",
+        "L'LLM, perché deve imparare da zero lo spazio di embedding dei vision token",
+        "Il projector, il piccolo MLP che mappa i vision token nello spazio di embedding dell'LLM"
+      ],
+      "correct": 3,
+      "explanation": "La ricetta standard dei VLM addestra prima il projector con ViT e LLM congelati (fase di allineamento), poi sblocca facoltativamente tutto per il pre-training e l'instruction tuning. Il projector è piccolo (da decine a centinaia di milioni di parametri) e regge il grosso del ponte tra le modalità. In produzione il fine-tuning spesso addestra solo il projector + LoRA sull'attenzione: economico ed efficace."
+    },
+    {
+      "stage": "pre",
+      "question": "Cosa fa DeepStack (usato in Qwen3-VL)?",
+      "options": [
+        "Raddoppia la profondità dell'LLM impilando in cima una seconda copia dei suoi layer del decoder",
+        "Usa solo le feature del layer più profondo del ViT, che hanno la semantica più ricca",
+        "Impila le feature di più profondità del ViT, dando all'LLM semantica e dettaglio fine",
+        "È uno specifico schema di quantizzazione che memorizza i pesi dell'LLM a quattro bit per valore"
+      ],
+      "correct": 2,
+      "explanation": "I VLM classici proiettano solo le feature dell'ultimo layer del ViT. DeepStack campiona più profondità, le concatena e le proietta. I layer profondi danno la semantica (\"questo è un grafico\"); quelli superficiali danno posizione e texture (\"la barra a x=120 è rossa\"). La combinazione chiude il divario di grounding nei compiti che richiedono una localizzazione fine, come le azioni di un agent GUI o il dense captioning."
+    },
+    {
+      "stage": "post",
+      "question": "Un VLM in produzione mostra un'alta confidenza sul testo, ma il testo generato descrive oggetti non presenti nell'immagine. Quale metrica cattura questo fallimento?",
+      "options": [
+        "La latenza di generazione dei token, misurata in millisecondi per token di output sulla GPU",
+        "L'accuratezza su MMMU, un benchmark di domande d'esame multimodali di livello universitario",
+        "Il Cross-Modal Error Rate (CMER): alta confidenza sul testo con bassa similarità immagine-testo",
+        "La perplexity del testo generato, misurata con il modello linguistico senza l'immagine"
+      ],
+      "correct": 2,
+      "explanation": "Il CMER è un KPI di allineamento per la produzione. Cattura il classico schema di allucinazione dei VLM: il modello è sicuro del proprio testo, ma il testo non è ancorato all'immagine. Monitora il CMER per endpoint e per tipo di prompt; considera un CMER in crescita come il segnale che il modello sta uscendo dalla distribuzione o sta incontrando una categoria di prompt che non sa gestire. Skywork.ai ha ridotto le allucinazioni di circa il 35% trattando il CMER come un KPI di prima classe."
+    },
+    {
+      "stage": "post",
+      "question": "Perché i VLM moderni usano SigLIP o vision encoder personalizzati invece di una ResNet supervisionata su ImageNet come backbone?",
+      "options": [
+        "SigLIP è più veloce di una ResNet a ogni risoluzione, quindi il costo di inferenza del VLM scende molto",
+        "SigLIP ha più parametri, e un encoder più grande dà risposte migliori sulle immagini",
+        "Gli encoder in stile SigLIP vengono addestrati insieme al testo, quindi il loro output è già allineato al linguaggio",
+        "Le ResNet non possono produrre token perché il loro output è un singolo vettore aggregato per immagine"
+      ],
+      "correct": 2,
+      "explanation": "Il pretraining visione-linguaggio modella l'encoder in modo che viva in uno spazio compatibile con il testo. Una ResNet supervisionata su ImageNet è stata addestrata senza alcun segnale testuale, quindi collegarla a un LLM richiede projector molto più grandi e più dati. Gli encoder CLIP/SigLIP/DINOv3 producono feature che un LLM può consumare con pochi layer lineari. Quasi ogni VLM SOTA usa per questo motivo un encoder della famiglia CLIP o SigLIP."
+    },
+    {
+      "stage": "post",
+      "question": "Qwen3-VL-235B-A22B ottiene punteggi di vertice su OSWorld. Cos'è OSWorld e cosa implica?",
+      "options": [
+        "Un benchmark per agent in cui il modello opera le GUI desktop, quindi i VLM sono agent GUI praticabili",
+        "Un benchmark di stima della posa, quindi i punteggi alti implicano una forte localizzazione dei keypoint umani",
+        "Un benchmark sintetico di immagini renderizzate, quindi i punteggi alti implicano una forte generalizzazione",
+        "Un benchmark di video QA, quindi i punteggi alti implicano un forte ragionamento temporale su clip lunghe"
+      ],
+      "correct": 0,
+      "explanation": "OSWorld verifica se un modello sa operare in autonomia un ambiente desktop tramite screenshot. I punteggi globali al vertice di Qwen3-VL indicano che il paradigma dell'\"agent visivo\" (il VLM legge lo schermo, decide l'azione, usa mouse e tastiera tramite tool calling) è entrato in territorio pratico. È ciò che mostrano le demo di AI PC del 2026; è anche una via diretta verso QA automatizzato, RPA e prodotti di accessibilità."
+    }
+  ]
+}

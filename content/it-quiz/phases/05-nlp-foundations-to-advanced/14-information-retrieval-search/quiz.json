@@ -1,0 +1,102 @@
+{
+  "lesson": "14-information-retrieval-search",
+  "title": "Information Retrieval and Search",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In base a che cosa BM25 assegna un punteggio a un documento?",
+      "options": [
+        "Frequenza dei termini, IDF e normalizzazione della lunghezza del documento",
+        "Distanza di edit tra la query e il titolo di ogni documento",
+        "Coseno tra gli embedding della query e dei documenti",
+        "PageRank calcolato sul grafo dei collegamenti ipertestuali del corpus"
+      ],
+      "correct": 0,
+      "explanation": "BM25 pesa la saturazione di TF, IDF e la normalizzazione della lunghezza per valutare le corrispondenze lessicali."
+    },
+    {
+      "stage": "pre",
+      "question": "Qual è il principale punto debole del recupero solo denso che BM25 colma?",
+      "options": [
+        "Le query multilingue, dove BM25 allinea i termini tra lingue",
+        "La latenza su indici grandi, perché le liste invertite costano meno",
+        "Le corrispondenze esatte di parole chiave e identificatori, che gli embedding possono perdere",
+        "I documenti lunghi, dove BM25 posiziona più in basso ogni passaggio breve"
+      ],
+      "correct": 2,
+      "explanation": "Gli embedding densi possono sfumare identificatori e stringhe esatte; BM25 li coglie con precisione."
+    },
+    {
+      "stage": "check",
+      "question": "Perché Reciprocal Rank Fusion (RRF) ignora i punteggi grezzi di ciascun retriever?",
+      "options": [
+        "I punteggi di BM25 e del denso hanno scale diverse, quindi i ranghi sono più robusti",
+        "Usare i punteggi grezzi è illegale secondo i termini delle API della maggior parte dei motori di ricerca",
+        "Velocizza l'ordinamento, perché i ranghi interi si confrontano più in fretta dei float",
+        "RRF richiede che ogni retriever produca prima probabilità calibrate"
+      ],
+      "correct": 0,
+      "explanation": "RRF usa 1/(k + rank), quindi le scale dei due sistemi di punteggio non devono coincidere."
+    },
+    {
+      "stage": "check",
+      "question": "Perché eseguire un reranker cross-encoder solo sui primi 30 risultati fusi?",
+      "options": [
+        "I cross-encoder sono lenti per coppia, quindi un pool piccolo limita la latenza",
+        "I reranker riducono la recall su ogni candidato oltre i primi trenta",
+        "I cross-encoder sono richiesti a ogni passo della fase di recupero",
+        "I primi 30 sono richiesti da FAISS"
+      ],
+      "correct": 0,
+      "explanation": "I cross-encoder valutano query e documento insieme; eseguirli solo sul piccolo pool di candidati fusi mantiene la latenza gestibile."
+    },
+    {
+      "stage": "check",
+      "question": "Quale metrica è più importante ottimizzare per i retriever RAG?",
+      "options": [
+        "Il throughput in query al secondo sotto il carico di picco in produzione",
+        "Recall@k, perché se manca un passaggio il reader non può rispondere",
+        "BLEU tra i passaggi recuperati e la risposta di riferimento",
+        "La latenza del retriever al 99° percentile delle richieste"
+      ],
+      "correct": 1,
+      "explanation": "Se il passaggio giusto non è nei top-k recuperati, il reader è destinato a fallire."
+    },
+    {
+      "stage": "post",
+      "question": "Da dove nasce la maggior parte dei fallimenti dei RAG in produzione, secondo l'esperienza del settore nel 2026?",
+      "options": [
+        "Dall'ingestione e dal chunking, dove un contesto cattivo sconfigge un buon reader",
+        "Dalla verbosità del prompt, dove i system prompt lunghi scacciano il contesto",
+        "Dalla taratura del reranker, dove una soglia sbagliata scarta passaggi buoni",
+        "Dalla scelta dell'LLM, dove un modello più debole fraintende passaggi buoni"
+      ],
+      "correct": 0,
+      "explanation": "Circa l'80% dei fallimenti dei RAG è riconducibile alla qualità di chunking e ingestione, non al modello generativo."
+    },
+    {
+      "stage": "post",
+      "question": "Che cos'è il pattern di recupero 'parent-doc'?",
+      "options": [
+        "Si cercano piccoli chunk figli, poi si restituisce il blocco padre più grande",
+        "Si usano gli embedding dei documenti padre, saltando i chunk figli",
+        "Si sceglie il documento più lungo tra le migliori corrispondenze recuperate",
+        "Si fa l'embedding solo dei documenti padre, poi li si divide dopo la ricerca"
+      ],
+      "correct": 0,
+      "explanation": "Il recupero a livello di figlio è preciso; espandere al padre conserva il contesto circostante di cui il reader ha bisogno."
+    },
+    {
+      "stage": "post",
+      "question": "Quando conviene mettere in produzione il recupero a tre vie (BM25 + denso + SPLADE)?",
+      "options": [
+        "Sempre, perché tre retriever battono due su ogni corpus",
+        "Quando gli indici sparsi sono supportati e le query mescolano nomi e significato",
+        "Su corpus sotto i 1000 documenti, dove l'indicizzazione costa poco",
+        "Per i corpus in inglese, perché SPLADE richiede un vocabolario inglese"
+      ],
+      "correct": 1,
+      "explanation": "Nei benchmark 2026 il recupero a tre vie supera quello a due vie per query lessicali-semantiche miste, se si ha l'infrastruttura SPLADE."
+    }
+  ]
+}

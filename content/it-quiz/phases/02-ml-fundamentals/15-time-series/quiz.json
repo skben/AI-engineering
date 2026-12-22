@@ -1,0 +1,67 @@
+[
+  {
+    "id": "timeseries-pre-1",
+    "stage": "pre",
+    "question": "Perché uno split casuale train/test non è valido per i dati di serie temporali?",
+    "options": [
+      "I dati di serie temporali non possono essere divisi in porzioni di train e test separate",
+      "Gli split casuali funzionano solo per problemi di classificazione con etichette bilanciate",
+      "Gli split casuali fanno trapelare informazioni sul futuro nell'addestramento, quindi il modello imbroglia",
+      "Gli split casuali rendono il training set troppo piccolo per adattarsi ai pattern stagionali"
+    ],
+    "correct": 2,
+    "explanation": "In uno split casuale, punti dati futuri possono finire nel training set mentre punti passati finiscono nel test set. Il modello usa quindi informazioni dal futuro per predire il passato, ottenendo risultati falsamente ottimistici."
+  },
+  {
+    "id": "timeseries-pre-2",
+    "stage": "pre",
+    "question": "Cosa significa che una serie temporale è stazionaria?",
+    "options": [
+      "Ogni valore della serie resta costante a ogni passo temporale",
+      "Non ha pattern stagionali, rumore né date mancanti",
+      "Media, varianza e autocorrelazione non cambiano nel tempo",
+      "Cresce sempre a un ritmo costante nel periodo considerato"
+    ],
+    "correct": 2,
+    "explanation": "Una serie stazionaria ha media, varianza e struttura di autocorrelazione costanti nel tempo. La maggior parte dei metodi di previsione assume la stazionarietà. Le serie non stazionarie richiedono prima una differenziazione o la rimozione del trend."
+  },
+  {
+    "id": "timeseries-post-1",
+    "stage": "post",
+    "question": "Qual è lo scopo della differenziazione (differencing) di una serie temporale?",
+    "options": [
+      "Normalizzare i valori nell'intervallo da 0 a 1 per un addestramento più rapido",
+      "Convertire un compito di regressione in uno di classificazione tramite binning",
+      "Aumentare il numero di punti dati interpolando tra un passo e l'altro",
+      "Rimuovere il trend modellando le variazioni tra valori consecutivi"
+    ],
+    "correct": 3,
+    "explanation": "La differenziazione sostituisce ogni valore con la variazione rispetto al valore precedente: diff[t] = value[t] - value[t-1]. Questo rimuove il trend e avvicina la serie alla stazionarietà."
+  },
+  {
+    "id": "timeseries-post-2",
+    "stage": "post",
+    "question": "Le lag feature trasformano una serie temporale in un problema di apprendimento supervisionato. Cos'è una lag feature di ordine 3 per predire y[t]?",
+    "options": [
+      "Il valore di 3 passi temporali fa: y[t-3]",
+      "La differenza tra il valore corrente e quello 3 passi più avanti",
+      "La derivata terza della serie",
+      "La media dei 3 valori successivi: (y[t+1] + y[t+2] + y[t+3]) / 3"
+    ],
+    "correct": 0,
+    "explanation": "Una lag feature di ordine 3 è y[t-3]: il valore di 3 passi temporali nel passato. Usare i valori passati come feature in input permette ai modelli ML standard (regressione, alberi) di fare previsioni su serie temporali senza algoritmi specializzati."
+  },
+  {
+    "id": "timeseries-post-3",
+    "stage": "post",
+    "question": "La walk-forward validation divide i dati temporali in finestre espandibili o scorrevoli. Perché è meglio della K-fold CV per le serie temporali?",
+    "options": [
+      "La K-fold CV non può essere usata su dati numerici con un indice temporale continuo",
+      "Addestra sul passato e testa sul futuro, evitando il lookahead bias",
+      "La walk-forward usa più dati per l'addestramento in ogni fold rispetto alla K-fold",
+      "La walk-forward è più veloce da calcolare perché addestra meno modelli per fold"
+    ],
+    "correct": 1,
+    "explanation": "La walk-forward validation addestra sempre sui dati passati e testa su quelli futuri, imitando il deploy nel mondo reale. La K-fold CV mescola i dati e può addestrare sul futuro per predire il passato (leakage temporale)."
+  }
+]

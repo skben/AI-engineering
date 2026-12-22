@@ -1,0 +1,21 @@
+{
+  "Hogwild! inference — N workers, one shared KV cache": "inferenza Hogwild! — N worker, una KV cache condivisa",
+  "worker 1": "worker 1",
+  "reads full shared cache": "legge tutta la cache condivisa",
+  "decides what to write next": "decide cosa scrivere dopo",
+  "writes one token": "scrive un token",
+  "repeat": "ripeti",
+  "worker 2": "worker 2",
+  "sees worker 1's tokens": "vede i token del worker 1",
+  "pivots to unexplored work": "passa al lavoro inesplorato",
+  "shared KV cache": "KV cache condivisa",
+  "A": "A",
+  "B": "B",
+  "C": "C",
+  "tokens arrive asynchronously from all workers": "i token arrivano in modo asincrono da tutti i worker",
+  "RoPE positions let the cache stay stable under concurrent writes": "le posizioni RoPE mantengono stabile la cache con scritture concorrenti",
+  "each worker's next read sees everything": "la lettura successiva di ogni worker vede tutto",
+  "(including the other workers' just-written tokens)": "(inclusi i token appena scritti dagli altri worker)",
+  "speedup(N, p, c) = 1 / [(1 - p) + p/N + c * N / T_serial]": "speedup(N, p, c) = 1 / [(1 - p) + p/N + c * N / T_serial]",
+  "p = parallelizable fraction · c = per-worker coord cost · T_serial = single-worker task length": "p = frazione parallelizzabile · c = costo di coord. per worker · T_serial = durata con un solo worker"
+}

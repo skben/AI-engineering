@@ -1,0 +1,78 @@
+{
+  "lesson": "37-the-reverse-engineering-landscape",
+  "title": "The Reverse Engineering Landscape: History, Tool Families, and How a Decompiler Is Built",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "radare2, rizin, angr e Ghidra aprono tutti ledger-x86_64-O1.o e riportano quattro funzioni, eppure grade si trova a 0x08000050, 0x400010 e 0x100010 in tre di essi. Che cosa spiega i tre indirizzi?",
+      "options": [
+        "L'oggetto è stato compilato tre volte e il compilatore ha posizionato grade in modo diverso a ogni build",
+        "Ogni strumento sceglie una propria base per un oggetto rilocabile, quindi grade mantiene l'offset 0x10 sotto tre basi diverse",
+        "La tabella dei simboli memorizza tre indirizzi alternativi e ogni strumento ne sceglie uno al caricamento",
+        "Due degli strumenti hanno disassemblato la sezione sbagliata e gli indirizzi appartengono invece a .rodata"
+      ],
+      "correct": 1,
+      "explanation": "Un oggetto rilocabile non ha un indirizzo di caricamento. radare2 e rizin mappano il file a 0x08000000, angr a 0x400000, Ghidra a 0x100000. Sottraendo la base di .text si ottiene lo stesso offset 0x10 in ogni strumento."
+    },
+    {
+      "stage": "check",
+      "question": "Su ledger-x86_64-O0.o l'harness riporta 3 blocchi per grade in radare2, 8 in rizin e angr, e 9 in Ghidra. Quale affermazione corrisponde all'evidenza catturata?",
+      "options": [
+        "angr ha trovato più codice di Ghidra perché decodifica il padding di allineamento come blocchi case e conta ciascuno come un blocco",
+        "radare2 ha decodificato ogni blocco case ma li ha fusi in un solo blocco perché condividono lo stesso bersaglio di salto",
+        "Ghidra ha diviso lo switch al jmp rax, rizin ha risolto cinque case come switch_op e radare2 si è fermato al salto indiretto",
+        "I quattro conteggi provengono da quattro funzioni diverse e l'harness ha confuso gli output degli strumenti per ciascuna"
+      ],
+      "correct": 2,
+      "explanation": "I conteggi derivano dagli stessi byte. La differenza sta in quanto lontano ogni strumento segue jmp rax: radare2 si ferma, rizin e Ghidra leggono la tabella tramite le sue relocation, angr mantiene i blocchi case ma instrada il salto verso un nodo non risolvibile."
+    },
+    {
+      "stage": "check",
+      "question": "pypcode traduce sub rsp, 0x10 in nove operazioni che scrivono CF, OF, SF, ZF e PF, e pyvex lo traduce in sette istruzioni con PUT(cc_op) = 0x8 e nessun flag. Che cosa significa la differenza?",
+      "options": [
+        "P-code e VEX non concordano sulla semantica della sottrazione su x86-64",
+        "P-code scrive ogni flag subito, mentre VEX mantiene un thunk del condition code e calcola i flag in modo lazy quando vengono letti",
+        "pyvex ha perso i flag e il suo lift è incompleto per questa istruzione, quindi l'output non è utilizzabile",
+        "I due lift hanno usato dimensioni di operando diverse, 64 bit in P-code e 32 bit in VEX"
+      ],
+      "correct": 1,
+      "explanation": "Entrambi i lift sono completi. SLEIGH scrive i flag all'istruzione. VEX registra cc_op, cc_dep1, cc_dep2, cc_ndep e valuta un flag in modo lazy al salto che lo usa."
+    },
+    {
+      "stage": "check",
+      "question": "Su sweep-trap.o llvm-objdump elenca 8 inizi di istruzione dentro lookup, mentre radare2, rizin e Ghidra ne elencano 6. Da dove vengono i due inizi in più?",
+      "options": [
+        "llvm-objdump stampa le voci di relocation come istruzioni, e gli altri tre strumenti le nascondono dal listato",
+        "La sweep conta come due inizi di istruzione in più i nop di padding dopo plus_one e prima di lookup",
+        "La sweep decodifica i byte della tabella 31 c0 90 48 come xorl, nop e un prefisso REX che inghiotte la vera addl",
+        "radare2, rizin e Ghidra hanno saltato due istruzioni legittime perché si fermano al primo jmp"
+      ],
+      "correct": 2,
+      "explanation": "L'harness riporta inizi in più a 0x10, 0x12, 0x13 e un inizio mancante a 0x14 per la sweep. I tre costruttori di grafo lasciano da 0x10 a 0x14 non rivendicato, e l'harness indica quell'intervallo come dati dentro una funzione."
+    },
+    {
+      "stage": "post",
+      "question": "Ghidra decompila grade a -O1 in param_1 / 10 - 6 e angr decompila gli stessi byte in (a0 * 1717986919) >> 0x22. Quale fase della pipeline ha prodotto la differenza?",
+      "options": [
+        "Il disassemblatore: i due strumenti hanno decodificato istruzioni diverse a 0x13",
+        "Il loader: angr ha applicato le relocation e Ghidra ha lasciato le costanti non risolte",
+        "La riscrittura dei termini nella fase di data-flow: le regole di Ghidra riducono l'idioma moltiplicazione-e-shift a una divisione, quelle di angr lo lasciano",
+        "L'emitter, perché angr stampa le costanti in decimale e Ghidra in esadecimale, il che cambia la forma dell'espressione"
+      ],
+      "correct": 2,
+      "explanation": "Entrambi gli strumenti decodificano la stessa imul per 0x66666667 e la stessa sar di 34. Il ciclo di semplificazione di Ghidra riscrive quell'idioma in una divisione; la semplificazione AIL di angr no, quindi l'aritmetica sollevata arriva all'emitter."
+    },
+    {
+      "stage": "post",
+      "question": "Un collega propone di fidarsi dello strumento che riporta più basic block, perché più blocchi significano più codice trovato. Quale risultato catturato contraddice questa regola?",
+      "options": [
+        "radare2 riporta 3 blocchi per grade a -O0, il che lo rende l'unico strumento giusto, perché meno blocchi significano meno errori",
+        "Ghidra riporta 9 blocchi dove rizin ne riporta 8 per gli stessi archi, quindi il conteggio dei blocchi misura le euristiche sui confini e non il codice trovato",
+        "Ogni strumento riporta lo stesso numero di blocchi su ogni fixture, quindi i risultati catturati non possono contraddire la regola",
+        "llvm-objdump riporta il maggior numero di blocchi, essendo una linear sweep, quindi la regola lo sceglierebbe correttamente come strumento migliore"
+      ],
+      "correct": 1,
+      "explanation": "Il blocco in più di Ghidra è una divisione per etichetta al jmp rax, e le funzioni in più di angr sono byte di allineamento. L'evidenza è la concordanza su inizi di istruzione, archi e contabilità dei byte; un singolo conteggio non lo è."
+    }
+  ]
+}

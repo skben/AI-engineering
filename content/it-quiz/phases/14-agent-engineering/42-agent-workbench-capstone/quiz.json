@@ -1,0 +1,90 @@
+{
+  "lesson": "42-agent-workbench-capstone",
+  "title": "Capstone: Ship a Reusable Agent Workbench Pack",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa produce il progetto finale?",
+      "options": [
+        "Una dashboard di monitoraggio che mostra spesa di token, latenza e verdetti del gate per ogni esecuzione",
+        "Una directory drop-in versionata (agent-workbench-pack/) con sette superfici e bin/install.sh",
+        "Un paper di ricerca che confronta agent con workbench e agent di base su tre benchmark",
+        "Un nuovo LLM sottoposto a fine-tuning sulle tracce del workbench perché segua le regole di AGENTS.md"
+      ],
+      "correct": 1,
+      "explanation": "Il pack è la ricetta; ogni installazione è una porzione servita."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale NON fa parte del layout del pack?",
+      "options": [
+        "vendor_proprietary_weights/",
+        "schemas/",
+        "AGENTS.md + docs/",
+        "scripts/"
+      ],
+      "correct": 0,
+      "explanation": "Il layout del pack è AGENTS.md, docs/, schemas/, scripts/, bin/, README.md. Il pack è indipendente da framework e vendor."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il pack include un file VERSION?",
+      "options": [
+        "Per tracciare il QI dell'agent tra le release, valutando ogni versione del pack su un benchmark di ragionamento pubblico",
+        "Per la SEO, così la pagina del repository del pack si posiziona meglio nei risultati di ricerca per i termini sul workbench per agent",
+        "Per fare pubblicità su Hacker News, dove un numero di versione nel titolo del post ottiene più voti",
+        "Major per le migrazioni, minor per le aggiunte, patch per la documentazione; il repository di destinazione registra la versione installata"
+      ],
+      "correct": 3,
+      "explanation": "Stessa forma di npm, Cargo, pyproject.toml; VERSION è il contratto, non il marketing."
+    },
+    {
+      "stage": "check",
+      "question": "Com'è fatta la distribuzione cross-tool in questo pack?",
+      "options": [
+        "Un unico file sorgente con symlink (ln -s AGENTS.md CLAUDE.md, .cursor/rules/) distribuito a ogni agent",
+        "Copia manuale del file nella cartella di configurazione di ogni strumento, tenuta allineata a mano ogni settimana",
+        "Il percorso di ogni strumento scritto fisso nello script di installazione, con un ramo per ogni agent supportato",
+        "Un vincolo di vendor per strumento, con una licenza a pagamento separata per ogni coding agent dello stack"
+      ],
+      "correct": 0,
+      "explanation": "nx ai-setup di Nx è il riferimento; l'installer del pack fa lo stesso con i symlink."
+    },
+    {
+      "stage": "check",
+      "question": "Come raccomanda la lezione che si comporti il disinstallatore?",
+      "options": [
+        "Eliminare solo la cartella docs e lasciare su disco ogni script, schema e file di stato",
+        "Rifiutare in presenza di stato non banale; conservare agent_state.json, task_board.json e outputs/; rimuovere schemas, scripts, docs",
+        "Eliminare tutto, stato compreso, così il repository di destinazione torna esattamente all'albero di file precedente all'installazione",
+        "Disattivare git per il repository e rimuovere la cartella .git così il pack non può toccare la cronologia"
+      ],
+      "correct": 1,
+      "explanation": "Lo stato appartiene all'utente; il pack non ne è proprietario."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa resta FUORI dal pack?",
+      "options": [
+        "Script che validano lo stato, eseguono probe e generano handoff packet per ogni nuova sessione",
+        "Schemi per il file di stato, la task board e i record di feedback di ogni repository",
+        "Task specifici del progetto, chiamate a SDK di vendor e prosa di onboarding; il pack resta indipendente dal framework",
+        "L'installer che dispone le superfici e il disinstallatore che le rimuove"
+      ],
+      "correct": 2,
+      "explanation": "I task appartengono alla board del repository di destinazione, non al pack; le chiamate a SDK di vendor legherebbero il pack a un solo framework."
+    },
+    {
+      "stage": "post",
+      "question": "Tramite quale canale il pack viene distribuito a molti coding agent contemporaneamente?",
+      "options": [
+        "Distribuzione in stile SkillKit: skillkit install agent-workbench-pack copre 32 agent da un'unica sorgente",
+        "Un allegato email inviato al maintainer di ciascun agent, con i passaggi per installarlo a mano",
+        "Copia manuale della cartella nella directory di configurazione di ogni agent su ogni macchina di sviluppo",
+        "Solo le note di rilascio di GitHub, dove il maintainer di ogni agent trova e copia i file"
+      ],
+      "correct": 0,
+      "explanation": "Il repository del pack è la fonte di verità; SkillKit è il canale di distribuzione; il vendor lock-in svanisce."
+    }
+  ]
+}

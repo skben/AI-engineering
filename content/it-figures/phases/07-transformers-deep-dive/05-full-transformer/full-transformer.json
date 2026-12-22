@@ -1,0 +1,16 @@
+{
+  "encoder block vs decoder block — the 2026 skeleton": "blocco encoder vs blocco decoder — lo scheletro 2026",
+  "encoder block (bidirectional)": "blocco encoder (bidirezionale)",
+  "input x  (N, d)": "input x  (N, d)",
+  "RMSNorm": "RMSNorm",
+  "multi-head self-attention": "self-attention multi-head",
+  "residual": "residuo",
+  "SwiGLU FFN": "FFN SwiGLU",
+  "out (N, d)": "out (N, d)",
+  "decoder block (causal + cross-attn)": "blocco decoder (causale + cross-attn)",
+  "input x  (M, d)": "input x  (M, d)",
+  "masked self-attention": "self-attention mascherata",
+  "cross-attention (Q:dec, KV:enc)": "cross-attention (Q:dec, KV:enc)",
+  "enc_out": "enc_out",
+  "encoder: 2 sublayers per block. decoder: 3 sublayers per block. residuals are dashed, additions are circles.": "encoder: 2 sublayer per blocco. decoder: 3 sublayer per blocco. i residui sono tratteggiati, le somme sono cerchi."
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "47-outcomes-before-output",
+  "title": "Outcomes Before Output",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale affermazione è un outcome e non un output?",
+      "options": [
+        "Costruire un assistente per gli incidenti a cui l'ingegnere di turno possa fare domande",
+        "Aggiungere una dashboard che mostra lo stato di salute dei servizi durante un incidente",
+        "Distribuire un database vettoriale per le note sugli incidenti e i postmortem",
+        "Indicare il servizio in errore entro due minuti, restando in sola lettura"
+      ],
+      "correct": 3,
+      "explanation": "L'affermazione indica un cambiamento osservabile e un vincolo senza fissare l'artefatto."
+    },
+    {
+      "stage": "check",
+      "question": "Perché un'implementazione più rapida aumenta il rischio nella fase di shaping?",
+      "options": [
+        "I team possono impegnarsi sul problema sbagliato prima che l'apprendimento li raggiunga",
+        "Il codice diventa più lento da rivedere man mano che i diff crescono molto",
+        "I modelli smettono di pianificare quando il codice costa poco da generare e modificare",
+        "Diventa impossibile scrivere test per codice che arriva così in fretta"
+      ],
+      "correct": 0,
+      "explanation": "La velocità amplifica il costo di una direzione non guadagnata."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa appartiene a un outcome frame?",
+      "options": [
+        "Utente, situazione, comportamento attuale, outcome, vincoli, non-obiettivi",
+        "Versioni di modello e framework, fissate per l'intera build",
+        "Solo feature, ordinate per quanti utenti hanno chiesto ciascuna",
+        "Architettura, con diagramma dei componenti e flussi di dati"
+      ],
+      "correct": 0,
+      "explanation": "Le sei superfici collegano la build a una situazione reale e a un confine."
+    },
+    {
+      "stage": "check",
+      "question": "Quando un outcome frame può nominare una tecnologia?",
+      "options": [
+        "Solo nel titolo, dove compare il nome del prodotto",
+        "Quando un vincolo di compatibilità verificato la impone davvero",
+        "In ogni obiettivo, così tutto il team conosce lo stack",
+        "Ogni volta che è popolare tra gli ingegneri del team"
+      ],
+      "correct": 1,
+      "explanation": "La tecnologia ci sta solo quando le evidenze la rendono un vincolo reale."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è il ruolo dei non-obiettivi?",
+      "options": [
+        "Elencare sogni futuri per release successive",
+        "Rifiutare il lavoro adiacente allettante in questa slice",
+        "Misurare in numeri il successo dell'outcome",
+        "Sostituire i vincoli nell'outcome frame"
+      ],
+      "correct": 1,
+      "explanation": "Non-obiettivi concreti mantengono la build legata al suo outcome attuale."
+    },
+    {
+      "stage": "post",
+      "question": "Quando un outcome vincolato ha fallito?",
+      "options": [
+        "Solo quando non viene rilasciato codice entro la fine della slice pianificata",
+        "Quando il risultato desiderato viene raggiunto violando un vincolo fissato",
+        "Quando l'implementazione cambia dopo l'esecuzione del primo esperimento",
+        "Quando un non-obiettivo viene documentato e poi lasciato stare più avanti"
+      ],
+      "correct": 1,
+      "explanation": "I vincoli fanno parte dell'outcome, non sono indicazioni di implementazione facoltative."
+    }
+  ]
+}

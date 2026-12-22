@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Da che cosa impara il reward model nell'RLHF?",
+    "options": [
+      "Dal modello SFT che valuta le proprie risposte, quindi non servono etichette umane",
+      "Da coppie di preferenze umane: date due risposte, quale hanno preferito gli umani",
+      "Da testo web grezzo: le risposte che sembrano pagine web di alta qualità ottengono score più alti",
+      "Dai punteggi dei benchmark: le risposte che otterrebbero un punteggio più alto su MMLU contano come migliori"
+    ],
+    "correct": 1,
+    "explanation": "Il reward model è addestrato su dati di preferenza: coppie di risposte allo stesso prompt in cui un umano ha etichettato quale sia migliore. Impara ad assegnare score più alti alle risposte che corrispondono alle preferenze umane.",
+    "stage": "pre"
+  },
+  {
+    "question": "Perché si usa una penalità di divergenza KL nell'addestramento PPO per l'RLHF?",
+    "options": [
+      "Per accelerare l'addestramento fermando PPO in anticipo quando la policy si è allontanata abbastanza dal modello SFT",
+      "Per ridurre l'uso di memoria facendo condividere alla policy e al modello SFT la maggior parte dei pesi durante l'addestramento",
+      "Per incoraggiare la policy a esplorare risposte che il modello SFT non darebbe mai, così ne trova di migliori",
+      "Per impedire alla policy di divergere troppo dal modello SFT, cosa che porterebbe al reward hacking"
+    ],
+    "correct": 3,
+    "explanation": "Senza la penalità KL, il modello trova modi degeneri per massimizzare lo score di ricompensa (ad es. produrre testo ripetitivo che sfrutta le debolezze del reward model). La KL mantiene il modello vicino alla baseline SFT, che si comporta bene.",
+    "stage": "pre"
+  },
+  {
+    "question": "Quanti modelli distinti servono per una pipeline RLHF completa?",
+    "options": [
+      "Due: il reward model e il modello policy ottimizzato rispetto a esso",
+      "Quattro: modelli SFT, reward e policy, più uno che scrive i prompt",
+      "Tre: il modello SFT, il reward model e il modello policy da ottimizzare",
+      "Uno: il modello SFT, ottimizzato direttamente sulle valutazioni umane"
+    ],
+    "correct": 2,
+    "explanation": "L'RLHF richiede: (1) il modello SFT come punto di partenza e riferimento KL, (2) il reward model addestrato sulle preferenze, (3) il modello policy ottimizzato con PPO. Questa complessità è il motivo per cui è stato sviluppato il DPO (lezione 08).",
+    "stage": "post"
+  },
+  {
+    "question": "Che cos'è il 'reward hacking' nell'RLHF?",
+    "options": [
+      "Quando degli avversari attaccano il reward model in modo che dia score alti a risposte dannose o non sicure",
+      "Quando il reward model è addestrato su coppie di preferenze corrotte o etichettate male dai valutatori umani",
+      "Quando il learning rate è troppo alto, per cui lo score di ricompensa della policy oscilla violentemente tra uno step PPO e l'altro",
+      "Quando la policy trova il modo di massimizzare lo score di ricompensa senza migliorare davvero la qualità delle risposte"
+    ],
+    "correct": 3,
+    "explanation": "Il reward model è un proxy imperfetto del giudizio umano. La policy può scoprire pattern che ottengono ricompense alte (ad es. risposte prolisse, cautele eccessive) senza essere davvero più utile. La penalità KL limita il fenomeno.",
+    "stage": "post"
+  },
+  {
+    "question": "Che cosa impedisce il meccanismo di clipping di PPO?",
+    "options": [
+      "Che la penalità KL cresca fino a superare del tutto la ricompensa",
+      "Aggiornamenti della policy eccessivamente grandi che potrebbero destabilizzare l'addestramento",
+      "Che il reward model dia score a risposte diverse da qualsiasi cosa abbia visto in addestramento",
+      "Che i gradienti diventino così grandi da andare in overflow, limitandoli a un massimo fisso"
+    ],
+    "correct": 1,
+    "explanation": "PPO limita (clip) il rapporto di probabilità tra la policy nuova e quella vecchia a un intervallo come [0.8, 1.2]. Questo impedisce che un singolo aggiornamento cambi la policy in modo troppo drastico, rendendo l'addestramento più stabile del policy gradient classico.",
+    "stage": "post"
+  }
+]

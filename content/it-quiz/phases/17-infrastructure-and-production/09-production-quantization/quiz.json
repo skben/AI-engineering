@@ -1,0 +1,78 @@
+{
+  "lesson": "09-production-quantization",
+  "title": "Production Quantization — AWQ, GPTQ, GGUF K-quants, FP8, MXFP4/NVFP4",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale formato di quantizzazione la lezione indica come predefinito di produzione per il serving su CPU ed edge?",
+      "options": [
+        "GGUF Q4_K_M / Q5_K_M",
+        "NVFP4",
+        "FP8",
+        "AWQ INT4"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale formato sceglie la lezione per il serving su GPU da datacenter quando in vLLM serve il multi-LoRA?",
+      "options": [
+        "NVFP4",
+        "GGUF Q4_K_M",
+        "GPTQ con kernel Marlin",
+        "AWQ con kernel GEMM fusi"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la trappola del «il mio modello ora pesa 4 GB» con AWQ?",
+      "options": [
+        "AWQ non riduce i pesi su disco, quindi il checkpoint resta vicino alla dimensione FP16 al caricamento",
+        "AWQ è incompatibile con vLLM, quindi i checkpoint quantizzati non si caricano all'avvio",
+        "AWQ richiede una KV cache INT8",
+        "AWQ riduce i pesi, ma KV cache e attivazioni sono separate e aggiungono decine di GB"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché calibrare AWQ su generico testo web danneggia i modelli di dominio?",
+      "options": [
+        "Aumenta la dimensione del modello memorizzando tensori di scala extra per layer",
+        "Funziona solo su GPU AMD e fallisce su hardware NVIDIA",
+        "Protegge i pesi sbagliati, facendo calare l'accuratezza di dominio di diversi punti di HumanEval Pass@1",
+        "Disattiva i kernel Marlin, quindi il modello quantizzato ripiega su una lenta dequantizzazione"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Per un carico ad alto contenuto di ragionamento in cui la qualità non è negoziabile, quale precisione raccomanda di default la lezione?",
+      "options": [
+        "Pesi NVFP4",
+        "GPTQ INT4",
+        "Pesi FP8",
+        "GGUF INT2"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale limitazione della quantizzazione nel 2026 la lezione segnala per NVFP4 a inizio 2026?",
+      "options": [
+        "Non può essere combinato con la KV cache FP8",
+        "Gira solo su CPU",
+        "Ancora nessun supporto LoRA",
+        "Non è supportato su H100"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

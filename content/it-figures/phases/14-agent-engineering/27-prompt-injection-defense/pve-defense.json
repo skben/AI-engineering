@@ -1,0 +1,23 @@
+{
+  "Prompt injection defense — treat retrieved content as untrusted": "Difesa dal prompt injection — tratta i contenuti recuperati come non affidabili",
+  "Greshake et al. 2023 — indirect prompt injection": "Greshake et al. 2023 — prompt injection indiretta",
+  "1. attacker controls retrievable content (web page, PDF, email, memory note)": "1. l'attaccante controlla contenuti recuperabili (pagina web, PDF, email, nota di memoria)",
+  "2. agent ingests  attacker instructions override developer prompt": "2. l'agent li acquisisce  le istruzioni dell'attaccante sovrascrivono il prompt dello sviluppatore",
+  "3. demonstrated exploits: data theft, worming, memory poisoning, ecosystem contamination": "3. exploit dimostrati: furto di dati, worming, memory poisoning, contaminazione dell'ecosistema",
+  "claim: processing retrieved prompts = arbitrary code execution on the tool-use surface": "tesi: elaborare prompt recuperati = esecuzione di codice arbitrario sulla superficie di uso dei tool",
+  "PVE pattern  Prompt, Validator, Executor": "Pattern PVE  Prompt, Validator, Executor",
+  "1. main model proposes tool call": "1. il modello principale propone una chiamata a un tool",
+  "2. cheap fast validator inspects arguments": "2. un validator rapido ed economico ispeziona gli argomenti",
+  "3. validator inspects retrieved content sources": "3. il validator ispeziona le fonti dei contenuti recuperati",
+  "4. reject on injection marker or unsafe destination": "4. rifiuta se c'è un marcatore di injection o una destinazione non sicura",
+  "5. pass  executor runs; tell main model on reject": "5. ok  l'executor esegue; in caso di rifiuto avvisa il modello principale",
+  "cost: one extra inference per tool call": "costo: un'inferenza in più per chiamata a un tool",
+  "six-control defense doctrine (2026)": "dottrina di difesa a sei controlli (2026)",
+  "1. all retrieved content untrusted": "1. tutti i contenuti recuperati non sono affidabili",
+  "2. allowlist / blocklist navigation": "2. allowlist / blocklist sulla navigazione",
+  "3. per-step safety evaluation (Gemini 2.5)": "3. valutazione di sicurezza per passo (Gemini 2.5)",
+  "4. guardrails on tool inputs + outputs": "4. guardrail su input e output dei tool",
+  "5. human-in-the-loop on sensitive actions": "5. human-in-the-loop sulle azioni sensibili",
+  "6. external content capture + span references": "6. cattura dei contenuti esterni + riferimenti negli span",
+  "\"only direct instructions from the user count as permission\" — OpenAI CUA docs": "\"only direct instructions from the user count as permission\" — OpenAI CUA docs"
+}

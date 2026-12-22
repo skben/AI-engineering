@@ -1,0 +1,3 @@
+{
+  "re-43-five-containers": "Un quadrato blu pieno è un fatto che il container conserva, un quadrato vuoto è un fatto che ha perso. Le righe blu sono istruzioni di flusso di controllo: salti e una tabella nel codice nativo e in CIL, coppie compare-and-jump in CPython, tableswitch nella JVM, blocchi annidati e br_table in WebAssembly. Le righe ambra portano un nome di variabile dentro l'istruzione stessa, cosa che fa solo il listato CPython."
+}

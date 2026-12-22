@@ -1,0 +1,78 @@
+{
+  "lesson": "22-differential-privacy-for-llms",
+  "title": "Differential Privacy for LLMs",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa garantisce la differential privacy (epsilon, delta) per un algoritmo randomizzato M?",
+      "options": [
+        "Per dataset che differiscono in un solo esempio, P(M(D) in S) <= e^epsilon * P(M(D') in S) + delta",
+        "M è dimostrabilmente equivalente a un algoritmo non privato quando epsilon è inferiore a uno",
+        "M non memorizza mai alcun dato di addestramento, perché il rumore è aggiunto a ogni passo",
+        "M è deterministico a meno di rumore additivo, quindi ogni output è una funzione fissa di D"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale NON è un passo di DP-SGD come descritto da Abadi et al. 2016?",
+      "options": [
+        "Rirandomizzare il tokenizer del modello tra un passo e l'altro",
+        "Applicare il clipping a ogni gradiente per-esempio con una soglia C",
+        "Sommare i gradienti con clipping e aggiungere rumore gaussiano scalato da sigma * C",
+        "Campionare un mini-batch e calcolare i gradienti per-esempio"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché LoRA + DP-SGD è la configurazione più comune nel 2025?",
+      "options": [
+        "LoRA aumenta epsilon per progetto",
+        "LoRA elimina la necessità di un privacy accountant",
+        "DP-SGD completo è proibitivo su scala frontier; il piccolo adapter di LoRA riduce i gradienti per-esempio",
+        "Usa LoRA come tokenizer, così il testo privato non raggiunge i pesi del modello base"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Come ha risolto l'audit di marzo 2025 (arXiv:2503.06808) la tensione tra canary-MIA ed estrazione dei dati di addestramento?",
+      "options": [
+        "Ha eliminato del tutto la necessità dei canary sostituendoli con record reali degli utenti",
+        "Ha mostrato che entrambi misurano la stessa proprietà quando i canary sono inseriti ad alta frequenza",
+        "Ha dimostrato che DP-SGD è superfluo perché i test con canary limitano già tutta la memorizzazione",
+        "Misurano cose diverse; i canary non sono gli esempi più estraibili, quindi la MIA sottostima"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa offre PMixED (arXiv:2403.15638) come alternativa all'addestramento DP?",
+      "options": [
+        "Un nuovo accountant per la DP di Rényi che traccia la perdita di privacy cumulativa lungo i passi di addestramento",
+        "DP in fase di inferenza tramite una mixture of experts sulle distribuzioni del token successivo, senza addestramento DP",
+        "Un modo per calcolare epsilon dalla sola contabilità epsilon-delta, senza modificare l'addestramento",
+        "Una variante più veloce di DP-SGD che applica il clipping per batch anziché per esempio per risparmiare memoria"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Che cos'è l'attacco Differential Privacy Reversal via LLM Feedback?",
+      "options": [
+        "Un attacco all'entropia del tokenizer che deduce quali merge provengono da testo privato",
+        "Una contromisura all'inserimento di canary che filtra le stringhe inserite prima dell'addestramento",
+        "L'uso dei punteggi di confidenza di un modello addestrato con DP come oracolo per re-identificare le persone",
+        "Un metodo per riportare epsilon a zero dopo ogni epoch di addestramento così da ripristinare la privacy"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

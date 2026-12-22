@@ -1,0 +1,78 @@
+{
+  "lesson": "12-mcp-roots-and-elicitation",
+  "title": "Explicit Scope and Stateless Elicitation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale garanzia di sicurezza offrivano le MCP Roots?",
+      "options": [
+        "Indicazioni informative sul workspace, non autorizzazione né sandboxing",
+        "Isolamento a livello di sistema operativo per ogni processo server avviato",
+        "La prova che il chiamante possiede ogni file sotto la root dichiarata",
+        "Blocco automatico delle evasioni tramite link simbolici fuori dalla root"
+      ],
+      "correct": 0,
+      "explanation": "Le Roots erano informative e sono deprecate in 2026-07-28. I server hanno comunque bisogno di autorizzazione, contenimento e sandboxing."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la sostituzione moderna più chiara quando l'ambito del workspace cambia a ogni chiamata a un tool?",
+      "options": [
+        "Un valore di workspace nascosto, salvato sotto un ID di sessione di transport",
+        "Una richiesta roots/list inviata dopo ogni chiamata a un tool che modifica dati",
+        "Il nome clientInfo auto-dichiarato associato a un workspace",
+        "Un argomento URI di workspace esplicito che il server autorizza"
+      ],
+      "correct": 3,
+      "explanation": "Un handle esplicito è visibile e riproducibile, ma il server deve comunque autorizzarlo per il principal autenticato."
+    },
+    {
+      "stage": "check",
+      "question": "Come viene consegnata l'elicitation in modalità form in MCP 2026-07-28?",
+      "options": [
+        "Come redirect HTTP da server/discover",
+        "Tramite notifications/roots/list_changed",
+        "Come richiesta inversa su uno stream Mcp-Session-Id",
+        "Dentro inputRequests in un risultato input_required"
+      ],
+      "correct": 3,
+      "explanation": "MRTR incorpora elicitation/create in inputRequests, poi il client riprova l'operazione originale con gli inputResponses. Elicitation {} ed elicitation.form supportano la modalità form; il solo supporto URL restituisce -32021 con data.requiredCapabilities.elicitation.form."
+    },
+    {
+      "stage": "check",
+      "question": "Quale valore non deve mai essere raccolto tramite elicitation in modalità form?",
+      "options": [
+        "Una conferma booleana di azione distruttiva",
+        "Un id di nota scelto da un enum",
+        "Un token di accesso API",
+        "Una preferenza di visualizzazione non sensibile"
+      ],
+      "correct": 2,
+      "explanation": "Segreti e credenziali non devono transitare nel client MCP. Per le interazioni esterne sensibili usa un flusso in modalità URL attentamente vincolato."
+    },
+    {
+      "stage": "post",
+      "question": "Un utente rifiuta un'elicitation di eliminazione. Qual è il risultato sicuro?",
+      "options": [
+        "Eliminare, perché il modello ha già selezionato la nota",
+        "Trattare il contenuto mancante come consenso implicito all'eliminazione",
+        "Restituire un rifiuto completo senza errore e conservare la nota",
+        "Ripetere lo stesso dialogo finché l'utente non accetta di eliminare"
+      ],
+      "correct": 2,
+      "explanation": "Il rifiuto (decline) è un diniego esplicito. Non deve essere trasformato in consenso, in un ciclo di richieste di errore né in una modifica."
+    },
+    {
+      "stage": "post",
+      "question": "Quale design lega in modo sicuro una conferma distruttiva a ciò che l'utente ha visto?",
+      "options": [
+        "Codificare in Base64 l'id della nota scelta e il digest degli argomenti, senza alcun controllo di firma",
+        "Firmare principal, digest degli argomenti, id candidati, fase e scadenza, poi ricontrollare il bersaglio",
+        "Usare clientInfo come identità autorevole dell'utente e memorizzare la conferma per client",
+        "Fidarsi di qualsiasi id di nota restituito con l'azione accept, perché l'utente ha già visto il dialogo"
+      ],
+      "correct": 1,
+      "explanation": "Lo stato protetto da integrità impedisce la manomissione. Un claim atomico condiviso di un nonce monouso impedisce il replay, mentre i controlli finali sullo stato reale gestiscono le race condition prima della modifica."
+    }
+  ]
+}

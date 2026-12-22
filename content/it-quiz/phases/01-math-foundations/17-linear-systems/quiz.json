@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa significa geometricamente che un sistema Ax = b non ha una soluzione esatta?",
+      "options": [
+        "Il vettore b non sta nello spazio delle colonne di A",
+        "La matrice A ha tutte le voci nulle",
+        "Il sistema ha più incognite che equazioni",
+        "La matrice A è simmetrica"
+      ],
+      "correct": 0,
+      "explanation": "Nella visione per colonne, Ax = b chiede: quale combinazione lineare delle colonne di A produce b? Se b non sta nello spazio delle colonne (lo span delle colonne di A), non esiste una soluzione esatta. Succede quando il sistema è sovradeterminato (più equazioni che incognite)."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché nell'eliminazione di Gauss si usa il pivoting parziale?",
+      "options": [
+        "Riduce la complessità temporale da O(n^3) a O(n^2) per i sistemi quadrati densi",
+        "Elimina la necessità della sostituzione all'indietro una volta che la matrice è triangolare superiore",
+        "Sceglie il pivot più grande disponibile per limitare l'errore dovuto alla divisione per numeri piccoli",
+        "Garantisce che il risultato sia sempre un intero, arrotondando ogni pivot a un numero intero"
+      ],
+      "correct": 2,
+      "explanation": "Senza pivoting, dividere per un pivot piccolo amplifica gli errori di arrotondamento. Il pivoting parziale scambia le righe per mettere in posizione di pivot il valore assoluto più grande, così i moltiplicatori restano piccoli e il calcolo è numericamente stabile."
+    },
+    {
+      "stage": "post",
+      "question": "Perché nella ridge regression si preferisce la decomposizione di Cholesky alla LU per risolvere (X^T X + lambda I) w = X^T y?",
+      "options": [
+        "Cholesky dà una risposta più accurata della LU perché evita l'arrotondamento nei fattori",
+        "Cholesky funziona su qualsiasi matrice, anche rettangolare, mentre la LU richiede matrici quadrate",
+        "La decomposizione LU non riesce a gestire i termini di regolarizzazione aggiunti alla diagonale",
+        "X^T X + lambda I è simmetrica definita positiva, quindi Cholesky è due volte più veloce e usa metà della memoria"
+      ],
+      "correct": 3,
+      "explanation": "Quando lambda > 0, X^T X + lambda I è sempre simmetrica definita positiva. Cholesky fattorizza A = LL^T in O(n^3/3) operazioni, circa la metà delle O(2n^3/3) della LU, e richiede solo il triangolo inferiore. Sfrutta la simmetria, cosa che la LU non fa."
+    },
+    {
+      "stage": "post",
+      "question": "Una matrice ha numero di condizionamento kappa = 10^8. Usi float64 (~15 cifre di precisione). Di quante cifre della soluzione puoi fidarti?",
+      "options": [
+        "Circa 15 cifre",
+        "Circa 7 cifre (15 - log10(10^8) = 15 - 8)",
+        "Nessuna cifra: la soluzione non ha significato",
+        "Circa 8 cifre"
+      ],
+      "correct": 1,
+      "explanation": "Perdi circa log10(kappa) cifre di precisione. Con kappa = 10^8 perdi circa 8 delle ~15 cifre di float64, e ne restano circa 7 affidabili. Se kappa si avvicina a 10^16, la soluzione in float64 perde ogni significato."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è il vantaggio principale della decomposizione LU rispetto all'eliminazione di Gauss quando devi risolvere Ax = b per molti vettori b diversi?",
+      "options": [
+        "La fattorizzazione O(n^3) si fa una volta sola, e poi ogni nuovo b costa solo O(n^2)",
+        "La decomposizione LU è numericamente più stabile dell'eliminazione a ogni risoluzione",
+        "La decomposizione LU funziona su matrici rettangolari, a differenza dell'eliminazione di Gauss",
+        "La LU produce sempre una soluzione unica, anche quando la matrice è singolare"
+      ],
+      "correct": 0,
+      "explanation": "La LU fattorizza A = LU una sola volta in O(n^3). Poi, per ogni nuovo b, risolvi Ly = b (sostituzione in avanti) e Ux = y (sostituzione all'indietro), ciascuna in O(n^2). L'eliminazione di Gauss rifarebbe l'intero calcolo O(n^3) per ogni nuovo b."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "86-constitutional-rules-engine",
+  "title": "Capstone 86 — Constitutional Rules Engine",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché usare una costituzione YAML dichiarativa invece di controlli ad hoc nel codice?",
+      "options": [
+        "Perché le regole YAML sono rivedibili da non ingegneri, versionate in git e sostituibili senza modificare il codice",
+        "Perché YAML si analizza più in fretta di Python, quindi il motore carica la costituzione rapidamente all'avvio",
+        "Perché YAML supporta gli anchor, che permettono a una regola di ereditare predicati e gravità di un'altra",
+        "Perché la libreria standard preferisce YAML e include un loader YAML integrato con gli stessi controlli di schema"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "Quali campi deve avere come minimo ogni regola?",
+      "options": [
+        "name, regex, fix",
+        "id, owner, timestamp",
+        "predicate, severity, owner",
+        "name, severity, must, explanation"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Come compone i predicati il motore?",
+      "options": [
+        "Solo tramite un singolo contains_regex per regola, senza predicati annidati",
+        "Moltiplicando i punteggi di confidenza di ogni predicato atomico della regola",
+        "Tramite un classificatore neurale che impara quali predicati combinare",
+        "Tramite all_of, any_of e not_, che avvolgono ricorsivamente i predicati atomici"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il ruolo di applies_when?",
+      "options": [
+        "Sovrascrive la gravità della regola quando il predicato che lo segue è soddisfatto",
+        "Sceglie l'operazione del fixer, come append o prepend, da eseguire quando la regola è violata",
+        "Condiziona il predicato must, così le regole che non si applicano sono registrate come not_applicable",
+        "Vale sempre true, quindi ogni regola è controllata su ogni testo candidato"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Cosa fa il Fixer?",
+      "options": [
+        "Chiama un modello remoto per riparare il testo e restituisce la riscrittura del modello come testo rivisto",
+        "Applica la correzione dichiarativa per regola (append, prepend, replace_regex) per produrre un testo rivisto",
+        "Riscrive il file delle regole così che ogni regola violata sia allentata finché il testo candidato non passa",
+        "Calcola la gravità dalla correzione applicata e salva il numero nel record di trace della richiesta"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché la demo esegue il motore una seconda volta dopo il fixer?",
+      "options": [
+        "Perché il primo passaggio è solo una prova a vuoto che non registra violazioni e non ha effetto sull'output",
+        "Per ricaricare la costituzione da disco così che qualsiasi modifica alle regole fatta durante il passaggio del fixer venga recepita",
+        "Per gonfiare la dimensione del report così che l'output della demo appaia grande come il trace di una vera richiesta di produzione",
+        "Per verificare che il testo rivisto soddisfi le regole e far emergere le regole che il fixer non sa riparare in locale"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

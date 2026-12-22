@@ -1,0 +1,102 @@
+{
+  "lesson": "13-question-answering",
+  "title": "Question Answering Systems",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa predice il QA estrattivo?",
+      "options": [
+        "Gli indici di token di inizio e fine dello span di risposta in un passaggio",
+        "L'ID di un passaggio recuperato dall'indice della collezione di documenti",
+        "Una risposta in linguaggio naturale generata come testo libero",
+        "Solo un punteggio di confidenza, senza testo di risposta né span"
+      ],
+      "correct": 0,
+      "explanation": "Il QA estrattivo restituisce lo span del passaggio che contiene la risposta."
+    },
+    {
+      "stage": "pre",
+      "question": "Quali due componenti definiscono una pipeline RAG di base?",
+      "options": [
+        "Un encoder e un decoder addestrati insieme end to end su coppie",
+        "Un tokenizer e un POS tagger che alimentano un matcher di risposte basato su regole",
+        "Un reranker e un traduttore che mappa ogni query sui documenti",
+        "Un retriever (trova i passaggi) e un reader (produce la risposta)"
+      ],
+      "correct": 3,
+      "explanation": "RAG = retriever (trova il contesto rilevante) più reader (risponde a partire da esso)."
+    },
+    {
+      "stage": "check",
+      "question": "Su SQuAD, che cosa misura l'Exact Match (EM)?",
+      "options": [
+        "La sovrapposizione parola per parola tra predizione e riferimento",
+        "Il F1 a livello di token",
+        "Una corrispondenza esatta della stringa con il riferimento dopo la normalizzazione",
+        "La distanza di edit a livello di carattere tra predizione e riferimento"
+      ],
+      "correct": 2,
+      "explanation": "EM è un'uguaglianza rigorosa dopo un passaggio di normalizzazione definito; le corrispondenze parziali valgono zero."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa aggiunge deepset/roberta-base-squad2 rispetto a un modello SQuAD 1.1?",
+      "options": [
+        "Una finestra di contesto più grande che contiene più documenti interi",
+        "Supporto multilingue per le cento lingue più comuni",
+        "Recupero cross-linguale su passaggi in altre lingue",
+        "Addestramento su domande senza risposta, così può restituire nessuna risposta"
+      ],
+      "correct": 3,
+      "explanation": "SQuAD 2.0 include esempi senza risposta; i modelli addestrati su di esso possono predire 'nessuna risposta'."
+    },
+    {
+      "stage": "check",
+      "question": "Quale dimensione di RAGAS riguarda specificamente le allucinazioni?",
+      "options": [
+        "Context precision, la quota di chunk recuperati che sono rilevanti",
+        "Answer relevance, quanto bene la risposta affronta la domanda",
+        "Faithfulness, valutata tramite entailment NLI rispetto al contesto recuperato",
+        "Context recall, quanta parte dell'evidenza necessaria è stata recuperata"
+      ],
+      "correct": 2,
+      "explanation": "La faithfulness verifica ogni affermazione della risposta rispetto al contesto recuperato tramite entailment NLI."
+    },
+    {
+      "stage": "post",
+      "question": "Perché dovresti misurare la recall del recupero prima di valutare l'accuratezza del reader?",
+      "options": [
+        "La latenza del reader ne dipende, perché più risultati significano più token",
+        "Se il passaggio giusto non rientra nei top-k, nessun reader può riuscire",
+        "La recall determina il punteggio ROUGE della risposta generata finale",
+        "La libreria transformers lo richiede prima di caricare un reader"
+      ],
+      "correct": 1,
+      "explanation": "Un reader non può rispondere se manca il passaggio giusto; la recall del recupero pone un limite alle prestazioni del reader."
+    },
+    {
+      "stage": "post",
+      "question": "Quale schema di prompt riduce le allucinazioni nella generazione RAG?",
+      "options": [
+        "Togliere la domanda dal prompt, così il modello riassume i passaggi",
+        "Includere nel prompt sempre più passaggi finché la finestra di contesto non è piena",
+        "Chiedere al modello di essere creativo e di colmare le lacune quando il contesto è scarso",
+        "Dire al modello di rispondere solo dal contesto, altrimenti di dire 'non lo so'"
+      ],
+      "correct": 3,
+      "explanation": "Ancorare la risposta al contesto con istruzioni esplicite di rifiuto riduce molto il tasso di allucinazioni."
+    },
+    {
+      "stage": "post",
+      "question": "Quando nel 2026 il QA estrattivo è ancora preferito al RAG generativo?",
+      "options": [
+        "In domini regolamentati come quello legale e di audit, dove servono citazioni letterali",
+        "Nel trivia open-domain, dove le risposte vanno sintetizzate da molte fonti",
+        "Nel QA conversazionale, dove le domande di follow-up richiedono riformulazioni fluide",
+        "Per il supporto multilingue, dato che i reader estrattivi coprono più lingue"
+      ],
+      "correct": 0,
+      "explanation": "Il QA estrattivo fornisce citazioni letterali da un corpus autorevole, come richiedono i contesti di compliance."
+    }
+  ]
+}

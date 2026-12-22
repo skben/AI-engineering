@@ -1,0 +1,78 @@
+{
+  "lesson": "81-end-to-end-distributed-train",
+  "title": "End-to-End Distributed Training",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché un capstone conta se ogni lezione aveva già i propri test?",
+      "options": [
+        "La composizione è una proprietà a sé: le unità possono superare i test ma l'integrazione va in deadlock, diverge o perde memoria",
+        "È solo estetico; un capstone aggiunge una pagina di riepilogo finale al corso e non testa alcun comportamento nuovo",
+        "È più lento; il capstone riesegue in sequenza tutti i test precedenti, così il tempo totale diventa un benchmark migliore",
+        "È più facile da valutare, perché la demo stampa un voto in lettere per ogni studente e lo pubblica automaticamente"
+      ],
+      "correct": 0,
+      "explanation": "I test end-to-end intercettano bug di collegamento che nessun pezzo testa da solo: rendezvous, ordine delle barrier, contratti di gather."
+    },
+    {
+      "stage": "pre",
+      "question": "Quali quattro invarianti verifica la demo?",
+      "options": [
+        "Velocità per passo sopra una soglia fissa, utilizzo GPU di picco oltre il 90 percento e accuratezza di validazione dopo 20 passi",
+        "Token al secondo sopra una soglia, banda sul canale entro il cinque percento del limite del collegamento e loss sotto 1.0 al passo 20",
+        "Rilevamento hardware del modello di GPU, della versione NCCL, della build del driver, dell'interconnessione e della topologia del cluster",
+        "La loss arriva al passo 20 senza NaN, le norme dei parametri dei rank coincidono, la memoria dell'optimizer corrisponde a ZeRO-1, il checkpoint del passo 10 si ricarica"
+      ],
+      "correct": 3,
+      "explanation": "Ogni invariante intercetta un diverso bug di composizione: NaN rileva la divergenza, la coincidenza delle norme rileva la deriva di sincronizzazione, la memoria rileva bug di sharding, il checkpoint rileva problemi di atomicità della scrittura."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il modello è un piccolo GPT invece di un MLP?",
+      "options": [
+        "Lo richiede la formula di ZeRO-1",
+        "Per fare scena nell'output della demo, dato che un GPT stampa alla fine campioni di token più lunghi di un MLP",
+        "GPT aggiunge forme dei gradienti degli embedding e casi limite di softmax+cross-entropy che un MLP nasconderebbe",
+        "È più veloce, perché un piccolo GPT si addestra in meno passi di un MLP con lo stesso numero di parametri"
+      ],
+      "correct": 2,
+      "explanation": "La sincronizzazione dei gradienti di un MLP è stata verificata nella lezione 77; il capstone ha bisogno di un modello con più casi limite per dimostrare la composizione con operazioni realistiche."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa significa self-terminating in questo contesto?",
+      "options": [
+        "Il processo si uccide con un segnale dopo il primo passo che produce una loss NaN, per far risparmiare tempo al cluster",
+        "Numero di passi fisso (20), exit 0 al completamento e nessun intervento umano; un deadlock significa che non ritorna mai e la CI lo rileva",
+        "Ripristino dai crash: la demo riparte dal checkpoint più recente ogni volta che un rank fallisce e poi prosegue",
+        "Manuale: un operatore deve digitare un comando di stop quando la curva della loss si appiattisce, dato che non c'è un limite di passi"
+      ],
+      "correct": 1,
+      "explanation": "Un'esecuzione limitata con exit 0 permette al rig di test di verificare la terminazione; i cicli while-True nascondono i deadlock."
+    },
+    {
+      "stage": "check",
+      "question": "Come combina la demo DDP e ZeRO?",
+      "options": [
+        "ZeRO sostituisce DDP; il wrapper DDP viene rimosso, quindi ogni rank tiene la propria copia dei pesi e salta il broadcast",
+        "Entrambi insieme: DDP esegue il suo allreduce completo dei gradienti e ZeRO-1 poi esegue un secondo reduce_scatter sugli stessi buffer",
+        "Broadcast in stile DDP all'init; reduce_scatter+allgather di ZeRO-1 sostituisce optimiser.step e l'allreduce dei gradienti",
+        "Solo DDP; ZeRO-1 è disattivato, quindi ogni rank tiene l'intero stato dell'optimizer ed esegue optimiser.step in locale"
+      ],
+      "correct": 2,
+      "explanation": "ZeRO-1 gestisce la sincronizzazione dei gradienti con reduce_scatter, quindi l'allreduce separato di DDP non serve; il broadcast all'init è l'unica chiamata specifica di DDP che sopravvive."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la produzione usa una cadenza dei checkpoint basata sul tempo reale invece che sul numero di passi?",
+      "options": [
+        "Appare più pulito nei log di addestramento, dato che i tempi dei checkpoint si allineano all'orologio dei nodi del cluster",
+        "È più veloce, perché leggere l'orologio costa meno del confronto con il contatore dei passi nel ciclo di addestramento",
+        "Lo richiede NCCL, il cui watchdog interrompe qualsiasi job che non abbia scritto un file entro una finestra di tempo fissa",
+        "Il tempo per passo varia con la lunghezza delle sequenze e il numero di micro-batch; una cadenza di 10 minuti copre lo stesso calcolo"
+      ],
+      "correct": 3,
+      "explanation": "La lezione usa la cadenza a passi per chiarezza; le esecuzioni in produzione di solito salvano ogni 5-15 minuti di tempo reale."
+    }
+  ]
+}

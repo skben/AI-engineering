@@ -1,0 +1,78 @@
+{
+  "lesson": "71-classical-metrics",
+  "title": "Classical Metrics",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il tokenizer viene scelto a livello di metrica e non a livello di runner?",
+      "options": [
+        "I tokenizer sono specifici del modello e il runner non può vedere il modello, quindi deve caricarlo la metrica",
+        "Il tokenizer definisce che cosa conta come corrispondenza di token; cambiarlo cambia il benchmark",
+        "Le implementazioni delle metriche sono O(n) indipendentemente dal tokenizer scelto, quindi non si aggiunge alcun costo",
+        "Numpy richiede un tokenizer al momento dell'import"
+      ],
+      "correct": 1,
+      "explanation": "BLEU e F1 sono sensibili alla tokenizzazione. Vincolare il tokenizer alla metrica rende i punteggi riproducibili e permette di indicare la regola."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa fa la modified n-gram precision che la semplice precisione sugli n-gram non fa?",
+      "options": [
+        "Limita (clip) il conteggio di ogni n-gram del candidato al conteggio massimo visto in un qualsiasi riferimento",
+        "Gira più veloce della precisione semplice perché salta gli n-gram ripetuti nei riferimenti",
+        "Usa una base del logaritmo diversa in modo che i punteggi dei candidati lunghi restino confrontabili",
+        "Restituisce un valore da 0 a 100 invece che da 0 a 1, così i punteggi si leggono come percentuali"
+      ],
+      "correct": 0,
+      "explanation": "Il clipping al tetto del riferimento impedisce a un candidato di gonfiare il proprio punteggio ripetendo all'infinito una parola ad alta precisione."
+    },
+    {
+      "stage": "check",
+      "question": "Perché BLEU usa una brevity penalty?",
+      "options": [
+        "I candidati lunghi rendono instabile la media geometrica quando il prodotto delle precisioni va in underflow",
+        "La brevity penalty sostituisce il tetto sui conteggi degli n-gram, quindi i conteggi del candidato non vengono più limitati",
+        "Compensa lo smoothing additive-one che alza i punteggi dei candidati molto brevi",
+        "Senza di essa, un candidato molto breve che corrisponde a poche parole ottiene alta precisione e un BLEU alto"
+      ],
+      "correct": 3,
+      "explanation": "La sola precisione premia gli output brevi. BP riduce il peso dei candidati più corti del riferimento usando exp(1 - r/c)."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa confronta ROUGE-L?",
+      "options": [
+        "La distanza di Levenshtein tra le stringhe del candidato e del riferimento",
+        "La precisione sui 4-gram rispetto a un qualsiasi 4-gram del riferimento",
+        "La sottosequenza comune più lunga (LCS) tra le sequenze di token del candidato e del riferimento",
+        "L'indice di Jaccard a livello di carattere"
+      ],
+      "correct": 2,
+      "explanation": "ROUGE-L usa la lunghezza della LCS, poi calcola precision (LCS/lunghezza-candidato) e recall (LCS/lunghezza-riferimento) combinate con F-beta."
+    },
+    {
+      "stage": "check",
+      "question": "In quale caso l'F1 a livello di token restituisce 1.0?",
+      "options": [
+        "Quando la predizione e il target condividono esattamente un token",
+        "Quando la predizione è un sovrainsieme del target con rumore aggiunto",
+        "Quando la predizione è vuota e il target non è vuoto",
+        "Quando predizione e target sono entrambi vuoti"
+      ],
+      "correct": 3,
+      "explanation": "Per convenzione, vuoto-vuoto è una corrispondenza perfetta. Qualsiasi target non vuoto con una predizione vuota vale 0.0."
+    },
+    {
+      "stage": "post",
+      "question": "Perché nella funzione di scoring si fa il dispatch su metric_name invece che su category?",
+      "options": [
+        "Il runner non ha accesso al campo category",
+        "Permette alla stessa categoria di usare metriche diverse tra i task e mantiene il dispatcher indifferente alla metrica",
+        "La category è più difficile da validare di metric_name",
+        "metric_name è più corto di category, quindi la tabella di dispatch richiede meno byte per ogni ricerca"
+      ],
+      "correct": 1,
+      "explanation": "metric_name è il contratto. Un task di summary può usare rouge_l su un record e bleu_4 su un altro; al dispatcher non serve occuparsene."
+    }
+  ]
+}

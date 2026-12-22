@@ -1,0 +1,90 @@
+{
+  "lesson": "24-agent-observability-platforms",
+  "title": "Agent Observability: Langfuse, Phoenix, Opik",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Con quale licenza viene distribuito Langfuse dopo l'open-sourcing di giugno 2025 dei moduli prima commerciali?",
+      "options": [
+        "Apache 2.0",
+        "GPLv3",
+        "Elastic License 2.0",
+        "MIT"
+      ],
+      "correct": 3,
+      "explanation": "Langfuse è MIT, inclusi LLM-as-a-judge, annotation queue, esperimenti sui prompt e Playground dopo giugno 2025."
+    },
+    {
+      "stage": "pre",
+      "question": "In cosa è più forte Arize Phoenix secondo la lezione?",
+      "options": [
+        "Ciclo di ottimizzazione automatico che riscrive i prompt e rilancia i test finché gli score non smettono di migliorare",
+        "Valutazione degli agent: clustering delle trace, rilevamento di anomalie, rilevanza RAG, instrumentation OpenInference",
+        "Versionamento dei prompt con un registry ospitato, diff, tag di rilascio per ambiente e rollback",
+        "Analisi statica del codice dell'agent per trovare chiamate a tool non sicure prima del deploy e nella CI"
+      ],
+      "correct": 1,
+      "explanation": "Phoenix si concentra sul drift comportamentale e sulla valutazione RAG con l'auto-instrumentation OpenInference."
+    },
+    {
+      "stage": "check",
+      "question": "Quale piattaforma abbina l'ottimizzazione automatica dei prompt a guardrail (redazione dei PII, vincoli tematici) e al rilevamento di allucinazioni con LLM-judge?",
+      "options": [
+        "Langfuse",
+        "Phoenix",
+        "Jaeger",
+        "Opik"
+      ],
+      "correct": 3,
+      "explanation": "Opik è centrato sul ciclo di ottimizzazione più guardrail."
+    },
+    {
+      "stage": "check",
+      "question": "Quale piattaforma consiglia la lezione come soluzione all-in-one con gestione dei prompt?",
+      "options": [
+        "Opik",
+        "Datadog APM",
+        "Phoenix",
+        "Langfuse"
+      ],
+      "correct": 3,
+      "explanation": "Langfuse copre end-to-end tracing, gestione dei prompt, eval e session replay."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa dice la lezione sui benchmark delle piattaforme pubblicati dai vendor?",
+      "options": [
+        "Sono definitivi; salta la tua valutazione",
+        "Prendili come indicativi; misura sul tuo corpus",
+        "Solo quelli di Opik sono affidabili, perché pubblica il suo metodo",
+        "Sono vietati dalla specifica di OpenTelemetry"
+      ],
+      "correct": 1,
+      "explanation": "Anche il divario di 14x citato tra Opik e Langfuse va misurato sui tuoi dati prima di decidere."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il tracing senza valutazione è considerato logging costoso?",
+      "options": [
+        "I provider fanno pagare ogni span, quindi le trace che nessuno valuta sprecano budget",
+        "Vedi le esecuzioni ma non ne valuti nessuna, quindi le regressioni restano invisibili e la bisezione fallisce",
+        "Il disco costa più della CPU, quindi conservare le trace supera qualsiasi risparmio di calcolo",
+        "Gli span non possono essere rieseguiti, quindi una trace salvata non può riprodurre un errore"
+      ],
+      "correct": 1,
+      "explanation": "Le eval trasformano le trace in segnali di qualità su cui si può agire."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è l'avvertimento della lezione sugli LLM-judge fatti in casa?",
+      "options": [
+        "Vale CRITIC: i judge hanno bisogno di un ancoraggio esterno per i fatti, altrimenti approvano tutto",
+        "Devono girare su GPU, perché i modelli judge non possono essere serviti da CPU",
+        "Sono vietati da Apache 2.0",
+        "Funzionano solo in TypeScript, perché l'SDK del judge non include binding Python"
+      ],
+      "correct": 0,
+      "explanation": "Senza una verifica esterna basata sui tool, gli LLM-judge tendono ad approvare tutto (CRITIC, Lezione 5)."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "logreg-pre-1",
+    "stage": "pre",
+    "question": "Qual è l'intervallo dell'output della funzione sigmoide?",
+    "options": [
+      "Da 0 a 1 (estremi esclusi)",
+      "Da -1 a 1",
+      "Da meno infinito a più infinito",
+      "Da 0 a più infinito"
+    ],
+    "correct": 0,
+    "explanation": "La funzione sigmoide 1/(1+e^(-z)) produce valori strettamente compresi tra 0 e 1, che si possono interpretare come probabilità."
+  },
+  {
+    "id": "logreg-pre-2",
+    "stage": "pre",
+    "question": "Perché la regressione logistica si chiama 'regressione' anche se si usa per la classificazione?",
+    "options": [
+      "Minimizza l'errore quadratico medio come la regressione lineare",
+      "Predice valori continui che poi vengono arrotondati",
+      "Il nome deriva dalla funzione logistica (sigmoide) che usa",
+      "Era nata per la regressione ed è stata adattata in seguito"
+    ],
+    "correct": 2,
+    "explanation": "Il nome deriva dalla funzione logistica (sigmoide). Nonostante il nome, la regressione logistica è un algoritmo di classificazione che restituisce probabilità di classe."
+  },
+  {
+    "id": "logreg-post-1",
+    "stage": "post",
+    "question": "Perché per la regressione logistica si usa la cross-entropy binaria invece dell'MSE?",
+    "options": [
+      "L'MSE è limitato ai modelli lineari e non può ricevere un output sigmoide",
+      "La cross-entropy funziona solo se le classi sono bilanciate e le feature scalate",
+      "La cross-entropy richiede meno operazioni in virgola mobile per campione rispetto all'MSE",
+      "L'MSE con una sigmoide dà una loss non convessa, mentre la cross-entropy è convessa"
+    ],
+    "correct": 3,
+    "explanation": "L'MSE combinato con l'attivazione sigmoide crea una superficie di costo non convessa con molti minimi locali. La cross-entropy binaria con sigmoide è convessa e garantisce un unico minimo globale."
+  },
+  {
+    "id": "logreg-post-2",
+    "stage": "post",
+    "question": "Un filtro antispam ha precisione = 0.95 e recall = 0.60. Cosa significa in termini pratici?",
+    "options": [
+      "Il 60% delle email segnalate è davvero spam, e il 95% di tutto lo spam viene intercettato",
+      "Quando segnala spam ha ragione il 95% delle volte, ma intercetta il 60% dello spam",
+      "Il 95% di tutte le email è classificato correttamente e il 60% dello spam viene intercettato",
+      "Il modello è accurato al 95% sul test set e al 60% sul training set"
+    ],
+    "correct": 1,
+    "explanation": "Precisione = 0.95 significa che il 95% delle email predette come spam è davvero spam (pochi falsi allarmi). Recall = 0.60 significa che solo il 60% dello spam reale viene intercettato (il 40% passa)."
+  },
+  {
+    "id": "logreg-post-3",
+    "stage": "post",
+    "question": "Nella regressione softmax con 4 classi, cosa è vero per le probabilità in output?",
+    "options": [
+      "Solo le prime 2 classi ottengono probabilità diversa da zero, le altre vengono azzerate",
+      "Gli output sono logit non normalizzati che possono essere negativi o superiori a 1",
+      "Le quattro probabilità sommano a 1 e la più alta è la predizione",
+      "Ogni classe ottiene una probabilità indipendente tra 0 e 1, senza un totale condiviso"
+    ],
+    "correct": 2,
+    "explanation": "La softmax converte un vettore di score grezzi in probabilità che sommano a 1. La classe predetta è quella con la probabilità più alta."
+  }
+]

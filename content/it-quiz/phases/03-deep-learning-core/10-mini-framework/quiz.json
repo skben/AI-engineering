@@ -1,0 +1,37 @@
+[
+  {
+    "question": "Quali sono le tre responsabilità dell'astrazione Module in un framework di deep learning?",
+    "options": ["Caricare i dati dal disco, preelaborarli e applicare data augmentation a ogni epoch di addestramento", "forward() per il calcolo, backward() per i gradienti, parameters() per i pesi", "Compilare il grafo, ottimizzare i kernel e fare il deploy del modello su un server di produzione", "Tokenizzare il testo, calcolare gli embedding dei token e decodificare i logit nel testo di output"],
+    "correct": 1,
+    "explanation": "Ogni Module implementa forward() per calcolare l'output, backward() per propagare i gradienti e parameters() per esporre i pesi addestrabili. Questa interfaccia uniforme permette di comporre qualsiasi modulo con qualsiasi altro.",
+    "stage": "pre"
+  },
+  {
+    "question": "Perché Sequential elabora i moduli in ordine inverso durante la backward pass?",
+    "options": ["L'ordine inverso usa meno memoria perché le attivazioni vengono liberate man mano che il passaggio avanza", "I gradienti scorrono all'indietro a partire dalla loss, quindi l'ultimo layer calcola per primo i suoi gradienti", "Previene l'esplosione del gradiente applicando per primo il gradiente del layer più piccolo", "È arbitrario: qualsiasi direzione funziona e l'ordine è solo una convenzione di stile"],
+    "correct": 1,
+    "explanation": "La backward pass parte dalla loss e propaga i gradienti verso l'input. L'ultimo layer riceve per primo il gradiente della loss, calcola i propri gradienti locali e li passa al layer precedente.",
+    "stage": "pre"
+  },
+  {
+    "question": "Perché optimizer.zero_grad() è una chiamata separata invece di essere eseguita automaticamente?",
+    "options": ["Permette l'accumulo dei gradienti su più batch prima di un singolo step dell'optimizer", "Rende il debug più semplice perché i valori dei gradienti restano visibili dopo ogni step dell'optimizer", "Fa risparmiare memoria perché il framework può liberare i tensori dei gradienti tra uno step e l'altro", "È un errore di progettazione di PyTorch che le release successive hanno mantenuto per retrocompatibilità"],
+    "correct": 0,
+    "explanation": "Separare zero_grad da step abilita l'accumulo dei gradienti: puoi eseguire backward() più volte (su più mini-batch) e sommare i gradienti prima di chiamare step(). Così simuli dimensioni di batch più grandi.",
+    "stage": "post"
+  },
+  {
+    "question": "Qual è l'ordine corretto delle operazioni in un training loop?",
+    "options": ["backward, forward, zero_grad, step", "forward, loss, zero_grad, backward, step", "forward, zero_grad, backward, loss, step", "zero_grad, forward, loss, backward, step"],
+    "correct": 3,
+    "explanation": "Lo schema standard: zero_grad (azzera i vecchi gradienti), forward (calcola le predizioni), loss (calcola la loss scalare), backward (calcola i gradienti), step (aggiorna i parametri). Sbagliare l'ordine causa bug subdoli.",
+    "stage": "post"
+  },
+  {
+    "question": "Qual è il ruolo del DataLoader nel framework?",
+    "options": ["Divide i dati in batch e può mescolarli a ogni epoch per la discesa del gradiente a mini-batch", "Calcola la funzione di loss su ogni batch prima che lo step dell'optimizer aggiorni i pesi", "Inizializza i pesi a partire da un seed casuale prima che venga richiesto il primo batch", "Addestra il modello ciclando sulle epoch e chiamando l'optimizer su ogni batch che carica"],
+    "correct": 0,
+    "explanation": "Il DataLoader gestisce due esigenze pratiche: il batching (non puoi tenere tutti i dati in memoria) e lo shuffling (l'ordine casuale impedisce al modello di memorizzare la sequenza dei dati).",
+    "stage": "post"
+  }
+]

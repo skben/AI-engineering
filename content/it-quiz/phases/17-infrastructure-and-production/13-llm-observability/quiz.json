@@ -1,0 +1,78 @@
+{
+  "lesson": "13-llm-observability",
+  "title": "LLM Observability Stack Selection",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Come divide la lezione il mercato dell'observability per LLM nel 2026?",
+      "options": [
+        "Piattaforme di sviluppo che raggruppano eval, prompt e sessioni contro strumenti di gateway/telemetria",
+        "Strumenti Python-first con ampio supporto ai notebook contro strumenti web TypeScript-first",
+        "Strumenti SaaS ospitati dal fornitore contro strumenti open source self-hosted con supporto della community",
+        "Deployment on-prem dentro la tua VPC contro SaaS cloud multi-tenant completamente gestito"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale strumento la lezione presenta come core con licenza MIT, ottimo supporto al self-hosting e un tier cloud gratuito da 50K eventi/mese?",
+      "options": [
+        "Phoenix",
+        "Arize AX",
+        "LangSmith",
+        "Langfuse"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la principale affermazione di scala di Arize AX rispetto a stack di observability monolitici come Datadog?",
+      "options": [
+        "Gratis sotto 1M eventi/giorno",
+        "Circa 100x più economico su larga scala grazie all'integrazione zero-copy Iceberg/Parquet",
+        "Più costoso a ogni volume perché salva ogni trace in due formati",
+        "10% più economico"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale livello di strumentazione la lezione definisce sbagliato per la portabilità?",
+      "options": [
+        "Strumentare a livello HTTP/SDK OpenAI, che nasconde il conteggio dei token",
+        "Campionare al 5% i successi",
+        "Usare le convenzioni semantiche GenAI di OpenTelemetry, che legano le trace a un solo fornitore",
+        "Strumentare dentro il tuo framework di agent, che ti vincola a esso"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quali convenzioni OpenTelemetry la lezione indica come livello di interoperabilità del 2026 tra gli strumenti di observability?",
+      "options": [
+        "Convenzioni semantiche GenAI (gen_ai.system, gen_ai.request.model, gen_ai.usage.input_tokens)",
+        "Convenzioni semantiche HTTP di OTel (http.request.method, http.route, http.response.status_code)",
+        "Convenzioni semantiche di messaggistica di OTel (messaging.system, messaging.operation.name, messaging.destination.name)",
+        "Convenzioni semantiche di database di OTel (db.system.name, db.operation.name, db.collection.name)"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché la lezione sostiene che la conservazione di tutte le trace non scala oltre 1M richieste/giorno?",
+      "options": [
+        "I fornitori bloccano la conservazione completa delle trace quando un account supera 1M richieste al giorno",
+        "Phoenix supporta solo 1M trace per progetto e poi rifiuta ogni nuovo span",
+        "Lo storage per la conservazione costa più delle chiamate LLM, quindi i team devono campionare i successi",
+        "OpenTelemetry limita il volume di trace a 1M span al giorno nel suo exporter predefinito"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

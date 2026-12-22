@@ -1,0 +1,78 @@
+{
+  "lesson": "phase-19/41-eval-pipeline",
+  "title": "Full Evaluation Pipeline",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Prima di leggere: un collega riferisce che il suo modello ha perplexity 4.2 sul set di held-out. Ti chiede se il modello è buono. Qual è la risposta più difendibile?",
+      "options": [
+        "Sì: una perplexity sotto 5 significa che il modello è abbastanza buono per la produzione.",
+        "La perplexity misura l'adattamento linguistico, non il rispetto delle istruzioni né la correttezza delle risposte.",
+        "La perplexity non ha senso senza un prompt esplicito e un chat template fisso.",
+        "Solo i modelli giudice possono rispondere, perché le persone non concordano sulla qualità."
+      ],
+      "correct": 1,
+      "explanation": "La perplexity è una sola dimensione. Un modello può avere bassa perplexity ed essere comunque sbagliato nei compiti fattuali, o avere una perplexity discreta e produrre comunque risposte di cattiva qualità. Servono più eval, ciascuna a misurare una dimensione diversa."
+    },
+    {
+      "stage": "check",
+      "question": "L'eval della perplexity somma la negative log-likelihood per token sulle posizioni non di padding e divide per il numero totale di token non di padding. Perché non fare invece la media delle perplexity dei singoli batch?",
+      "options": [
+        "La perplexity non è definita per dati in batch a meno che ogni sequenza abbia la stessa lunghezza.",
+        "Mediare le perplexity dei batch è matematicamente equivalente qui, solo più lento.",
+        "La media per batch pesa i batch allo stesso modo, quindi i token dei batch corti contano di più.",
+        "I batch contengono token di padding che vanno sempre inclusi nella media della metrica."
+      ],
+      "correct": 2,
+      "explanation": "L'aggregazione per token è la definizione da manuale ed evita bias dovuti alla dimensione del batch e alla lunghezza. La media per batch è un bug comune; su un fixture con sequenze di lunghezza variabile produce un numero diverso da quello corretto."
+    },
+    {
+      "stage": "check",
+      "question": "Il token F1 restituisce 1.0 quando predizione e riferimento sono entrambi vuoti. Quale altro caso deve restituire un valore specifico?",
+      "options": [
+        "Quando pred è vuoto ma il riferimento no, l'F1 deve essere 1.0.",
+        "Quando pred contiene esattamente un token corrispondente, l'F1 deve essere 0.5.",
+        "Quando pred non è vuoto ma il riferimento è vuoto, l'F1 deve essere indefinito.",
+        "Quando solo uno tra pred e riferimento è vuoto, l'F1 deve essere 0.0."
+      ],
+      "correct": 3,
+      "explanation": "Vuoto-vuoto è una corrispondenza vacua. Il caso misto vuoto-non vuoto è il caso di errore non ambiguo: c'è contenuto da una parte e niente dall'altra. La convenzione di SQuAD prevede F1 = 0 in questo caso."
+    },
+    {
+      "stage": "check",
+      "question": "L'aggregatore normalizza la perplexity con `1 / (1 + log(max(ppl, 1.0)))`. Che cosa garantisce questo sul punteggio normalizzato?",
+      "options": [
+        "È sempre in [0, 1] e diminuisce in modo monotono al crescere della perplexity grezza.",
+        "È sempre in [0, 1] e aumenta in modo monotono al crescere della perplexity grezza.",
+        "Non ha limite superiore.",
+        "Restituisce solo 0 o 1 (binario)."
+      ],
+      "correct": 0,
+      "explanation": "La perplexity 1 (il minimo teorico) corrisponde a 1.0. L'infinito corrisponde a 0. Il punteggio è in [0, 1] e una perplexity più bassa è migliore, il che concorda con la direzione delle altre metriche normalizzate."
+    },
+    {
+      "stage": "post",
+      "question": "Sostituisci il judge fittizio con un vero judge basato su un modello di frontiera. Qual è la modifica minima alla pipeline?",
+      "options": [
+        "Riscrivere l'aggregatore per accettare un intervallo di punteggio diverso e riscalarlo.",
+        "Aggiungere una nuova voce a DEFAULT_WEIGHTS.",
+        "Sostituire judge_fn con una funzione con la stessa firma, che restituisce JudgeVerdict.",
+        "Migrare l'intera suite di eval a I/O asincrono per consentire chiamate API concorrenti."
+      ],
+      "correct": 2,
+      "explanation": "L'interfaccia del judge è `(instruction, prediction, reference) -> JudgeVerdict`. Qualsiasi funzione con quella firma si inserisce. La pipeline è disaccoppiata dall'implementazione del judge da quel confine, ed è proprio questo lo scopo."
+    },
+    {
+      "stage": "post",
+      "question": "Il tuo punteggio aggregato è 0.72, ma l'exact-match è 0.40 e il judge dà 4.5/5. Quale compromesso sta facendo il modello?",
+      "options": [
+        "Manca spesso la stringa di riferimento, ma il judge valuta bene le sue risposte aperte.",
+        "Il modello sta andando in overfitting sul corpus LM",
+        "L'aggregato è calcolato male perché i pesi non sommano a uno.",
+        "Il judge è disallineato dall'exact-match per definizione"
+      ],
+      "correct": 0,
+      "explanation": "EM basso con judge alto suggerisce parafrasi: le risposte sono giuste nella sostanza ma non carattere per carattere come il riferimento. È esattamente la dimensione che l'EM perde e il judge cattura. Il compromesso è informativo, non un bug."
+    }
+  ]
+}

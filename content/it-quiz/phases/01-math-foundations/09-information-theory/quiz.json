@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa misura l''entropia' nella teoria dell'informazione?",
+      "options": [
+        "L'energia termica contenuta in un sistema fisico, misurata in joule",
+        "La lunghezza grezza in bit di un messaggio binario così come è memorizzato",
+        "Il tasso di errore sui bit di un canale di comunicazione rumoroso",
+        "La sorpresa o incertezza media di una distribuzione"
+      ],
+      "correct": 3,
+      "explanation": "L'entropia H(P) = -sum(p(x) * log(p(x))) misura la quantità media di sorpresa su tutti gli esiti. Un'entropia alta significa grande incertezza (distribuzione uniforme). Un'entropia bassa significa che l'esito è prevedibile."
+    },
+    {
+      "stage": "pre",
+      "question": "Per che cosa si usa di solito la loss di cross-entropy nelle reti neurali?",
+      "options": [
+        "Generare nuovi campioni di dati decodificando punti da uno spazio latente appreso",
+        "Regolarizzare i pesi del modello per evitare l'overfitting, penalizzando i valori grandi",
+        "La classificazione, confrontando le probabilità predette con le etichette vere",
+        "I compiti di regressione con target continui, come un prezzo o una temperatura"
+      ],
+      "correct": 2,
+      "explanation": "La loss di cross-entropy H(P,Q) = -sum(p(x)*log(q(x))) misura la differenza tra la distribuzione vera (le etichette) e la distribuzione predetta dal modello. È LA loss standard per la classificazione."
+    },
+    {
+      "stage": "post",
+      "question": "Perché durante l'addestramento minimizzare la cross-entropy equivale a minimizzare la divergenza KL?",
+      "options": [
+        "Perché la cross-entropy è uguale all'entropia delle etichette più la divergenza KL, e quell'entropia è costante",
+        "Perché cross-entropy e divergenza KL sono letteralmente la stessa formula scritta due volte",
+        "Perché la divergenza KL resta sempre zero durante l'addestramento, quindi rimane solo il termine di entropia",
+        "Perché l'entropia predetta dal modello scende a zero quando l'addestramento converge"
+      ],
+      "correct": 0,
+      "explanation": "H(P,Q) = H(P) + D_KL(P||Q). Poiché la distribuzione vera P non cambia durante l'addestramento, H(P) è costante. Minimizzare H(P,Q) equivale a minimizzare D_KL(P||Q), cioè spingere il modello verso la distribuzione vera."
+    },
+    {
+      "stage": "post",
+      "question": "Un modello linguistico ha perplessità 50 su un set di test. Che cosa significa?",
+      "options": [
+        "Il modello commette 50 errori a livello di token in ogni frase del set di test",
+        "Il modello è stato addestrato per 50 epoch prima di essere valutato sul set di test",
+        "Il modello è incerto come se scegliesse in modo uniforme tra 50 token successivi a ogni passo",
+        "Il vocabolario del modello contiene esattamente 50 token, tutti con la stessa probabilità di uscire"
+      ],
+      "correct": 2,
+      "explanation": "Perplessità = e^(cross-entropy). Una perplessità di 50 significa che l'incertezza del modello a ogni token equivale a scegliere a caso tra 50 opzioni ugualmente probabili. Una perplessità più bassa significa predizioni migliori."
+    },
+    {
+      "stage": "post",
+      "question": "Per la selezione delle feature, in che cosa differisce l'informazione mutua dalla correlazione di Pearson?",
+      "options": [
+        "L'informazione mutua è più veloce da calcolare perché evita i confronti a coppie tra feature",
+        "Danno sempre la stessa classifica delle feature, perché entrambe misurano la stessa dipendenza dal target",
+        "La correlazione di Pearson funziona con qualsiasi tipo di dato, mentre l'informazione mutua solo con dati continui",
+        "L'informazione mutua cattura qualsiasi dipendenza, lineare o no, mentre la correlazione di Pearson solo quelle lineari"
+      ],
+      "correct": 3,
+      "explanation": "L'informazione mutua I(X;Y) cattura tutte le dipendenze statistiche tra variabili, comprese quelle non lineari e non monotone. La correlazione di Pearson misura solo l'associazione lineare e si perde molte relazioni importanti."
+    }
+  ]
+}

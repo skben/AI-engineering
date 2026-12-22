@@ -1,0 +1,78 @@
+{
+  "lesson": "36-training-loop-eval",
+  "title": "Training Loop and Evaluation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il tensore target deve essere il tensore di input spostato di una posizione?",
+      "options": [
+        "La cross entropy richiede tensori identici, e lo shift fa combaciare i dtype",
+        "Velocizza l'optimizer dimezzando il numero di aggiornamenti del gradiente per epoch",
+        "Lo richiede AdamW affinché il weight decay si applichi al tensore target",
+        "L'addestramento predice il token successivo; senza lo shift il modello copia l'input"
+      ],
+      "correct": 3,
+      "explanation": "L'input sono i token 0..T-1; il target sono i token 1..T; la loss è calcolata sulle forme appiattite (batch*seq, vocab) e (batch*seq,)."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa fa evaluate_model che lo step di addestramento non fa?",
+      "options": [
+        "Esegue batch di validazione fissi con no_grad e dropout disattivato",
+        "Modifica i pesi del modello usando la loss di validazione a ogni batch",
+        "Calcola i gradienti due volte, una per ciascuna metà del batch",
+        "Esegue l'optimizer su una copia dei pesi del modello tenuta da parte"
+      ],
+      "correct": 0,
+      "explanation": "La valutazione su dati tenuti da parte non richiede gradienti né dropout, e una porzione fissa dei dati di validazione per essere riproducibile tra una run e l'altra."
+    },
+    {
+      "stage": "check",
+      "question": "Quali parametri di AdamW ricevono il weight decay?",
+      "options": [
+        "I tensori a forma di matrice ricevono il decay; scale, shift e bias no",
+        "Le scale e gli shift dei LayerNorm, per mantenere le attivazioni nell'intervallo",
+        "Ogni parametro allo stesso modo, inclusi tutti i bias e i vettori di scala",
+        "Solo la LM head, perché contiene la più grande matrice di proiezione di output"
+      ],
+      "correct": 0,
+      "explanation": "Applicare il decay alla scala di un LayerNorm la porta a zero e rompe la normalizzazione; questa separazione è un pattern di produzione standard."
+    },
+    {
+      "stage": "check",
+      "question": "Quale forma traccia lo schedule warmup più coseno dallo step 0 allo step finale?",
+      "options": [
+        "Una funzione a gradini che dimezza il tasso a intervalli fissi di step",
+        "Costante al tasso di picco per tutta la run, senza rampa né decadimento",
+        "Rampa lineare fino al massimo in warmup_steps, poi decadimento a coseno fino a min_lr",
+        "Crescita esponenziale da min_lr fino al massimo lungo tutta la run"
+      ],
+      "correct": 2,
+      "explanation": "Il warmup popola lo stato dell'optimizer; il decadimento a coseno riduce gradualmente la dimensione dello step, così la fase finale rifinisce i pesi."
+    },
+    {
+      "stage": "check",
+      "question": "Perché applicare il clipping della norma del gradiente prima di optimizer.step()?",
+      "options": [
+        "Elimina la necessità del warmup per learning rate di picco elevati",
+        "Un batch anomalo può far esplodere il gradiente; il clipping limita l'aggiornamento",
+        "Accelera il matmul mantenendo le attivazioni in intervalli ridotti",
+        "Riduce l'uso di memoria liberando i gradienti dei layer sottoposti a clipping"
+      ],
+      "correct": 1,
+      "explanation": "Il gradient clipping è l'assicurazione più economica contro la divergenza; 1 è il valore predefinito che regge nella maggior parte dei setup."
+    },
+    {
+      "stage": "post",
+      "question": "Perché registrare i record di ogni step in JSONL invece che come stato serializzato con pickle?",
+      "options": [
+        "JSONL si cerca con grep e resiste ai crash; lo stato in pickle ti lega alla struttura del codice",
+        "JSONL addestra più velocemente perché ogni record viene analizzato fuori dal training loop",
+        "JSONL è richiesto dal loader dello stato dell'optimizer per riprendere da una run",
+        "JSONL usa meno memoria GPU dei tensori dell'optimizer in pickle durante lo step"
+      ],
+      "correct": 0,
+      "explanation": "Qualsiasi crash lascia un artefatto leggibile; la ripresa legge l'ultimo step; gli strumenti costruiti sopra sono banali."
+    }
+  ]
+}

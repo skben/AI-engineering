@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa significa un p-value di 0.03 in un test di ipotesi?",
+      "options": [
+        "Il modello è migliorato del 3% rispetto alla baseline sul set di test",
+        "C'è una probabilità del 3% di osservare dati così estremi se l'ipotesi nulla fosse vera",
+        "C'è una probabilità del 3% che l'ipotesi nulla sia vera, dati i dati osservati",
+        "Il 97% dei dati osservati supporta l'ipotesi alternativa"
+      ],
+      "correct": 1,
+      "explanation": "Il p-value è la probabilità di osservare dati estremi quanto quelli ottenuti, assumendo che l'ipotesi nulla sia vera. NON è la probabilità che H0 sia vera: è in assoluto il malinteso più comune in statistica."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché, quando calcoli la varianza campionaria, dividi per (n-1) invece che per n?",
+      "options": [
+        "Corregge il fatto che la media campionaria è stimata dagli stessi dati (correzione di Bessel)",
+        "Si applica solo quando la dimensione del campione è dispari, per evitare un pareggio sulla mediana",
+        "Rende il calcolo più veloce per i campioni grandi, saltando una divisione",
+        "Trasforma la varianza in una deviazione standard calcolandone la radice quadrata"
+      ],
+      "correct": 0,
+      "explanation": "La correzione di Bessel (dividere per n-1) compensa la distorsione introdotta dall'uso della media campionaria al posto della vera media della popolazione. Senza di essa, la varianza campionaria sottostima sistematicamente la vera varianza della popolazione."
+    },
+    {
+      "stage": "post",
+      "question": "Testi 20 configurazioni diverse di un modello con alpha = 0.05. Qual è la probabilità approssimativa di almeno un falso positivo?",
+      "options": [
+        "5%",
+        "25%",
+        "95%",
+        "64%"
+      ],
+      "correct": 3,
+      "explanation": "P(almeno un falso positivo) = 1 - (1 - 0.05)^20 = 1 - 0.95^20 ≈ 0.64 (64%). È il problema dei confronti multipli. La correzione di Bonferroni lo affronta testando ciascuna configurazione con alpha/20 = 0.0025."
+    },
+    {
+      "stage": "post",
+      "question": "Il modello A ottiene 0.9234 e il modello B 0.9237 su 1 milione di campioni di test, con p-value = 0.001. Che cosa dovresti concludere?",
+      "options": [
+        "La differenza è statisticamente significativa, ma un guadagno dello 0.03% può non contare nella pratica",
+        "Il modello A è migliore perché è stato testato per primo e quindi fa da baseline",
+        "Il modello B è significativamente migliore e va messo subito in produzione",
+        "Il test non è valido perché un campione di 1 milione è troppo grande per essere affidabile"
+      ],
+      "correct": 0,
+      "explanation": "Con 1 milione di campioni, anche differenze minime diventano statisticamente significative. Il p-value conferma che la differenza è reale, ma la dimensione dell'effetto (0.03% di accuratezza in più) può non giustificare il costo ingegneristico del deploy. Riporta sempre sia il p-value sia la dimensione dell'effetto."
+    },
+    {
+      "stage": "post",
+      "question": "Che vantaggio ha il bootstrap rispetto al t-test appaiato per confrontare due modelli di ML?",
+      "options": [
+        "Il bootstrap è limitato alle reti neurali che producono probabilità per classe",
+        "Il bootstrap produce sempre p-value più piccoli del t-test sugli stessi dati",
+        "Il bootstrap richiede meno campioni di un t-test appaiato per raggiungere la significatività",
+        "Il bootstrap non fa assunzioni sulla distribuzione e funziona per metriche come AUC o F1"
+      ],
+      "correct": 3,
+      "explanation": "Il ricampionamento bootstrap stima la distribuzione campionaria di qualsiasi statistica ricampionando con reinserimento. A differenza del t-test, non assume la normalità. Funziona per qualsiasi metrica (AUC, F1, precision@k, mediana) senza bisogno di una formula in forma chiusa."
+    }
+  ]
+}

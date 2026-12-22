@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché la self-attention classica scala il prodotto scalare per 1/sqrt(d_k)?",
+      "options": [
+        "Per ridurre il costo della moltiplicazione di matrici restringendo la dimensione delle chiavi",
+        "Per normalizzare a lunghezza unitaria i vettori query e key prima del prodotto scalare",
+        "Per riscalare ogni vettore di output dell'attenzione in modo che i valori stiano tra 0 e 1",
+        "Per evitare che prodotti scalari grandi spingano la softmax in regioni con gradienti minuscoli"
+      ],
+      "correct": 3,
+      "explanation": "Quando d_k è grande, il prodotto scalare di vettori casuali cresce in proporzione a sqrt(d_k). Senza scaling, la softmax riceve input grandi e produce output quasi one-hot, dove i gradienti svaniscono."
+    },
+    {
+      "stage": "pre",
+      "question": "Quali sono le tre proiezioni nella self-attention?",
+      "options": [
+        "Encoder, decoder e cross-attention, ciascuno uno stack separato di layer",
+        "Query, key e value, ciascuna una proiezione lineare appresa dell'input",
+        "Embedding, posizione e segmento, ciascuno una tabella di lookup sommata all'input",
+        "Input, nascosto e output, ciascuno un layer completamente connesso della rete"
+      ],
+      "correct": 1,
+      "explanation": "La self-attention proietta l'input attraverso tre diverse matrici di pesi per produrre query (cosa sto cercando?), key (cosa contengo?) e value (cosa produco in output se c'è corrispondenza?)."
+    },
+    {
+      "stage": "post",
+      "question": "Nella multi-head attention con 8 head e d_model=512, qual è la dimensione di ciascuna head?",
+      "options": [
+        "512 -- ogni head vede l'intera dimensione",
+        "64 -- d_model è diviso in parti uguali tra le head (512/8=64)",
+        "4096 -- ogni head espande la rappresentazione",
+        "8 -- una dimensione per head"
+      ],
+      "correct": 1,
+      "explanation": "La multi-head attention divide d_model in h head, ciascuna delle quali opera su d_k = d_model/h dimensioni. Con 512/8 = 64 dimensioni per head, il costo computazionale totale è uguale a quello di una singola head a dimensione piena."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa impedisce la maschera causale nell'attenzione autoregressiva?",
+      "options": [
+        "Impedisce a ogni token di prestare attenzione alla propria posizione, così i token non valutano se stessi",
+        "Impedisce alle posizioni di prestare attenzione ai token futuri, così le predizioni usano solo il contesto passato",
+        "Impedisce al modello di prestare attenzione ai token di padding, così gli slot di padding ricevono attenzione zero",
+        "Impedisce ai pesi di attenzione di diventare troppo grandi, così la softmax resta numericamente stabile"
+      ],
+      "correct": 1,
+      "explanation": "Nella generazione autoregressiva, il token t non deve vedere i token t+1, t+2, ecc. La maschera causale imposta le posizioni future a -infinito prima della softmax, azzerandone i pesi di attenzione."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la self-attention ha complessità O(n^2) nella lunghezza di sequenza n?",
+      "options": [
+        "Perché il modello ha n layer impilati uno sull'altro, ciascuno dei quali aggiunge un passaggio completo",
+        "Perché la backpropagation attraverso l'attenzione richiede n^2 calcoli di gradiente separati",
+        "Perché i layer feedforward dopo l'attenzione scalano quadraticamente con la lunghezza di sequenza",
+        "Perché ogni token calcola uno score rispetto a ogni altro token, producendo una matrice di attenzione n x n"
+      ],
+      "correct": 3,
+      "explanation": "La moltiplicazione di matrici QK^T produce una matrice di attenzione n x n in cui l'elemento (i,j) è l'attenzione dal token i al token j. Sia il calcolo sia la memoria scalano come O(n^2), ed è per questo che i modelli a contesto lungo richiedono tecniche come FlashAttention."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "50-choose-the-smallest-testable-slice",
+  "title": "Choose the Smallest Testable Slice",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa rende utile una slice piccola?",
+      "options": [
+        "Ha poco codice",
+        "Evita l'incertezza reale",
+        "Può cambiare una decisione importante",
+        "Ha una UI rifinita"
+      ],
+      "correct": 2,
+      "explanation": "La dimensione conta solo in relazione a un'evidenza decisiva."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa va definito prima di confrontare le slice candidate?",
+      "options": [
+        "Un nome di release",
+        "Un framework",
+        "Un'architettura finale",
+        "L'insieme di prove richiesto"
+      ],
+      "correct": 3,
+      "explanation": "L'idoneità dipende dalla copertura delle assunzioni rischiose che richiedono evidenza."
+    },
+    {
+      "stage": "check",
+      "question": "Perché un mockup economico di dashboard può essere il minimo sbagliato?",
+      "options": [
+        "È troppo reversibile per insegnare al team qualcosa sul rischio",
+        "Ha utenti che lo confronteranno con lo strumento attuale",
+        "Può togliere dal test l'incertezza sui dati e sulle operazioni",
+        "Le dashboard sono sempre sbagliate, perché nascondono i dati reali"
+      ],
+      "correct": 2,
+      "explanation": "Una slice che evita il meccanismo rischioso non può rispondere alla decisione."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la risposta corretta a una slice con punteggio alto che non copre la prova richiesta?",
+      "options": [
+        "Scartarla perché non idonea",
+        "Aumentarne il punteggio",
+        "Sceglierla",
+        "Chiamarla produzione"
+      ],
+      "correct": 0,
+      "explanation": "La copertura è un gate che precede l'ottimizzazione."
+    },
+    {
+      "stage": "post",
+      "question": "Perché aggiungere una stop rule?",
+      "options": [
+        "Per evitare la misurazione, perché i risultati non sono affidabili prima del lancio",
+        "Per specificare quale evidenza causerebbe un cambio di inquadramento, una revisione o un abbandono",
+        "Per limitare la documentazione a una sola pagina per ogni slice sperimentale",
+        "Per far sì che ogni risultato sostenga l'idea, qualunque cosa mostrino i dati"
+      ],
+      "correct": 1,
+      "explanation": "Un esperimento deve poter cambiare la decisione."
+    },
+    {
+      "stage": "post",
+      "question": "Quale slice è in genere più sicura per testare la diagnosi?",
+      "options": [
+        "Auto-remediation in produzione su incidenti reali",
+        "Un replay in sola lettura su incidenti rappresentativi",
+        "Una migrazione dei dati degli incidenti in un nuovo archivio",
+        "Una piattaforma completa con alerting e remediation"
+      ],
+      "correct": 1,
+      "explanation": "Il replay può testare l'incognita centrale con conseguenze minori e alta reversibilità."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "16-mcp-security-oauth-2-1",
+  "title": "MCP Authorization: CIMD, Issuer Binding, PKCE, and Step-Up",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale meccanismo è preferito per l'enrollment di nuovi client OAuth MCP in 2026-07-28?",
+      "options": [
+        "Un access token nell'URL",
+        "Mcp-Session-Id",
+        "Client ID Metadata Documents",
+        "Dynamic Client Registration"
+      ],
+      "correct": 2,
+      "explanation": "CIMD è preferito; DCR è deprecato e mantenuto come percorso di compatibilità."
+    },
+    {
+      "stage": "check",
+      "question": "Quale application_type dovrebbe dichiarare un client desktop con redirect loopback durante il fallback DCR?",
+      "options": [
+        "web",
+        "stateless",
+        "native",
+        "confidential"
+      ],
+      "correct": 2,
+      "explanation": "I client desktop, mobile, a riga di comando e loopback sono applicazioni native."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa deve fare un client con il valore iss di una risposta di autorizzazione?",
+      "options": [
+        "Normalizzarlo e confrontare gli hostname prima di usare la risposta",
+        "Salvarlo come clientInfo e usarlo per etichettare il client registrato",
+        "Ignorarlo dopo il successo di PKCE, perché il code verifier lega la risposta",
+        "Confrontarlo esattamente con l'issuer registrato prima di usare la risposta"
+      ],
+      "correct": 3,
+      "explanation": "Il controllo dell'issuer secondo RFC 9207 previene lo scambio di risposte di autorizzazione tra issuer diversi (mix-up)."
+    },
+    {
+      "stage": "check",
+      "question": "Come dovrebbe un client indicizzare le credenziali OAuth e gli access token emessi da un issuer?",
+      "options": [
+        "Le credenziali emesse dall'issuer per issuer e i token per issuer più resource",
+        "Tutte le registrazioni e i token sotto un unico nome client globale e issuer",
+        "Solo per nome visualizzato del server, riusato su tutti i suoi issuer",
+        "Per identificatore di sessione di protocollo, aggiornato a ogni riconnessione del client"
+      ],
+      "correct": 0,
+      "explanation": "Le chiavi di issuer e resource impediscono alle credenziali emesse di attraversare autorità o audience di sicurezza diverse. Un URL CIMD self-hosted resta portabile."
+    },
+    {
+      "stage": "post",
+      "question": "Una resource restituisce 403 con lo scope notes:delete. Qual è il passo successivo corretto?",
+      "options": [
+        "Aggiungere notes:delete all'elenco degli scope del token locale senza l'autorizzazione dell'utente",
+        "Spiegare lo scope, ottenere il consenso, autorizzare per esso, poi riprovare con un nuovo id di richiesta",
+        "Inoltrare il token MCP all'API a valle e riprovare lì l'eliminazione",
+        "Riusare il token attuale e ignorare la challenge, riprovando con lo stesso id di richiesta"
+      ],
+      "correct": 1,
+      "explanation": "Lo step-up ottiene un token appena autorizzato prima di riprovare l'operazione."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è l'URL dei metadati RFC 9728 per la resource MCP https://notes.example.com/mcp?",
+      "options": [
+        "https://notes.example.com/.well-known/oauth-protected-resource/mcp",
+        "https://auth.example.com/.well-known/oauth-protected-resource",
+        "https://notes.example.com/.well-known/oauth-protected-resource",
+        "https://notes.example.com/mcp/.well-known/oauth-protected-resource"
+      ],
+      "correct": 0,
+      "explanation": "RFC 9728 mantiene il percorso della protected resource dopo il segmento well-known, quindi il suffisso /mcp è obbligatorio."
+    }
+  ]
+}

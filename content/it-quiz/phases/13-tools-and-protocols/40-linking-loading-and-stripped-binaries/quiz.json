@@ -1,0 +1,90 @@
+{
+  "lesson": "40-linking-loading-and-stripped-binaries",
+  "title": "Linking, Loading, and Stripped Binaries: PLT, GOT, Imports, Fixups, and Function Identification",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Un oggetto rilocabile porta R_X86_64_PLT32 su ogni chiamata, comprese quelle a funzioni definite in un altro oggetto dello stesso link. Che cosa dice quel record sull'eseguibile finale?",
+      "options": [
+        "Ogni chiamata passerà per una voce PLT, anche quelle a funzioni definite altrove nello stesso link",
+        "L'oggetto è stato compilato con -fno-plt, quindi ogni chiamata è già una distanza diretta verso il suo bersaglio",
+        "La funzione è in una libreria condivisa, quindi il link finale deve instradare la chiamata attraverso una voce PLT",
+        "Solo che il campo è uno spiazzamento di chiamata; il linker lo rende diretto se il simbolo è definito negli input"
+      ],
+      "correct": 3,
+      "explanation": "I compilatori emettono PLT32 su tutte le chiamate da binutils 2.31 e LLVM 7. La decisione spetta al link editor, ed è per questo che il piano della lezione trova quattro chiamate dirette e due simboli PLT nello stesso oggetto."
+    },
+    {
+      "stage": "check",
+      "question": "In tiny-dyn-x86_64 lo slot di .got.plt per puts contiene 0x206 nel file, e puts@plt inizia a 0x200 con jmpq *slot(%rip). Che cosa succede alla prima chiamata?",
+      "options": [
+        "Il programma va in crash perché 0x206 non è un indirizzo dentro libc, quindi il salto genera un fault alla prima chiamata",
+        "La chiamata viene risolta dal link editor",
+        "Atterra sulla pushq $0 a 0x206, entra nel dynamic linker tramite PLT0, e il resolver scrive puts nello slot",
+        "Lo slot contiene già l'indirizzo di puts"
+      ],
+      "correct": 2,
+      "explanation": "psABI 5.2 dice che lo slot contiene inizialmente l'indirizzo della pushq successiva. La prima chiamata prende il percorso lungo attraverso PLT0 e il resolver, e ogni chiamata successiva fa un solo salto indiretto."
+    },
+    {
+      "stage": "check",
+      "question": "La parola a 0x100004038 in ledger_main vale 0x8010000000000007 nel file. Che cos'è?",
+      "options": [
+        "Un hash di firma del codice che dyld verifica per la pagina prima di mappare il segmento in memoria",
+        "Un puntatore a memoria del kernel che dyld usa per chiamare la tabella delle system call del kernel",
+        "Un chained fixup: il bit 63 significa bind, l'ordinal 7 indica _puts, e dyld ne scrive l'indirizzo al caricamento",
+        "L'indirizzo dello stub per _puts, che dyld lascia invariato e chiama in modo lazy"
+      ],
+      "correct": 2,
+      "explanation": "dyld_chained_ptr_64_bind impacchetta ordinal:24, addend:8, next:12 e bind:1. La voce 7 della tabella degli import è _puts con library ordinal 2, cioè /usr/lib/libSystem.B.dylib."
+    },
+    {
+      "stage": "check",
+      "question": "In tiny-x86_64.exe l'IAT all'RVA 0x2040 contiene 0x2058 e 0x2060, che sono RVA dentro .rdata. Perché non sono gli indirizzi di puts e exit?",
+      "options": [
+        "Le funzioni sono esportate da questa stessa immagine",
+        "puts e exit sono chiamate per ordinal",
+        "Prima del caricamento l'IAT rispecchia la lookup table di RVA hint/name; il loader la sovrascrive con gli indirizzi",
+        "L'immagine è corrotta, quindi il loader la rifiuterebbe e i valori dell'IAT non si possono interpretare affatto"
+      ],
+      "correct": 2,
+      "explanation": "La pagina del formato PE dice che l'IAT coincide con la lookup table fino al binding e viene sovrascritta con indirizzi a 32 o 64 bit. Il bit 63 a zero in ogni voce significa import per nome tramite una voce hint/name."
+    },
+    {
+      "stage": "check",
+      "question": "Dopo strip senza opzioni, nm non stampa simboli per libledger.stripped.dylib. Un main.c nuovo si collega comunque con essa e il programma funziona. Perché?",
+      "options": [
+        "La dylib era firmata, e la firma del codice memorizza una copia separata dei nomi dei simboli per il link editor",
+        "strip nasconde i simboli solo a nm e lascia l'intera tabella dei simboli in LC_SYMTAB per il link editor",
+        "Le funzioni sono state incorporate in main (inlining) quando è stato compilato il nuovo main.c, quindi non servono simboli",
+        "Il link editor e dyld leggono l'exports trie, che strip lascia al suo posto; LC_SYMTAB non viene usato per il binding"
+      ],
+      "correct": 3,
+      "explanation": "La lezione mostra LC_SYMTAB con 0 record mentre dyld_info -exports elenca ancora le quattro funzioni ai loro offset. Solo i simboli globali servono al linking dinamico, e il trie li contiene."
+    },
+    {
+      "stage": "post",
+      "question": "Su static-arm64-O2.stripped una scansione di stp x29, x30, [sp, #-0x10]! trova 0 funzioni su 5 e una scansione di sub sp, sp, #imm ne trova 1 su 5. LC_FUNCTION_STARTS ne trova 5 su 5. Che cosa spiega la differenza?",
+      "options": [
+        "Le quattro funzioni mancate non sono vere funzioni, quindi la tabella degli inizi include il padding di allineamento come voci",
+        "LC_FUNCTION_STARTS viene ricostruita da nm",
+        "Le scansioni vedono solo i prologhi emessi e quattro funzioni foglia non hanno frame, mentre la tabella degli inizi copre ogni funzione",
+        "Le scansioni sono state eseguite sulla sezione sbagliata, e solo una delle cinque funzioni sta in __text"
+      ],
+      "correct": 2,
+      "explanation": "A -O0 la scansione di sub sp le trova tutte e cinque perché ogni funzione ha un frame. A -O2 percent_change, grade, total e grade_label sono funzioni foglia, quindi solo la tabella degli inizi e i bersagli delle bl le trovano."
+    },
+    {
+      "stage": "post",
+      "question": "Le firme in stile FLIRT per grade e grade_label a -O2 hanno lo stesso pattern di 32 byte e lo stesso CRC16 su quattro byte. Come fa il matcher a nominare correttamente le due funzioni?",
+      "options": [
+        "Sceglie la prima firma nel file e rinomina entrambe le funzioni con quell'unico nome",
+        "Non può, ed entrambe restano senza nome perché CRC identici non si possono distinguere",
+        "Confronta un byte di coda in cui differiscono: il byte 44 è 0x20 in grade e 0x28 in grade_label",
+        "Usa la tabella dei simboli del binario stripped per leggere i nomi originali delle funzioni"
+      ],
+      "correct": 2,
+      "explanation": "Hex-Rays documenta lo stesso ordine: pattern, CRC16, poi byte di coda e nomi referenziati. grade_label ha incorporato grade (inlining), quindi i primi 36 byte sono condivisi e solo la coda li separa."
+    }
+  ]
+}

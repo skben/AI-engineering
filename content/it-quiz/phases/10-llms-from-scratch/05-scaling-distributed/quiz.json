@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Un modello da 7B parametri in FP16 richiede quanta VRAM solo per i pesi?",
+    "options": [
+      "14 GB",
+      "28 GB",
+      "7 GB",
+      "56 GB"
+    ],
+    "correct": 0,
+    "explanation": "Ogni parametro in FP16 occupa 2 byte. 7 miliardi * 2 byte = 14 GB. Con gli stati dell'optimizer Adam (2 copie) e i gradienti, la memoria totale di addestramento è circa 56 GB, prima di contare le attivazioni.",
+    "stage": "pre"
+  },
+  {
+    "question": "Quali sono i tre tipi di parallelismo usati nell'addestramento distribuito?",
+    "options": [
+      "Parallelismo di batch, parallelismo di sequenza e parallelismo di token",
+      "Parallelismo di host, parallelismo di dispositivo e parallelismo di memory-bus",
+      "Parallelismo forward, parallelismo backward e parallelismo dell'optimizer",
+      "Parallelismo dei dati, parallelismo dei tensori e parallelismo di pipeline"
+    ],
+    "correct": 3,
+    "explanation": "Il parallelismo dei dati replica il modello su ogni GPU e divide i dati. Il parallelismo dei tensori divide i singoli layer tra le GPU. Il parallelismo di pipeline divide i layer del modello in stadi distribuiti sulle GPU.",
+    "stage": "pre"
+  },
+  {
+    "question": "Che cosa fa FSDP (Fully Sharded Data Parallel) che il DDP standard non fa?",
+    "options": [
+      "Fa lo sharding di parametri, gradienti e stati dell'optimizer tra le GPU",
+      "Toglie il limite rigido del DDP sul numero di GPU in un singolo nodo",
+      "Sostituisce Adam con un optimizer più leggero che memorizza meno stato",
+      "Elabora ogni batch più velocemente comprimendo le attivazioni a INT8"
+    ],
+    "correct": 0,
+    "explanation": "Il DDP standard replica l'intero modello su ogni GPU (uno spreco). FSDP fa lo sharding dei parametri tra le GPU, così ciascuna ne tiene solo una frazione. I parametri vengono raccolti su richiesta per il calcolo e rilasciati dopo.",
+    "stage": "post"
+  },
+  {
+    "question": "Che cos'è DeepSpeed ZeRO Stage 3?",
+    "options": [
+      "Una schedule del learning rate che decade in tre stadi durante il warmup",
+      "Partiziona stati dell'optimizer, gradienti e parametri tra le GPU",
+      "Un metodo di quantizzazione che memorizza i pesi in interi a tre bit",
+      "Una pipeline di preprocessing dei dati che gira in tre stadi sulla CPU"
+    ],
+    "correct": 1,
+    "explanation": "ZeRO Stage 1 fa lo sharding degli stati dell'optimizer, lo Stage 2 aggiunge lo sharding dei gradienti, lo Stage 3 aggiunge lo sharding dei parametri. Lo Stage 3 dà il massimo risparmio di memoria, permettendo di addestrare modelli che superano di molto la memoria di una singola GPU.",
+    "stage": "post"
+  },
+  {
+    "question": "Perché la sincronizzazione dei gradienti è necessaria nell'addestramento data-parallel?",
+    "options": [
+      "Per accelerare il forward pass condividendo le attivazioni tra tutte le GPU",
+      "Le GPU vedono dati diversi, quindi la media dei gradienti mantiene le repliche identiche",
+      "Per ridurre l'uso di memoria conservando su disco una sola copia dei gradienti",
+      "Per prevenire l'overfitting mediando il rumore nelle etichette di addestramento"
+    ],
+    "correct": 1,
+    "explanation": "Nel parallelismo dei dati, ogni GPU elabora un batch diverso e calcola gradienti diversi. AllReduce fa la media di questi gradienti su tutte le GPU, così ogni replica applica lo stesso aggiornamento e resta sincronizzata.",
+    "stage": "post"
+  }
+]

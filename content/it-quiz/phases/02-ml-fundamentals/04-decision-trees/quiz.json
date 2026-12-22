@@ -1,0 +1,67 @@
+[
+  {
+    "id": "trees-pre-1",
+    "stage": "pre",
+    "question": "Cosa misura l'impurità di Gini in un nodo di un albero decisionale?",
+    "options": [
+      "Il numero di split tra il nodo e la radice, scalato per dimensione",
+      "La correlazione media a coppie tra le feature testate nel nodo",
+      "La probabilità di classificare male un campione casuale data la composizione di classi del nodo",
+      "Il numero di campioni che raggiungono il nodo diviso per la dimensione del dataset"
+    ],
+    "correct": 2,
+    "explanation": "Impurità di Gini = 1 - sum(p_k^2). Misura quanto spesso un campione scelto a caso verrebbe classificato male se etichettato secondo la distribuzione delle classi in quel nodo. Un nodo puro vale 0."
+  },
+  {
+    "id": "trees-pre-2",
+    "stage": "pre",
+    "question": "Qual è il principale vantaggio dei modelli ad albero rispetto alle reti neurali per i dati tabulari?",
+    "options": [
+      "Gli alberi si addestrano più velocemente perché gli split sono calcolati come moltiplicazioni di matrici su GPU",
+      "Gli alberi gestiscono tipi misti con poco preprocessing e sono interpretabili",
+      "Gli alberi elaborano direttamente pixel di immagini e token di testo senza estrazione di feature",
+      "Gli alberi hanno sempre un bias più basso delle reti neurali, quindi vanno meno in underfitting"
+    ],
+    "correct": 1,
+    "explanation": "Gli alberi gestiscono nativamente feature numeriche e categoriche senza codifica, richiedono pochissimo preprocessing e producono regole interpretabili. Le reti neurali eccellono con dati spaziali o sequenziali, non con tabelle piatte."
+  },
+  {
+    "id": "trees-post-1",
+    "stage": "post",
+    "question": "Perché una random forest usa sia il bootstrap sampling SIA sottoinsiemi casuali di feature a ogni split?",
+    "options": [
+      "Per ridurre la profondità di ogni albero così che i singoli alberi non vadano in overfitting",
+      "Per garantire che ogni albero veda ogni punto dati almeno una volta durante l'addestramento",
+      "Per accelerare l'addestramento riducendo i dati e le feature di ogni albero",
+      "Per decorrelare gli alberi, così la media riduce la varianza senza aggiungere bias"
+    ],
+    "correct": 3,
+    "explanation": "Entrambe le fonti di casualità rendono gli alberi diversi tra loro. Senza la casualità sulle feature, tutti gli alberi farebbero split sulla stessa feature dominante. È la diversità che rende efficace la media nel ridurre la varianza."
+  },
+  {
+    "id": "trees-post-2",
+    "stage": "post",
+    "question": "Un nodo contiene 8 cani e 2 gatti. Qual è la sua impurità di Gini?",
+    "options": [
+      "0.20",
+      "0.50",
+      "0.32",
+      "0.0"
+    ],
+    "correct": 2,
+    "explanation": "Gini = 1 - (0.8^2 + 0.2^2) = 1 - (0.64 + 0.04) = 0.32. Il nodo è composto per lo più da cani ma non è puro, quindi Gini sta tra 0 (puro) e 0.5 (massimo per il caso binario)."
+  },
+  {
+    "id": "trees-post-3",
+    "stage": "post",
+    "question": "L'importanza delle feature MDI (Mean Decrease in Impurity) è distorta a favore di quale tipo di feature?",
+    "options": [
+      "Feature binarie con solo due valori",
+      "Feature con bassa varianza",
+      "Feature ad alta cardinalità con molti possibili punti di split",
+      "Feature fortemente correlate con il target"
+    ],
+    "correct": 2,
+    "explanation": "MDI è distorta a favore delle feature ad alta cardinalità perché offrono più punti di split possibili, e quindi più occasioni di ridurre l'impurità per puro caso. La permutation importance è più affidabile."
+  }
+]

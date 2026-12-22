@@ -1,0 +1,65 @@
+{
+  "lesson": "phase-11/17-agent-framework-tradeoffs",
+  "questions": [
+    {
+      "stage": "post",
+      "question": "Quale framework è la prima scelta giusta per un workflow che deve riprendere dopo un crash, accettare un'approvazione umana a metà esecuzione e fare fan-out su tre retriever in parallelo?",
+      "options": [
+        "LangGraph",
+        "Agno",
+        "AutoGen",
+        "CrewAI"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché l'instradamento scelto dall'LLM costa più token per turno rispetto all'instradamento esplicito?",
+      "options": [
+        "Una chiamata a un LLM planner sceglie il passo successivo a ogni turno, aggiungendo token di prompt e di completion.",
+        "Duplica l'elenco dei tool per ogni agent del crew, in aggiunta al prompt di ogni task.",
+        "Invia l'intera cronologia della conversazione a un modello verificatore separato a ogni turno.",
+        "Recupera in anticipo il nodo successivo in parallelo per coprire la latenza e scarta i risultati non usati."
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Il dialogo proposer-critic nella revisione del codice a quale astrazione di base di quale framework corrisponde in modo naturale?",
+      "options": [
+        "StateGraph di LangGraph con un arco condizionale",
+        "La coppia GroupChat / ConversableAgent di AutoGen",
+        "Il Crew sequenziale di CrewAI con un agent manager",
+        "Il singolo Agent di Agno con un elenco di tool allegato"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale framework ha driver di storage integrati (SQLite, Postgres, Redis, Mongo, DynamoDB) collegati direttamente alla classe Agent per la persistenza di sessione e memoria?",
+      "options": [
+        "Agno",
+        "CrewAI",
+        "AutoGen",
+        "LangGraph"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Hai un summarizer a due chiamate: recupera il testo, poi lo riassume. Quale scelta di framework è quella giusta?",
+      "options": [
+        "AutoGen GroupChat: due agent possono discutere finché non concordano sul miglior riassunto.",
+        "Python semplice con l'SDK del provider; le pipeline minuscole non richiedono un framework.",
+        "CrewAI con i ruoli researcher e summarizer: i ruoli rendono la pipeline più chiara.",
+        "StateGraph di LangGraph: usa sempre un framework per l'affidabilità, anche per due chiamate."
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

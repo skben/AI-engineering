@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché i modelli di pose regrediscono heatmap invece di coordinate (x, y) direttamente?",
+      "options": [
+        "Le heatmap sono più economiche da calcolare di una coppia di coordinate da un layer lineare",
+        "La regressione di coordinate produce NaN perché il gradiente esplode vicino ai bordi",
+        "Le heatmap sono richieste dalla metrica COCO, che le valuta direttamente come immagini",
+        "Le heatmap si adattano al layout spaziale della mappa convoluzionale e danno una loss liscia e tollerante"
+      ],
+      "correct": 3,
+      "explanation": "Regredire coordinate con MSE chiede alla rete di ridurre una posizione 2D a due scalari, perdendo l'allineamento con la feature map che le CNN sfruttano. La regressione con heatmap dà alla rete una loss per pixel che è liscia attorno alla posizione vera e conserva i priori spaziali. Il miglioramento empirico rispetto alla regressione di coordinate è abbastanza grande da far usare le heatmap a ogni modello di pose moderno."
+    },
+    {
+      "stage": "pre",
+      "question": "Stima della posa top-down contro bottom-up: quale scala meglio con la dimensione della folla, e perché?",
+      "options": [
+        "Scalano allo stesso modo, perché entrambe eseguono lo stesso backbone una volta per ogni persona rilevata",
+        "Il top-down non scala mai, perché il rilevatore di persone fallisce sulle immagini affollate di qualsiasi dimensione",
+        "Il bottom-up, perché un solo forward pass copre l'immagine e il tempo di esecuzione è costante rispetto al numero di persone",
+        "Il top-down, perché ogni persona è gestita da un modello veloce separato eseguito in parallelo"
+      ],
+      "correct": 2,
+      "explanation": "Il top-down esegue un modello di keypoint per persona dopo un rilevatore di persone, quindi il costo cresce linearmente con il numero di persone. Il bottom-up (OpenPose, HigherHRNet) produce tutti i keypoint e i campi di associazione in un solo passaggio, poi li raggruppa: tempo costante a prescindere dalla densità della folla. Il compromesso: il top-down è più accurato per persona; il bottom-up è più veloce nelle folle."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa sono i Part Affinity Field?",
+      "options": [
+        "Una tecnica di data augmentation che sposta e ruota singole parti del corpo",
+        "Un tipo di funzione di loss che penalizza le lunghezze degli arti che si discostano dalla media del dataset",
+        "Un algoritmo di scheduling che assegna ogni persona rilevata a un thread worker GPU libero",
+        "Campi di vettori unitari a 2 canali che codificano la direzione tra i keypoint, usati per il raggruppamento"
+      ],
+      "correct": 3,
+      "explanation": "Per ogni coppia di keypoint collegati (arto), si predice un campo a 2 canali (componenti x, y del vettore unitario che punta da un keypoint all'altro). Per abbinare una spalla candidata a un gomito candidato, si integra il PAF lungo la retta che li congiunge; integrale più alto = abbinamento più forte. Così la pose diventa un problema di matching bipartito risolvibile in tempo polinomiale."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il raffinamento sub-pixel attorno all'argmax migliora in modo significativo l'accuratezza dei keypoint?",
+      "options": [
+        "Previene l'overfitting, perché mediare le celle vicine agisce come regolarizzazione",
+        "Normalizza l'output in modo che tutti i valori della heatmap sommino a uno sulle celle",
+        "L'argmax intero arrotonda a una cella della griglia; un offset locale recupera il picco continuo",
+        "Leviga la heatmap, il che rimuove i picchi rumorosi isolati prima dell'argmax"
+      ],
+      "correct": 2,
+      "explanation": "Una heatmap ben predetta ha un picco gaussiano liscio il cui centro di solito cade tra le celle della griglia. L'argmax intero perde quell'informazione sub-pixel (fino a 0.5 px di errore). Adattare una parabola o usare l'offset della differenza prima recupera il picco continuo. Per l'analisi sportiva, i landmark medici o qualsiasi cosa richieda coordinate precise, questo passo è obbligatorio."
+    },
+    {
+      "stage": "post",
+      "question": "OKS (Object Keypoint Similarity) è l'analogo, nella stima della posa, di quale metrica di rilevamento di oggetti?",
+      "options": [
+        "La cross-entropy loss, perché anche OKS confronta due distribuzioni",
+        "La latenza di inferenza: OKS riporta il tempo per persona rilevata",
+        "IoU: entrambe valutano la corrispondenza geometrica, con OKS che usa le distanze tra keypoint",
+        "L'accuratezza di classificazione, perché anche OKS conta le etichette corrette"
+      ],
+      "correct": 2,
+      "explanation": "OKS va da 0 a 1 come IoU e ha lo stesso ruolo: decide se una predizione corrisponde a una posa di riferimento a un dato livello di rigore. Ogni keypoint ha una varianza (COCO le pubblica) che ne scala il contributo: i giunti invarianti come naso e occhi pesano più dei polsi, che sono annotati con meno coerenza. COCO Pose AP @ OKS 0.5:0.95 è il benchmark della comunità nel 2026."
+    }
+  ]
+}

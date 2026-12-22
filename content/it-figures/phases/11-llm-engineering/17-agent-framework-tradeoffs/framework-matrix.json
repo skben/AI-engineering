@@ -1,0 +1,13 @@
+{
+  "Framework fit by problem shape": "Framework adatto per tipo di problema",
+  "Branching style: explicit ---- LLM-selected": "Ramificazione: esplicita ---- scelta dall'LLM",
+  "State: ephemeral ---- durable": "Stato: effimero ---- durevole",
+  "LangGraph": "LangGraph",
+  "StateGraph": "StateGraph",
+  "CrewAI": "CrewAI",
+  "Roles + tasks": "Ruoli + task",
+  "AutoGen": "AutoGen",
+  "Chat / GroupChat": "Chat / GroupChat",
+  "Agno": "Agno",
+  "Agent + storage": "Agent + storage"
+}

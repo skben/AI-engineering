@@ -1,0 +1,47 @@
+{
+  "id": "ai-developer-relations-engineer",
+  "title": "Developer experience e formazione",
+  "summary": "Costruisci integrazioni, esempi e pacchetti di agent riutilizzabili e credibili, poi trasforma gli attriti degli sviluppatori in strumenti e didattica più chiari.",
+  "decisionPrompt": "Vuoi rendere le capacità dell'AI più facili da capire, adottare e usare correttamente per gli sviluppatori?",
+  "responsibilities": [
+    "Progetta contratti chiari di API, strumenti e protocolli per gli sviluppatori.",
+    "Costruisci esempi eseguibili e pacchetti di agent riutilizzabili.",
+    "Insegna con precisione il comportamento a runtime, i compromessi e le modalità di fallimento.",
+    "Trasforma attriti e feedback degli sviluppatori in miglioramenti di prodotto e documentazione."
+  ],
+  "goodFitIf": [
+    "Ti piace costruire software e spiegare perché funziona.",
+    "Ti importano il successo al primo avvio, gli esempi, la documentazione e la fiducia degli sviluppatori.",
+    "Vuoi che il feedback degli sviluppatori plasmi il prodotto."
+  ],
+  "portfolio": {
+    "title": "Kit di adozione per sviluppatori",
+    "description": "Impacchetta una capacità di AI come integrazione scopribile che un altro sviluppatore può eseguire, ispezionare e verificare."
+  },
+  "stages": [
+    {
+      "id": "common-core",
+      "title": "Nucleo comune",
+      "outcome": "Costruisci un'interfaccia solida per una capacità, dalle credenziali ai contratti di strumenti e protocolli.",
+      "artifact": "Un'integrazione eseguibile con contratto chiaro, percorso di setup e comportamento degli errori osservabile."
+    },
+    {
+      "id": "role-practice",
+      "title": "Pratica del ruolo",
+      "outcome": "Rendi la conoscenza riutilizzabile degli agent scopribile, invocabile e rivelata in modo progressivo.",
+      "artifact": "Un pacchetto di skill con metadati concisi, riferimenti a stadi ed esempi di invocazione espliciti."
+    },
+    {
+      "id": "proof-project",
+      "title": "Progetto dimostrativo",
+      "outcome": "Dimostra che il pacchetto e l'ecosistema di strumenti intorno funzionano nei contesti supportati.",
+      "artifact": "Un kit di adozione per sviluppatori con risultati di validazione, note di portabilità e un esempio end-to-end funzionante."
+    },
+    {
+      "id": "interview-readiness-evidence",
+      "title": "Colloquio ed evidenze di prontezza",
+      "outcome": "Mostra come il feedback degli sviluppatori ha cambiato l'integrazione o il suo percorso didattico.",
+      "artifact": "Un breve caso di studio sull'adozione con evidenze degli attriti, la modifica fatta e il risultato misurato."
+    }
+  ]
+}

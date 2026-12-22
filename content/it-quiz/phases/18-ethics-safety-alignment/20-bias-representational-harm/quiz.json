@@ -1,0 +1,78 @@
+{
+  "lesson": "20-bias-representational-harm",
+  "title": "Bias and Representational Harm in LLMs",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Come distingue la lezione il danno rappresentazionale dal danno allocativo?",
+      "options": [
+        "Il danno rappresentazionale riguarda solo i modelli di visione, dove le immagini veicolano stereotipi",
+        "Il danno allocativo avviene offline; il danno rappresentazionale avviene online",
+        "Il danno rappresentazionale è stereotipizzazione o cancellazione; il danno allocativo è disparità di esiti",
+        "Il danno rappresentazionale è di natura computazionale; il danno allocativo è di natura statistica"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quali sono le tre categorie di metriche di valutazione di Gallegos et al. 2024?",
+      "options": [
+        "Metriche per modalità: basate su visione, su audio e su testo",
+        "Famiglie di metriche basate su WEAT, su BLEU e su ROUGE",
+        "Basate su embedding, basate sulla probabilità, basate sul testo generato",
+        "Metriche della fase pre-RLHF, della fase intermedia e della fase post-RLHF"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché serve una valutazione di equità intersezionale oltre a quella su un singolo asse?",
+      "options": [
+        "Le misure su un singolo asse sono computazionalmente più economiche, e per questo inaffidabili",
+        "L'intersezionalità è la stessa cosa della cross-validation, cioè dividere i dati per gruppo",
+        "Il singolo asse è l'unico approccio legalmente ammesso dalla maggior parte delle leggi sulla privacy",
+        "Il bias che compare solo alle intersezioni, come genere x razza, sfugge alla valutazione"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa introduce WinoIdentity (COLM 2025)?",
+      "options": [
+        "Una valutazione di equità intersezionale che usa l'incertezza del modello, non solo le predizioni puntuali",
+        "Un attacco avversario ai classificatori demografici che ribalta le etichette predette",
+        "Un sostituto di WEAT nello spazio degli embedding che misura la deriva del coseno tra coppie di parole",
+        "Un nuovo tokenizer per i termini identitari che mantiene nomi e pronomi come token singoli"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale di questi è un approccio di interpretabilità meccanicistica al bias?",
+      "options": [
+        "Rietichettare il training set con annotatori crowd per rimuovere gli esempi distorti",
+        "Individuare neuroni del genere nei layer MLP o usare le SAE per far emergere feature correlate alla razza",
+        "Passare da PPO a DPO così che la loss sulle preferenze sia ottimizzata senza un reward model",
+        "Aggiungere più regolarizzazione KL per mantenere gli output vicini alla distribuzione del modello base"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa sostiene la meta-critica decennale (arXiv:2508.11067) sulla letteratura sul bias?",
+      "options": [
+        "È bilanciata su tutti gli assi identitari e copre in modo uniforme disabilità e religione",
+        "Si concentra troppo sul bias di genere binario, trascurando assi come disabilità e religione",
+        "Evita i metodi quantitativi e si basa su interviste alle comunità interessate",
+        "Dà troppo peso all'intersezionalità a scapito degli studi di genere su un singolo asse"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

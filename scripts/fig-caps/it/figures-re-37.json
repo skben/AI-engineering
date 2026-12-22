@@ -1,0 +1,3 @@
+{
+  "re-37-field-map": "I segni blu e la colonna blu appartengono allo strumento selezionato. I pulsanti tratteggiati indicano strumenti non eseguiti per questa lezione. La riga delle evidenze riporta ciò che l'harness in code/main.py ha misurato per lo strumento selezionato sulle fixture della lezione: conteggi dei blocchi su ledger a -O1, la jump table in grade a -O0, i byte di dati in sweep-trap e le funzioni inventate senza simbolo."
+}

@@ -1,0 +1,102 @@
+{
+  "lesson": "10-attention-mechanism",
+  "title": "Attention Mechanism — The Breakthrough",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale problema del seq2seq ha risolto l'attenzione di Bahdanau?",
+      "options": [
+        "Il disallineamento di tokenizzazione tra testo sorgente e di destinazione",
+        "La latenza della beam search nella decodifica di sequenze di destinazione lunghe",
+        "Il collo di bottiglia di un unico vettore di contesto di dimensione fissa",
+        "I vanishing gradient nei layer ricorrenti dell'encoder"
+      ],
+      "correct": 2,
+      "explanation": "L'attenzione permette al decoder di consultare ogni stato dell'encoder, non solo l'ultimo."
+    },
+    {
+      "stage": "pre",
+      "question": "Cos'è il vettore di contesto dell'attenzione al passo t del decoder?",
+      "options": [
+        "Lo stato nascosto finale dell'encoder, copiato a ogni passo del decoder",
+        "L'embedding di input del decoder, mediato con l'ultimo output",
+        "Una proiezione casuale degli stati dell'encoder, congelata all'inizializzazione",
+        "Una media pesata degli stati dell'encoder con pesi dati dai punteggi query-key"
+      ],
+      "correct": 3,
+      "explanation": "Contesto = somma di alpha_i * h_i, una media pesata degli stati dell'encoder che dipende dal passo."
+    },
+    {
+      "stage": "check",
+      "question": "Nell'attenzione di Bahdanau (additiva), che ruolo svolge il vettore v_a?",
+      "options": [
+        "Codifica le posizioni dei token sorgente nel vettore di attenzione",
+        "Aggiunge un termine di bias appreso alla softmax sulle posizioni dell'encoder",
+        "Controlla il tasso di dropout applicato all'output di ogni layer di attenzione",
+        "Proietta lo stato nascosto combinato in un punteggio scalare per posizione"
+      ],
+      "correct": 3,
+      "explanation": "v_a fa il prodotto scalare con tanh(W_a s + U_a h) per ridurre un vettore di dimensione d_attn a un punteggio scalare."
+    },
+    {
+      "stage": "check",
+      "question": "Nella variante di attenzione 'dot' di Luong, quale vincolo deve valere?",
+      "options": [
+        "La beam search è necessaria per calcolare i punteggi dot",
+        "Gli stati di decoder ed encoder devono avere le stesse dimensioni",
+        "La softmax deve essere calcolata nello spazio logaritmico per i punteggi dot",
+        "L'encoder deve essere bidirezionale per corrispondere al decoder"
+      ],
+      "correct": 1,
+      "explanation": "dot usa s^T h senza proiezione, quindi le dimensioni devono coincidere esattamente."
+    },
+    {
+      "stage": "check",
+      "question": "Quale mappatura Q/K/V descrive l'attenzione classica (Bahdanau/Luong)?",
+      "options": [
+        "Q dall'encoder, K e V dal decoder",
+        "Q, K, V sono tre proiezioni apprese indipendenti della sorgente",
+        "Q = stato del decoder; K e V = stati dell'encoder (stesso tensore)",
+        "Q è casuale, K e V sono appresi"
+      ],
+      "correct": 2,
+      "explanation": "Nell'attenzione classica, chiavi e valori sono entrambi stati dell'encoder; i transformer separano K e V con proiezioni apprese."
+    },
+    {
+      "stage": "post",
+      "question": "Perché riportare i pesi di attenzione grezzi come 'spiegazione' è considerato fragile?",
+      "options": [
+        "I pesi di attenzione fanno trapelare le etichette dal training set agli input di test",
+        "In alcuni compiti l'attenzione può essere permutata senza cambiare le predizioni",
+        "I pesi di attenzione non sono differenziabili rispetto alle chiavi della query",
+        "Sono troppo piccoli da rappresentare, perché la softmax ne appiattisce la maggior parte a zero"
+      ],
+      "correct": 1,
+      "explanation": "I pesi di attenzione sono correlati alle predizioni ma non sono spiegazioni fedeli senza controlli di ablazione/controfattuali."
+    },
+    {
+      "stage": "post",
+      "question": "Quale passo collega l'attenzione di Bahdanau alla self-attention dei transformer?",
+      "options": [
+        "Sostituire la softmax con la sigmoide così i punteggi non sommano più a uno",
+        "Abbandonare la beam search a favore della decodifica greedy in inferenza",
+        "L'auto-interrogazione (self-querying) con proiezioni Q, K, V separate in head parallele",
+        "Aggiungere più layer RNN impilati per approfondire gli stati nascosti dell'encoder"
+      ],
+      "correct": 2,
+      "explanation": "La self-attention interroga la stessa sequenza, con proiezioni K e V separate, parallelizzata tra le head."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è un caso d'uso pratico del masking nell'attenzione?",
+      "options": [
+        "Sostituire il dropout come regolarizzatore nei layer di attenzione",
+        "Codificare le posizioni dei token nei vettori di query",
+        "Azzerare l'attenzione sui token di padding perché non contribuiscano",
+        "Ridurre la dimensione del modello potando le head di attenzione inutilizzate"
+      ],
+      "correct": 2,
+      "explanation": "Mascherare il padding (o i token futuri in un decoder) impedisce alla softmax di distribuire peso su posizioni non valide."
+    }
+  ]
+}

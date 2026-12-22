@@ -1,0 +1,37 @@
+[
+  {
+    "question": "Perché un learning rate costante di solito è subottimale per addestrare reti neurali?",
+    "options": ["Usa troppa memoria perché l'optimizer deve conservare un valore per ogni peso", "È troppo alto verso la fine dell'addestramento (oscillazioni) o troppo basso all'inizio (calcolo sprecato)", "I learning rate costanti causano overfitting", "Funzionano solo con SGD, perché gli optimizer adattivi riscalano da soli ogni passo"],
+    "correct": 1,
+    "explanation": "La dimensione ottimale del passo cambia durante l'addestramento. All'inizio, passi grandi coprono rapidamente il terreno. Verso la fine servono passi piccoli per assestarsi in un minimo. Un valore costante non può soddisfare entrambe le esigenze.",
+    "stage": "pre"
+  },
+  {
+    "question": "Qual è lo scopo del warmup del learning rate?",
+    "options": ["Lasciare che le statistiche dell'optimizer, come momentum e varianza, si assestino prima dei passi grandi", "Prevenire l'overfitting esponendo il modello a meno campioni all'inizio dell'addestramento", "Aumentare gradualmente la dimensione del batch in modo che il rumore del gradiente diminuisca nei primi passi", "Inizializzare correttamente i pesi eseguendo alcuni forward pass prima dell'addestramento"],
+    "correct": 0,
+    "explanation": "Le stime dei momenti di Adam sono inizializzate a zero. I primi aggiornamenti del gradiente si basano su statistiche inaffidabili. Il warmup parte da un LR minuscolo e lo fa salire, dando ad Adam il tempo di accumulare stime significative.",
+    "stage": "pre"
+  },
+  {
+    "question": "Quale schedule del learning rate usano Llama 3, GPT-3 e la maggior parte degli LLM moderni?",
+    "options": ["Learning rate costante per tutta l'esecuzione", "Step decay ogni 30 epoch", "Decadimento esponenziale con tasso fisso", "Warmup lineare seguito da cosine decay"],
+    "correct": 3,
+    "explanation": "Warmup lineare + cosine decay è lo standard per l'addestramento dei transformer. Llama 3 ha usato 2000 passi di warmup con cosine decay da 3e-4 a 3e-5. Questo schedule non richiede di regolare i punti di cambio.",
+    "stage": "post"
+  },
+  {
+    "question": "Cosa rende diversa la policy 1cycle dagli altri schedule?",
+    "options": ["Non richiede alcuna regolazione degli iperparametri perché il valore di picco lo trova lo scheduler stesso", "Funziona solo con SGD, perché la scalatura per singolo peso di Adam annulla del tutto la rampa ciclica", "Usa un learning rate costante e fa salire e scendere la dimensione del batch una volta per epoch", "Fa salire l'LR nella prima metà e poi lo riporta giù; la fase ad alto LR agisce da regolarizzazione"],
+    "correct": 3,
+    "explanation": "La 1cycle di Leslie Smith fa salire l'LR da basso ad alto (prima metà) e poi da alto a molto basso (seconda metà). La fase ad alto LR aiuta il modello a esplorare più a fondo il paesaggio della loss prima di assestarsi nel bacino migliore.",
+    "stage": "post"
+  },
+  {
+    "question": "Se la loss di addestramento ha un picco improvviso e diverge, qual è il problema più probabile del learning rate?",
+    "options": ["Il learning rate è troppo basso, quindi l'optimizer si blocca lontano dal minimo", "Il learning rate è troppo alto, quindi l'optimizer supera il minimo", "Il periodo di warmup è troppo lungo, quindi i primi passi sono troppo piccoli per contare", "Lo schedule decade troppo lentamente, quindi il tasso arriva a zero prima che la loss si riprenda"],
+    "correct": 1,
+    "explanation": "Un learning rate troppo alto fa fare all'optimizer passi più grandi del bacino della loss, superando il minimo e facendo aumentare la loss. Si manifesta come una divergenza improvvisa.",
+    "stage": "post"
+  }
+]

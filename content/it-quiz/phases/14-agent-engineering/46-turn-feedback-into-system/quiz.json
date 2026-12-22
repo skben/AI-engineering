@@ -1,0 +1,78 @@
+{
+  "lesson": "46-turn-feedback-into-system",
+  "title": "Turn Feedback into a System",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa rivela una correzione ripetuta all'agent?",
+      "options": [
+        "Un controllo mancante o debole nel sistema di lavoro",
+        "Un motivo per saltare i test alla prossima esecuzione",
+        "La necessità di più cronologia della chat nel prompt",
+        "Solo un modello debole da sostituire"
+      ],
+      "correct": 0,
+      "explanation": "Le correzioni sono osservazioni su test, confini, esempi, strumenti o decisioni mancanti."
+    },
+    {
+      "stage": "check",
+      "question": "Dove dovrebbe diventare durevole una correzione di regressione?",
+      "options": [
+        "Un prompt più lungo",
+        "Un test o una valutazione",
+        "Un nuovo modello",
+        "Una nota di riunione"
+      ],
+      "correct": 1,
+      "explanation": "Una prova eseguibile impedisce che lo stesso risultato sbagliato ritorni in silenzio."
+    },
+    {
+      "stage": "check",
+      "question": "Perché trovare la causa radice prima di scrivere una regola?",
+      "options": [
+        "Elimina la necessità di evidenze a sostegno della regola",
+        "Le regole richiedono citazioni di un precedente report di incidente",
+        "Evita ogni complessità nel set di regole che costruisce",
+        "I sintomi possono nascere da controlli mancanti diversi"
+      ],
+      "correct": 3,
+      "explanation": "Una regola basata solo sul sintomo fallisce quando la stessa causa compare in un'altra forma."
+    },
+    {
+      "stage": "check",
+      "question": "Quando una correzione isolata giustifica un controllo permanente?",
+      "options": [
+        "Dopo il rilascio, una volta che la modifica è arrivata agli utenti",
+        "Mai, perché una correzione isolata non appartiene a un set di regole",
+        "Ogni volta che capita, perché ogni correzione merita la propria regola permanente",
+        "Quando la ricorrenza o la conseguenza giustifica una complessità duratura"
+      ],
+      "correct": 3,
+      "explanation": "Il ratchet dovrebbe preservare il giudizio significativo senza accumulare ogni preferenza."
+    },
+    {
+      "stage": "post",
+      "question": "Perché applicare un fingerprint ai controlli promossi?",
+      "options": [
+        "Per nascondere al resto del team chi è responsabile di ogni controllo",
+        "Per il design visivo del file delle regole nel visualizzatore del repository",
+        "Per sostituire la verifica con la corrispondenza di un hash sul testo della regola",
+        "Per unificare le lezioni ripetute senza perdere le cause distinte"
+      ],
+      "correct": 3,
+      "explanation": "Un'identità stabile impedisce che lo stesso controllo venga aggiunto più volte."
+    },
+    {
+      "stage": "post",
+      "question": "Perché ogni controllo ha bisogno di una verifica di ritiro?",
+      "options": [
+        "I controlli possono diventare obsoleti, contraddittori o superati",
+        "Agli agent non piacciono le istruzioni che restano nel prompt",
+        "I test non possono persistere tra le sessioni dell'agent",
+        "Tutte le regole scadono ogni giorno, quindi nessuna può essere conservata a lungo"
+      ],
+      "correct": 0,
+      "explanation": "Il sistema di lavoro dovrebbe restare minimale e aggiornato, non limitarsi ad accumulare policy."
+    }
+  ]
+}

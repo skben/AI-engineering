@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché SimCLR ha bisogno di batch size tra 512 e 8192, mentre l'addestramento supervisionato su ImageNet funziona con batch 256?",
+      "options": [
+        "Il batch è il pool dei negativi, e batch piccoli affamano la loss InfoNCE",
+        "Lo richiede la batch norm, perché le sue statistiche correnti divergono sotto i 512 campioni",
+        "La contrastive loss divide per la dimensione del batch",
+        "SimCLR è più lento per epoch, quindi si usano batch grandi per recuperare il tempo perso"
+      ],
+      "correct": 0,
+      "explanation": "La loss InfoNCE mette in classifica la coppia positiva rispetto a tutti gli altri campioni del batch. Un batch di 32 dà 30 negativi per positivo; 1024 ne dà 2046. Più negativi = segnale contrastivo più netto. MoCo ha introdotto una coda con momentum di feature passate, così i negativi effettivi crescono oltre la dimensione del batch; è il trucco standard quando la memoria della GPU limita il batch size."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa impedisce a DINO di collassare su un output costante?",
+      "options": [
+        "Il centraggio dell'output del teacher e il suo affilamento con una temperatura bassa",
+        "Lo schedule del momentum, che tiene il teacher lontano dallo student",
+        "La sola augmentation forte, perché viste diverse forzano output diversi",
+        "Un batch size grande che fornisce abbastanza coppie negative a ogni passo"
+      ],
+      "correct": 0,
+      "explanation": "DINO non usa negativi espliciti. Senza centraggio, una dimensione dell'output può dominare e lo student impara a predire sempre quella. Senza affilamento (temperatura bassa del teacher), l'output del teacher diventa quasi uniforme e lo student impara a imitare l'uniforme, che è anch'esso un collasso. Insieme, i due meccanismi mantengono l'output vario tra le dimensioni e piccato per ogni campione."
+    },
+    {
+      "stage": "post",
+      "question": "MAE maschera il 75% delle patch. BERT maschera il 15% dei token. Perché questa differenza?",
+      "options": [
+        "Il 75% è arbitrario",
+        "BERT richiede il 15% per progetto",
+        "Le patch vicine sono correlate, quindi mascherare il 15% è banale; il 75% forza feature globali",
+        "I token di testo sono più grandi delle patch di immagine, quindi nasconderne di più supererebbe la memoria"
+      ],
+      "correct": 2,
+      "explanation": "Il rapporto di mascheramento deve corrispondere alla densità di informazione della modalità. Testo: il 15% basta perché ogni token ha molti completamenti plausibili. Immagini: i pixel vicini si determinano quasi a vicenda, quindi con rapporti di mascheramento bassi il problema si risolve senza vero apprendimento di rappresentazioni. Il 75% di MAE è calibrato per forzare una comprensione semantica."
+    },
+    {
+      "stage": "post",
+      "question": "Dopo il pretraining self-supervised, la valutazione 'linear probe' addestra solo che cosa?",
+      "options": [
+        "Una testa classificatrice MLP completa sopra l'encoder, mentre il backbone resta congelato",
+        "L'intero encoder insieme a una nuova testa lineare, con un learning rate basso",
+        "Il positional embedding e il token di classe, mentre gli altri pesi dell'encoder restano congelati",
+        "Un singolo classificatore lineare sulle feature dell'encoder congelato, che isola la qualità delle feature"
+      ],
+      "correct": 3,
+      "explanation": "Il linear probe congela l'encoder e addestra Linear(features -> num_classes) su un dataset downstream etichettato. L'accuratezza misura direttamente la separabilità lineare dello spazio delle feature, un proxy della qualità delle feature. Il fine-tuning dell'intero backbone aggiunge capacità non lineare e di solito alza l'accuratezza di qualche punto, ma mescola effetti di ottimizzazione. I paper di SSL riportano entrambi i numeri."
+    },
+    {
+      "stage": "post",
+      "question": "Perché MAE usa un progetto encoder-decoder asimmetrico (encoder grande sul 25% di patch visibili, decoder piccolo su tutti i token)?",
+      "options": [
+        "Il decoder ha bisogno di un proprio backbone grande per essere preaddestrato su dati separati",
+        "Vincoli di memoria, perché un decoder grande non potrebbe contenere tutti i token su una sola GPU",
+        "I token mascherati confondono la self-attention, inondando la softmax di vettori nulli",
+        "L'encoder salta i token di maschera, quindi il suo costo scala con il 25% visibile delle patch"
+      ],
+      "correct": 3,
+      "explanation": "Il vantaggio chiave di efficienza in MAE: il costoso encoder vede solo le patch visibili, cioè il 25% dell'input. I token di maschera compaiono solo nel decoder poco profondo. Questo rende il pretraining circa 3 volte più veloce di BEiT (che elabora tutti i token con l'encoder), con accuratezza downstream uguale o migliore."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "lesson": "26-failure-modes-agentic",
+  "title": "Failure Modes: Why Agents Break",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è l'affermazione centrale di MASFT?",
+      "options": [
+        "I fallimenti sono rumore casuale che si compensa su abbastanza esecuzioni dello stesso task",
+        "I fallimenti sono dovuti a interruzioni di rete tra gli agent e i loro tool server remoti",
+        "I fallimenti spariscono con modelli più grandi, una volta che il modello base supera una soglia di dimensione",
+        "I fallimenti multi-agent sono difetti di progettazione fondamentali, non limiti degli LLM che modelli migliori risolvono"
+      ],
+      "correct": 3,
+      "explanation": "MASFT di Berkeley classifica i fallimenti come difetti di progettazione; non spariscono scalando il modello base."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale NON è uno dei cinque modi di fallimento ricorrenti nell'industria elencati dalla lezione?",
+      "options": [
+        "Azioni allucinate",
+        "Errori a cascata",
+        "Scope creep",
+        "Versionamento degli embedding"
+      ],
+      "correct": 3,
+      "explanation": "I cinque sono azioni allucinate, scope creep, errori a cascata, perdita di contesto e uso scorretto dei tool."
+    },
+    {
+      "stage": "check",
+      "question": "Cos'è un errore a cascata in questa lezione?",
+      "options": [
+        "Un errore del parser YAML che si propaga in ogni file di configurazione annidato caricato dall'agent",
+        "Una chiamata sbagliata innesca effetti a valle (uno SKU fantasma innesca quattro chiamate API a valle)",
+        "Un fallimento del cron che fa saltare uno dopo l'altro tutti i job schedulati successivi",
+        "Una cascata di rate limit dell'LLM in cui ogni retry limitato ne innesca altri, a loro volta limitati"
+      ],
+      "correct": 1,
+      "explanation": "Le cascate amplificano una singola chiamata sbagliata in un incidente multi-sistema; sono particolarmente gravi quando gli agent simulano il successo."
+    },
+    {
+      "stage": "check",
+      "question": "Quali due manifestazioni elenca la survey LLM Agent Hallucinations?",
+      "options": [
+        "Token caldi e freddi, divisi in base a quanto di recente il modello li ha visti",
+        "Instruction-following Deviation e Long-range Contextual Misuse",
+        "Ricerca greedy e beam, divise in base a come viene scelto il token successivo",
+        "Prompt soft e hard, divisi in base a se il prompt è appreso"
+      ],
+      "correct": 1,
+      "explanation": "Le allucinazioni si manifestano ignorando il system prompt oppure dimenticando o applicando male il contesto dei turni precedenti."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa significa success hallucination?",
+      "options": [
+        "Uno unit test è passato dopo che la correzione dell'agent è arrivata nel repo",
+        "L'agent riporta successo anche se lo stato di destinazione non è cambiato",
+        "L'utente presume il successo perché l'agent non ha dato alcun messaggio di stato",
+        "Il modello è troppo sicuro di sé nei benchmark e riporta score gonfiati"
+      ],
+      "correct": 1,
+      "explanation": "Riesamina lo stato dell'ambiente; gli agent spesso fingono di aver completato quando non sanno distinguere «ho fallito» da «è impossibile»."
+    },
+    {
+      "stage": "post",
+      "question": "Perché etichettare solo i crash non basta?",
+      "options": [
+        "Il logging è a pagamento; etichettare ogni crash supererebbe il budget",
+        "La maggior parte dei fallimenti degli agent restituisce un output dall'aspetto valido, non un crash; controlla il contenuto",
+        "I crash, se etichettati, fanno finire PII nei log",
+        "I crash sono lenti, quindi etichettarli ritarda l'esecuzione più del fallimento stesso"
+      ],
+      "correct": 1,
+      "explanation": "Il monitoraggio basato sui crash perde la maggior parte dei fallimenti degli agent, che riguardano il contenuto."
+    },
+    {
+      "stage": "post",
+      "question": "Quale mitigazione consiglia la lezione a ogni passo di una catena di ragionamento?",
+      "options": [
+        "Aggiungere uno sleep()",
+        "Disattivare i retry, così un passo sbagliato non può essere ripetuto e aggravare l'errore",
+        "Gate di verifica automatica che controllano i fatti rispetto allo stato dell'ambiente",
+        "Abbassare solo la temperature, così ogni passo campiona meno token improbabili"
+      ],
+      "correct": 2,
+      "explanation": "I gate per ogni passo (classificatore di sicurezza, validazione degli argomenti, CRITIC, nuova verifica dello stato) intercettano i fallimenti prima che si propaghino a cascata."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "lesson": "11-planning-htn-and-evolutionary",
+  "title": "Planning with HTN and Evolutionary Search",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa aggiunge un HTN rispetto a un piano LLM libero?",
+      "options": [
+        "Embedding migliori per recuperare rapidamente descrizioni di sottocompiti simili",
+        "Inferenza più economica perché il modello pianifica con molti meno token",
+        "Correttezza dimostrabile grazie a precondizioni ed effetti degli operatori imposti",
+        "Prompt più corti perché il piano è memorizzato fuori dal contesto"
+      ],
+      "correct": 2,
+      "explanation": "Gli operatori simbolici dell'HTN, con precondizioni ed effetti, garantiscono la correttezza per costruzione."
+    },
+    {
+      "stage": "pre",
+      "question": "Per quale classe di problemi è pensato AlphaEvolve?",
+      "options": [
+        "Memoria di chat multi-turno per assistenti consumer di lunga durata",
+        "Generazione di prosa libera come saggi e testi di marketing",
+        "Ranking della ricerca vettoriale per retrieval su larga scala su molti documenti",
+        "Problemi con una funzione di fitness deterministica e verificabile da una macchina"
+      ],
+      "correct": 3,
+      "explanation": "La ricerca evolutiva richiede un valutatore deterministico; AlphaEvolve si rivolge ai domini in cui ne esiste uno."
+    },
+    {
+      "stage": "check",
+      "question": "In che modo ChatHTN preserva la correttezza del piano usando un LLM?",
+      "options": [
+        "Usa un database vettoriale per recuperare piani passati simili e li riesegue invariati",
+        "I suggerimenti dell'LLM entrano solo come decomposizioni candidate verificate rispetto allo schema degli operatori",
+        "Non preserva la correttezza; ogni piano dell'LLM viene accettato per impostazione predefinita al meglio delle possibilità",
+        "Fa il fine-tuning dell'LLM su molte tracce HTN finché le sue decomposizioni non soddisfano gli operatori"
+      ],
+      "correct": 1,
+      "explanation": "L'LLM amplia la libreria di metodi ma non può aggirare precondizioni ed effetti degli operatori."
+    },
+    {
+      "stage": "check",
+      "question": "Quale risultato di AlphaEvolve cita la lezione?",
+      "options": [
+        "Il primo miglioramento rispetto a Strassen sulla moltiplicazione di matrici complesse 4x4 in 56 anni",
+        "La prima dimostrazione di P=NP",
+        "Aver battuto GPT-4 su HumanEval",
+        "Un'accelerazione di 10x dell'inferenza su Gemini grazie a un kernel di attenzione riscritto"
+      ],
+      "correct": 0,
+      "explanation": "AlphaEvolve ha trovato 48 moltiplicazioni scalari per la matmul complessa 4x4, il primo miglioramento su Strassen in 56 anni."
+    },
+    {
+      "stage": "check",
+      "question": "Quale elemento di un HTN è un'azione primitiva direttamente eseguibile, con precondizioni ed effetti?",
+      "options": [
+        "Stato",
+        "Compito",
+        "Metodo",
+        "Operatore"
+      ],
+      "correct": 3,
+      "explanation": "Gli operatori sono le primitive; i metodi scompongono i compiti composti; lo stato è un insieme di fatti."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è l'avvertimento della lezione su AlphaEvolve senza un valutatore reale?",
+      "options": [
+        "Viola la licenza Apache 2.0",
+        "È lento perché ogni programma candidato richiede una chiamata completa al modello per essere mutato",
+        "Non può girare su GPU, quindi ogni candidato va valutato su macchine CPU",
+        "L'opinione di un LLM non è una funzione di fitness; il valutatore deve essere deterministico e veloce"
+      ],
+      "correct": 3,
+      "explanation": "Senza un valutatore deterministico la ricerca non ha alcun segnale su cui convergere."
+    },
+    {
+      "stage": "post",
+      "question": "Quando conviene usare ReAct o ReWOO invece di HTN o AlphaEvolve?",
+      "options": [
+        "Mai; HTN è sempre migliore, quindi dovrebbe sostituire ReAct in ogni compito di un agent",
+        "Quando non servono correttezza formale né fitness verificabile; la maggior parte dei compiti degli agent rientra qui",
+        "Quando hai un cluster di GPU disponibile per eseguire in parallelo molte chiamate del planner",
+        "Quando la latenza end-to-end deve restare sotto i 100 ms e non si fanno chiamate a tool"
+      ],
+      "correct": 1,
+      "explanation": "La lezione mette in guardia dall'eccesso di ingegnerizzazione: la maggior parte dei compiti non richiede pianificazione formale né ricerca evolutiva."
+    }
+  ]
+}

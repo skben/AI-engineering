@@ -1,0 +1,78 @@
+{
+  "lesson": "13-mcp-server-with-registry",
+  "title": "Capstone 13: Stateless MCP Server with Registry and Governance",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché questo capstone usa sia server.json sia server/discover?",
+      "options": [
+        "server.json salva le sessioni su disco, mentre server/discover le cancella all'uscita",
+        "Il Registry richiede che entrambi i file contengano date di versione e hash identici",
+        "Sono due nomi dello stesso manifest dei tool, serviti da due percorsi diversi",
+        "server.json pubblica i metadati di installazione; server/discover riporta le capability live"
+      ],
+      "correct": 3,
+      "explanation": "Il record del Registry aiuta i client a individuare e configurare un server. La RPC live riporta ciò che il processo in esecuzione supporta. I loro schemi e i domini di versione sono indipendenti, ma l'identità pubblicata deve usare il namespace autenticato e coincidere con il serverInfo live."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa sostituisce l'handshake initialize nella revisione MCP 2026-07-28?",
+      "options": [
+        "Mcp-Session-Id più notifications/initialized",
+        "Ogni richiesta porta versione e capability; i client possono chiamare server/discover",
+        "Una richiesta GET che apre uno stream permanente dal server per le modifiche alle liste",
+        "Un cookie di sessione inviato una volta per connessione TCP e legato all'IP del client"
+      ],
+      "correct": 1,
+      "explanation": "Il protocollo è stateless. Versione e capability sono metadati della richiesta, mentre server/discover offre la scoperta live di versione e capability senza creare una sessione."
+    },
+    {
+      "stage": "check",
+      "question": "Quale comportamento di tools/list supporta una discovery sicura ed efficiente?",
+      "options": [
+        "Una risposta messa in cache per sempre senza scope, condivisa tra i tenant",
+        "Un ordine casuale dei tool su ogni replica per distribuire il carico della cache",
+        "Una lista locale alla connessione creata durante l'handshake initialize",
+        "Ordine deterministico più ttlMs e il giusto cacheScope"
+      ],
+      "correct": 3,
+      "explanation": "Un ordinamento stabile migliora la riproducibilità e il prompt caching. ttlMs comunica la freschezza, e cacheScope impedisce che risultati specifici di un utente trapelino attraverso cache condivise."
+    },
+    {
+      "stage": "check",
+      "question": "Quale design di Streamable HTTP corrisponde all'attuale trasporto stateless?",
+      "options": [
+        "Tutti i client richiedono un instradamento sticky del load balancer verso una sola replica",
+        "POST crea una sessione, GET la riprende e DELETE la chiude più tardi",
+        "Uno stream GET autonomo che usa il replay con Last-Event-ID alla riconnessione",
+        "Ogni messaggio JSON-RPC è un POST a sé, con risposta JSON o SSE"
+      ],
+      "correct": 3,
+      "explanation": "L'attuale Streamable HTTP usa solo POST per i messaggi MCP e non ha sessione di protocollo, stream GET autonomo, DELETE di sessione né ripresa con Last-Event-ID."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa deve validare un server di produzione prima che giri un handler di tool approvato dalla policy?",
+      "options": [
+        "I metadati di protocollo più issuer, audience, scadenza, scope del token e approvazione",
+        "Che server.json elenchi l'URL remoto, il tipo di trasporto e la modalità di autenticazione",
+        "Solo che un umano abbia pubblicato un messaggio di approvazione nel canale di revisione",
+        "L'annotazione destructiveHint del tool e la versione dello schema di input"
+      ],
+      "correct": 0,
+      "explanation": "Metadati di trasporto, validazione del token e policy sono gate distinti. Le annotazioni e i metadati di pubblicazione non conferiscono autorità."
+    },
+    {
+      "stage": "post",
+      "question": "Quale evidenza sostiene meglio l'affermazione che il server scala senza sessioni di protocollo?",
+      "options": [
+        "Una voce remote in server.json",
+        "Una run concorrente a livello wire su due repliche senza affinity",
+        "Uno unit test che costruisce un dizionario di risposta per ogni tool",
+        "Un diagramma che mostra un load balancer davanti a più repliche"
+      ],
+      "correct": 1,
+      "explanation": "Occorre esercitare il trasporto reale e il confine di deployment. Alternare le richieste tra le repliche dimostra che la correttezza non è nascosta in un solo processo o in una sessione sticky."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "35-gpt-model-assembly",
+  "title": "GPT Model Assembly",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è la configurazione di riferimento di GPT-2 small che questa lezione riproduce?",
+      "options": [
+        "vocab 30000, context 512, d_model 512, 6 head, 6 layer",
+        "vocab 50257, context 1024, d_model 768, 12 head, 12 layer",
+        "vocab 50000, context 4096, d_model 4096, 32 head, 32 layer",
+        "vocab 100000, context 2048, d_model 1024, 16 head, 24 layer"
+      ],
+      "correct": 1,
+      "explanation": "GPT-2 small è la configurazione da 124M parametri; riprodurla conferma che i collegamenti sono corretti."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa significa weight tying nell'assemblaggio del modello?",
+      "options": [
+        "L'embedding dei token e la LM head condividono un unico tensore di parametri",
+        "Due tensori diversi con la stessa forma che vengono copiati a ogni step",
+        "Un termine di bias condiviso tra i layer e la proiezione di output",
+        "Un vincolo sulle head di attenzione che lega i pesi di query e key"
+      ],
+      "correct": 0,
+      "explanation": "Impostare lm_head.weight = tok_embed.weight condivide lo storage; copiare no. Fa risparmiare vocab per d_model parametri."
+    },
+    {
+      "stage": "check",
+      "question": "Come fa la generazione a far scorrere la finestra di contesto?",
+      "options": [
+        "A ogni step fornisce gli ultimi context_length token della sequenza in corso",
+        "Tronca a metà del contesto a ogni step prima di campionare il token successivo",
+        "Riempie con zeri a destra fino al contesto massimo prima di ogni step",
+        "Riparte dal prompt a ogni step e ridecodifica l'intera sequenza"
+      ],
+      "correct": 0,
+      "explanation": "La finestra scorrevole scarta i token più vecchi quando la sequenza in corso supera la lunghezza del contesto."
+    },
+    {
+      "stage": "check",
+      "question": "Perché inizializzare la proiezione di output dell'attenzione e il secondo linear dell'MLP con una std più piccola del resto?",
+      "options": [
+        "Lo richiede il dataset perché le frequenze dei token seguono una legge di Zipf asimmetrica",
+        "Il campionamento top-k richiede pesi più piccoli nei layer di proiezione che filtra",
+        "Entrambi alimentano la somma residua, e una std più piccola ne mantiene stabile la scala in profondità",
+        "Fa risparmiare memoria salvando queste due matrici di pesi a precisione inferiore"
+      ],
+      "correct": 2,
+      "explanation": "Senza questo scaling, il flusso residuo cresce con la profondità e spinge il LayerNorm finale in un regime saturo."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa fa la temperature al momento del campionamento?",
+      "options": [
+        "Seleziona il learning rate dell'optimizer usato a ogni step di campionamento nella decodifica",
+        "Divide i logit prima della softmax; T sotto 1 rende la distribuzione più netta, T sopra 1 la appiattisce",
+        "Scala gli embedding prima del primo blocco transformer, per ogni token",
+        "Aggiunge dropout alla head di output così che campioni ripetuti varino di più"
+      ],
+      "correct": 1,
+      "explanation": "La temperature è la manopola più semplice; combinata con top-k controlla quanto è esplorativa la generazione."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa fa il filtro top-k prima del campionamento?",
+      "options": [
+        "Sceglie i k logit più bassi, poi campiona in modo uniforme tra quei k token",
+        "Mantiene i k logit più alti, maschera gli altri a meno infinito, poi applica la softmax",
+        "Rimuove tutti i logit sotto zero, poi rinormalizza i restanti per il campionamento",
+        "Limita ogni logit al valore k, tagliando quelli più grandi prima della softmax"
+      ],
+      "correct": 1,
+      "explanation": "Top-k tronca la coda lunga prima della softmax; top_k=1 è greedy, un k più grande conserva più diversità."
+    }
+  ]
+}

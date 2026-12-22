@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Nel teorema di Bayes, che cos'è il 'prior' (probabilità a priori)?",
+      "options": [
+        "La probabilità finale aggiornata dopo aver visto l'evidenza",
+        "La probabilità dell'evidenza data l'ipotesi",
+        "La probabilità dell'evidenza",
+        "Ciò che credi su un'ipotesi prima di osservare qualsiasi evidenza"
+      ],
+      "correct": 3,
+      "explanation": "Il prior P(A) rappresenta la tua convinzione iniziale sull'ipotesi A prima di vedere qualsiasi dato. Dopo aver osservato l'evidenza B, viene aggiornato nel posterior P(A|B)."
+    },
+    {
+      "stage": "pre",
+      "question": "Una malattia rara colpisce 1 persona su 10000. Un test accurato al 99% risulta positivo. Qual è, approssimativamente, la probabilità che tu abbia la malattia?",
+      "options": [
+        "99%",
+        "10%",
+        "50%",
+        "Circa l'1%"
+      ],
+      "correct": 3,
+      "explanation": "Nonostante il test sia accurato al 99%, la malattia è così rara (0.01%) che la maggior parte dei risultati positivi viene da persone sane (falsi positivi). Il teorema di Bayes dà P(malato|positivo) = ~0.98%, non 99%."
+    },
+    {
+      "stage": "post",
+      "question": "Che cos'è lo smoothing di Laplace in un classificatore Naive Bayes e perché è necessario?",
+      "options": [
+        "Riduce la dimensionalità dello spazio delle feature unendo le parole rare",
+        "Aggiunge un piccolo conteggio a ogni feature, così le parole mai viste non azzerano l'intero prodotto",
+        "Ammorbidisce il confine di decisione tra le classi facendo la media dei punti vicini",
+        "Normalizza i valori delle feature a media zero e varianza unitaria prima di contare le parole"
+      ],
+      "correct": 1,
+      "explanation": "Senza smoothing, una parola mai vista nei dati di addestramento dello spam riceve P(parola|spam)=0, e l'intero prodotto diventa zero a prescindere da altri forti indizi di spam. Aggiungere 1 a ogni conteggio lo evita."
+    },
+    {
+      "stage": "post",
+      "question": "In che cosa differisce la stima MAP (Maximum A Posteriori) dalla MLE (Maximum Likelihood Estimation)?",
+      "options": [
+        "La MAP è più veloce da calcolare della MLE perché evita di valutare il termine di verosimiglianza",
+        "La MLE dà sempre risultati migliori della MAP perché non usa assunzioni a priori",
+        "La MAP include un prior sui parametri, che funziona come una regolarizzazione; la MLE usa solo la verosimiglianza",
+        "La MAP richiede un dataset di addestramento più grande della MLE per stimare gli stessi parametri"
+      ],
+      "correct": 2,
+      "explanation": "La MAP massimizza P(dati|parametri) * P(parametri), mentre la MLE massimizza solo P(dati|parametri). Il prior P(parametri) agisce come regolarizzazione: un prior gaussiano equivale alla regolarizzazione L2, un prior di Laplace alla L1."
+    },
+    {
+      "stage": "post",
+      "question": "Nell'aggiornamento bayesiano sequenziale parti da Beta(1,1) e osservi 7 teste e 3 croci. Qual è il posterior?",
+      "options": [
+        "Beta(8, 4)",
+        "Beta(1.7, 1.3)",
+        "Normal(0.7, 0.1)",
+        "Beta(7, 3)"
+      ],
+      "correct": 0,
+      "explanation": "L'aggiornamento coniugato Beta-Binomiale aggiunge i successi al primo parametro e gli insuccessi al secondo: Beta(1+7, 1+3) = Beta(8, 4). La media a posteriori è 8/12 = 0.667."
+    }
+  ]
+}

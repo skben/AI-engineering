@@ -1,0 +1,90 @@
+{
+  "lesson": "08-memory-blocks-sleep-time-compute",
+  "title": "Memory Blocks and Sleep-Time Compute",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quali sono i tre livelli di memoria di Letta?",
+      "options": [
+        "RAM, swap, disco",
+        "Cache, KV, archival",
+        "Core, recall, archival",
+        "Working, episodic, semantic"
+      ],
+      "correct": 2,
+      "explanation": "Letta usa i livelli core (sempre visibile), recall (cronologia della conversazione) e archival (esterno)."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale problema di produzione affronta il sleep-time compute?",
+      "options": [
+        "La latenza di coda dovuta al consolidamento della memoria sul percorso critico",
+        "La minore accuratezza su problemi di matematica che richiedono lunghe catene di ragionamento",
+        "Il parsing JSON lento quando i blocchi di memoria diventano molto grandi",
+        "Il costo di fare l'embedding di ogni nuovo messaggio con un modello ospitato"
+      ],
+      "correct": 0,
+      "explanation": "Il sleep-time sposta prune/summarize/reconcile fuori dal percorso rivolto all'utente, così le risposte principali restano veloci."
+    },
+    {
+      "stage": "check",
+      "question": "Quale proprietà NON è un campo di un memory block in Letta?",
+      "options": [
+        "limit",
+        "embedding_model_version",
+        "label",
+        "value"
+      ],
+      "correct": 1,
+      "explanation": "I blocchi portano id, label, value, limit, description; la versione del modello di embedding non fa parte dello schema del blocco."
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'agent sleep-time può usare un modello più forte di quello principale?",
+      "options": [
+        "Le operazioni di memoria costano la metà dei token, quindi un modello più grande è sostenibile",
+        "Riceve una chiave API privata con una fascia di rate limit più alta",
+        "Sta fuori dal percorso critico, quindi non ha vincoli di latenza",
+        "È esente dai rate limit che vincolano l'agent principale"
+      ],
+      "correct": 2,
+      "explanation": "Poiché non blocca le risposte all'utente, l'agent sleep-time può essere più lento e più costoso."
+    },
+    {
+      "stage": "check",
+      "question": "A quale pattern si generalizzano i blocchi Human e Persona?",
+      "options": [
+        "Blocchi tipizzati e modificabili definiti dall'utente (Task, Project, Safety, ...)",
+        "Canali JSON-RPC che collegano l'agent ai suoi strumenti esterni",
+        "Processi del sistema operativo che contengono ciascuno un agent e la sua memoria privata",
+        "Embedding vettoriali che indicizzano ogni turno di conversazione archiviato"
+      ],
+      "correct": 0,
+      "explanation": "Letta generalizza i due blocchi di MemGPT a qualsiasi blocco definito dall'utente con id, label, value, limit, description."
+    },
+    {
+      "stage": "post",
+      "question": "Cos'è la silent drift in questo pattern?",
+      "options": [
+        "Gli aggiornamenti del modello di embedding che cambiano in silenzio quali note vengono richiamate; blocca la versione del modello",
+        "Il jitter dei rate limit che fa saltare le esecuzioni all'agent sleep-time; aggiungi retry esponenziali",
+        "L'agent principale che non si accorge di una riscrittura sleep-time del proprio blocco; si risolve con versioni e diff",
+        "Scritture lente su disco che ritardano di secondi ogni aggiornamento della memoria; passa a uno storage più veloce"
+      ],
+      "correct": 2,
+      "explanation": "Versionare i blocchi e mostrare i diff nella trace rende visibili al loop principale le riscritture sleep-time."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa ha sostituito in Letta V1 i token inline `Thought:` e il pattern send_message/heartbeat?",
+      "options": [
+        "Reasoning nativo emesso su un canale separato e passato attraverso i turni",
+        "Un secondo LLM dedicato a scrivere i pensieri per il modello principale",
+        "Un system prompt più lungo che dice al modello di pensare prima",
+        "Pensieri scritti a mano dall'utente e inseriti prima di ogni risposta del modello"
+      ],
+      "correct": 0,
+      "explanation": "Letta V1 (letta_v1_agent) usa il reasoning nativo a livello di provider, non pensieri modellati dal prompt."
+    }
+  ]
+}

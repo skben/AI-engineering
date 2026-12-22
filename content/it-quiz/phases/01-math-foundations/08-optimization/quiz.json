@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa significa 'ottimizzazione' nel contesto dell'addestramento di una rete neurale?",
+      "options": [
+        "Trovare i pesi del modello che minimizzano la funzione di loss",
+        "Far girare più velocemente il codice di addestramento sull'hardware disponibile",
+        "Ridurre il numero di parametri del modello per risparmiare memoria",
+        "Scegliere l'hardware e la dimensione del batch migliori per la velocità di addestramento"
+      ],
+      "correct": 0,
+      "explanation": "Addestrare una rete neurale È ottimizzazione. La funzione di loss misura quanto sbaglia il modello, e l'ottimizzazione trova i valori dei pesi che la rendono il più piccola possibile."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa succede se il learning rate è troppo grande durante la discesa del gradiente?",
+      "options": [
+        "L'addestramento converge più in fretta e in modo affidabile al minimo globale della loss",
+        "L'ottimizzatore scavalca il minimo e la loss rimbalza o diverge",
+        "Il modello riduce automaticamente il learning rate quando la loss sale",
+        "I gradienti diventano zero dopo il primo passo e i pesi smettono di cambiare"
+      ],
+      "correct": 1,
+      "explanation": "Un learning rate troppo grande fa sì che ogni passo scavalchi la valle: puoi rimbalzare da una parete all'altra o divergere del tutto. La loss aumenta invece di diminuire."
+    },
+    {
+      "stage": "post",
+      "question": "In che cosa differisce Adam dalla discesa del gradiente classica?",
+      "options": [
+        "Adam calcola le derivate seconde esatte della loss, mentre la GD usa solo le derivate prime",
+        "Adam usa un learning rate fisso per tutti i pesi, mentre la GD usa tassi adattivi per ogni peso",
+        "Adam tiene medie mobili dei gradienti e dei gradienti al quadrato per adattare il passo di ogni peso",
+        "Adam elabora l'intero dataset a ogni passo, mentre la GD usa mini-batch di campioni"
+      ],
+      "correct": 2,
+      "explanation": "Adam mantiene per ogni peso una stima del momento primo (direzione del gradiente) e del momento secondo (ampiezza del gradiente). Dividere per sqrt(momento secondo) dà passi piccoli ai pesi con gradienti grandi e passi grandi ai pesi con gradienti piccoli."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il rumore nella SGD a mini-batch è considerato utile e non solo un fastidio?",
+      "options": [
+        "Il rumore rende convessa la funzione di loss, lasciando un unico minimo globale da trovare",
+        "Il rumore aiuta l'ottimizzatore a uscire da minimi locali poco profondi e punti di sella",
+        "Il rumore non è utile: rallenta sempre la convergenza e va eliminato con la media",
+        "Il rumore riduce l'uso di memoria perché a ogni passo si conservano meno attivazioni"
+      ],
+      "correct": 1,
+      "explanation": "Il rumore stocastico dei mini-batch casuali introduce perturbazioni casuali che possono spingere l'ottimizzatore fuori da minimi locali poco profondi e da punti di sella. Il risultato è una migliore generalizzazione."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa fa uno schedule del learning rate con cosine annealing?",
+      "options": [
+        "Aumenta il learning rate per tutto l'addestramento seguendo una curva coseno",
+        "Parte da un learning rate alto e lo riduce gradualmente lungo una curva coseno",
+        "Alterna il learning rate tra due valori fissi ogni poche epoch",
+        "Imposta il learning rate al coseno del numero di epoch, in radianti"
+      ],
+      "correct": 1,
+      "explanation": "Il cosine annealing riduce gradualmente il learning rate da lr_max a lr_min seguendo mezza curva coseno. All'inizio i passi sono grandi, per progredire in fretta; alla fine sono piccoli, per una convergenza fine."
+    }
+  ]
+}

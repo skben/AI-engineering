@@ -1,0 +1,3 @@
+{
+  "s0-list-vs-generator": "Entrambi i cicli leggono le stesse otto righe. La versione con la lista legge ogni riga in memoria prima che parta il primo passo di addestramento. La versione con il generatore tiene un solo batch di due righe, e il primo passo parte quando quel batch è pronto. Con un dataset reale, la lista richiede memoria per l'intero file, il generatore per un solo batch."
+}

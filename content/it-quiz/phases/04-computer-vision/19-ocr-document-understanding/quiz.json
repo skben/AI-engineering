@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché l'OCR usa la loss CTC invece della semplice cross-entropy?",
+      "options": [
+        "CTC è richiesta da PyTorch per qualsiasi modello che produca una sequenza di lunghezza variabile",
+        "La cross-entropy va in overflow per sequenze lunghe quando i logit superano i 1000 caratteri",
+        "CTC marginalizza sugli allineamenti, quindi l'addestramento non ha bisogno di etichette di tempo per carattere",
+        "CTC è più veloce perché salta la softmax sul vocabolario a ogni passo"
+      ],
+      "correct": 2,
+      "explanation": "Il riconoscimento produce una distribuzione per ogni passo temporale, ma il testo target non ha allineamento per passo. CTC lo gestisce sommando su tutti gli allineamenti che si riducono al target tramite l'operazione di unione delle ripetizioni e rimozione dei blank. Per questo le CRNN si possono addestrare solo su coppie (immagine, testo), senza sapere dove inizia e finisce ogni carattere nell'immagine."
+    },
+    {
+      "stage": "pre",
+      "question": "Nella decodifica CTC, che cosa fa il token blank?",
+      "options": [
+        "Indica la fine della sequenza, dopo la quale il decoder ignora tutti gli output successivi",
+        "Riempie la sequenza fino a una lunghezza fissa, così i batch si possono impilare in un unico tensore",
+        "Maschera le regioni rumorose dell'immagine, così le feature ignorano sbavature e macchie",
+        "Separa caratteri identici adiacenti, così una doppia 'l' non viene collassata"
+      ],
+      "correct": 3,
+      "explanation": "Il blank è il meccanismo che permette a CTC di codificare i caratteri doppi. 'll' richiede un blank tra le due l, così il passo di unione delle ripetizioni le mantiene distinte: 'l _ l' sopravvive all'unione, 'l l' no. Senza il blank, CTC non può rappresentare nessuna parola che contenga caratteri identici adiacenti."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la decodifica CTC greedy a volte è migliore della beam search su dataset semplici?",
+      "options": [
+        "La greedy è più facile da implementare e dà esattamente la stessa trascrizione su ogni input",
+        "La beam search richiede un language model esterno, che i dataset semplici non forniscono",
+        "La greedy è sempre migliore perché esplora gli stessi percorsi di allineamento della beam search",
+        "Quando il modello è sicuro, la greedy coincide con il vincitore della beam e la beam aggiunge solo latenza"
+      ],
+      "correct": 3,
+      "explanation": "La beam search vince solo quando l'argmax a ogni passo non è affidabile: caratteri ambigui, lettere sovrapposte, scansioni degradate. Per testo stampato pulito, il modello è sicuro a ogni passo e la greedy è entro l'1% di CER dalla beam. Confronta sempre entrambe; il compromesso sulla latenza è reale."
+    },
+    {
+      "stage": "post",
+      "question": "Donut salta il rilevamento esplicito del testo e il riconoscimento dei caratteri. Come?",
+      "options": [
+        "Un encoder ViT con un decoder di testo addestrato a emettere direttamente la stringa di output dall'immagine",
+        "Preelabora le immagini con un rilevatore di testo CNN e poi passa ogni ritaglio a un recogniser",
+        "È limitato a categorie di documenti con layout fissi, come carte d'identità e scontrini",
+        "Usa internamente un motore OCR esterno, poi post-elabora il testo che restituisce"
+      ],
+      "correct": 0,
+      "explanation": "Donut è un modello end-to-end: l'encoder ViT vede l'intero documento, il decoder transformer emette il testo o il JSON target in modo auto-regressivo. Nessuna pipeline di detector + recogniser + modulo di layout. Questo evita l'accumulo di errori tra gli stadi, ma richiede grandi set di addestramento etichettati per i tipi di documento che ti interessano."
+    },
+    {
+      "stage": "post",
+      "question": "Per estrarre `invoice_total` dagli scontrini, quale approccio è tipicamente il migliore nel 2026?",
+      "options": [
+        "Solo l'OCR classico è abbastanza affidabile per campi finanziari come i totali",
+        "Una regex scritta a mano applicata all'output di Tesseract per ogni layout di scontrino",
+        "Una CNN separata per ogni campo, addestrata su regioni ritagliate dello scontrino",
+        "Un Donut o un VLM sottoposto a fine-tuning su un piccolo set etichettato degli scontrini di destinazione"
+      ],
+      "correct": 3,
+      "explanation": "L'estrazione di campi strutturati era il dominio di LayoutLM + euristiche. I modelli end-to-end (Donut, Qwen-VL-OCR) hanno superato quella strada: accettano un'immagine e producono direttamente il JSON. Con un piccolo set di scontrini etichettati (100-1000), il fine-tuning di Donut raggiunge un F1 più alto di qualsiasi pipeline di OCR + regole."
+    }
+  ]
+}

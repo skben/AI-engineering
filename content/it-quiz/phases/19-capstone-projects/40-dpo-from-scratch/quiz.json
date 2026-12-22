@@ -1,0 +1,78 @@
+{
+  "lesson": "phase-19/40-dpo-from-scratch",
+  "title": "Direct Preference Optimization from Scratch",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Prima di leggere: nel modello di preferenza di Bradley-Terry, la probabilità che una persona preferisca il completamento y_w a y_l dato il prompt x è sigmoid(r(x, y_w) - r(x, y_l)). Qual è l'implicazione?",
+      "options": [
+        "Conta solo la differenza delle ricompense; qualsiasi cosa aggiunta a entrambe si annulla.",
+        "Devi stimare r prima di addestrare la policy, come fase preliminare separata.",
+        "Bradley-Terry richiede una costante di normalizzazione Z(x) che non svanisce.",
+        "La sigmoide è incompatibile con la stima di massima verosimiglianza delle ricompense."
+      ],
+      "correct": 0,
+      "explanation": "La preferenza di Bradley-Terry dipende solo dalla differenza delle ricompense. Tutto ciò che è comune a entrambi i completamenti si annulla. È la ragione strutturale per cui DPO può evitare un reward model esplicito: il termine dipendente solo dal prompt nella formula della policy ottimale si annulla."
+    },
+    {
+      "stage": "check",
+      "question": "La loss DPO per una singola terna è -log sigmoid( beta * ( (logp_w_pol - logp_w_ref) - (logp_l_pol - logp_l_ref) ) ). Se logp_w_pol = logp_w_ref e logp_l_pol = logp_l_ref, la loss vale?",
+      "options": [
+        "beta.",
+        "-1.",
+        "log(2).",
+        "0."
+      ],
+      "correct": 2,
+      "explanation": "Entrambe le differenze sono zero, quindi l'argomento della sigmoide è zero, il valore della sigmoide è 0.5 e -log(0.5) = log(2). Questa è la loss quando la policy non si è mossa affatto dal riferimento."
+    },
+    {
+      "stage": "check",
+      "question": "Durante l'addestramento DPO, la log-probabilità della risposta scelta sotto il modello di riferimento cambia tra un'epoch e l'altra perché la policy si allontana da esso. Vero o falso?",
+      "options": [
+        "Vero solo quando beta è diverso da zero e la policy si allontana abbastanza.",
+        "Falso a meno che i gradienti siano disabilitati esplicitamente con no_grad.",
+        "Vero: il riferimento deriva man mano che la policy si aggiorna, quindi viene aggiornato.",
+        "Falso: il riferimento è congelato, quindi le sue log-prob si calcolano una sola volta."
+      ],
+      "correct": 3,
+      "explanation": "Il riferimento è congelato per l'intera run DPO. I suoi parametri non si aggiornano mai. L'implementazione o salva una volta le log-prob del riferimento, oppure avvolge il forward pass del riferimento in no_grad con requires_grad=False impostato sui suoi parametri."
+    },
+    {
+      "stage": "check",
+      "question": "Calcolando il gradiente di L_DPO rispetto a logp_w_pol (la log-probabilità della policy per il completamento scelto), il segno è?",
+      "options": [
+        "Positivo (la loss aumenta all'aumentare della log-prob scelta).",
+        "Zero (la loss è indipendente dalle log-prob della policy).",
+        "Indeterminato (dipende dal riferimento).",
+        "Negativo (la loss diminuisce all'aumentare della log-prob scelta)."
+      ],
+      "correct": 3,
+      "explanation": "Il gradiente è -beta * (1 - sigmoid(z)), che è non positivo. Aumentare la log-probabilità scelta riduce la loss, che è esattamente il segnale di addestramento che vogliamo."
+    },
+    {
+      "stage": "post",
+      "question": "Sul tuo fixture la loss DPO diminuisce, ma la policy comincia a preferire completamenti più corti in generale, anche quando il più corto è peggiore. La causa più probabile?",
+      "options": [
+        "Bias di lunghezza: le sequenze più lunghe sommano più log-prob negative, quindi la lunghezza è penalizzata.",
+        "L'optimizer usa il learning rate sbagliato per la head della policy, quindi deriva.",
+        "Il riferimento non è congelato correttamente, quindi le sue log-prob derivano con la policy.",
+        "Il beta è troppo basso, quindi la policy si allontana molto dal modello di riferimento."
+      ],
+      "correct": 0,
+      "explanation": "La somma delle log-probabilità è sbilanciata verso le sequenze più corte perché ogni token aggiuntivo aggiunge un termine di log-probabilità negativo. La correzione standard è normalizzare le log-prob per la lunghezza del completamento sia in addestramento sia in valutazione."
+    },
+    {
+      "stage": "post",
+      "question": "Vuoi sostituire la loss sigmoide + log con la variante IPO (z - 1)^2. Qual è l'effetto pratico sulle dinamiche di addestramento?",
+      "options": [
+        "Elimina del tutto la necessità del modello di riferimento, dimezzando la memoria.",
+        "Non satura come la loss sigmoide, quindi regge meglio in presenza di etichette rumorose.",
+        "Non richiede il parametro beta perché il margine target è fissato a uno.",
+        "È matematicamente equivalente in ogni punto, differisce solo nel nome."
+      ],
+      "correct": 1,
+      "explanation": "La loss quadratica di IPO non satura come la sigmoide, il che aiuta quando le etichette di preferenza sono rumorose o alcune terne sono etichettate male. Empiricamente riduce la sovra-ottimizzazione su piccoli dataset di preferenze."
+    }
+  ]
+}

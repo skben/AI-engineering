@@ -1,0 +1,78 @@
+{
+  "lesson": "26-model-system-dataset-cards",
+  "title": "Model, System, and Dataset Cards",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale opzione descrive meglio la Model Card originale di Mitchell et al. (2019)?",
+      "options": [
+        "Solo un manifest dei checkpoint del modello, con elenco di shard dei pesi, dimensioni dei file e checksum",
+        "Un contratto legale regolamentare che vincola il laboratorio a comunicare i dati di addestramento agli auditor",
+        "Un'«etichetta nutrizionale» per i modelli di ML: dati, uso previsto, metriche, considerazioni etiche",
+        "Una specifica OpenAPI che descrive gli endpoint di inferenza e i loro schemi di richiesta"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa hanno rilevato Oreamuno et al. (2023) sull'adozione delle considerazioni etiche nelle model card di Hugging Face?",
+      "options": [
+        "Nessuna model card contiene alcun testo",
+        "Circa lo 0,3% documenta le considerazioni etiche",
+        "Circa l'80% documenta le considerazioni etiche",
+        "Tutte le model card le documentano"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa offre la stratificazione telescopica / periscopica / microscopica delle Data Cards di Pushkarna et al. (Google 2022)?",
+      "options": [
+        "Un'interfaccia di query che preserva la privacy e restituisce risposte rumorose sul dataset",
+        "Un unico documento che serve non esperti, professionisti e auditor attraverso tre livelli di zoom",
+        "Una checklist di audit pre-RLHF che gli auditor completano prima dell'inizio dell'addestramento del reward model",
+        "Una libreria di visualizzazione a tema telescopio per tracciare cluster di embedding nei notebook"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale ambito copre una System Card che le Model Card non coprono?",
+      "options": [
+        "Il tokenizer, compresi vocabolario, regole di merge e gestione dei token speciali",
+        "Solo il template del prompt, compresi system message, esempi few-shot e regole di arresto",
+        "Il sistema end-to-end: modello, stack di sicurezza e contesto di deployment, più la risposta agli incidenti",
+        "Il dataset, comprese fonti, licenze e note sulla metodologia di raccolta"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa hanno riportato Liang et al. (2024) sul livello di dettaglio delle model card e sul tasso di download su Hugging Face?",
+      "options": [
+        "Solo le sezioni sulle considerazioni etiche hanno influito sui download, mentre le sezioni sui dati di addestramento e sulle metriche non hanno avuto alcun effetto misurabile sui download settimanali di nessuno dei modelli trattati nello studio",
+        "Il dettaglio ha ridotto i tassi di download, perché le card lunghe rallentavano il caricamento delle pagine e spingevano gli utenti verso pagine di modelli più brevi in competizione per lo stesso compito negli stessi elenchi",
+        "Le model card dettagliate producono un aumento del +29.0% dei download settimanali su HF per il gruppo trattato rispetto al controllo (diff-in-diff); la spinta all'adozione ora è guidata dal mercato, non solo dalla conformità",
+        "Il dettaglio non ha avuto effetto sui download, perché gli utenti scelgono i modelli in base alla posizione in classifica e raramente leggono il testo della card prima di eseguire i pesi nelle proprie pipeline"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa apporta Laminator (Duddu et al. 2024) alla documentazione?",
+      "options": [
+        "Un harness di benchmarking automatico che compila la sezione di valutazione di ogni card",
+        "Attestazioni verificabili tramite TEE hardware e firme, così che le card portino la prova delle proprie affermazioni",
+        "Un generatore di riassunti basato su LLM che redige la sezione sull'uso previsto a partire dal repository",
+        "Un sostituto dello standard Datasheets, con un questionario più breve per i dataset"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

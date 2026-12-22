@@ -1,0 +1,78 @@
+{
+  "lesson": "70-task-spec-format",
+  "title": "Task Spec Format",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché congelare lo schema del record di task prima di scrivere il codice di scoring?",
+      "options": [
+        "Blocca il contratto, così metriche, runner e post-processor concordano sui nomi dei campi",
+        "Permette di aggiungere nomi di metrica arbitrari senza ulteriori modifiche al runner",
+        "Rende il parser JSON più veloce perché i campi sconosciuti non devono più essere saltati",
+        "Elimina il bisogno di un validatore perché ogni record è generato dallo schema"
+      ],
+      "correct": 0,
+      "explanation": "Lo schema è il contratto da cui legge ogni consumatore a valle. Bloccarlo permette di cambiare i componenti in modo indipendente senza rompere il resto."
+    },
+    {
+      "stage": "pre",
+      "question": "Qual è il vocabolario chiuso che il campo metric_name accetta?",
+      "options": [
+        "Qualsiasi stringa scelta dall'autore del task",
+        "Solo exact_match e f1",
+        "Qualunque cosa il runner sia configurato a riconoscere",
+        "exact_match, f1, bleu_4, rouge_l, accuracy, code_exec"
+      ],
+      "correct": 3,
+      "explanation": "La lezione fissa il vocabolario delle metriche a sei nomi. Aggiungerne uno richiede una nuova lezione e una nuova voce nel validatore."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa fa il validatore quando vede un campo di primo livello sconosciuto in un record?",
+      "options": [
+        "Registra un avviso ma accetta comunque l'intero record",
+        "Elimina il campo sconosciuto e mantiene il record come valido",
+        "Lo rinomina in metadata.unknown",
+        "Restituisce un errore di validazione e rifiuta il record"
+      ],
+      "correct": 3,
+      "explanation": "I campi sconosciuti sono un rischio per la compatibilità futura. Il validatore li rifiuta, così lo schema resta l'unica fonte di verità."
+    },
+    {
+      "stage": "check",
+      "question": "Perché gli esempi few-shot sono allegati al record del task invece di essere calcolati dal runner?",
+      "options": [
+        "Il few-shot si usa solo durante il fine-tuning",
+        "L'intento dell'autore fa parte dell'eval; vincolare gli esempi al task elimina la varianza del prompt tra modelli",
+        "Fa risparmiare spazio su disco perché il runner elimina ogni esempio dopo che il primo modello l'ha usato",
+        "Il runner non ha I/O su file"
+      ],
+      "correct": 1,
+      "explanation": "La composizione del few-shot fa parte della definizione dell'eval, non dell'interfaccia del modello. Metterla nel task significa che ogni modello vede lo stesso prompt."
+    },
+    {
+      "stage": "check",
+      "question": "Quale coppia categoria-metrica è illegale per il validatore?",
+      "options": [
+        "code_exec + code_exec",
+        "summary + rouge_l",
+        "arithmetic + exact_match",
+        "mcq + bleu_4"
+      ],
+      "correct": 3,
+      "explanation": "BLEU su una singola lettera non ha senso. Il validatore impone che i task mcq usino solo exact_match o accuracy."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa restituisce la regola di post_process extract_letter quando la generazione è `Answer: C is correct`?",
+      "options": [
+        "Answer",
+        "Una stringa vuota",
+        "L'intera stringa invariata",
+        "C"
+      ],
+      "correct": 3,
+      "explanation": "extract_letter restituisce il primo carattere che corrisponde a [A-E] nella generazione. La stringa ha C all'inizio del corpo."
+    }
+  ]
+}

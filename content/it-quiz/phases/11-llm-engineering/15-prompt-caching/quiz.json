@@ -1,0 +1,66 @@
+{
+  "lesson": "15-prompt-caching",
+  "title": "Prompt Caching and Context Caching",
+  "questions": [
+    {
+      "stage": "post",
+      "question": "Quale sconto applica Anthropic alle letture dalla cache rispetto alla tariffa base di input?",
+      "options": [
+        "25% di sconto",
+        "90% di sconto",
+        "75% di sconto",
+        "50% di sconto"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché i timestamp dinamici devono stare sotto il breakpoint della cache e non sopra?",
+      "options": [
+        "Anthropic rifiuta esplicitamente i timestamp nei blocchi in cache con un errore di validazione della richiesta",
+        "I timestamp confondono il tokenizer, che a ogni chiamata spezza le cifre in frammenti di token instabili",
+        "Costano più token del testo statico, e questo rende il blocco in cache troppo costoso da mantenere",
+        "Gli hit sulla cache richiedono un prefisso identico byte per byte, quindi un timestamp che cambia rompe la corrispondenza da quel punto in poi"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Come si configura il prompt caching di OpenAI?",
+      "options": [
+        "Con un flag a livello di sistema da attivare per ogni progetto",
+        "Con corrispondenza automatica del prefisso, senza alcuna configurazione",
+        "Con un'API CachedContent che crei e a cui fai riferimento",
+        "Con marcatori cache_control espliciti"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Per Anthropic, quale sovrapprezzo di scrittura comporta il TTL esteso di 1 ora rispetto ai 5 minuti predefiniti?",
+      "options": [
+        "4 volte il sovrapprezzo di scrittura",
+        "2 volte il sovrapprezzo di scrittura",
+        "Nessun sovrapprezzo di scrittura",
+        "Lo stesso"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quanti riusi servono per andare in pareggio sul sovrapprezzo di scrittura del 25% di Anthropic?",
+      "options": [
+        "5",
+        "10",
+        "1",
+        "2"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

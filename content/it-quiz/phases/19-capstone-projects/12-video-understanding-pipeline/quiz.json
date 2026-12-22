@@ -1,0 +1,90 @@
+{
+  "lesson": "12-video-understanding-pipeline",
+  "title": "Capstone 12 — Video Understanding Pipeline (Scene, QA, Search)",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché serve ancora un indice a livello di scena anche quando un VLM a contesto lungo può leggere nativamente un video di 2 ore?",
+      "options": [
+        "I tagli di scena sono l'unica cosa che un VLM capisce di un video lungo",
+        "Gli indici vettoriali non supportano file video, quindi le scene diventano testo",
+        "I VLM a contesto lungo non possono fare streaming dell'output mentre leggono i frame",
+        "Un corpus da 100 ore richiede retrieval a livello di scena anche se ogni video ci sta"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "Quali tre tipi di vettore riceve ogni scena nell'indice multi-vettore?",
+      "options": [
+        "Vettori di forma d'onda audio, mel-spettrogramma e MFCC per ogni scena",
+        "Vettori di posa, profondità e optical flow per ogni clip di scena",
+        "Checksum hash, gzip e CRC memorizzati per ogni file di scena",
+        "Embedding della didascalia, embedding del keyframe ed embedding della trascrizione"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Come vengono uniti al momento della query i risultati dei tre flussi di retrieval?",
+      "options": [
+        "Tramite reciprocal rank fusion sulle tre liste ordinate",
+        "Mediando le similarità coseno grezze dei tre flussi",
+        "Scegliendo solo il risultato della didascalia e scartando gli altri",
+        "Prendendo l'unione delle tre liste senza assegnare punteggi"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Cosa affina il passo di temporal grounding all'interno della scena migliore?",
+      "options": [
+        "La finestra di timestamp (start, end) che contiene la risposta",
+        "La dimensionalità dell'embedding del keyframe per i frame della scena",
+        "I timestamp delle parole della trascrizione dall'output del decoder di Whisper",
+        "Il numero di vettori memorizzati in Qdrant per la scena migliore"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale classe di domande viene riportata separatamente perché è un noto punto critico di allucinazioni?",
+      "options": [
+        "Domande di traduzione sul parlato non in inglese nell'audio",
+        "Domande di identificazione del parlante in scene con più persone",
+        "Domande di conteggio e ordine delle azioni, dove i VLM sbagliano il numero di eventi",
+        "Domande descrittive su paesaggio e illuminazione nelle riprese in esterno"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale metrica di grounding misura la rubric su un set held-out?",
+      "options": [
+        "Perplexity del testo della risposta generata",
+        "Intersection-over-union (IoU) del temporal grounding",
+        "Acceptance rate dell'insieme di risposte generato",
+        "MRR@10"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché la pipeline richiede timestamp citati nelle risposte?",
+      "options": [
+        "I timestamp sono richiesti dal formato di output di Whisper per la diarizzazione",
+        "I timestamp sono richiesti dallo schema di payload di Qdrant per il filtraggio",
+        "Riducono della metà la dimensione dell'embedding di ogni vettore di scena",
+        "Permettono agli spettatori di saltare all'esatto (video_id, start, end) e verificare"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

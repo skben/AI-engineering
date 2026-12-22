@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Perché leggere a mano pochi output di un LLM non è un metodo di valutazione affidabile?",
+    "options": [
+      "La revisione manuale costa troppo, perché i revisori vanno pagati per ogni output che leggono e valutano",
+      "Richiede troppo tempo, perché ogni output deve essere letto per diversi minuti da un revisore esperto",
+      "I campioni piccoli non rilevano i fallimenti che emergono su larga scala, e il giudizio umano varia da un revisore all'altro",
+      "Gli output degli LLM sono sempre corretti una volta messo a punto il prompt"
+    ],
+    "correct": 2,
+    "explanation": "Leggere 10 output ti mostra 10 punti di una distribuzione. Una modifica al prompt può migliorare il 90% degli output ma rompere il 10% dei casi limite. Senza una valutazione sistematica, non noterai la regressione finché non la segnalano gli utenti.",
+    "stage": "pre"
+  },
+  {
+    "question": "Che cos'è il regression testing nel contesto delle applicazioni LLM?",
+    "options": [
+      "Testare sui dati di addestramento per confermare che il modello abbia memorizzato correttamente i suoi esempi",
+      "Misurare la loss del modello durante l'addestramento per vedere se i pesi stanno ancora convergendo sui dati",
+      "Rieseguire un test set fisso dopo ogni modifica a prompt, modello o parametri per individuare cali di qualità",
+      "Testare modelli di regressione lineare usati per prevedere latenza e costo delle risposte dell'API"
+    ],
+    "correct": 2,
+    "explanation": "Ogni modifica al prompt, cambio di modello o ritocco della temperatura cambia la distribuzione degli output. I test di regressione individuano i casi in cui una modifica che migliora un'area ne peggiora silenziosamente un'altra.",
+    "stage": "pre"
+  },
+  {
+    "question": "Che cos'è l'approccio di valutazione LLM-as-judge?",
+    "options": [
+      "Usare un LLM potente per valutare gli output rispetto a una rubrica, andando oltre ciò che la revisione umana può coprire",
+      "Confrontare il numero di parametri di due modelli per decidere quale sia complessivamente più capace",
+      "Far valutare al modello la propria loss di addestramento dopo ogni batch per classificare la qualità dell'output",
+      "Usare gli score di confidenza dei token del modello come misura diretta della qualità della risposta per gli utenti"
+    ],
+    "correct": 0,
+    "explanation": "LLM-as-judge invia (input, output, rubrica) a un modello potente (per esempio GPT-4) che valuta l'output. È più economico e veloce della valutazione umana, ma ha bias noti (per esempio preferire le risposte prolisse).",
+    "stage": "post"
+  },
+  {
+    "question": "Che cosa rende buono un dataset di valutazione per un'applicazione LLM?",
+    "options": [
+      "Quanti più esempi possibile, raccolti automaticamente ogni settimana dai log di produzione",
+      "Campioni casuali da internet, scelti senza considerare il compito dell'applicazione",
+      "Solo gli esempi più difficili, perché i casi facili non possono rivelare regressioni di qualità",
+      "Input eterogenei (comuni, casi limite, avversari) con output attesi e rubriche chiare"
+    ],
+    "correct": 3,
+    "explanation": "Un buon set di eval copre la distribuzione: casi del percorso felice, casi limite (input vuoto, input molto lungo), input avversari (prompt injection) e query ambigue. Ogni esempio ha un output atteso o una rubrica di valutazione chiari.",
+    "stage": "post"
+  },
+  {
+    "question": "Come si gestiscono gli output non deterministici degli LLM nella valutazione?",
+    "options": [
+      "Eseguendo più volte ogni caso di test e usando metriche aggregate (tasso di successo, score medio)",
+      "Valutando solo il primo output",
+      "Impostando la temperatura a 0 per tutte le valutazioni",
+      "Il non determinismo non influisce sulla valutazione, perché gli score si mediano da soli senza esecuzioni aggiuntive"
+    ],
+    "correct": 0,
+    "explanation": "Anche con temperatura 0, alcuni provider introducono variazioni di campionamento. Eseguire ogni test 3-5 volte e misurare il tasso di successo o lo score medio dà un quadro più affidabile di una singola esecuzione che potrebbe cadere su un campione fortunato o sfortunato.",
+    "stage": "post"
+  }
+]

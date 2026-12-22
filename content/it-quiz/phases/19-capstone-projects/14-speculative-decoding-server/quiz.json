@@ -1,0 +1,90 @@
+{
+  "lesson": "14-speculative-decoding-server",
+  "title": "Capstone 14 — Speculative-Decoding Inference Server",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è il meccanismo a due livelli dietro lo speculative decoding?",
+      "options": [
+        "Due modelli target si alternano a ogni token per nascondere la latenza l'uno dell'altro",
+        "Un modello di embedding e un sintetizzatore che riscrive il testo finale",
+        "Una cache di retrieval e un reranker che riordina i token in cache",
+        "Un modello draft propone k token; il target li verifica in un solo passaggio"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "Cosa fa EAGLE-3 che i draft ngram non fanno?",
+      "options": [
+        "Evita la tokenizzazione decodificando direttamente byte grezzi",
+        "Gira solo su CPU, tenendo il passo di draft fuori dalla GPU",
+        "Addestra draft head sugli hidden state del modello target",
+        "Sostituisce il modello target con una copia distillata più piccola"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché la latenza di coda p99 viene riportata per batch size 1, 8 e 32?",
+      "options": [
+        "I tok/s medi nascondono che una verifica rifiutata costa più della decodifica normale",
+        "vLLM non può servire batch size inferiori a 8 senza una patch personalizzata allo scheduler",
+        "p99 conta solo a batch size 32, dove iniziano a formarsi code di richieste",
+        "La latenza di coda è indipendente dal batch size e dalla lunghezza k del draft"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'acceptance rate va alla deriva quando cambia la distribuzione del traffico?",
+      "options": [
+        "L'allineamento del draft dipende dal mix di input, quindi codice e chat differiscono",
+        "Lo scheduler del sistema operativo rimescola la memoria GPU al variare del volume di traffico",
+        "La quantizzazione cambia a runtime quando i batch size superano una soglia",
+        "vLLM ruota il checkpoint del modello draft con un timer orario fisso"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Su quale segnale HPA di Kubernetes scala il deployment?",
+      "options": [
+        "IOPS del disco sul volume dei pesi del modello",
+        "Utilizzo della CPU dei pod di serving",
+        "Tempo di attesa in coda delle richieste di inferenza",
+        "Numero di nodi del cluster autoscaler per pool"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Cosa aggiunge P-EAGLE rispetto a EAGLE-3 seriale?",
+      "options": [
+        "Quantizzazione a pesi FP4",
+        "Rimozione del modello target dopo il riscaldamento del draft",
+        "Speculazione parallela su un albero di rami di draft",
+        "Curazione automatica del dataset per l'addestramento del draft head"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale target di throughput richiede la rubric rispetto alla baseline non speculativa?",
+      "options": [
+        "Almeno 2.5x a qualità equivalente su due modelli",
+        "Qualsiasi miglioramento sopra la baseline",
+        "Circa 1.1x a qualità equivalente",
+        "Esattamente 10x di throughput a qualsiasi qualità"
+      ],
+      "correct": 0,
+      "explanation": ""
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "54-paper-writer",
+  "title": "Paper Writer",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il writer dichiara sezioni, figure e citazioni come dati prima che venga scritta qualsiasi prosa?",
+      "options": [
+        "Perché BibTeX non può risolvere i riferimenti in avanti a meno che ogni chiave sia dichiarata prima della prima citazione",
+        "Perché LaTeX richiede una dichiarazione anticipata di ogni sezione prima di compilare qualsiasi prosa",
+        "Perché il modello ha bisogno di un system prompt che elenchi i nomi delle sezioni prima di rispondere",
+        "Perché la struttura è il contratto: l'harness può validare la completezza prima che esista la prosa"
+      ],
+      "correct": 3,
+      "explanation": "Partire dalla struttura permette all'harness di validare unicità, copertura delle citazioni e copertura delle figure prima di invocare il generatore di prosa. Lo scheletro è il contratto."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa produce il passo di iniezione delle figure a partire da un manifest dell'esperimento?",
+      "options": [
+        "Una lista di record Figure con id stabili e percorsi normalizzati rispetto alla directory del paper",
+        "Uno stub di bibliografia con una voce BibTeX per figura, indicizzata dal testo della didascalia",
+        "Un PDF compilato dagli artefatti, con ogni figura inserita alla sua risoluzione originale",
+        "Un prompt per il modello con le descrizioni delle figure, che il generatore usa per scrivere ogni didascalia"
+      ],
+      "correct": 0,
+      "explanation": "read_experiment_manifest restituisce record Figure. Gli id sono deterministici, i percorsi sono normalizzati, le didascalie vengono dal manifest."
+    },
+    {
+      "stage": "check",
+      "question": "Quale fallimento di validazione solleva PaperValidationError prima che venga scritto qualsiasi file?",
+      "options": [
+        "Un abstract più lungo di 200 parole dopo aver rimosso gli spazi",
+        "Un numero dispari di autori elencati nel blocco dei metadati del paper",
+        "Una sezione che cita una chiave non dichiarata nella bibliografia",
+        "Un percorso di figura che non esiste su disco al momento della validazione"
+      ],
+      "correct": 2,
+      "explanation": "Chiavi di bibliografia mancanti, id di figura duplicati, titolo vuoto, abstract vuoto e riferimenti a figure sconosciute sollevano tutti PaperValidationError. L'esistenza su disco non viene verificata perché è il compilatore LaTeX a farlo più tardi."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il generatore di prosa è un callable iniettato in PaperWriter invece di un suo metodo?",
+      "options": [
+        "Perché i test possono sostituire un MockProseGenerator deterministico a una chiamata al modello",
+        "Perché LaTeX richiede una callback per espandere ogni macro di sezione durante la compilazione",
+        "Perché la dataclass non può contenere stato, quindi ogni metodo deve stare fuori da essa",
+        "Perché Python non permette ai metodi di prendere un Paper come argomento"
+      ],
+      "correct": 0,
+      "explanation": "Il writer riceve il generatore di prosa come dipendenza. Il test sostituisce MockProseGenerator. La produzione sostituisce una chiamata al modello. Il writer resta invariato."
+    },
+    {
+      "stage": "post",
+      "question": "Quali tre file emette PaperWriter.write in caso di successo?",
+      "options": [
+        "paper.tex, references.bib, manifest.json",
+        "manifest.json, prose.txt, paper.pdf",
+        "paper.tex, paper.pdf, references.bib",
+        "outline.json, paper.tex, figures.tar"
+      ],
+      "correct": 0,
+      "explanation": "paper.tex è il sorgente LaTeX. references.bib è la bibliografia. manifest.json è l'artefatto strutturato che il critic loop legge subito dopo."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il manifest fa parte del contratto del writer invece del solo file LaTeX?",
+      "options": [
+        "Perché gli strumenti a valle (critic, dashboard) leggono manifest strutturati, non LaTeX",
+        "Perché manifest.json è l'unico file che BibTeX accetta come sorgente di bibliografia",
+        "Perché i file LaTeX sono troppo grandi perché l'harness li apra entro il proprio budget di memoria",
+        "Perché i compilatori LaTeX rifiutano le sezioni senza tipo a meno che un manifest ne dichiari i tipi"
+      ],
+      "correct": 0,
+      "explanation": "Il manifest è un'interfaccia stabile per le fasi a valle. Critic e dashboard ispezionano manifest.json. LaTeX è l'artefatto leggibile dall'uomo, non l'interfaccia per le macchine."
+    }
+  ]
+}

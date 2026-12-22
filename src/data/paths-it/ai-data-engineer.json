@@ -1,0 +1,47 @@
+{
+  "id": "ai-data-engineer",
+  "title": "Sistemi di dati per l'AI",
+  "summary": "Costruisci pipeline affidabili di dati, feature, embedding, retrieval, valutazione e osservabilità per sistemi di AI.",
+  "decisionPrompt": "Vuoi rendere affidabili i dati dietro addestramento, retrieval, valutazione e comportamento in produzione?",
+  "responsibilities": [
+    "Progetta pipeline riproducibili di ingestione, trasformazione e feature.",
+    "Costruisci percorsi di embedding e retrieval con misure di qualità esplicite.",
+    "Rileva leakage, drift, dati mancanti e regressioni del retrieval.",
+    "Strumenta il comportamento che dipende dai dati, dalla sorgente fino alla produzione."
+  ],
+  "goodFitIf": [
+    "Ti importano lineage, ripetibilità e qualità dei dati più delle demo.",
+    "Ti piace risalire dal comportamento del modello ai dati e alle decisioni di retrieval.",
+    "Vuoi collegare i sistemi di dati a risultati misurabili dell'AI."
+  ],
+  "portfolio": {
+    "title": "Pipeline di dati per l'AI tracciabile",
+    "description": "Costruisci un percorso riproducibile di dati e retrieval, di cui puoi ispezionare input, trasformazioni, controlli di qualità ed effetti a valle."
+  },
+  "stages": [
+    {
+      "id": "common-core",
+      "title": "Nucleo comune",
+      "outcome": "Costruisci pipeline riproducibili di preparazione di dati, feature e modelli linguistici.",
+      "artifact": "Una pipeline versionata con trasformazioni deterministiche, controlli sugli split e un registro di esecuzione riproducibile."
+    },
+    {
+      "id": "role-practice",
+      "title": "Pratica del ruolo",
+      "outcome": "Costruisci percorsi di contesto e retrieval la cui qualità si misura in modo indipendente.",
+      "artifact": "Un sistema di retrieval con corpus documentato, configurazione dell'indice e metriche di retrieval."
+    },
+    {
+      "id": "proof-project",
+      "title": "Progetto dimostrativo",
+      "outcome": "Collega il percorso dei dati a un'applicazione in stile produzione e valutata.",
+      "artifact": "Una pipeline di dati per l'AI tracciabile, con controlli di qualità end-to-end e valutazione a livello di applicazione."
+    },
+    {
+      "id": "interview-readiness-evidence",
+      "title": "Colloquio ed evidenze di prontezza",
+      "outcome": "Mostra come la telemetria distingue i fallimenti di dati, retrieval e generazione.",
+      "artifact": "Un'analisi dei fallimenti che collega un sintomo in produzione alla fase di dati o retrieval responsabile."
+    }
+  ]
+}

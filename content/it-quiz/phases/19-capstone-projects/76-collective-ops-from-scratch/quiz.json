@@ -1,0 +1,78 @@
+{
+  "lesson": "76-collective-ops-from-scratch",
+  "title": "Collective Ops From Scratch",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è il costo di banda per rank dell'allreduce ad anello per un tensore di T byte su N rank?",
+      "options": [
+        "N * T byte",
+        "T log2(N) byte",
+        "T byte",
+        "2T(N-1)/N byte"
+      ],
+      "correct": 3,
+      "explanation": "L'allreduce ad anello sposta N-1 chunk di dimensione T/N due volte (reduce-scatter e poi allgather); il totale per rank è 2T(N-1)/N, indipendente dalla dimensione del cluster."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché la mesh di code di questa lezione è un sostituto onesto di NCCL su un cluster reale?",
+      "options": [
+        "Delega le riduzioni alla scheda di rete in hardware, come fa NCCL su un cluster reale",
+        "Usa lo stesso schema sul canale, invii punto-punto ordinati lungo un anello; cambia solo il mezzo",
+        "Gira su core CUDA con gli stessi kernel che NCCL lancia per le riduzioni su un cluster reale",
+        "Comprime i messaggi con lo stesso codec che NCCL applica a ogni messaggio su un cluster reale"
+      ],
+      "correct": 1,
+      "explanation": "La correttezza dell'algoritmo dipende dallo schema sul canale, non dal mezzo; l'anello di code mostra le stesse forme di race e lo stesso schedule dei chunk dell'allreduce ad anello di NCCL."
+    },
+    {
+      "stage": "check",
+      "question": "Dopo la metà reduce-scatter dell'allreduce ad anello, cosa possiede il rank r?",
+      "options": [
+        "La somma ridotta di un chunk (un N-esimo del tensore)",
+        "La somma ridotta di due chunk, uno da ciascun vicino dell'anello",
+        "Il tensore completo, ancora non ridotto, com'era prima del primo passo",
+        "Ancora niente; i valori ridotti arrivano nella metà di gather"
+      ],
+      "correct": 0,
+      "explanation": "Il reduce-scatter deposita la somma di un chunk su un rank; la metà allgather poi fa ruotare lungo l'anello quei chunk completati."
+    },
+    {
+      "stage": "check",
+      "question": "Perché usare il broadcast ad albero invece di N-1 invii diretti dalla sorgente?",
+      "options": [
+        "Gli alberi sono obbligatori in PyTorch perché il backend c10d rifiuta gli invii punto-punto diretti",
+        "Gli invii diretti perdono pacchetti quando la sorgente ha più di due messaggi in coda in sospeso",
+        "Gli alberi raddoppiano a ogni round l'insieme di chi possiede il dato; la profondità è log2(N), quindi la latenza scala come log e non come N",
+        "Gli alberi usano meno memoria perché i rank foglia non devono tenere una copia del tensore"
+      ],
+      "correct": 2,
+      "explanation": "I log2(N) salti dominano quando la latenza per salto è il collo di bottiglia; N-1 invii sequenziali pagano quel minimo di latenza N volte."
+    },
+    {
+      "stage": "check",
+      "question": "Perché verificare contro torch.distributed gloo sullo stesso input?",
+      "options": [
+        "Gloo è più veloce dell'anello scritto a mano",
+        "Gloo è il riferimento per la semantica delle collettive; un output identico byte per byte dimostra che il tuo algoritmo è conforme alla specifica",
+        "Gloo non richiede alcuna configurazione, quindi esegue le stesse collettive senza process group né rendezvous",
+        "Gloo scrive JSONL automaticamente, che la lezione poi confronta riga per riga con i log della mesh di code"
+      ],
+      "correct": 1,
+      "explanation": "Senza un riferimento, la primitiva sembra corretta fino al passo 10000 di un vero addestramento; gloo fornisce una verità di riferimento identica byte per byte su CPU."
+    },
+    {
+      "stage": "post",
+      "question": "Quando l'allreduce ad albero batte quello ad anello?",
+      "options": [
+        "Su cluster grandi: i log2(N) salti battono l'anello a qualsiasi dimensione di messaggio",
+        "Quando i messaggi sono grandi, perché l'albero invia ogni byte su meno collegamenti dell'anello",
+        "Con messaggi piccoli o collegamenti ad alta latenza; il numero di salti log2(N) batte il termine di banda dell'anello",
+        "Mai: l'anello ha il termine di banda più basso a qualsiasi dimensione di messaggio"
+      ],
+      "correct": 2,
+      "explanation": "NCCL sceglie l'anello sopra ~1 MB e l'albero sotto; il punto di incrocio è il compromesso tra banda e latenza sulla topologia del cluster in uso."
+    }
+  ]
+}

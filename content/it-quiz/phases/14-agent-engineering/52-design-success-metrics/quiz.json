@@ -1,0 +1,48 @@
+{
+  "lesson": "52-design-success-metrics",
+  "title": "Design Success Metrics",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è il corretto ordine di misurazione?",
+      "options": ["Dati, modello, feature", "Metrica, domanda, obiettivo", "Dashboard, metrica, obiettivo", "Obiettivo, domanda, metrica"],
+      "correct": 3,
+      "explanation": "Gli obiettivi definiscono i bisogni informativi, le domande li affinano e le metriche rendono operative le risposte."
+    },
+    {
+      "stage": "check",
+      "question": "Perché definire le soglie prima di guardare i risultati?",
+      "options": ["Per evitare domande degli stakeholder sui risultati", "Per ridurre lo spazio occupato dai log grezzi dell'esperimento", "Per evitare di spostare la regola di decisione a protezione della build", "Per garantire che la build sotto revisione superi la verifica"],
+      "correct": 2,
+      "explanation": "Le soglie fissate in anticipo riducono le razionalizzazioni a posteriori."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa protegge una metrica di guardrail?",
+      "options": ["Un vincolo fisso o un danno inaccettabile", "Solo la velocità del ciclo di rilascio", "Il nome di una release usato nel changelog", "Uno stile visivo usato nella dashboard"],
+      "correct": 0,
+      "explanation": "I guardrail garantiscono che un miglioramento non violi sicurezza o policy."
+    },
+    {
+      "stage": "check",
+      "question": "Che cos'è una counter-metric?",
+      "options": ["Un'opinione non misurata di uno stakeholder durante la revisione", "Una misura che intercetta costi o danni spostati altrove", "Una seconda copia della metrica di risultato su un'altra dashboard", "Uno score del modello calcolato su un campione di test escluso dall'addestramento"],
+      "correct": 1,
+      "explanation": "I miglioramenti locali possono creare un carico a valle che una counter-metric rende visibile."
+    },
+    {
+      "stage": "post",
+      "question": "Perché una metrica deve indicare la sua fonte e la sua finestra?",
+      "options": ["Per il branding sulla copertina del report", "Per sostituire una soglia nella regola", "Per evitare che gli utenti leggano la metrica", "Per riproducibilità e interpretazione"],
+      "correct": 3,
+      "explanation": "Un numero privo di provenienza e di confini temporali o di campione non può sostenere una decisione affidabile."
+    },
+    {
+      "stage": "post",
+      "question": "Quando il replay offline non basta?",
+      "options": ["Ogni volta che esistono dei test, perché i replay non possono sostituirli", "Quando la decisione dipende dal comportamento reale degli utenti", "Quando i test sono veloci e i dati del replay sono puliti", "Mai, perché i replay copiano esattamente il comportamento reale"],
+      "correct": 1,
+      "explanation": "Il replay è ripetibile, ma non riproduce fino in fondo fiducia, coordinamento e comportamento reale."
+    }
+  ]
+}

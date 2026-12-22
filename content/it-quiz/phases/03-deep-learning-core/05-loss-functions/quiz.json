@@ -1,0 +1,37 @@
+[
+  {
+    "question": "Cosa rappresenta la funzione di loss nell'addestramento di una rete neurale?",
+    "options": ["Lo schedule del learning rate che l'optimizer segue in tutte le epoch di addestramento", "Una misura derivabile di quanto sono sbagliate le predizioni, che l'optimizer minimizza", "Il numero di predizioni errate contate in un passaggio sul training set", "La dimensione del dataset di addestramento, che l'optimizer riduce a ogni epoch"],
+    "correct": 1,
+    "explanation": "La funzione di loss mappa predizioni e target in un singolo scalare che l'optimizer minimizza tramite discesa del gradiente. Deve essere derivabile affinché si possano calcolare i gradienti.",
+    "stage": "pre"
+  },
+  {
+    "question": "Perché per i compiti di classificazione si preferisce la cross-entropy all'MSE?",
+    "options": ["La cross-entropy punisce le predizioni sbagliate fatte con sicurezza tramite -log(p); l'MSE dà gradienti deboli a 0 e 1", "La cross-entropy non richiede etichette, perché ricava la classe target dai soli logit di output", "L'MSE funziona solo per la regressione, perché l'errore quadratico non è definito per output di classe discreti", "La cross-entropy è più veloce da calcolare"],
+    "correct": 0,
+    "explanation": "Quando un modello predice con sicurezza la classe sbagliata (p vicino a 0 per la classe vera), -log(p) produce una loss enorme e un gradiente forte. L'MSE produce gradienti deboli nella stessa situazione perché la sigmoid è piatta vicino a 0 e 1.",
+    "stage": "pre"
+  },
+  {
+    "question": "Cosa succede se si usa la loss MSE per la classificazione binaria?",
+    "options": ["I gradienti esplodono non appena l'output della sigmoid satura vicino a zero o a uno", "L'addestramento diverge subito perché l'errore quadratico è illimitato sulle etichette di classe", "Il modello si addestra normalmente e raggiunge una loss più bassa della cross-entropy", "Può predire 0.5 per tutto, raggiungendo MSE=0.25 senza imparare nulla"],
+    "correct": 3,
+    "explanation": "Con l'MSE su un dataset binario bilanciato, predire 0.5 per ogni input dà MSE=0.25, il minimo raggiungibile senza discriminare. Il modello soddisfa la loss senza apprendere alcun pattern utile.",
+    "stage": "post"
+  },
+  {
+    "question": "Cosa fa il label smoothing e perché è utile?",
+    "options": ["Sostituisce i target rigidi 0/1 con target morbidi come 0.1/0.9, limitando l'eccesso di sicurezza", "Leviga lo schedule del learning rate in modo che la loss decada senza salti netti", "Rimuove le etichette rumorose dal dataset scartando i campioni con loss alta", "Applica una media mobile alla loss, che smorza il rumore da batch a batch"],
+    "correct": 0,
+    "explanation": "Il label smoothing cambia i target da [0,0,1,0] a [0.025,0.025,0.925,0.025] (con alpha=0.1). Questo impedisce al modello di spingere i logit all'infinito per raggiungere target rigidi, riducendo l'eccesso di sicurezza.",
+    "stage": "post"
+  },
+  {
+    "question": "Nella contrastive loss (InfoNCE), che ruolo ha il parametro temperature?",
+    "options": ["Controlla il learning rate della projection head separatamente dal resto dell'encoder", "Fissa il numero di campioni negativi estratti per ogni anchor dalla memory bank durante l'addestramento", "Determina la dimensione dell'embedding della projection head che alimenta la contrastive loss", "Stabilisce quanto è netta la distribuzione delle similarità; valori più bassi allontanano positivi e negativi"],
+    "correct": 3,
+    "explanation": "La temperature divide i punteggi di similarità prima della softmax. Una temperature bassa (ad esempio 0.07) crea una distribuzione più netta in cui il modello deve separare chiaramente positivi e negativi. Una temperature più alta è più permissiva.",
+    "stage": "post"
+  }
+]

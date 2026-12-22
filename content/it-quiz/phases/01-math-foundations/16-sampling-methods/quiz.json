@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che effetto ha una temperatura < 1.0 sulla distribuzione di output di un modello linguistico?",
+      "options": [
+        "Elimina dal vocabolario tutti i token tranne il primo a ogni passo",
+        "Non ha effetto sulla distribuzione di output e riscala solo la loss di addestramento",
+        "Rende la distribuzione più uniforme, quindi il testo campionato è più casuale",
+        "Rende la distribuzione più appuntita, favorendo il token con la probabilità più alta"
+      ],
+      "correct": 3,
+      "explanation": "Una temperatura < 1.0 divide i logit per un numero minore di 1, il che amplifica le differenze tra i logit. Dopo il softmax, il token più probabile ottiene una quota ancora maggiore. Con la temperatura che tende a 0 si ottiene la decodifica greedy (argmax)."
+    },
+    {
+      "stage": "pre",
+      "question": "Qual è la differenza chiave tra il campionamento top-k e quello top-p (nucleus)?",
+      "options": [
+        "Top-k è più veloce di top-p perché non deve ordinare l'intero vocabolario",
+        "Top-k tiene un numero fisso di token; top-p tiene i token fino a una probabilità cumulativa",
+        "Top-p funziona solo con temperatura = 1.0, perché presuppone un softmax grezzo",
+        "Top-k lavora sui logit grezzi, mentre top-p lavora sulle probabilità normalizzate"
+      ],
+      "correct": 1,
+      "explanation": "Top-k tiene sempre esattamente k token, qualunque sia la distribuzione di probabilità. Top-p tiene in modo adattivo il più piccolo insieme di token la cui probabilità cumulativa supera p. Quando il modello è sicuro, top-p tiene pochi token; quando è incerto, ne tiene molti."
+    },
+    {
+      "stage": "post",
+      "question": "Perché non puoi fare backpropagation attraverso un'operazione di campionamento standard z ~ N(mu, sigma^2)?",
+      "options": [
+        "Il gradiente è sempre esattamente zero, perché il valore campionato è trattato come una costante",
+        "PyTorch non supporta le distribuzioni normali nelle operazioni tracciate da autograd",
+        "Le distribuzioni normali non hanno gradienti, perché sono definite sui reali",
+        "Il campionamento è casuale, quindi z non ha una derivata definita rispetto a mu e sigma"
+      ],
+      "correct": 3,
+      "explanation": "Il campionamento introduce una discontinuità stocastica: non puoi calcolare d(campione)/d(mu) per un'estrazione casuale. Il reparameterization trick risolve il problema scrivendo z = mu + sigma * epsilon (con epsilon ~ N(0,1)), così z diventa una funzione deterministica e differenziabile di mu e sigma."
+    },
+    {
+      "stage": "post",
+      "question": "Nel MCMC Metropolis-Hastings, che cosa succede se la deviazione standard della proposta è troppo grande?",
+      "options": [
+        "La catena converge più in fretta perché i passi più lunghi coprono rapidamente lo spazio",
+        "La maggior parte delle proposte finisce in regioni a bassa probabilità e viene rifiutata, quindi la catena si blocca",
+        "Il periodo di burn-in si azzera, perché la catena inizia subito a mescolarsi",
+        "La distribuzione stazionaria diventa uniforme su tutti gli stati"
+      ],
+      "correct": 1,
+      "explanation": "Con una deviazione standard della proposta grande, i punti proposti sono lontani dalla posizione attuale e finiscono probabilmente in regioni a bassa probabilità. Vengono rifiutati, e la catena resta bloccata nel punto corrente. Il tasso di accettazione ottimale è circa il 23% per proposte gaussiane in alta dimensionalità."
+    },
+    {
+      "stage": "post",
+      "question": "Nel rejection sampling, che cosa succede al tasso di accettazione quando aumenta la dimensionalità della distribuzione target?",
+      "options": [
+        "Cala esponenzialmente, perché la maggior parte del volume della proposta viene rifiutata",
+        "Resta costante a prescindere dalla dimensione, perché la costante dell'inviluppo è fissa",
+        "Aumenta, perché ci sono più dimensioni in cui un campione può essere accettato",
+        "Tende al 50% in tutti i casi, qualunque siano la distribuzione target e quella di proposta"
+      ],
+      "correct": 0,
+      "explanation": "In alta dimensionalità, il volume della distribuzione di proposta che si sovrappone alla distribuzione target si riduce esponenzialmente. Il limite M cresce e il tasso di accettazione (1/M) cala esponenzialmente. È la maledizione della dimensionalità per il rejection sampling."
+    }
+  ]
+}

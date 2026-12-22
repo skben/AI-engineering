@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Quale problema risolvono gli embedding che la ricerca per parole chiave non può risolvere?",
+    "options": [
+      "Gli embedding funzionano offline, mentre la ricerca per parole chiave richiede una connessione di rete attiva verso un server",
+      "Gli embedding usano meno spazio di un indice invertito per parole chiave costruito sugli stessi documenti",
+      "Gli embedding sono più veloci della ricerca per parole chiave perché le ricerche non richiedono alcuna struttura di indice",
+      "Catturano il significato, associando 'il pagamento non è andato a buon fine' a 'l'addebito è stato rifiutato' senza parole in comune"
+    ],
+    "correct": 3,
+    "explanation": "La ricerca per parole chiave tratta le parole come simboli indipendenti. Gli embedding mappano il testo in vettori ad alta dimensionalità in cui similarità semantica = vicinanza geometrica. I testi con lo stesso significato si raggruppano indipendentemente dalle parole scelte.",
+    "stage": "pre"
+  },
+  {
+    "question": "Che cosa misura la similarità del coseno tra due vettori di embedding?",
+    "options": [
+      "L'angolo tra i vettori: conta la direzione, non la lunghezza",
+      "La distanza euclidea tra le estremità dei due vettori nello spazio",
+      "La somma delle loro componenti dopo aver normalizzato ogni vettore a lunghezza unitaria",
+      "Il numero di dimensioni in cui i due vettori hanno esattamente lo stesso valore"
+    ],
+    "correct": 0,
+    "explanation": "Similarità del coseno = dot(A,B) / (|A|*|B|). Va da -1 (opposti) a 1 (stessa direzione). Due testi con lo stesso significato avranno vettori che puntano quasi nella stessa direzione, con similarità del coseno vicina a 1.",
+    "stage": "pre"
+  },
+  {
+    "question": "Qual è la dimensionalità tipica dei moderni modelli di embedding di testo?",
+    "options": [
+      "2-10 dimensioni",
+      "768-3072 dimensioni",
+      "50-100 dimensioni",
+      "100.000+ dimensioni"
+    ],
+    "correct": 1,
+    "explanation": "I moderni modelli di embedding (OpenAI text-embedding-3, BGE, E5) producono vettori da 768 a 3072 dimensioni. Più dimensioni catturano più sfumature, ma costano di più da memorizzare e da cercare.",
+    "stage": "post"
+  },
+  {
+    "question": "Perché conviene valutare la qualità degli embedding con benchmark di retrieval invece di limitarsi a ispezionare gli score di similarità?",
+    "options": [
+      "Gli score di similarità non usano la distanza del coseno, quindi i valori non sono confrontabili tra modelli diversi",
+      "I benchmark di retrieval sono più veloci da calcolare che controllare a mano gli score di similarità tra coppie",
+      "Gli score di similarità sono sempre sbagliati perché i modelli di embedding aggiungono rumore casuale a ogni vettore",
+      "Gli score assoluti variano da modello a modello; conta se i documenti rilevanti superano in classifica quelli irrilevanti"
+    ],
+    "correct": 3,
+    "explanation": "Una similarità del coseno di 0.85 può significare 'molto simile' per un modello e 'abbastanza simile' per un altro. Le metriche di retrieval (precision@k, recall) misurano ciò che conta davvero: torna il documento giusto?",
+    "stage": "post"
+  },
+  {
+    "question": "Quando useresti un modello di embedding locale/open-source invece di uno basato su API?",
+    "options": [
+      "Quando servono privacy, uso offline, costi inferiori su larga scala o fine-tuning specifico per il dominio",
+      "I modelli via API non supportano il batching, quindi i corpus grandi richiedono troppo tempo per essere trasformati in embedding in un'unica passata",
+      "I modelli locali producono embedding di qualità superiore rispetto ai modelli ospitati via API sui benchmark pubblici",
+      "I modelli locali sono sempre migliori, qualunque siano il compito, il budget o l'hardware"
+    ],
+    "correct": 0,
+    "explanation": "Gli embedding via API (OpenAI, Cohere) sono semplici, ma inviano i tuoi dati all'esterno. I modelli locali (BGE, E5, Nomic) mantengono i dati privati, eliminano i costi per chiamata su larga scala e possono essere sottoposti a fine-tuning su dati specifici del dominio.",
+    "stage": "post"
+  }
+]

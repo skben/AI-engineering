@@ -1,0 +1,78 @@
+{
+  "lesson": "14-mcp-apps",
+  "title": "MCP Apps on the Stateless Protocol",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Dove dovrebbe un'MCP App moderna associare la propria resource UI a un tool?",
+      "options": [
+        "Solo nel risultato testuale finale della chiamata al tool",
+        "In uno stream HTTP GET autonomo mantenuto dall'host",
+        "In un cookie di sessione MCP inviato con ogni richiesta",
+        "Nella definizione del tool restituita da tools/list"
+      ],
+      "correct": 3,
+      "explanation": "_meta.ui.resourceUri annidato nella definizione del tool permette all'host di precaricare e verificare la UI prima dell'invocazione."
+    },
+    {
+      "stage": "check",
+      "question": "Come dichiara un client 2026-07-28 il supporto alle MCP Apps?",
+      "options": [
+        "Con notifications/initialized",
+        "Con un header Mcp-Session-Id restituito dal server nella prima risposta",
+        "In io.modelcontextprotocol/clientCapabilities.extensions a ogni richiesta",
+        "Accettando ogni resource ui:// che il server elenca nella discovery"
+      ],
+      "correct": 2,
+      "explanation": "Le estensioni sono opt-in tramite la mappa delle capability del client per richiesta."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa inizializza ui/initialize?",
+      "options": [
+        "Una sessione server a livello di protocollo tra host e server",
+        "La registrazione del client OAuth per l'origine iframe dell'app",
+        "Il bridge postMessage delle Apps tra un iframe e l'host",
+        "Il canale Streamable HTTP GET usato per gli eventi del server"
+      ],
+      "correct": 2,
+      "explanation": "ui/initialize appartiene al dialetto del bridge delle Apps ed è distinto dall'handshake del nucleo MCP, ormai rimosso."
+    },
+    {
+      "stage": "check",
+      "question": "Quale risposta di resource è la più sicura per un'App inclusa nel bundle e indipendente dall'utente?",
+      "options": [
+        "Nessun resultType, nessuna policy di cache e una CSP permissiva impostata dall'app host",
+        "resultType complete, un ttlMs limitato, cacheScope pubblico e una CSP deny-first",
+        "Un token di sessione incorporato nell'HTML, un cacheScope privato e un ttlMs breve",
+        "Un ttlMs illimitato, un cacheScope pubblico e domini jolly nella CSP per gli script"
+      ],
+      "correct": 1,
+      "explanation": "Un risultato complete, hint di cache espliciti e una CSP ristretta rendono ispezionabili le policy di rete e del browser."
+    },
+    {
+      "stage": "post",
+      "question": "Un host riceve un corpo resources/read per un URI ma un header Mcp-Name diverso. Cosa dovrebbe succedere?",
+      "options": [
+        "Aprire entrambe le resource in frame separati",
+        "Preferire l'header e ignorare l'URI del corpo",
+        "Preferire il corpo e ignorare il nome nell'header",
+        "Restituire HTTP 400 con errore JSON-RPC -32020"
+      ],
+      "correct": 3,
+      "explanation": "Gli header di routing e il corpo devono corrispondere prima che vengano valutati il supporto di versione o la policy delle feature; il transport restituisce HTTP 400 con errore JSON-RPC -32020."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è il fallback corretto per un host senza supporto alle MCP Apps?",
+      "options": [
+        "Restituire l'HTML come chrome affidabile dell'host e saltare l'iframe in sandbox",
+        "Restituire testo semplice o output strutturato e omettere l'associazione della UI",
+        "Creare una sessione nascosta e riprovare la chiamata con la UI abilitata",
+        "Concedere l'estensione automaticamente e renderizzare la UI nella chat"
+      ],
+      "correct": 1,
+      "explanation": "Un'estensione opzionale non deve rendere inutilizzabile il tool sottostante per i client che non la negoziano."
+    }
+  ]
+}

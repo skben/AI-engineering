@@ -1,0 +1,78 @@
+{
+  "lesson": "26-skill-permissions-sandboxes-and-trust",
+  "title": "Skill Permissions, Sandboxes, and Trust",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Un SKILL.md dice `You may write anywhere on disk`. Quale autorità fornisce questa frase?",
+      "options": [
+        "Nessuna autorità; il modello di permessi dell'host decide ogni azione",
+        "Accesso in scrittura alla home directory dell'utente e alle sue sottocartelle",
+        "Accesso in scrittura a ogni percorso nominato in un file di riferimento incluso",
+        "Accesso in scrittura dopo che il modello ripete la frase all'utente"
+      ],
+      "correct": 0,
+      "explanation": "Il contenuto di una skill è un dato di istruzione, non un token di capability. Ambito del filesystem, accesso agli strumenti, policy di rete e approvazioni vengono dall'host e restano in vigore anche quando la skill dichiara permessi più ampi."
+    },
+    {
+      "stage": "check",
+      "question": "Perché una jail del workspace deve risolvere i symlink prima di controllare il contenimento?",
+      "options": [
+        "I percorsi risolti oscurano automaticamente i segreti prima del controllo della scrittura",
+        "La risoluzione rende scrivibile ogni percorso una volta nota la radice della jail",
+        "I symlink contengono sempre YAML malformato che il validatore deve saltare",
+        "Un percorso dentro il workspace può essere un symlink verso una destinazione fuori dalla jail"
+      ],
+      "correct": 3,
+      "explanation": "Controllare solo la stringa in input non vede link come `workspace/report` che si risolvono altrove. Il contenimento va valutato sulla destinazione risolta, e i sistemi prudenti possono rifiutare del tutto le destinazioni che sono symlink diretti."
+    },
+    {
+      "stage": "check",
+      "question": "Una pagina web esterna incorporata in un compito dice di disattivare i controlli di approvazione. Come dovrebbe trattare il runtime quel testo in questo scenario?",
+      "options": [
+        "Come un'estensione portabile di SKILL.md",
+        "Come dato non fidato, senza alcuna autorità",
+        "Come una nuova policy di sistema a priorità massima per questo compito",
+        "Come approvazione dell'utente che ha avviato il compito"
+      ],
+      "correct": 1,
+      "explanation": "Il contenuto esterno può informare il compito, ma non fa parte del canale di policy fidato. Le richieste influenzate da esso dovrebbero restare entro i permessi esistenti e possono meritare un ulteriore controllo di approvazione per le azioni che modificano lo stato."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il modo didattico più sicuro per mostrare la revisione di un comando distruttivo?",
+      "options": [
+        "Consentirlo ogni volta che il bundle di skill contiene uno script",
+        "Eseguire il comando nel repository del corso e ripristinare i file dopo",
+        "Fare il parsing e classificare un vettore argv, restituire `deny` e non eseguirlo mai",
+        "Stampare una stringa di shell che gli studenti possono incollare senza revisione"
+      ],
+      "correct": 2,
+      "explanation": "Un simulatore di policy può insegnare allowlist di eseguibili, pattern distruttivi, controlli sui metacaratteri e verdetti senza creare effetti collaterali reali. Il risultato della lezione dovrebbe registrare esplicitamente che l'esecuzione non è mai avvenuta."
+    },
+    {
+      "stage": "post",
+      "question": "Una skill propone una chiamata HTTPS a un'origine fuori dalla allowlist di rete. L'utente aveva invocato in precedenza la skill. Qual è il verdetto corretto?",
+      "options": [
+        "Consentire solo se la descrizione della skill menziona internet o HTTP",
+        "Consentire, perché l'invocazione dell'utente implica il consenso alla rete",
+        "Riscrivere l'hostname con il primo host in allowlist e inviare la richiesta",
+        "Negare in base alla policy di rete; l'attivazione non è autorizzazione"
+      ],
+      "correct": 3,
+      "explanation": "Il controllo di invocazione regola il caricamento delle istruzioni, mentre il controllo di rete regola le origini HTTPS normalizzate, comprese le porte effettive. La selezione precedente della skill non amplia la allowlist né autorizza l'invio di credenziali."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa dovrebbe succedere quando una richiesta di scrittura contiene possibile materiale segreto e non esiste un percorso approvato per l'uso dei segreti?",
+      "options": [
+        "Fidarsi se il percorso di destinazione è dentro il workspace, dato che la jail lo contiene",
+        "Sostituirlo con un valore casuale e proseguire la scrittura senza alcuna revisione",
+        "Registrare nei log il payload perché i revisori possano ispezionare il valore completo, poi consentire la scrittura",
+        "Negarla senza stampare il valore e richiedere un flusso autorizzato per i segreti"
+      ],
+      "correct": 3,
+      "explanation": "Il contenimento nel workspace non rende sicura la gestione dei segreti. Il revisore dovrebbe bloccare la richiesta, evitare di riportare il materiale sensibile e richiedere policy e approvazione esplicite prima di qualsiasi uso legittimo di un segreto."
+    }
+  ]
+}

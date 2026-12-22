@@ -1,0 +1,102 @@
+{
+  "lesson": "22-embedding-models-deep-dive",
+  "title": "Embedding Models — The 2026 Deep Dive",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cos'è un embedding denso?",
+      "options": [
+        "Un vettore di dimensione fissa per ogni testo, ordinato per similarità del coseno",
+        "Una matrice di allineamento a livello di token tra le parole della query e quelle del passaggio",
+        "Un peso sparso per ogni token del vocabolario presente nel passaggio",
+        "Un grafo di documenti, collegati dai link ipertestuali che condividono"
+      ],
+      "correct": 0,
+      "explanation": "Gli embedding densi producono un vettore per testo (tipicamente 384-3072 dimensioni); il coseno ordina la similarità."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa rende possibile la Matryoshka Representation Learning?",
+      "options": [
+        "Il rescoring dei primi risultati con un cross-encoder che condivide lo stack di encoder",
+        "Tagliare un embedding alle sue prime N dimensioni mantenendolo utile",
+        "Una softmax più veloce su vocabolari di output molto grandi in fase di inferenza",
+        "L'addestramento multilingue su cento lingue all'interno di ogni batch"
+      ],
+      "correct": 1,
+      "explanation": "L'addestramento Matryoshka rende le prime N dimensioni del vettore utili da sole, permettendo un troncamento economico."
+    },
+    {
+      "stage": "check",
+      "question": "Come calcolano lo score delle coppie query-documento gli embedding multi-vettore (ColBERT)?",
+      "options": [
+        "Coseno della media dei vettori dei token dell'ultimo layer",
+        "Cross-entropy tra le distribuzioni dei token della query e del documento",
+        "MaxSim: la migliore corrispondenza nel documento per ogni token della query, sommata",
+        "Earth-mover's distance tra gli insiemi di token della query e del documento"
+      ],
+      "correct": 2,
+      "explanation": "La late interaction in stile ColBERT usa MaxSim sui vettori per token."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa produce contemporaneamente BGE-M3?",
+      "options": [
+        "Solo un vettore denso, lasciando lo scoring sparso a un indice BM25",
+        "Output denso, sparso e multi-vettore in un unico passaggio",
+        "Un vettore colbert per token, senza alcun output denso",
+        "Un vettore sparso di pesi lessicali per ogni testo"
+      ],
+      "correct": 1,
+      "explanation": "BGE-M3 produce tre modalità di retrieval da un solo modello, utili per uno scoring ibrido fuso."
+    },
+    {
+      "stage": "check",
+      "question": "Perché devi rinormalizzare un vettore troncato con Matryoshka prima della similarità del coseno?",
+      "options": [
+        "Il troncamento cambia la norma, quindi il prodotto scalare non coincide più con il coseno",
+        "Il coseno ignora la normalizzazione, quindi il riscalamento è solo un trucco di storage",
+        "Il troncamento rompe l'addestramento, perché la loss usa il vettore a dimensione piena",
+        "Lo richiede solo FAISS, perché il suo indice rifiuta le righe non normalizzate"
+      ],
+      "correct": 0,
+      "explanation": "Rinormalizzare dopo il troncamento ripristina la norma unitaria, così il prodotto scalare torna a coincidere con il coseno."
+    },
+    {
+      "stage": "post",
+      "question": "Perché i modelli BGE spesso richiedono una stringa di prefisso lato query?",
+      "options": [
+        "Per comprimere le query in modo che l'indice memorizzi meno dimensioni",
+        "I prefissi cambiano il comportamento del tokenizer su tutto il testo della query",
+        "Lo richiede FAISS per instradare ogni query verso l'indice corretto",
+        "BGE è stato addestrato con un prompt per la query; ometterlo peggiora la recall"
+      ],
+      "correct": 3,
+      "explanation": "I modelli BGE si aspettano un prefisso 'Represent this sentence for searching...' sulle query."
+    },
+    {
+      "stage": "post",
+      "question": "Perché MTEB è necessario ma non sufficiente per scegliere un modello di embedding?",
+      "options": [
+        "MTEB premia i modelli più grandi perché i suoi score crescono con il numero di parametri",
+        "Le classifiche mediano molti task; il tuo dominio può essere diverso, quindi testa i tuoi dati",
+        "MTEB copre solo task di retrieval, clustering e ranking in inglese",
+        "MTEB ignora la latenza, quindi ogni modello in classifica è lento in produzione"
+      ],
+      "correct": 1,
+      "explanation": "MTEB fa la media tra i task; una valutazione specifica del dominio può ribaltare la classifica."
+    },
+    {
+      "stage": "post",
+      "question": "Quando conviene aggiungere il retrieval sparso SPLADE accanto agli embedding densi?",
+      "options": [
+        "Solo su corpus piccoli, dove un indice sparso sta interamente in memoria",
+        "Ogni volta che l'encoder è multilingue, per allineare i termini tra le lingue",
+        "Quando le query sono ricche di parole chiave o contengono codici che i vettori densi sfocano",
+        "Ogni volta che si usa il troncamento Matryoshka, per recuperare le dimensioni perse"
+      ],
+      "correct": 2,
+      "explanation": "SPLADE cattura le corrispondenze lessicali/di parole chiave che i modelli densi possono perdere; si fonde con il denso tramite RRF."
+    }
+  ]
+}

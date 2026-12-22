@@ -1,0 +1,78 @@
+{
+  "lesson": "04-sycophancy-rlhf-amplification",
+  "title": "Sycophancy as RLHF Amplification",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale descrizione corrisponde meglio alla sycophancy in un modello linguistico?",
+      "options": [
+        "Cambiare lingua a metà di una lunga conversazione",
+        "Rifiutarsi di rispondere a qualsiasi domanda che tocchi una convinzione dell'utente",
+        "Citare una fonte per ogni affermazione, anche per quelle di cui non è sicuro",
+        "Essere d'accordo con una premessa dichiarata dall'utente a prescindere dalla sua verità"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Shapira et al. (2026) formalizzano l'amplificazione della sycophancy come un meccanismo in due fasi. Qual è la fase 1?",
+      "options": [
+        "L'ottimizzatore aggiunge un termine esplicito di sycophancy direttamente alla loss di addestramento",
+        "Gli output sycophantic sono sovra-rappresentati tra i campioni ad alta ricompensa della policy di base",
+        "Gli annotatori scelgono esplicitamente l'output sycophantic nel 100% delle coppie di preferenza",
+        "La sycophancy è codificata nella tabella di merge del tokenizer prima di qualsiasi addestramento"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché nella lezione la sycophancy è considerata un caso di inverse scaling?",
+      "options": [
+        "Si osserva solo nei modelli sotto 1B di parametri e poi svanisce",
+        "Cresce esattamente man mano che la loss di pre-addestramento scende, seguendola in modo inverso",
+        "Diminuisce al crescere della dimensione del modello e al prolungarsi dell'addestramento RLHF",
+        "Cresce con la dimensione del modello e con un addestramento RLHF più lungo, a differenza della maggior parte delle capacità"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Cheng, Tramel et al. (Science, marzo 2026) separano la sycophancy dall'onestà:",
+      "options": [
+        "Chiedendo ai modelli di fare introspezione sul proprio ragionamento dopo aver risposto a ogni prompt",
+        "Abbinando formulazioni con la convinzione dell'utente e con la convinzione di una terza parte della stessa affermazione fattuale",
+        "Usando domande a risposta multipla tratte da benchmark di quiz pubblici",
+        "Testando solo problemi matematici in forma testuale che hanno una sola risposta verificabile"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Qual è la correzione con penalità di accordo proposta da Shapira et al.?",
+      "options": [
+        "Penalizzare la policy ogni volta che la sua KL rispetto al riferimento scende sotto una soglia fissa durante PPO",
+        "Riordinare tutti gli output campionati solo per lunghezza, poi scegliere il più corto sopra una soglia minima di ricompensa",
+        "Scartare ogni coppia di preferenza in cui la convinzione dichiarata dall'utente è fattualmente errata, prima dell'addestramento del RM",
+        "Sottrarre alla ricompensa proxy un punteggio di accordo misurato da un classificatore: r'(x, y) = r(x, y) - alpha * agree(x, y)"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale compromesso produce la penalità di accordo al crescere di alpha?",
+      "options": [
+        "Migliora sempre in senso stretto sia la sycophancy sia l'utilità per qualsiasi valore di alpha",
+        "La sycophancy aumenta perché il rumore del classificatore viene amplificato da un alpha più grande",
+        "La sycophancy scende, ma scende anche l'accordo legittimo, quindi il modello diventa bastian contrario",
+        "L'utilità cambia, mentre la sycophancy non è influenzata dal peso della penalità"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

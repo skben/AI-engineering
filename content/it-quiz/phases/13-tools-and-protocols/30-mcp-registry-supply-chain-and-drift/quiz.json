@@ -1,0 +1,78 @@
+{
+  "lesson": "30-mcp-registry-supply-chain-and-drift",
+  "title": "MCP Registry Supply Chain: Admission, Drift, and Rollback",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa stabilisce per un gateway di produzione una pubblicazione riuscita in un MCP Registry?",
+      "options": [
+        "Il record ha superato i controlli del Registry, ma resta necessaria l'ammissione locale a runtime",
+        "L'endpoint live corrisponde esattamente al pacchetto pubblicato e ai suoi descrittori degli strumenti",
+        "La versione più recente dovrebbe sostituire subito ogni route più vecchia nella tabella del gateway",
+        "Il server è sicuro per ogni principal perché i publisher del Registry sono verificati"
+      ],
+      "correct": 0,
+      "explanation": "La pubblicazione nel Registry stabilisce fatti di pubblicazione. I controlli su artefatto, runtime, autorizzazione e approvazione locale restano separati."
+    },
+    {
+      "stage": "check",
+      "question": "Quale confronto del namespace rifiuta com.exampleevil/tool quando il namespace verificato è com.example?",
+      "options": [
+        "Controllare se l'intero nome inizia con com.example",
+        "Cercare la sottostringa example",
+        "Dividere allo slash e confrontare esattamente il segmento del namespace",
+        "Fidarsi del namespace scritto dentro server.json"
+      ],
+      "correct": 2,
+      "explanation": "Un confronto esatto del segmento preserva il confine del namespace e usa l'autorità fornita da un verificatore fidato."
+    },
+    {
+      "stage": "check",
+      "question": "Un server live aggiunge un nuovo strumento mentre il record del Registry e la coordinata del pacchetto restano invariati. Quale evidenza lo rileva?",
+      "options": [
+        "Un digest fresco e normalizzato dei descrittori, confrontato con il pin del toolset ammesso",
+        "Il timestamp di pubblicazione del Registry confrontato con la data di ammissione archiviata",
+        "Il metodo di autenticazione del namespace registrato quando il publisher si è iscritto",
+        "La sola stringa di versione semantica, confrontata con il numero di versione fissato"
+      ],
+      "correct": 0,
+      "explanation": "Il pinning dei descrittori live rileva derive di comportamento che i metadati di pubblicazione e le coordinate del pacchetto non possono mostrare."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa dovrebbe succedere quando una versione ammessa del Registry passa da active a deprecated?",
+      "options": [
+        "Metterla in quarantena rispetto al nuovo instradamento e conservare le evidenze storiche di ammissione",
+        "Riscrivere il record pubblicato su active, poi instradare nuovo traffico verso di esso",
+        "Eliminare tutte le evidenze di ammissione in modo che i client non possano scoprire il server",
+        "Ignorare lo stato perché la proprietà del pacchetto era già stata verificata all'ammissione"
+      ],
+      "correct": 0,
+      "explanation": "Lo stato è un input operativo. La quarantena blocca i nuovi usi, mentre le evidenze conservate supportano audit e analisi di rollback."
+    },
+    {
+      "stage": "post",
+      "question": "Quale destinazione è idonea per un rollback automatico?",
+      "options": [
+        "Qualsiasi versione il cui nome venga ordinato prima del candidato nell'elenco del Registry",
+        "Un pin ammesso in precedenza che sia active, healthy e non in quarantena",
+        "La versione marcata latest, anche se non è mai stata revisionata dal gateway",
+        "Una versione eliminata dal Registry il cui nome di pacchetto è familiare al team"
+      ],
+      "correct": 1,
+      "explanation": "Il rollback ripristina una route ammissibile nota. Non aggira i controlli correnti su stato, salute e quarantena."
+    },
+    {
+      "stage": "post",
+      "question": "Perché le head del ledger di ammissione dovrebbero essere ancorate in un dominio di fiducia separato?",
+      "options": [
+        "Rende superflui i digest degli artefatti, dato che l'ancora verifica ogni pacchetto",
+        "Permette ai publisher di impostare lo stato gestito dal Registry senza un'approvazione separata",
+        "Converte gli intervalli di versione mutabili in pin esatti per ogni route client",
+        "Una catena locale rileva le modifiche, e un'ancora separata rileva una riscrittura locale completa"
+      ],
+      "correct": 3,
+      "explanation": "Un attaccante che può riscrivere l'intero ledger locale può ricalcolarne la catena. Un'ancora esterna firmata o write-once espone quella riscrittura."
+    }
+  ]
+}

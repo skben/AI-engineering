@@ -1,0 +1,90 @@
+{
+  "lesson": "08-production-rag-chatbot",
+  "title": "Capstone 08 — Production RAG Chatbot for a Regulated Vertical",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il prompt caching conta così tanto in un chatbot RAG per un dominio regolamentato?",
+      "options": [
+        "Elimina le allucinazioni ancorando le risposte al testo in cache",
+        "Con un hit rate del 60-80% riduce di 3-5x il costo per query sui prefissi stabili",
+        "Elimina la necessità di un database vettoriale una volta messi in cache i prompt",
+        "Migliora il recall dello stadio di rerank mettendo in cache i punteggi top-k"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "Cosa va nell'header in cache e cosa nel suffisso non in cache di ogni richiesta?",
+      "options": [
+        "Padding di testo casuale aggiunto per raggiungere la dimensione minima di cache del provider",
+        "Solo i documenti recuperati, messi prima del system prompt",
+        "Prima la domanda dell'utente, per ultimo il system prompt, così ogni prefisso è unico",
+        "Le policy statiche in cache in apertura; la domanda dell'utente è il suffisso non in cache"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Come fa il livello di retrieval a rispettare i tag di giurisdizione come GDPR o HIPAA?",
+      "options": [
+        "Riscrive la domanda dell'utente per regione prima che raggiunga l'indice",
+        "Blocca la risposta solo dopo la generazione, con una scansione regex finale",
+        "Esegue un indice vettoriale separato per paese, ruolo e classe di dati",
+        "I filtri di giurisdizione girano prima del merge, così i chunk fuori ambito saltano il rerank"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale combinazione di guardrail a più livelli attraversa l'output dello stadio di sintesi?",
+      "options": [
+        "Solo una regex PII sull'output più una blocklist di termini vietati",
+        "Solo Llama Guard 4 sull'input, prima dell'avvio del retrieval, senza controlli sull'output",
+        "Llama Guard 4, rail di policy NeMo, una pulizia PII con Presidio e controlli sulle citazioni",
+        "Un unico controllo di faithfulness con LLM-judge e una soglia di punteggio fissa"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Su cosa genera alert la dashboard di drift?",
+      "options": [
+        "Un cambio del provider LLM sottostante o del tag di versione del modello",
+        "Latenza sopra i 200ms",
+        "Un calo della qualità del retrieval, come una flessione settimanale del 5% in nDCG",
+        "Qualsiasi nuovo documento aggiunto all'indice dal crawler notturno"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quanto è grande il golden set usato per fare da gate alla rubric di correttezza del deliverable?",
+      "options": [
+        "200 coppie domanda/risposta etichettate da esperti, con citazioni",
+        "5 query dimostrative",
+        "2000 domande sintetiche",
+        "20 domande"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quali punteggi RAGAS vengono tracciati online a ogni turno?",
+      "options": [
+        "BLEU, ROUGE e METEOR",
+        "Numero di token e costo in dollari",
+        "Faithfulness, answer relevance e context precision",
+        "Throughput, utilizzo della GPU e profondità della coda"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

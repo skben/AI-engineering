@@ -1,0 +1,78 @@
+{
+  "lesson": "49-lm-eval-harness",
+  "title": "Language Model Evaluation Harness",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quali quattro campi definiscono un esempio di task nel formato JSONL dell'harness?",
+      "options": [
+        "id, prompt, targets, metric e un dict facoltativo extras per i dati accessori della metrica",
+        "model, temperature, seed, max_tokens e un dict facoltativo config per il campionamento",
+        "name, score, payload, vendor e un dict facoltativo latency per i tempi di ogni chiamata",
+        "input, output, label, grader e un dict facoltativo notes per i commenti degli annotatori"
+      ],
+      "correct": 0,
+      "explanation": "La riga JSONL è il contratto. Il campo extras permette alla metrica code_exec di passare io_pairs senza inquinare il prompt."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché la firma della funzione metrica è (prediction, targets, extras) -> float?",
+      "options": [
+        "Serve l'oggetto modello, così ogni metrica può interrogare di nuovo il modello quando una predizione sembra ambigua",
+        "Corrisponde alla firma dello scorer di sklearn",
+        "È la firma più piccola che gestisce corrispondenza di stringhe, rouge-l con più riferimenti e code_exec, con score in [0.0, 1.0]",
+        "Restituisce un conteggio intero dei token corrispondenti"
+      ],
+      "correct": 2,
+      "explanation": "Float in [0,1] significano che gli score per task e complessivo sono medie interpretabili. Lo slot extras è il modo in cui code_exec riceve i suoi io_pairs."
+    },
+    {
+      "stage": "check",
+      "question": "Come resiste la metrica code_exec alle predizioni malevole?",
+      "options": [
+        "Avvia un container sandbox nuovo per ogni predizione, con la rete disabilitata, e lo distrugge dopo ogni esecuzione",
+        "Esegue la predizione con un dict __builtins__ ridotto all'osso, quindi gli import falliscono perché l'importer non è nello scope",
+        "Non resiste: l'harness si fida delle predizioni e conta su un timeout a tempo reale per fermare gli abusi",
+        "Rifiuta qualsiasi predizione che contenga def, import o exec, scansionando prima il testo sorgente"
+      ],
+      "correct": 1,
+      "explanation": "Il namespace sicuro della lezione riduce i builtin a una manciata di nomi. Il test verifica che import os restituisca score 0.0 invece di essere eseguito."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa ti offre l'astrazione dell'adapter del modello?",
+      "options": [
+        "È il codice specifico del modello; cambi l'adapter per un nuovo vendor e task, metriche e runner restano uguali",
+        "È richiesto da torch.nn perché gli adapter possano essere spostati tra CPU e GPU durante lo scoring",
+        "Niente a run time; rinomina solo i campi del vendor così la leaderboard può stampare i nomi dei modelli",
+        "Rende il modello più veloce mettendo in cache i prompt ripetuti tra i task e condividendo la key cache"
+      ],
+      "correct": 0,
+      "explanation": "ToyAdapter nella lezione è un pattern matcher deterministico. Un HttpAdapter per un vero vendor ha la stessa superficie generate(prompts) -> list[str]."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il JSON della leaderboard porta una stringa di schema come leaderboard.v1?",
+      "options": [
+        "Perché i motori di ricerca possano indicizzare la pagina della leaderboard e classificare ogni run in base alla stringa di versione",
+        "Indica al loader quale codec di compressione usare in lettura, scelto dal suffisso della versione",
+        "È un token casuale generato per ogni run, così due file leaderboard non si sovrascrivono",
+        "Perché i cambi di formato incrementino la versione e le dashboard a valle possano reagire in base a essa, invece di rompersi in silenzio"
+      ],
+      "correct": 3,
+      "explanation": "Stesso trucco del payload del checkpoint della lezione 47. Il campo schema è il punto d'aggancio per le migrazioni."
+    },
+    {
+      "stage": "post",
+      "question": "Leggendo una leaderboard, come viene calcolato overall_score e a che cosa devi stare attento quando confronti due run?",
+      "options": [
+        "Media degli score dei singoli task in [0,1]; confronta anche le predizioni per esempio dei task che si sono mossi, perché lo score nasconde le regressioni",
+        "Somma dei conteggi di risposte corrette tra i task; nel confronto controlla anche che i due run abbiano usato le stesse dimensioni dei task",
+        "Score del miglior task; nel confronto controlla anche quale task ha prodotto il massimo, perché gli altri vengono ignorati",
+        "Un campione casuale di 100 esempi per task; nel confronto controlla anche che i due run abbiano usato lo stesso seed di campionamento"
+      ],
+      "correct": 0,
+      "explanation": "La media delle medie per task dà a ogni task lo stesso peso. Usa --include-per-example per tenere accanto allo score le prove a livello di predizione, così le regressioni sono visibili."
+    }
+  ]
+}

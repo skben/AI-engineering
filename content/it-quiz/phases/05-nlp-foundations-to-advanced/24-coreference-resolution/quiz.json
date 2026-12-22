@@ -1,0 +1,102 @@
+{
+  "lesson": "24-coreference-resolution",
+  "title": "Coreference Resolution",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è l'obiettivo della coreference resolution?",
+      "options": [
+        "Raggruppare in cluster tutte le menzioni che si riferiscono alla stessa entità del mondo reale",
+        "Estrarre le relazioni tra coppie di entità nominate in un testo",
+        "Assegnare le parti del discorso ai pronomi di ogni frase del testo",
+        "Tradurre i pronomi in nomi tramite ricerca nel dizionario, frase per frase"
+      ],
+      "correct": 0,
+      "explanation": "La coref raggruppa in cluster gli span di menzione che si riferiscono tutti alla stessa entità."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale tipo di espressione è una menzione 'nominale'?",
+      "options": [
+        "Un sintagma verbale come 'plans to buy' o 'is hiring'",
+        "Un pronome come 'she' o 'they' in una frase",
+        "Solo un nome proprio, come 'Apple' o 'Paris'",
+        "Un sintagma nominale come 'the CEO' o 'the company'"
+      ],
+      "correct": 3,
+      "explanation": "Le menzioni nominali sono sintagmi nominali come 'the company'; le menzioni pronominali sono pronomi."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è l'architettura coref moderna (Lee et al., 2017)?",
+      "options": [
+        "Solo parsing sintattico basato su regole, con regole scritte a mano per i pronomi",
+        "Alberi decisionali su feature di coppie di menzioni costruite a mano e liste di generi",
+        "Ranking di span end-to-end: si assegna uno score alle menzioni, poi agli antecedenti",
+        "Retrieval BM25"
+      ],
+      "correct": 2,
+      "explanation": "La coref neurale end-to-end enumera gli span e apprende congiuntamente lo scoring di menzioni e antecedenti."
+    },
+    {
+      "stage": "check",
+      "question": "Di che cosa fa la media il CoNLL F1?",
+      "options": [
+        "Gli score F1 di MUC, B-cubed e CEAF-phi4",
+        "Precision e recall su tutti gli span",
+        "L'F1 tra le lingue",
+        "Gli score F1 a livello di token e di span"
+      ],
+      "correct": 0,
+      "explanation": "Il CoNLL F1 è la media delle metriche MUC, B-cubed e CEAF-phi4."
+    },
+    {
+      "stage": "check",
+      "question": "Che cos'è l'anafora di bridging?",
+      "options": [
+        "Un legame implicito come 'the wheels' che rimanda a un'auto menzionata prima",
+        "Una traduzione errata di un pronome nel genere sbagliato della lingua di arrivo",
+        "Un pronome che compare prima del suo referente all'interno della stessa frase",
+        "Un pronome senza alcun antecedente in nessun punto precedente del documento"
+      ],
+      "correct": 0,
+      "explanation": "Il bridging collega una menzione a un'entità parte-di o correlata che era implicita ma non dichiarata esplicitamente."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la coref basata solo su LLM non è affidabile sui documenti lunghi?",
+      "options": [
+        "Una singola chiamata all'LLM unisce troppo o perde menzioni su testi lunghi",
+        "La coref richiede un albero di parsing CFG che gli LLM non sanno produrre in modo affidabile",
+        "I tokenizer falliscono sui documenti lunghi prima ancora che l'LLM li legga",
+        "Gli LLM non riescono a leggere testo oltre qualche centinaio di token in una singola chiamata"
+      ],
+      "correct": 0,
+      "explanation": "La coref con LLM sui documenti lunghi peggiora; una finestra scorrevole con unione tra le finestre la mitiga."
+    },
+    {
+      "stage": "post",
+      "question": "Perché unire i cluster di coref ai risultati NER prima dei task a valle?",
+      "options": [
+        "Lo richiede Wikidata prima di poter collegare o memorizzare qualsiasi entità",
+        "Così i task a valle vedono un'entità per cluster, non per menzione",
+        "Minore latenza, perché i cluster accorciano il testo passato a valle",
+        "Per aumentare il numero di token così i modelli a valle vedono più contesto"
+      ],
+      "correct": 1,
+      "explanation": "Senza l'unione, il NER conta ogni forma di superficie separatamente e perde il 60-80% delle menzioni di entità."
+    },
+    {
+      "stage": "post",
+      "question": "Perché le regole di genere codificate a mano sono una fragilità nei sistemi di coref?",
+      "options": [
+        "Falliscono con referenti non binari, organizzazioni e animali",
+        "Non possono usare i tag POS né gli indizi di accordo verbale nella frase",
+        "Richiedono memoria GPU per contenere l'intera tabella di lookup dei pronomi",
+        "Vanno troppo veloci, quindi le finestre di contesto vengono saltate del tutto"
+      ],
+      "correct": 0,
+      "explanation": "Le euristiche di genere falliscono in testi demograficamente diversi; si preferiscono i modelli appresi."
+    }
+  ]
+}

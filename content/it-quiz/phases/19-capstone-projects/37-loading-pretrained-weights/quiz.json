@@ -1,0 +1,78 @@
+{
+  "lesson": "37-loading-pretrained-weights",
+  "title": "Loading Pretrained Weights",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il loader ha bisogno di una mappa dei nomi?",
+      "options": [
+        "I nomi pubblicati di GPT-2 differiscono da quelli locali, quindi il loader li mappa",
+        "I file Safetensors sono cifrati e i nomi dei tensori vanno prima decodificati",
+        "I tensori pre-addestrati e i parametri locali condividono lo stesso schema di prefissi",
+        "Torch richiede una mappa dei nomi prima che load_state_dict accetti un checkpoint"
+      ],
+      "correct": 0,
+      "explanation": "Le due convenzioni di nomi hanno storie diverse; la mappa è un dict letterale espanso per ogni layer."
+    },
+    {
+      "stage": "check",
+      "question": "Che cos'è la trasposizione conv1d e quali tensori la richiedono?",
+      "options": [
+        "Tutti i tensori dei pesi, inclusi gli embedding e le scale dei LayerNorm",
+        "c_attn, c_proj e c_fc usano il layout conv1d, quindi il loader chiama .t()",
+        "L'embedding, che è salvato come trasposta di nn.Embedding",
+        "Solo le scale dei LayerNorm, che sono salvate trasposte rispetto a quelle locali"
+      ],
+      "correct": 1,
+      "explanation": "Tre suffissi richiedono la trasposizione; i bias e i LayerNorm hanno già la forma corretta."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la LM head non è nel file safetensors?",
+      "options": [
+        "È troppo grande per stare in un unico file safetensors, quindi viene scartata",
+        "Viene caricata da un file separato distribuito accanto all'archivio dei pesi",
+        "Viene calcolata a runtime dai logit dell'output del layer norm finale",
+        "Weight tying: la LM head condivide lo storage con wte, quindi l'aliasing la ricostruisce"
+      ],
+      "correct": 3,
+      "explanation": "Impostare lm_head.weight = tok_embed.weight dopo che wte è stato caricato ripristina l'alias; copiare invece raddoppia il numero di parametri."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa fa il loader in caso di mancata corrispondenza di forma?",
+      "options": [
+        "Riempie con zeri il tensore più piccolo finché le due forme coincidono",
+        "Termina il processo con un RuntimeError da load_state_dict",
+        "La registra in LoadReport.shape_mismatch e rifiuta di assegnare",
+        "Tronca il tensore più grande finché le due forme coincidono esattamente"
+      ],
+      "correct": 2,
+      "explanation": "I modelli caricati a metà sono macchine di fallimento silenzioso; rifiutarsi di assegnare mantiene onesto il report."
+    },
+    {
+      "stage": "post",
+      "question": "Perché lo stub della demo non è un vero download di GPT-2?",
+      "options": [
+        "I file reali non sono in formato safetensors e richiedono un convertitore dedicato",
+        "I pesi reali sono cifrati e richiedono una chiave di licenza dell'editore",
+        "La demo deve girare offline, e lo stub usa lo schema di nomi reale",
+        "Safetensors non può memorizzare tensori grandi oltre un limite fisso per tensore"
+      ],
+      "correct": 2,
+      "explanation": "Stesso percorso di codice, payload più piccolo; il loader funziona con entrambi."
+    },
+    {
+      "stage": "post",
+      "question": "Perché generare un campione prima e dopo il caricamento?",
+      "options": [
+        "Per misurare la velocità di inferenza su CPU prima e dopo il caricamento dei pesi",
+        "Per fissare il seed casuale che il sampler riutilizza in entrambe le generazioni",
+        "Campioni identici prima e dopo significano che la mappatura ha mancato ogni tensore",
+        "Per scaldare la cache e i kernel della GPU così che il primo batch reale giri più veloce"
+      ],
+      "correct": 2,
+      "explanation": "La generazione di controllo è il filtro più economico: un'impronta del campione che non cambia rivela un caricamento rotto che il riepilogo di LoadReport da solo non intercetterebbe."
+    }
+  ]
+}

@@ -5,7 +5,8 @@
  *
  * Checks:
  *  1. every internal href/src in every HTML page resolves to a file
- *  2. en/zh lesson pages exist in pairs, with matching hreflang set
+ *  2. every lesson page is rendered and marked Italian (English fallbacks are
+ *     reported as a warning)
  *  3. search/tree JSON parse and cover every lesson/phase
  *  4. quiz JSON inline blocks parse
  * Exits non-zero on any error; warnings are informational.
@@ -30,13 +31,21 @@ async function walk(dir, out = []) {
 
 function stripFencedBlocks(html) {
   // quiz-data JSON contains URLs that are not markup; drop those blocks first.
-  return html.replace(
-    /<script type="application\/json"[\s\S]*?<\/script>/g,
-    '',
-  );
+  // <pre> blocks are code shown as text: `href="` inside them is not markup.
+  return html
+    .replace(/<script type="application\/json"[\s\S]*?<\/script>/g, '')
+    .replace(/<pre\b[\s\S]*?<\/pre>/g, '');
 }
 
 const INTERNAL = /^(?:[a-z]+:)?\/\//;
+
+// --base=/repo/ : the site was built with node build.js --base=/repo/;
+// every root-relative link must then start with that prefix.
+let BASE = '/';
+for (const arg of process.argv.slice(2)) {
+  const m = arg.match(/^--base=(.+)$/);
+  if (m) BASE = m[1].replace(/\/?$/, '/').replace(/^\/?/, '/');
+}
 
 async function main() {
   const files = await walk(root);
@@ -56,10 +65,14 @@ async function main() {
       if (!raw || raw.startsWith('#') || INTERNAL.test(raw)) continue;
       if (raw.startsWith('data:')) continue;
       linksChecked++;
-      // Resolve root-relative URL against dist root (BASE is '/').
+      // Resolve root-relative URL against dist root, after stripping BASE.
       const clean = raw.split('#')[0].split('?')[0];
       if (!clean) continue;
-      let target = decodeURIComponent(clean.replace(/^\//, '')).replace(/\/+$/, '');
+      if (clean.startsWith('/') && !(clean + '/').startsWith(BASE)) {
+        errors.push(rel + ' → link outside base ' + BASE + ': ' + raw);
+        continue;
+      }
+      let target = decodeURIComponent(clean.startsWith('/') ? clean.slice(BASE.length) : clean).replace(/\/+$/, '');
       const candidates = target
         ? [target, target + '/index.html', target + '.html']
         : ['index.html'];
@@ -76,40 +89,29 @@ async function main() {
     }
   }
 
-  // --- language pairing --------------------------------------------------
-  const enLessons = new Set(
-    (await walk(path.join(root, 'en', 'phases')))
-      .filter((f) => f.endsWith('index.html'))
-      .map((f) => path.relative(path.join(root, 'en', 'phases'), f).split(path.sep).join('/')),
-  );
-  const zhLessons = new Set(
-    (await walk(path.join(root, 'zh', 'phases')))
-      .filter((f) => f.endsWith('index.html'))
-      .map((f) => path.relative(path.join(root, 'zh', 'phases'), f).split(path.sep).join('/')),
-  );
-  for (const l of enLessons) if (!zhLessons.has(l)) errors.push('zh missing for ' + l);
-  for (const l of zhLessons) if (!enLessons.has(l)) errors.push('en missing for ' + l);
-
-  // hreflang pairing spot check on every 200th lesson page.
-  const enList = [...enLessons].sort();
-  for (let i = 0; i < enList.length; i += 200) {
-    const html = await fs.readFile(path.join(root, 'en', 'phases', enList[i]), 'utf8');
-    if (!html.includes('hreflang="zh"')) errors.push('no zh hreflang: ' + enList[i]);
+  // --- lesson coverage --------------------------------------------------
+  const lessonPages = (await walk(path.join(root, 'phases')))
+    .filter((f) => f.endsWith('index.html'))
+    .filter((f) => path.relative(path.join(root, 'phases'), f).split(path.sep).length === 3);
+  const lessonCount = lessonPages.length;
+  if (lessonCount < 500) errors.push('only ' + lessonCount + ' lesson pages rendered');
+  let fallback = 0;
+  for (const f of lessonPages) {
+    const html = await fs.readFile(f, 'utf8');
+    if (!html.includes('<html lang="it"')) errors.push('page not marked lang="it": ' + path.relative(root, f));
+    if (html.includes('class="lesson-notice"')) fallback++;
   }
+  if (fallback) warnings.push(fallback + ' lessons still shown in English (not translated yet)');
 
   // --- JSON assets --------------------------------------------------------
-  for (const lang of ['en', 'zh']) {
-    const search = JSON.parse(await fs.readFile(path.join(root, 'assets', 'search', lang + '.json'), 'utf8'));
-    if (search.length < enLessons.size) {
-      errors.push('search/' + lang + '.json too small: ' + search.length);
-    }
-    for (const entry of search) {
-      if (!entry.u || !entry.t) errors.push('search/' + lang + ' entry missing u/t');
-    }
-    const tree = JSON.parse(await fs.readFile(path.join(root, 'assets', 'tree', lang + '.json'), 'utf8'));
-    if (Object.keys(tree).length !== 20) {
-      errors.push('tree/' + lang + '.json phases: ' + Object.keys(tree).length + ' (want 20)');
-    }
+  const search = JSON.parse(await fs.readFile(path.join(root, 'assets', 'search', 'it.json'), 'utf8'));
+  if (search.length < lessonCount) errors.push('search/it.json too small: ' + search.length);
+  for (const entry of search) {
+    if (!entry.u || !entry.t) errors.push('search/it entry missing u/t');
+  }
+  const tree = JSON.parse(await fs.readFile(path.join(root, 'assets', 'tree', 'it.json'), 'utf8'));
+  if (Object.keys(tree).length !== 20) {
+    errors.push('tree/it.json phases: ' + Object.keys(tree).length + ' (want 20)');
   }
 
   // --- inline quiz JSON parse ---------------------------------------------
@@ -128,9 +130,8 @@ async function main() {
   }
 
   // --- report ---------------------------------------------------------------
-  const enCount = enLessons.size - 20; /* minus phase landings */
   console.log('Pages: ' + htmlFiles.length + ' | Links checked: ' + linksChecked
-    + ' | Lesson pairs: ' + enCount + ' en / ' + zhLessons.size + ' zh'
+    + ' | Lessons: ' + lessonCount + ' (' + (lessonCount - fallback) + ' in italiano)'
     + ' | Quiz blocks: ' + quizBlocks);
   if (warnings.length) console.log('Warnings:\n  ' + warnings.join('\n  '));
   if (errors.length) {

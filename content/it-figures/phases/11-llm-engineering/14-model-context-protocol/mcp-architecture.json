@@ -1,0 +1,23 @@
+{
+  "one host, stateless JSON-RPC requests, three primitives": "un host, richieste JSON-RPC stateless, tre primitive",
+  "Host (LLM app)": "Host (app LLM)",
+  "Claude Desktop / Claude Code / ChatGPT": "Claude Desktop / Claude Code / ChatGPT",
+  "LLM runtime": "runtime LLM",
+  "model + prompt + context": "modello + prompt + contesto",
+  "MCP client": "client MCP",
+  "one per server mounted": "uno per server montato",
+  "user UI / approval": "UI utente / approvazione",
+  "slash commands, confirms": "slash command, conferme",
+  "JSON-RPC 2.0 (stdio / HTTP)": "JSON-RPC 2.0 (stdio / HTTP)",
+  "_meta each request &#x2022; discover optional": "_meta a ogni richiesta &#x2022; discover opzionale",
+  "Server": "Server",
+  "your code: FastMCP / SDK / custom": "il tuo codice: FastMCP / SDK / custom",
+  "Tools": "Tool",
+  "functions the model calls; JSON Schema input": "funzioni chiamate dal modello; input JSON Schema",
+  "Resources": "Risorse",
+  "URI-addressed read-only content": "contenuti di sola lettura via URI",
+  "Prompts": "Prompt",
+  "user-invoked templates (slash commands)": "template invocati dall'utente (slash command)",
+  "protocol version and client capabilities travel in params._meta on every request.": "versione del protocollo e capability del client viaggiano in params._meta a ogni richiesta.",
+  "destructive tools set destructiveHint: true so the host can gate on human approval.": "i tool distruttivi impostano destructiveHint: true così l'host può richiedere l'approvazione umana."
+}

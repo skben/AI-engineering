@@ -1,0 +1,19 @@
+{
+  "Supervisor / Orchestrator-Worker — Anthropic Research pattern": "Supervisor / Orchestrator-Worker — pattern Anthropic Research",
+  "Lead (Opus 4)": "Lead (Opus 4)",
+  "plan · delegate · synthesize": "pianifica · delega · sintetizza",
+  "never reads raw sources": "non legge mai le fonti grezze",
+  "Worker 1 (Sonnet 4)": "Worker 1 (Sonnet 4)",
+  "fresh 200k context": "contesto nuovo da 200k",
+  "sub-question: \"origins\"": "sotto-domanda: \"origini\"",
+  "returns: narrow summary": "restituisce: riassunto mirato",
+  "Worker 2 (Sonnet 4)": "Worker 2 (Sonnet 4)",
+  "sub-question: \"state of art\"": "sotto-domanda: \"stato dell'arte\"",
+  "Worker 3 (Sonnet 4)": "Worker 3 (Sonnet 4)",
+  "sub-question: \"open problems\"": "sotto-domanda: \"problemi aperti\"",
+  "synthesis": "sintesi",
+  "lead reads worker summaries only": "il lead legge solo i riassunti dei worker",
+  "why it wins": "perché vince",
+  "fresh context per worker · parallel wall-clock · narrow worker prompts": "contesto nuovo per worker · tempo reale in parallelo · prompt mirati per worker",
+  "+90.2% over single-agent Opus 4 (Anthropic internal research evals) · 80% of BrowseComp variance explained by tokens alone": "+90.2% rispetto a Opus 4 singolo (eval interne Anthropic) · 80% della varianza di BrowseComp spiegata dai soli token"
+}

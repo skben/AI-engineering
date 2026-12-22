@@ -1,0 +1,78 @@
+{
+  "lesson": "17-mcp-gateways-and-registries",
+  "title": "Stateless MCP Gateways and Registry Admission",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa deve conservare un gateway MCP attuale tra le normali richieste del client?",
+      "options": [
+        "Un Mcp-Session-Id per ogni backend, associato dal gateway alla sessione del client",
+        "L'ultima connessione HTTP verso ogni client, riutilizzata per tutte le sue richieste",
+        "Uno stream di eventi GET autonomo per ogni client, che porta il contesto della richiesta da una chiamata all'altra",
+        "Nessuna sessione di protocollo; ogni richiesta porta ciò che serve per validarla e instradarla"
+      ],
+      "correct": 3,
+      "explanation": "Con MCP 2026-07-28 le richieste ordinarie sono autosufficienti e possono arrivare a qualsiasi istanza del gateway in salute."
+    },
+    {
+      "stage": "check",
+      "question": "Il risultato di tools/list filtrato per principal quale ambito di cache dovrebbe usare di solito?",
+      "options": [
+        "public",
+        "global",
+        "private",
+        "session"
+      ],
+      "correct": 2,
+      "explanation": "Un elenco di strumenti specifico per l'utente non deve essere condiviso tra contesti di autorizzazione diversi."
+    },
+    {
+      "stage": "check",
+      "question": "Come dovrebbe un gateway inoltrare una chiamata a uno strumento verso un backend attuale?",
+      "options": [
+        "Aprire prima uno stream GET autonomo, poi inoltrare su di esso il corpo originale della richiesta",
+        "Copiare invariati nella richiesta al backend il bearer token esterno e l'id di sessione",
+        "Riutilizzare l'id JSON-RPC esterno come stato duraturo per le successive ricerche di task del backend",
+        "Creare una nuova richiesta autosufficiente con i metadati del gateway e le capability mediate"
+      ],
+      "correct": 3,
+      "explanation": "Il gateway è il client del backend e crea una nuova richiesta valida in modo indipendente."
+    },
+    {
+      "stage": "check",
+      "question": "Come dovrebbe un gateway usare un record server.json del Registry ufficiale durante l'ammissione?",
+      "options": [
+        "Validarne la forma, poi unire lo stato separato di publisher, provenienza, policy e approvazione",
+        "Considerare la pubblicazione nel Registry come una revisione di sicurezza completata e saltare i controlli di approvazione",
+        "Copiare nello stato di approvazione del gateway le dichiarazioni di verifica presenti in campi arbitrari del record",
+        "Fidarsi di qualsiasi record il cui nome sembra familiare al team e segnarlo come approvato per l'instradamento"
+      ],
+      "correct": 0,
+      "explanation": "server.json contiene i metadati di pubblicazione. La provenienza verificata e la decisione di approvazione del gateway restano evidenze di ammissione esterne."
+    },
+    {
+      "stage": "post",
+      "question": "Come si aprono le notifiche di cambiamento delle liste a lunga durata nel moderno Streamable HTTP?",
+      "options": [
+        "Con POST subscriptions/listen, con risposta via SSE",
+        "Con resources/subscribe",
+        "Con un GET autonomo che usa Last-Event-ID per riprendere",
+        "Con notifications/initialized"
+      ],
+      "correct": 0,
+      "explanation": "subscriptions/listen sostituisce il vecchio modello con GET non richiesto e sottoscrizione alle risorse."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è la regola di instradamento attuale dell'estensione Tasks?",
+      "options": [
+        "Usare tasks/result per l'output finale e tasks/status per fare polling del job",
+        "Usare tasks/list per recuperare tutti i task di una sessione dopo la riconnessione",
+        "Instradare tasks/get, tasks/update, tasks/cancel con taskId come Mcp-Name",
+        "Memorizzare il task in Mcp-Session-Id e instradare ogni chiamata in base a quell'header"
+      ],
+      "correct": 2,
+      "explanation": "L'estensione ufficiale usa get, update e cancel; gli id dei task forniscono l'handle di instradamento senza sessioni di protocollo."
+    }
+  ]
+}

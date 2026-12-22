@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Per un prodotto di ricerca visuale in cui le query sono testo e gli elementi della galleria sono immagini, quale backbone scegli per primo?",
+      "options": [
+        "Un modello CLIP o SigLIP, perché testo e immagini condividono un unico spazio di embedding",
+        "Una ResNet-50 supervisionata",
+        "Un descrittore ORB fatto a mano, abbinato al testo tramite estrazione di parole chiave",
+        "Un modello DINOv2 self-supervised"
+      ],
+      "correct": 0,
+      "explanation": "Il retrieval con query testuali richiede embedding in cui testo e immagine finiscano nello stesso spazio. CLIP/SigLIP addestrano esattamente questo con la contrastive loss della Lezione 18. Le feature ImageNet supervisionate sono solo di immagine. DINOv2 è potente ma solo di immagine. Le query testuali richiedono un encoder visione-linguaggio."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa significa 'semi-hard mining' nell'addestramento con triplet loss?",
+      "options": [
+        "Minare criptovalute sulla capacità GPU inattiva mentre si caricano gli esempi di addestramento",
+        "Scegliere un negativo più lontano del positivo ma ancora dentro il margine",
+        "Usare solo i negativi più difficili possibili, quelli più vicini a ogni anchor",
+        "Scegliere triplette casuali dal batch senza controllare prima alcuna distanza"
+      ],
+      "correct": 1,
+      "explanation": "Il gradiente della triplet loss è diverso da zero solo quando d(a, n) < d(a, p) + margin. I negativi facili (già lontani) danno gradiente nullo. I negativi più difficili possono far collassare l'addestramento. I semi-hard, cioè d(a, p) < d(a, n) < d(a, p) + margin, sono il punto in cui la loss è informativa senza essere instabile. FaceNet ha introdotto questa ricetta nel 2015 ed è ancora il default per il fine-tuning con triplette."
+    },
+    {
+      "stage": "post",
+      "question": "Il tuo sistema di retrieval riporta recall@10 = 0.95 ma recall@1 = 0.42. Che conclusione ne trai?",
+      "options": [
+        "Il modello è in overfitting, perché un divario tra recall@10 e recall@1 segnala memorizzazione",
+        "I dati trapelano dalla galleria alle query, e quella perdita gonfia recall@10 rispetto a recall@1",
+        "La valutazione è rotta, perché recall@10 non può superare il doppio del valore di recall@1",
+        "Gli embedding sono ben strutturati ma la classifica dei primi 10 è rumorosa; un re-ranker dovrebbe sistemare recall@1"
+      ],
+      "correct": 3,
+      "explanation": "Il confronto tra recall@K e @1 dice dove si trova l'informazione. Un recall@10 alto con recall@1 basso significa che il retrieval è approssimativamente giusto ma il modello non è sicuro nell'ordinare i primi risultati. Il re-ranking, cioè un modello separato che valuta ogni candidato top-K rispetto alla query, è la soluzione di produzione ed è ciò che usano motori di ricerca come Pinterest e Google Photos."
+    },
+    {
+      "stage": "post",
+      "question": "La similarità coseno su embedding non normalizzati non è similarità coseno: che cosa va storto?",
+      "options": [
+        "La matmul restituisce la forma sbagliata perché i vettori non normalizzati hanno dimensioni in più",
+        "Mescola direzione e modulo, quindi gli elementi con norma grande dominano a prescindere dalla direzione",
+        "PyTorch solleva un errore perché la similarità coseno richiede come argomenti input a norma unitaria",
+        "Niente, va bene, perché il prodotto scalare ordina in modo identico alla similarità coseno"
+      ],
+      "correct": 1,
+      "explanation": "cos(a, b) = (a . b) / (||a|| * ||b||). Saltare la normalizzazione dà il prodotto interno grezzo, che ordina per direzione pesata con il modulo. Sui tipici embedding neurali i moduli variano di 2-3 volte tra i campioni, e questo da solo domina la classifica. Normalizza sempre in L2 prima di calcolare il coseno o prima di indicizzare in FAISS IndexFlatIP."
+    },
+    {
+      "stage": "post",
+      "question": "Tra il retrieval a livello di istanza (trova questa esatta auto) e a livello di categoria (trova auto), quale richiede il fine-tuning di metric learning?",
+      "options": [
+        "A livello di istanza; gli embedding pronti all'uso separano le categorie ma non le istanze simili",
+        "Entrambi richiedono lo stesso fine-tuning, perché ogni task usa la stessa triplet loss",
+        "A livello di categoria; gli embedding pronti all'uso sfumano i confini tra categorie e vanno ottimizzati",
+        "Nessuno dei due; gli embedding DINOv2 e CLIP pronti all'uso gestiscono già entrambi i task senza tuning"
+      ],
+      "correct": 0,
+      "explanation": "Il retrieval a livello di categoria è ciò che i modelli preaddestrati già fanno: i gatti si raggruppano vicino ai gatti, i cani vicino ai cani. A livello di istanza (stessa auto, stesso volto, stesso SKU di prodotto) serve il metric learning, perché due istanze dello stesso prodotto sembrano molto simili nello spazio di embedding generale. Il fine-tuning con triplet o InfoNCE su coppie etichettate per istanza riduce la distanza intra-istanza e aumenta quella inter-istanza."
+    }
+  ]
+}

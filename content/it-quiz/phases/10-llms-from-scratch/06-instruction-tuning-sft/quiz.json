@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Qual è la differenza fondamentale tra un modello di linguaggio base e un modello instruction-tuned?",
+    "options": [
+      "I modelli instruction-tuned sono più grandi, perché il fine-tuning aggiunge nuovi parametri che memorizzano come rispondere",
+      "I modelli base sono più veloci, perché l'instruction tuning aggiunge un controllo di sicurezza eseguito a ogni token generato",
+      "Hanno architetture diverse: l'instruction tuning aggiunge una nuova testa di output che trasforma le predizioni in risposte",
+      "Un modello base continua i pattern del testo; un modello instruction-tuned segue le istruzioni e risponde alle domande"
+    ],
+    "correct": 3,
+    "explanation": "Un modello base addestrato con la predizione del token successivo continua i pattern del testo. Se gli fai una domanda, può generare altre domande. L'SFT gli insegna a produrre risposte addestrandolo su coppie (istruzione, risposta).",
+    "stage": "pre"
+  },
+  {
+    "question": "Qual è lo scopo di mascherare la loss sui token che non sono dell'assistente durante l'SFT?",
+    "options": [
+      "Ridurre l'uso di memoria, perché i token mascherati vengono eliminati dal batch prima ancora del forward pass",
+      "Accelerare l'addestramento, perché il backward pass salta ogni token la cui loss è stata posta a zero",
+      "Prevenire l'overfitting nascondendo a caso una parte dei token del prompt, un po' come il dropout nel pre-addestramento",
+      "Addestrare il modello solo a generare risposte, non a memorizzare il formato delle istruzioni o i prompt di sistema"
+    ],
+    "correct": 3,
+    "explanation": "Durante l'SFT vuoi che il modello impari come rispondere, non come riprodurre l'istruzione. Il loss masking pone la loss a 0 per i token di sistema/utente, così i gradienti provengono solo dai token della risposta dell'assistente.",
+    "stage": "pre"
+  },
+  {
+    "question": "Quale formato seguono tipicamente i dati di addestramento SFT?",
+    "options": [
+      "Coppie di una risposta preferita e una scartata, con gli umani che scelgono la migliore",
+      "Chat template con ruoli system, user e assistant marcati da token speciali",
+      "Documenti di testo grezzo, come i dati di pre-addestramento ma da fonti di qualità superiore",
+      "Singoli prompt, ciascuno etichettato con un punteggio da 1 a 10 per una risposta ideale"
+    ],
+    "correct": 1,
+    "explanation": "I dati SFT usano un formato di chat strutturato: un prompt di sistema che imposta il comportamento, un'istruzione dell'utente e una risposta dell'assistente. I token speciali marcano i confini dei ruoli, così il modello impara la struttura conversazionale.",
+    "stage": "post"
+  },
+  {
+    "question": "Perché un modello SFT può ottenere una perplexity più bassa sui benchmark ma una qualità conversazionale peggiore?",
+    "options": [
+      "Il modello è troppo piccolo: sotto circa 70 miliardi di parametri, l'SFT può alzare i punteggi sui benchmark ma non migliora la conversazione",
+      "L'SFT ottimizza il pattern matching sugli esempi di addestramento, non i giudizi di qualità sfumati che interessano agli umani -- per quelli serve RLHF/DPO",
+      "I dati SFT sono troppo pochi per cambiare il comportamento: decine di migliaia di esempi spostano i numeri dei benchmark ma lasciano invariato lo stile di chat",
+      "I benchmark sono sbagliati per la chat: la perplexity è calcolata sui token di istruzione mascherati, quindi non vede mai come il modello risponde davvero"
+    ],
+    "correct": 1,
+    "explanation": "L'SFT insegna al modello a seguire i formati e a produrre risposte plausibili. Non gli insegna quale risposta sia migliore quando esistono più opzioni valide. L'allineamento alle preferenze umane (RLHF/DPO) colma questa lacuna.",
+    "stage": "post"
+  },
+  {
+    "question": "Di quante coppie istruzione-risposta di alta qualità si ha tipicamente bisogno per un SFT efficace?",
+    "options": [
+      "Da 10.000 a 100.000 esempi di alta qualità",
+      "Meno di 100 esempi scritti a mano",
+      "Miliardi, tanti quanti nel pre-addestramento",
+      "Milioni di esempi raccolti dal web"
+    ],
+    "correct": 0,
+    "explanation": "L'SFT è sorprendentemente efficiente in termini di dati. Gli studi mostrano che 10K-100K esempi di alta qualità (come i dataset Alpaca o LIMA) possono insegnare efficacemente a seguire le istruzioni. La qualità conta molto più della quantità.",
+    "stage": "post"
+  }
+]

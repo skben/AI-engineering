@@ -1,0 +1,78 @@
+{
+  "lesson": "78-zero-parameter-sharding",
+  "title": "ZeRO Optimizer State Sharding",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché ZeRO esegue lo sharding prima dello stato dell'optimizer e non dei parametri?",
+      "options": [
+        "Lo stato dell'optimizer conta più dei parametri per la qualità del modello",
+        "Lo impone DeepSpeed, perché il suo motore non può dividere i parametri prima di un primo passo",
+        "Lo stato dell'optimizer è il termine di memoria più grande e viene toccato solo durante lo step",
+        "I parametri sono più facili da dividere in shard"
+      ],
+      "correct": 2,
+      "explanation": "Per Adam in precisione mista, la copia master fp32 più due momenti valgono 12P byte per rank, contro 4P per parametri e gradienti fp16. Fare sharding del termine più grande per primo fa risparmiare più memoria per unità di complessità."
+    },
+    {
+      "stage": "pre",
+      "question": "Qual è lo schema di comunicazione per passo di ZeRO stage 1?",
+      "options": [
+        "Nulla di extra; ogni rank aggiorna la propria copia completa senza comunicare",
+        "Un broadcast dei gradienti dal rank 0 più un gather dei parametri aggiornati",
+        "Un allreduce sui gradienti più un broadcast dei parametri aggiornati",
+        "Un reduce_scatter sui gradienti più un allgather sui parametri aggiornati"
+      ],
+      "correct": 3,
+      "explanation": "Il reduce_scatter consegna a ogni rank solo il proprio shard di gradiente; l'allgather ridistribuisce gli shard di parametri aggiornati. I byte totali sono pari a quelli dell'allreduce, la memoria è divisa per N."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la banda per passo è la stessa di DDP?",
+      "options": [
+        "Coincidenza dello schedule ad anello di NCCL, che qui invia per caso lo stesso numero di byte",
+        "Non è la stessa, perché ZeRO sposta il doppio dei byte di DDP mentre divide in shard ogni tensore",
+        "ZeRO usa la compressione per ridurre ogni messaggio alla dimensione che invierebbe DDP",
+        "In termini di banda l'allreduce equivale a reduce_scatter più allgather; ZeRO lo divide in due metà"
+      ],
+      "correct": 3,
+      "explanation": "L'allreduce ad anello è implementato come reduce_scatter seguito da allgather. ZeRO esegue le stesse due operazioni, ma l'allgather fa ruotare i parametri aggiornati, non il gradiente sommato."
+    },
+    {
+      "stage": "check",
+      "question": "Per un modello da 7B con Adam in precisione mista su 8 rank, qual è il calo di memoria rispetto al DDP standard?",
+      "options": [
+        "99%",
+        "0%",
+        "10%",
+        "Circa 65% (standard 16P contro ZeRO-1 4P + 12P/N = 5.5P)"
+      ],
+      "correct": 3,
+      "explanation": "Standard: 2P + 2P + 4P + 4P + 4P = 16P. ZeRO-1: 2P + 2P + (4P+4P+4P)/8 = 5.5P. Il calo è (16-5.5)/16 = 65.6%."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa aggiunge ZeRO-2 rispetto a ZeRO-1?",
+      "options": [
+        "Rimuove lo stato dell'optimizer da ogni rank e lo ricalcola dai gradienti a ogni passo",
+        "Scarta anche i gradienti fuori shard dopo il reduce_scatter, liberando memoria dei gradienti; la banda resta la stessa",
+        "Niente di extra; il numero dello stage indica l'ordine in cui gli shard vengono scritti su disco",
+        "Passa il backend a NCCL, che ZeRO-1 non può usare perché manca di reduce_scatter"
+      ],
+      "correct": 1,
+      "explanation": "ZeRO-2 azzera la porzione di gradiente fuori shard dopo il reduce_scatter; stessa banda di ZeRO-1 ma meno memoria per i gradienti."
+    },
+    {
+      "stage": "post",
+      "question": "Perché ZeRO richiede che il checkpoint dello stato dell'optimizer registri quale rank possiede quale shard?",
+      "options": [
+        "Non lo richiede, perché ogni rank salva una copia completa dello stato dell'optimizer e la proprietà è implicita",
+        "È solo estetico; il campo di proprietà viene stampato nel log di addestramento e ignorato al caricamento dello stato",
+        "Compressione, perché la mappa di proprietà permette di codificare ogni shard come delta rispetto al rank vicino",
+        "Senza la proprietà lo stato salvato è illeggibile al riavvio; ogni shard deve tornare al rank giusto"
+      ],
+      "correct": 3,
+      "explanation": "La lezione 80 costruisce il manifest del checkpoint sharded proprio perché un'esecuzione ZeRO possa riprendere sulla stessa topologia."
+    }
+  ]
+}

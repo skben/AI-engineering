@@ -1,0 +1,78 @@
+{
+  "lesson": "68-rag-eval-precision-recall",
+  "title": "RAG Evaluation: Precision, Recall, MRR, nDCG, Faithfulness, Answer Relevance",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché recall@k è di solito la metrica di retrieval principale nel RAG in produzione?",
+      "options": [
+        "La recall ignora il ranking, quindi resta stabile quando il reranker riordina i chunk recuperati",
+        "La recall è richiesta dalla specifica OpenAPI per qualsiasi endpoint che restituisce chunk recuperati",
+        "La recall coincide con la precision nel RAG una volta fissato il taglio top-k",
+        "La generazione può scartare i chunk irrilevanti ma non può rispondere da un chunk che non ha mai visto"
+      ],
+      "correct": 3,
+      "explanation": "Un retriever che manca il chunk giusto non può essere riparato a valle; i chunk in eccesso sprecano token ma raramente avvelenano la risposta."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa calcola MRR?",
+      "options": [
+        "Il numero di token della risposta diviso per il numero di chunk recuperati",
+        "La media geometrica della similarità del coseno su tutti i chunk recuperati",
+        "Il rango mediano del secondo documento rilevante tra le query",
+        "La media di 1 / posizione-del-primo-documento-rilevante sulle query"
+      ],
+      "correct": 3,
+      "explanation": "MRR è dominata dalla cima della lista: il rango 1 contribuisce 1.0, il rango 2 contribuisce 0.5, il rango 10 contribuisce 0.1."
+    },
+    {
+      "stage": "check",
+      "question": "Quando conviene usare nDCG invece di recall@k?",
+      "options": [
+        "Quando il retriever non restituisce punteggi, quindi le posizioni nel ranking sono tutto ciò che si può premiare",
+        "Quando le etichette gold hanno una rilevanza graduata (il doc A vale 3, il doc B vale 2) e le metriche binarie la perdono",
+        "Mai, perché recall@k tiene già conto di quanto in alto è classificato ogni documento rilevante",
+        "Quando il corpus è abbastanza piccolo da poter etichettare a mano ogni documento come rilevante o no"
+      ],
+      "correct": 1,
+      "explanation": "nDCG usa guadagni graduati e uno sconto per posizione; la recall appiattisce tutto in binario."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la differenza tra faithfulness e answer relevance?",
+      "options": [
+        "La faithfulness è una metrica di retrieval calcolata per chunk, e la relevance è una metrica del chunker calcolata per documento",
+        "Sono la stessa metrica con due nomi, perché entrambe confrontano la risposta generata con il testo della risposta gold",
+        "La faithfulness misura la precision dei chunk recuperati; la relevance misura la recall dei chunk gold",
+        "La faithfulness chiede se la risposta è fondata sul contesto; la relevance chiede se risponde alla domanda"
+      ],
+      "correct": 3,
+      "explanation": "Una risposta fedele ma fuori tema ottiene un punteggio alto in faithfulness e basso in relevance; una risposta pertinente ma non fondata ottiene un punteggio alto in relevance e basso in faithfulness."
+    },
+    {
+      "stage": "check",
+      "question": "Una pipeline mostra una recall@5 discreta ma un MRR basso. Quale stadio dovresti esaminare per primo?",
+      "options": [
+        "Il generatore, perché ignora il chunk giusto una volta recuperato",
+        "Il chunker, perché spezza la risposta così il chunk giusto si classifica in basso",
+        "L'ingestor del corpus, perché indicizza il chunk giusto con un embedding obsoleto",
+        "Il reranker, perché il chunk giusto è nei top-k ma non in cima"
+      ],
+      "correct": 3,
+      "explanation": "Recall@5 significa che il gold è nei primi 5; un MRR basso significa che non è in cima alla lista. Questo è il lavoro dello stadio di rerank."
+    },
+    {
+      "stage": "post",
+      "question": "Quale rischio in produzione rende pericoloso nel tempo un file qrels congelato?",
+      "options": [
+        "La suite di eval esaurisce lo spazio su disco perché ogni esecuzione aggiunge al log dei risultati una copia completa dei qrels",
+        "I vettori di embedding scadono dopo un periodo fisso, quindi un file qrels congelato punta a vettori che non esistono più",
+        "Il retriever smette di funzionare dopo sei mesi perché il file qrels congelato blocca lo snapshot dell'indice",
+        "I qrels marciscono: il corpus cambia, quindi il documento gold del trimestre scorso è obsoleto e le metriche sono riportate rispetto a etichette vecchie"
+      ],
+      "correct": 3,
+      "explanation": "Pianifica una revisione trimestrale dei qrels, altrimenti le tue metriche misureranno la cosa sbagliata man mano che il corpus evolve."
+    }
+  ]
+}

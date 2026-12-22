@@ -1,0 +1,67 @@
+[
+  {
+    "id": "biasvar-pre-1",
+    "stage": "pre",
+    "question": "Si usa un modello lineare per adattarsi a una relazione chiaramente curva (quadratica). Quale componente dell'errore domina?",
+    "options": [
+      "Bias: il modello è troppo rigido per catturare il vero pattern non lineare",
+      "Varianza: il modello cambia troppo al variare dei dati di addestramento",
+      "Rumore irriducibile: i dati sono troppo rumorosi",
+      "Nessuna: il modello dovrebbe adattarsi perfettamente"
+    ],
+    "correct": 0,
+    "explanation": "Un modello lineare non può catturare una curva quadratica, per quanti dati veda. Questo errore sistematico dovuto a ipotesi sbagliate del modello è il bias. Il modello va in underfitting."
+  },
+  {
+    "id": "biasvar-pre-2",
+    "stage": "pre",
+    "question": "La scomposizione bias-varianza dell'errore atteso ha tre termini. Quale non può essere ridotto da nessun modello?",
+    "options": [
+      "Tutti e tre possono essere ridotti a zero",
+      "Varianza",
+      "Rumore irriducibile (sigma al quadrato)",
+      "Bias al quadrato"
+    ],
+    "correct": 2,
+    "explanation": "Il rumore irriducibile deriva dalla casualità nei dati stessi (errore di misura, variabili mancanti). Nessun modello può predire il rumore. Errore atteso = bias^2 + varianza + rumore irriducibile."
+  },
+  {
+    "id": "biasvar-post-1",
+    "stage": "post",
+    "question": "Aggiungere la regolarizzazione L2 a un modello aumenta il bias e diminuisce la varianza. Perché è utile?",
+    "options": [
+      "Il calo di varianza può superare l'aumento di bias, riducendo l'errore totale",
+      "Rende il modello più veloce da addestrare riducendo il numero di pesi",
+      "La regolarizzazione L2 rimuove il rumore irriducibile dalle etichette",
+      "Migliora sempre sia l'accuratezza di addestramento sia quella di test a qualsiasi intensità"
+    ],
+    "correct": 0,
+    "explanation": "La regolarizzazione scambia un piccolo aumento di bias con una diminuzione maggiore di varianza. Quando un modello è in overfitting (varianza alta), questo compromesso riduce l'errore totale anche se il bias sale leggermente."
+  },
+  {
+    "id": "biasvar-post-2",
+    "stage": "post",
+    "question": "Un modello ha errore di addestramento = 2% ed errore di test = 25%. Qual è la diagnosi più probabile?",
+    "options": [
+      "Alto rumore irriducibile: le etichette sono troppo rumorose per imparare",
+      "Alto bias (underfitting): il modello è troppo semplice per i dati",
+      "Alta varianza (overfitting): il modello ha memorizzato i dati di addestramento",
+      "Il modello è ben calibrato e il divario è solo errore di campionamento"
+    ],
+    "correct": 2,
+    "explanation": "Errore di addestramento basso + errore di test alto + grande divario = alta varianza (overfitting). Il modello si adatta al rumore specifico dell'addestramento. Rimedi: regolarizzare, ridurre la complessità, ottenere più dati."
+  },
+  {
+    "id": "biasvar-post-3",
+    "stage": "post",
+    "question": "Addestri la stessa architettura su 50 sottoinsiemi casuali diversi e osservi che le predizioni variano moltissimo tra l'uno e l'altro. Cosa indica?",
+    "options": [
+      "Alto rumore irriducibile: la variabile target è pura casualità",
+      "Alto bias: il modello manca il vero pattern sempre nello stesso modo",
+      "Il learning rate è troppo alto, quindi ogni esecuzione diverge in modo diverso",
+      "Alta varianza: il modello è sensibile al sottoinsieme di addestramento che vede"
+    ],
+    "correct": 3,
+    "explanation": "La varianza misura quanto cambiano le predizioni quando si addestra su sottoinsiemi di dati diversi. Predizioni molto diverse tra i sottoinsiemi sono la definizione di alta varianza."
+  }
+]

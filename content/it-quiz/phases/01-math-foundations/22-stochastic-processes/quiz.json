@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cos'è la proprietà di Markov?",
+      "options": [
+        "Tutti gli stati sono ugualmente probabili a ogni passo, qualunque siano le probabilità di transizione",
+        "Lo stato successivo dipende solo dallo stato attuale, non dalla storia precedente",
+        "Il processo torna sempre allo stato di partenza dopo un numero finito di passi",
+        "Il processo deve avere un numero finito di stati, visitati in un ordine fisso"
+      ],
+      "correct": 1,
+      "explanation": "La proprietà di Markov (assenza di memoria) significa che P(X_{t+1} = j | X_t = i, X_{t-1}, ...) = P(X_{t+1} = j | X_t = i). Il futuro dipende solo da dove ti trovi, non da come ci sei arrivato. Questo permette una rappresentazione compatta tramite una matrice di transizione."
+    },
+    {
+      "stage": "pre",
+      "question": "In una passeggiata aleatoria 1D, come cresce la distanza attesa dall'origine con il numero di passi n?",
+      "options": [
+        "In modo logaritmico: proporzionale a log(n)",
+        "Come la radice quadrata: proporzionale a sqrt(n)",
+        "Resta costante, qualunque sia n",
+        "In modo lineare: proporzionale a n"
+      ],
+      "correct": 1,
+      "explanation": "Ogni passo è +/-1 con uguale probabilità. Dopo n passi la varianza è n, quindi la deviazione standard (la distanza tipica dall'origine) è sqrt(n). Dopo 10,000 passi la distanza attesa è circa 100, non 10,000."
+    },
+    {
+      "stage": "post",
+      "question": "Che cos'è la distribuzione stazionaria di una catena di Markov?",
+      "options": [
+        "La distribuzione uniforme su tutti gli stati, a prescindere dalla matrice di transizione",
+        "La distribuzione iniziale degli stati, prima di applicare qualsiasi transizione",
+        "La distribuzione degli stati dopo esattamente una transizione dalla partenza",
+        "La distribuzione lasciata invariata dalla matrice di transizione: pi * P = pi"
+      ],
+      "correct": 3,
+      "explanation": "La distribuzione stazionaria pi soddisfa pi * P = pi: applicare la matrice di transizione la lascia invariata. Rappresenta la frazione di tempo trascorsa a lungo termine in ogni stato. Per una catena irriducibile e aperiodica, qualsiasi distribuzione iniziale converge a pi."
+    },
+    {
+      "stage": "post",
+      "question": "Nella dinamica di Langevin x_{t+1} = x_t - dt * grad(U) + sqrt(2*T*dt) * z, che cosa succede quando la temperatura T tende a 0?",
+      "options": [
+        "Il processo diverge all'infinito perché domina il termine di rumore",
+        "Il processo diventa una pura passeggiata aleatoria senza termine di deriva",
+        "Il processo diventa una pura discesa del gradiente, senza rumore casuale",
+        "Il processo si blocca nella posizione iniziale e non può muoversi"
+      ],
+      "correct": 2,
+      "explanation": "Con T = 0 il termine di rumore sqrt(2*T*dt)*z svanisce e resta x_{t+1} = x_t - dt * grad(U), cioè la discesa del gradiente standard. Con T alta domina il rumore e il processo è quasi una passeggiata aleatoria. Una T intermedia bilancia esplorazione e sfruttamento."
+    },
+    {
+      "stage": "post",
+      "question": "In un modello di diffusione, che cosa fa il processo in avanti (forward) a un campione di dati nel corso di T passi?",
+      "options": [
+        "Rende l'immagine più nitida togliendo un po' di rumore a ogni passo della catena",
+        "Applica trasformazioni apprese passo dopo passo per generare nuovi campioni di dati",
+        "Comprime l'immagine a una risoluzione più bassa a ogni passo della catena",
+        "Aggiunge gradualmente rumore gaussiano finché il campione diventa puro rumore"
+      ],
+      "correct": 3,
+      "explanation": "Il processo in avanti è una catena di Markov: x_t = sqrt(alpha_t) * x_{t-1} + sqrt(1 - alpha_t) * noise. Dopo T passi, x_T è approssimativamente N(0, I), cioè puro rumore gaussiano. Il processo inverso (appreso da una rete neurale) poi rimuove il rumore passo dopo passo per generare nuovi dati."
+    }
+  ]
+}

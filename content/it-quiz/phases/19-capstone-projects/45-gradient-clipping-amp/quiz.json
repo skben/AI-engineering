@@ -1,0 +1,78 @@
+{
+  "lesson": "45-gradient-clipping-amp",
+  "title": "Gradient Clipping and Mixed Precision",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale problema risolve il gradient clipping globale L2?",
+      "options": [
+        "Un batch anomalo può far schizzare la norma del gradiente; il clipping limita lo step",
+        "Il drift del vocabolario tra il tokenizer e le righe della tabella degli embedding",
+        "L'addestramento lento causato da un learning rate impostato troppo basso",
+        "Il riavvio casuale dello stato dell'optimizer dopo un grosso picco di loss"
+      ],
+      "correct": 0,
+      "explanation": "Il clipping è la cintura di sicurezza che impedisce a un batch rumoroso di rovinare la curva della loss."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è l'ordine corretto delle operazioni di GradScaler in uno step?",
+      "options": [
+        "scaler.scale(loss).backward(); scaler.unscale_(optimizer); clip_grad_norm_; scaler.step(optimizer); scaler.update()",
+        "backward, step, scale, update",
+        "Qualsiasi ordine; lo scaler riordina internamente",
+        "step, scale, unscale, backward, update"
+      ],
+      "correct": 0,
+      "explanation": "Il clipping si applica ai gradienti non scalati, tra unscale_ e step; update viene sempre eseguito."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa fa scaler.update() in uno step saltato?",
+      "options": [
+        "Chiude la run e scrive un checkpoint finale su disco",
+        "Niente, perché lo step dell'optimizer è stato saltato per quel batch",
+        "Dimezza il fattore di scala e azzera il contatore di assenza di inf",
+        "Raddoppia il fattore di scala e azzera il contatore di assenza di inf"
+      ],
+      "correct": 2,
+      "explanation": "Lo scaler regola il proprio fattore in base al rapporto tra step saltati e puliti negli step recenti."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il controllo di finitezza della loss è necessario anche con un GradScaler?",
+      "options": [
+        "Una loss non finita non dà gradienti utili; saltare fa risparmiare calcolo",
+        "È decorativo e si potrebbe rimuovere senza cambiare il comportamento",
+        "PyTorch lo richiede prima di chiamare backward su una loss scalata",
+        "Perché GradScaler è lento nelle prime centinaia di step di addestramento"
+      ],
+      "correct": 0,
+      "explanation": "Il controllo sulla loss copre i fallimenti del forward pass; lo scaler copre quelli del backward pass."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è il segnale utile in produzione nel tasso di skip mobile?",
+      "options": [
+        "Pochi skip per run sono normali; un tasso mobile sopra il 5 percento è un allarme",
+        "Mandare sempre un alert a ogni skip, perché ognuno segnala pesi del modello corrotti",
+        "Il tasso di skip è irrilevante perché lo scaler ritenta ogni batch saltato",
+        "Alert sugli skip consecutivi"
+      ],
+      "correct": 0,
+      "explanation": "Gli alert basati sul tasso intercettano modalità di fallimento silenziose che gli alert su skip occasionali non vedrebbero."
+    },
+    {
+      "stage": "post",
+      "question": "Perché passare dall'autocast FP16 a quello BF16 quando gli skip sono frequenti?",
+      "options": [
+        "BF16 ha un intervallo di esponente più ampio di FP16 e raramente richiede il loss scaling",
+        "BF16 è più lento, quindi salta meno step e ne completa meno al secondo",
+        "BF16 è più recente",
+        "Tradizione casuale di vecchie ricette di addestramento su GPU che privilegiavano quel formato"
+      ],
+      "correct": 0,
+      "explanation": "FP16 privilegia la precisione della mantissa rispetto all'intervallo; BF16 scambia nell'altro verso, eliminando del tutto la classe degli overflow."
+    }
+  ]
+}

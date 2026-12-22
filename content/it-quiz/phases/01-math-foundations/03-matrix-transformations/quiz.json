@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cos'è un autovettore di una matrice?",
+      "options": [
+        "Un vettore che la matrice si limita a scalare, senza ruotarlo",
+        "Le voci diagonali della matrice espresse come vettore",
+        "La riga con la norma più grande, scalata a lunghezza unitaria",
+        "Un vettore ortogonale a tutte le colonne, che quindi la matrice manda in zero"
+      ],
+      "correct": 0,
+      "explanation": "Un autovettore v soddisfa Av = lambda*v: la matrice A si limita ad allungare v del fattore scalare lambda (l'autovalore), senza cambiarne la direzione."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa rappresenta geometricamente il determinante di una matrice di trasformazione 2D?",
+      "options": [
+        "Il numero di autovettori della matrice",
+        "L'angolo di rotazione applicato dalla matrice",
+        "Il fattore con cui la matrice scala l'area",
+        "La traccia della matrice"
+      ],
+      "correct": 2,
+      "explanation": "Il determinante misura quanto la trasformazione scala l'area. det=1 conserva l'area (rotazione), det=2 raddoppia l'area, det=0 schiaccia lo spazio su una dimensione inferiore e det=-1 conserva l'area ma inverte l'orientamento."
+    },
+    {
+      "stage": "post",
+      "question": "Perché conta l'ordine delle trasformazioni matriciali? (cioè, perché R @ S è diverso da S @ R?)",
+      "options": [
+        "Un ordine produce una matrice con più righe dell'altro",
+        "I determinanti dei due ordini sono diversi, quindi i volumi scalano in modo diverso",
+        "La moltiplicazione di matrici non è commutativa: ruotare e poi scalare è diverso da scalare e poi ruotare",
+        "L'addizione di matrici non è commutativa, quindi le somme elemento per elemento cambiano con l'ordine"
+      ],
+      "correct": 2,
+      "explanation": "La moltiplicazione di matrici non è commutativa. Ruotare (1,0) di 90 gradi e poi scalare per (2,0.5) dà (0,0.5), mentre scalare prima e ruotare poi dà (0,2). Le operazioni geometriche si compongono in modo diverso."
+    },
+    {
+      "stage": "post",
+      "question": "In una rete neurale ricorrente, che cosa succede quando la matrice dei pesi ha autovalori con modulo maggiore di 1?",
+      "options": [
+        "Durante l'addestramento gli autovalori convergono a 1 man mano che i pesi si normalizzano",
+        "La rete diventa più stabile, perché pesi più grandi amplificano il segnale",
+        "Gli output crescono esponenzialmente con i passi temporali (gradienti che esplodono)",
+        "La rete impara più in fretta, perché il segnale del gradiente diventa più forte"
+      ],
+      "correct": 2,
+      "explanation": "Moltiplicare ripetutamente per una matrice amplifica le direzioni degli autovalori. Autovalori > 1 causano una crescita esponenziale (gradienti che esplodono), mentre autovalori < 1 causano un decadimento esponenziale (gradienti che svaniscono)."
+    },
+    {
+      "stage": "post",
+      "question": "La matrice A = [[2, 1], [1, 2]] ha autovalori 3 e 1. Che cosa rivela l'autodecomposizione A = V @ D @ V^(-1)?",
+      "options": [
+        "A equivale a due rotazioni successive, senza alcuna scalatura",
+        "A riduce ogni vettore di un fattore 2 e lo ribalta rispetto all'origine",
+        "A ha rango 1 e manda ogni vettore su un'unica retta passante per l'origine",
+        "A allunga lo spazio di 3 volte lungo [1,1] e lascia invariata la direzione [1,-1]"
+      ],
+      "correct": 3,
+      "explanation": "L'autovalore 3 con autovettore [1,1] significa che A allunga di 3 volte lungo la diagonale. L'autovalore 1 con autovettore [1,-1] significa che A lascia invariata l'antidiagonale. D contiene {3,1}, V contiene gli autovettori."
+    }
+  ]
+}

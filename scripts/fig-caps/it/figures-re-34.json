@@ -1,0 +1,3 @@
+{
+  "lifting-stages-percent-change": "Il blu indica i byte, le istruzioni, le istruzioni IR, i valori SSA e le righe C che provengono dalla riga 3 di ledger.c, la divisione. Il nero indica la guardia sullo zero della riga 2. Il grigio indica etichette di blocco, parentesi graffe e la firma, che non hanno una riga sorgente. Il conteggio sotto il pannello è calcolato dalle righe sullo schermo. Nove byte su sedici diventano una riga di C."
+}

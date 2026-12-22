@@ -1,0 +1,78 @@
+{
+  "lesson": "44-cosine-lr-warmup",
+  "title": "Cosine LR with Linear Warmup",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché lo schedule coseno con warmup parte da zero invece che da lr_max?",
+      "options": [
+        "Gli aggiornamenti iniziali sono rumorosi, quindi una rampa mantiene piccoli gli step mentre Adam si stabilizza",
+        "Perché lr_max non è ammesso allo step zero nell'implementazione di Adam di PyTorch",
+        "Tradizione casuale ereditata dai primi paper sull'addestramento delle reti ricorrenti",
+        "Perché Adam richiede un learning rate nullo per inizializzare i suoi buffer dei momenti"
+      ],
+      "correct": 0,
+      "explanation": "Il warmup mantiene piccoli i fragili aggiornamenti iniziali; altrimenti il modello diverge oppure si ferma su un plateau."
+    },
+    {
+      "stage": "check",
+      "question": "Perché lo schedule è implementato come un'unica funzione dello step invece che come tre segmenti incollati?",
+      "options": [
+        "I segmenti incollati rompono la continuità quando lr_max cambia; un'unica funzione no",
+        "I linter lo richiedono perché i segmenti incollati violano la regola di complessità ciclomatica",
+        "Scelta casuale fatta quando il team ha abbozzato per la prima volta il modulo del trainer",
+        "Le funzioni singole sono più piccole e vengono compilate in bytecode più veloce in CPython 3.12"
+      ],
+      "correct": 0,
+      "explanation": "La continuità in lr(warmup_steps) e lr(total_steps) discende dalla forma chiusa."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa succede per step > total_steps nello schedule?",
+      "options": [
+        "Restituisce nan, che il trainer rileva interrompendo la run con un avviso",
+        "Solleva un'eccezione che il trainer intercetta per terminare in anticipo la run",
+        "Riparte dallo step zero e fa ricominciare la rampa di warmup da lr zero",
+        "Resta fissato a lr_min; lo schedule non estrapola oltre total_steps"
+      ],
+      "correct": 3,
+      "explanation": "Un minimo fissato mantiene un trainer che sfora in uno stato documentato invece di andare in crash."
+    },
+    {
+      "stage": "check",
+      "question": "Perché registrare la norma L2 del gradiente accanto al learning rate?",
+      "options": [
+        "Tradizione ereditata dalla configurazione di logging del paper originale dell'optimizer Adam",
+        "La norma mostra lo stato di salute dell'addestramento: una run in divergenza la fa schizzare prima della loss",
+        "Sta bene nelle dashboard accanto alla curva della loss e alla traccia dell'lr",
+        "Adam la richiede per calcolare la stima del secondo momento a ogni step di aggiornamento"
+      ],
+      "correct": 1,
+      "explanation": "Registrarli insieme rende visibili gli schedule patologici durante la run, non a cose fatte."
+    },
+    {
+      "stage": "post",
+      "question": "Perché in produzione si configura warmup_steps come frazione di total_steps?",
+      "options": [
+        "Le frazioni sono più pulite da scrivere nei file di configurazione e più facili da confrontare con diff",
+        "Un numero fisso di step di warmup adatto a una run breve è trascurabile in una run lunga",
+        "Requisito hardware imposto dal comportamento di ramp-up del clock dell'acceleratore",
+        "Preferenza casuale del team che ha scritto il primo file di schema di configurazione"
+      ],
+      "correct": 1,
+      "explanation": "I conteggi assoluti di warmup si comportano male al variare della scala della durata dell'addestramento."
+    },
+    {
+      "stage": "post",
+      "question": "Perché un lr_min diverso da zero è tipico in produzione?",
+      "options": [
+        "Un minimo vicino al 10 percento di lr_max mantiene vivo l'apprendimento nella coda",
+        "Stabilità numerica del termine coseno quando si avvicina allo step finale",
+        "Retrocompatibilità con checkpoint e configurazioni del trainer più vecchi",
+        "Adam richiede un learning rate diverso da zero per l'aggiornamento del secondo momento"
+      ],
+      "correct": 0,
+      "explanation": "La coda dello schedule è dove atterrano i perfezionamenti della fase finale; azzerarla spreca quel segnale."
+    }
+  ]
+}

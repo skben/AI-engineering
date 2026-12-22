@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che vantaggio ha la SVD rispetto all'autodecomposizione?",
+      "options": [
+        "La SVD è sempre più veloce da calcolare perché evita i solver iterativi degli autovalori",
+        "La SVD produce matrici di output più piccole dell'autodecomposizione, risparmiando memoria",
+        "La SVD funziona su qualsiasi matrice di qualsiasi forma; l'autodecomposizione richiede una matrice quadrata",
+        "La SVD non richiede calcolo numerico, perché ha una forma chiusa"
+      ],
+      "correct": 2,
+      "explanation": "L'autodecomposizione funziona solo su matrici quadrate con n autovettori linearmente indipendenti. La SVD scompone QUALSIASI matrice m x n in U * Sigma * V^T, senza vincoli di forma o di rango."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa significa 'approssimazione a basso rango'?",
+      "options": [
+        "Convertire ogni voce di una matrice in un tipo di dato a precisione più bassa, come float16 o int8",
+        "Eliminare le righe con i valori più piccoli da una matrice per ridurne il numero di righe",
+        "Ordinare le righe di una matrice per modulo e tenere solo le poche più grandi",
+        "Approssimare una matrice con le sue poche componenti principali, ottenendo una matrice più semplice di rango inferiore"
+      ],
+      "correct": 3,
+      "explanation": "Un'approssimazione di rango k tiene solo i primi k valori singolari e i relativi vettori, scartando il resto. Il teorema di Eckart-Young dimostra che è la MIGLIORE approssimazione possibile di quel rango."
+    },
+    {
+      "stage": "post",
+      "question": "Nella SVD A = U * Sigma * V^T, quale operazione geometrica rappresenta ciascun fattore?",
+      "options": [
+        "Tutti e tre i fattori svolgono la stessa operazione, una rotazione dello spazio di input",
+        "U comprime l'input, Sigma lo espande lungo ogni asse, V^T normalizza il risultato",
+        "V^T ruota nello spazio di input, Sigma scala lungo gli assi, U ruota nello spazio di output",
+        "U scala i vettori, Sigma li ruota e V^T trasla il risultato"
+      ],
+      "correct": 2,
+      "explanation": "La SVD rivela che ogni matrice esegue: (1) V^T ruota gli input per allinearli alle direzioni principali, (2) Sigma allunga o comprime lungo ogni asse, (3) U ruota il risultato nello spazio di output. Ruota, scala, ruota."
+    },
+    {
+      "stage": "post",
+      "question": "Perché sklearn implementa la PCA con la SVD invece che con l'autodecomposizione della matrice di covarianza?",
+      "options": [
+        "La SVD produce componenti principali diverse e più accurate per i carichi di lavoro di ML",
+        "La SVD è più facile da parallelizzare sulle GPU perché i suoi blocchi sono del tutto indipendenti",
+        "La SVD usa direttamente la matrice dei dati, evitando il numero di condizionamento al quadrato della covarianza",
+        "La SVD non richiede di centrare i dati, quindi sklearn salta quel passo di preprocessing"
+      ],
+      "correct": 2,
+      "explanation": "Formare A^T*A eleva al quadrato i valori singolari (e il numero di condizionamento). Se A ha valori singolari [1000, 0.001], A^T*A ha autovalori [10^6, 10^-6]: si perdono 6 cifre di precisione. La SVD lo evita lavorando direttamente su A."
+    },
+    {
+      "stage": "post",
+      "question": "Come permette la SVD troncata ai sistemi di raccomandazione di predire le valutazioni mancanti?",
+      "options": [
+        "Addestra una rete neurale sulle valutazioni osservate e la usa per predire quelle mancanti",
+        "Fattorizza la matrice delle valutazioni in profili di utenti e di film; il loro prodotto scalare predice la valutazione",
+        "Riempie le voci mancanti con la valutazione media, poi arrotonda alla stella più vicina",
+        "Raggruppa gli utenti simili e copia le loro valutazioni nelle voci mancanti"
+      ],
+      "correct": 1,
+      "explanation": "La SVD scompone la matrice delle valutazioni in profili utente (U), importanza dei fattori latenti (Sigma) e profili dei film (V^T). La ricostruzione a basso rango riempie le voci mancanti in base ai fattori latenti (genere, epoca, stile) che spiegano le preferenze degli utenti."
+    }
+  ]
+}

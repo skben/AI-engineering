@@ -1,0 +1,37 @@
+[
+  {
+    "question": "Perché non si può costruire una rete profonda utile usando solo layer lineari (senza funzioni di attivazione)?",
+    "options": ["I layer lineari impilati collassano in un'unica trasformazione lineare, quindi la profondità non aggiunge nulla", "I layer lineari sono troppo lenti perché ogni moltiplicazione di matrici scala in modo cubico con la profondità", "I layer lineari non gestiscono dati in batch perché si aspettano esattamente un campione alla volta", "I layer lineari non hanno bias, quindi non possono rappresentare alcuno scostamento nei dati"],
+    "correct": 0,
+    "explanation": "y = W2(W1*x + b1) + b2 si semplifica in y = Ax + c. Per quanti layer lineari si impilino, il risultato equivale a un solo layer lineare. Le funzioni di attivazione rompono questa componibilità.",
+    "stage": "pre"
+  },
+  {
+    "question": "Qual è l'intervallo di output della funzione di attivazione ReLU?",
+    "options": ["(-infinito, infinito)", "[0, infinito)", "(0, 1)", "(-1, 1)"],
+    "correct": 1,
+    "explanation": "ReLU(x) = max(0, x). Produce 0 per tutti gli input negativi e lascia invariati gli input positivi, con un intervallo di [0, infinito).",
+    "stage": "pre"
+  },
+  {
+    "question": "Cos'è il problema del 'neurone morto' (dead neuron) nelle reti ReLU?",
+    "options": ["Neuroni con bias zero, che non possono spostare la soglia di attivazione durante l'addestramento", "Neuroni che calcolano troppo lentamente e bloccano il forward pass dell'intero layer", "Neuroni il cui input resta negativo, dando output zero e gradiente zero per sempre", "Neuroni che producono valori NaN dopo un overflow nell'output del layer precedente"],
+    "correct": 2,
+    "explanation": "Se l'input pesato di un neurone ReLU è sempre negativo (per una cattiva inizializzazione o un bias molto negativo), produce 0 con gradiente 0. Non può più riprendersi perché gradiente zero significa aggiornamento zero.",
+    "stage": "post"
+  },
+  {
+    "question": "Quale funzione di attivazione è quella predefinita per gli hidden layer nei transformer moderni come GPT e BERT?",
+    "options": ["Sigmoid", "Tanh", "GELU", "ReLU"],
+    "correct": 2,
+    "explanation": "GELU (Gaussian Error Linear Unit) è l'attivazione predefinita nei transformer. Offre un flusso del gradiente liscio, evita i neuroni morti e ha dimostrato di superare ReLU nei modelli linguistici.",
+    "stage": "post"
+  },
+  {
+    "question": "Perché softmax si usa solo nel layer di output e mai negli hidden layer?",
+    "options": ["Funziona solo con due classi, mentre gli hidden layer hanno molte più di due unità", "Causa exploding gradient quando la larghezza dell'hidden layer supera qualche centinaio di unità", "Produce probabilità che sommano a 1, di cui hanno bisogno i layer di output ma non gli hidden layer", "È troppo lenta per gli hidden layer perché richiede un passaggio completo sull'intera dimensione del batch"],
+    "correct": 2,
+    "explanation": "Softmax normalizza un vettore in modo che tutti i valori siano in (0,1) e sommino a 1, creando una distribuzione di probabilità. Gli hidden layer devono preservare e trasformare l'informazione, non comprimerla in probabilità.",
+    "stage": "post"
+  }
+]

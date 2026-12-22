@@ -1,0 +1,78 @@
+{
+  "lesson": "75-end-to-end-eval-runner",
+  "title": "End-to-End Eval Runner",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è la superficie minima possibile per l'interfaccia ModelAdapter?",
+      "options": [
+        "complete(prompt), embed(text), classify(text, labels), summarise(document, length)",
+        "init(config), login(token), generate(prompt, task), close() su un handle di sessione",
+        "generate(prompt, task) che restituisce testo più, opzionalmente, confidenza e nll per token",
+        "load_weights, generate, save_weights"
+      ],
+      "correct": 2,
+      "explanation": "Un solo metodo copre qualsiasi adapter. Tutto il resto è decorazione opzionale. Il runner non ha bisogno di una superficie più ricca."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché il runner accetta un flag parallel invece di eseguire sempre in parallelo?",
+      "options": [
+        "I test richiedono un ordine di esecuzione deterministico; il flag permette di passare alla modalità sequenziale",
+        "L'esecuzione parallela non è sicura in CPython",
+        "L'esecuzione parallela richiede una GPU",
+        "ThreadPoolExecutor non è nella libreria standard, quindi il flag protegge un import opzionale di terze parti"
+      ],
+      "correct": 0,
+      "explanation": "I test vogliono riproducibilità. La produzione vuole throughput. Il flag separa le due esigenze senza due percorsi di codice."
+    },
+    {
+      "stage": "check",
+      "question": "Come determina il runner il flag correct per il buffer di calibrazione?",
+      "options": [
+        "Usa soglia 1.0 per le metriche in stile exact_match e soglia 0.5 per quelle graduate, per impostazione predefinita",
+        "Chiama l'adapter due volte con seed diversi e confronta i due output per uguaglianza esatta di stringa",
+        "Usa la confidenza media dei bin del task e la confronta con un taglio fisso di 0.9",
+        "Usa la scomposizione di Brier in termini di reliability e resolution per separare le risposte corrette da quelle errate"
+      ],
+      "correct": 0,
+      "explanation": "La soglia dipende dalla metrica: quelle in stile exact_match usano un taglio vicino a 1.0, quelle graduate usano 0.5 per impostazione predefinita."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il runner costruisce record EvalRun e li passa all'aggregatore invece di calcolare la leaderboard direttamente?",
+      "options": [
+        "Mantiene il runner indipendente dall'aggregatore, così il livello della leaderboard può evolvere senza toccarlo",
+        "L'aggregatore è più veloce sugli array numpy che sulle dataclass quando calcola i ricampionamenti bootstrap",
+        "EvalRun è richiesto da JSON Schema, che valida l'envelope scritto dal runner su disco all'uscita",
+        "EvalRun usa meno memoria di un dizionario leaderboard perché salva un solo float per riga di task"
+      ],
+      "correct": 0,
+      "explanation": "Composizione invece di codice inline. Il runner produce i record; l'aggregatore possiede la matematica della leaderboard. Ogni lezione si occupa di un solo aspetto."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il ruolo del blocco perplexity nell'envelope JSON finale?",
+      "options": [
+        "Viene calcolato dal CI bootstrap degli score dei task e allegato a ogni voce di modello",
+        "Porta il valore di language modelling su dati held-out per ogni modello, indipendente dallo scoring dei task",
+        "È l'input del report di calibrazione, che raggruppa in bin la perplexity di ogni predizione",
+        "È necessario per il ranking della leaderboard, che ordina i modelli per perplexity crescente"
+      ],
+      "correct": 1,
+      "explanation": "La perplexity sta accanto alla leaderboard, non al suo interno. Usa la NLL per token e il conteggio dei token di ogni chiamata dell'adapter."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è il criterio di uscita di un'esecuzione pulita della demo che termina da sola?",
+      "options": [
+        "Ogni task validato e valutato, calibrazione aggregata e adapter basato su regole strettamente sopra l'adapter casuale",
+        "Ogni task con score sopra 0.9 per l'adapter basato su regole e sopra 0.5 per l'adapter casuale, a ogni esecuzione",
+        "ECE sotto 0.05 per ogni modello e perplexity sotto 10 per l'adapter basato su regole sul testo held-out",
+        "Il CI bootstrap esclude lo zero per ogni coppia di modelli e ogni categoria di task nell'esecuzione della leaderboard"
+      ],
+      "correct": 0,
+      "explanation": "La demo fa rispettare il contratto end to end: ogni livello è stato eseguito e l'adapter più accurato è classificato di conseguenza."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "S": "S",
+  "agent": "agent",
+  "tools": "tool",
+  "E": "E",
+  "if tool_calls": "se tool_calls",
+  "tool results": "risultati dei tool",
+  "else END": "altrimenti END",
+  "Checkpointer": "Checkpointer",
+  "State": "Stato",
+  "StateGraph": "StateGraph",
+  "interrupt_before": "interrupt_before"
+}

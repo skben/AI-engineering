@@ -1,0 +1,48 @@
+{
+  "lesson": "54-build-the-feedback-ratchet",
+  "title": "Build the Feedback Ratchet",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quando il feedback diventa infrastruttura?",
+      "options": ["Quando è riassunto in un report settimanale per tutto il team", "Quando compare su una dashboard che tutto il team può aprire", "Quando viene raccolto da ogni esecuzione dell'agent e salvato in un log", "Quando ha un percorso verso una modifica durevole con un responsabile, e verificata"],
+      "correct": 3,
+      "explanation": "Promozione e responsabilità trasformano l'osservazione in apprendimento del sistema."
+    },
+    {
+      "stage": "check",
+      "question": "Dove va instradato un tentativo di scrittura in produzione?",
+      "options": ["A un comitato di revisione del design visivo", "Al confine di policy o di permessi", "Solo alla documentazione, in una wiki", "Alla coda generale del backlog del team"],
+      "correct": 1,
+      "explanation": "L'autorità non sicura appartiene a un livello di policy che si può far rispettare."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa dovrebbe cambiare per primo un falso positivo?",
+      "options": ["Il titolo del team lead", "La valutazione o la copertura dei test", "Il piano tariffario", "L'impostazione della regione di deploy"],
+      "correct": 1,
+      "explanation": "Il livello di valutazione dovrebbe conservare il fallimento come caso riproducibile."
+    },
+    {
+      "stage": "check",
+      "question": "Perché un responsabile fa parte del controllo?",
+      "options": ["I miglioramenti senza responsabile non cambiano né restano aggiornati in modo affidabile", "Per aumentare le riunioni tra il team e la piattaforma", "Per nascondere il segnale alle persone che agirebbero su di esso", "Per togliere le prove dal processo e velocizzare le revisioni"],
+      "correct": 0,
+      "explanation": "Qualcuno deve implementare, verificare, rivedere e ritirare l'azione."
+    },
+    {
+      "stage": "post",
+      "question": "Quando va ritirato un controllo?",
+      "options": ["Mai, perché un controllo aggiunto una volta deve restare per tutta la vita del repository", "Quando le prove mostrano che è superato, obsoleto o aggiunge più attrito di quanto rischio rimuove", "Quando sembra vecchio alle persone che ci lavorano da più tempo nel team", "Subito dopo averlo aggiunto, quando il primo incidente è stato chiuso e archiviato"],
+      "correct": 1,
+      "explanation": "Il ritiro dovrebbe basarsi su prove, proprio come la promozione."
+    },
+    {
+      "stage": "post",
+      "question": "Come si collegano lo shaping e il feedback sul coding agent?",
+      "options": ["Le prove di prodotto cambiano risultato e ambito, le correzioni dell'agent cambiano il banco di lavoro; gli incidenti possono cambiare entrambi", "Contano solo le metriche, perché le correzioni dell'agent non cambiano l'ambito del prodotto né la cornice del risultato", "Contano soprattutto i prompt, perché il comportamento dell'agent dipende dalla formulazione del prompt e da nient'altro", "Non si collegano: lo shaping è lavoro di prodotto e il feedback sull'agent è una questione ingegneristica separata"],
+      "correct": 0,
+      "explanation": "Entrambi i percorsi usano lo stesso ratchet, dalle prove alla modifica durevole del sistema."
+    }
+  ]
+}

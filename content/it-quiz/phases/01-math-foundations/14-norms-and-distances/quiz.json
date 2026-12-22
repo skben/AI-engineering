@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa misura la similarità del coseno tra due vettori?",
+      "options": [
+        "L'angolo tra di loro, ignorandone i moduli",
+        "La distanza euclidea tra di loro",
+        "La differenza massima in una singola dimensione",
+        "La somma dei loro prodotti elemento per elemento"
+      ],
+      "correct": 0,
+      "explanation": "La similarità del coseno misura il coseno dell'angolo tra due vettori, normalizzato per i loro moduli. Va da -1 (opposti) a +1 (stessa direzione) e ignora la lunghezza dei vettori: per questo domina nell'NLP, dove la lunghezza dei documenti è rumore."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché la distanza L1 si chiama 'distanza di Manhattan'?",
+      "options": [
+        "Funziona solo in esattamente due dimensioni",
+        "Calcola la differenza massima su tutte le dimensioni",
+        "È stata inventata a Manhattan",
+        "Misura la distanza lungo una griglia, come camminando tra gli isolati di una città"
+      ],
+      "correct": 3,
+      "explanation": "La distanza L1 somma le differenze assolute lungo ogni asse. Corrisponde al percorso più breve su una griglia in cui ti puoi muovere solo lungo gli assi (niente diagonali), come camminare nella griglia di strade di una città."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la regolarizzazione L1 (Lasso) produce pesi sparsi mentre la regolarizzazione L2 (Ridge) no?",
+      "options": [
+        "L1 usa una costante di penalità più grande di L2, quindi i pesi piccoli vengono portati a zero",
+        "Il rombo di L1 ha vertici sugli assi, e le curve di livello della loss tendono a toccare proprio quei vertici",
+        "La regolarizzazione L2 si applica solo ai bias di ogni layer, non ai pesi",
+        "La regolarizzazione L1 azzera dopo ogni epoch i pesi sotto una soglia fissa"
+      ],
+      "correct": 1,
+      "explanation": "La regione di vincolo di L1 è un rombo con i vertici allineati agli assi. Le ellissi delle curve di livello della funzione di loss tendono a toccare il rombo per la prima volta in un vertice, dove uno o più pesi sono esattamente zero. Il vincolo L2 è un cerchio senza vertici, quindi nel punto di contatto tutti i pesi sono diversi da zero."
+    },
+    {
+      "stage": "post",
+      "question": "Che vantaggio ha la distanza di Wasserstein rispetto alla divergenza KL nel confrontare distribuzioni di probabilità?",
+      "options": [
+        "Wasserstein è sempre più piccola della divergenza KL",
+        "Wasserstein fornisce gradienti significativi anche quando le distribuzioni non si sovrappongono, mentre KL tende a infinito",
+        "Wasserstein è simmetrica, KL no",
+        "Sia B sia C sono corrette"
+      ],
+      "correct": 3,
+      "explanation": "La distanza di Wasserstein è una vera metrica (simmetrica, soddisfa la disuguaglianza triangolare) e fornisce gradienti anche per distribuzioni che non si sovrappongono. La divergenza KL è asimmetrica e tende a infinito quando le distribuzioni non si sovrappongono: per questo le WGAN hanno sostituito le GAN basate su KL."
+    },
+    {
+      "stage": "post",
+      "question": "Quando useresti la distanza di Mahalanobis invece della distanza euclidea?",
+      "options": [
+        "Quando le feature sono correlate e hanno scale diverse",
+        "Quando ti serve un calcolo più veloce di L2 su dataset grandi",
+        "Quando tutte le feature sono indicatori binari che valgono 0 o 1",
+        "Quando confronti stringhe invece di vettori numerici"
+      ],
+      "correct": 0,
+      "explanation": "La distanza di Mahalanobis tiene conto della struttura di covarianza dei dati: decorrela e normalizza le feature prima di calcolare la distanza L2. Gestisce correttamente feature con scale diverse e correlate, mentre la distanza euclidea tratta tutte le dimensioni allo stesso modo."
+    }
+  ]
+}

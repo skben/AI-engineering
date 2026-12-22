@@ -1,0 +1,39 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale singola idea architetturale ha introdotto AlexNet (2012) per rendere pratico l'addestramento di CNN profonde su GPU?",
+      "options": ["Le connessioni residuali che permettono ai gradienti di saltare blocchi di più layer", "Le convoluzioni separabili in profondità che riducono il numero di moltiplicazioni per layer", "Sostituire tanh con ReLU, che non satura e accelera la convergenza", "La batch normalization degli input di ogni layer per stabilizzare i gradienti"],
+      "correct": 2,
+      "explanation": "Il maggiore aumento di velocità nell'addestramento di AlexNet è venuto da ReLU. Tanh satura per input molto positivi o molto negativi, il che uccide i gradienti e pone un tetto alla profondità addestrabile. ReLU è lineare a tratti, non satura per input positivi ed è stata l'unica modifica che ha portato l'addestramento da settimane a giorni. Anche dropout e parallelismo GPU contarono, ma è ReLU ad aver sbloccato la profondità."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché VGG ha preferito pile di convoluzioni 3x3 a un singolo kernel più grande?",
+      "options": ["Due convoluzioni 3x3 coprono un campo recettivo 5x5 con meno parametri e una ReLU in più", "Le convoluzioni 3x3 sono invarianti alla rotazione per costruzione; i kernel 5x5 e 7x7 no", "I kernel più piccoli girano più veloci sulle CPU e VGG fu addestrata in origine su CPU", "I kernel più grandi non si possono addestrare con SGD perché i loro gradienti esplodono"],
+      "correct": 0,
+      "explanation": "Due convoluzioni 3x3 impilate vedono la stessa patch 5x5 di una convoluzione 5x5, ma usano meno parametri (2 * 3 * 3 * C^2 = 18C^2 contro 25C^2) e includono una non linearità in più. Quella ReLU aggiuntiva aumenta il potere espressivo. VGG ha trasformato questa osservazione in un'intera architettura con un solo tipo di blocco ripetuto."
+    },
+    {
+      "stage": "post",
+      "question": "ResNet ha introdotto le connessioni residuali come y = F(x) + x. Quale problema risolvono?",
+      "options": ["Le attivazioni che svaniscono, per cui i layer ReLU producono solo zeri dopo circa 20 layer impilati", "La degradazione: le reti semplici molto profonde si addestrano peggio perché le mappe identità sono difficili da apprendere", "L'overfitting nella testa di classificazione, perché lo shortcut regolarizza gli ultimi layer", "Il consumo di memoria durante la backprop, perché gli shortcut permettono di liberare presto le attivazioni"],
+      "correct": 1,
+      "explanation": "Prima di ResNet, la loss di addestramento iniziava a salire oltre circa 20 layer pur avendo la rete più capacità — il problema della degradazione. Un blocco residuale può rappresentare banalmente l'identità portando F a zero, dando all'ottimizzatore un'impostazione di default sicura. Con questa via di fuga, ogni blocco in più può migliorare leggermente la rete, ed è così che reti da oltre 100 layer sono diventate addestrabili."
+    },
+    {
+      "stage": "post",
+      "question": "In un BasicBlock di ResNet con in_channels=64, out_channels=128, stride=2, qual è il ruolo del ramo shortcut?",
+      "options": ["È un ramo segnaposto che viene rimosso in inferenza per risparmiare calcolo", "È un max-pool 2x2 che dimezza la dimensione spaziale e lascia invariati i canali", "È sempre l'identità; il ramo principale gestisce il cambio di forma con il suo stride", "È una convoluzione 1x1 con stride 2 che allinea canali e dimensioni al ramo principale"],
+      "correct": 3,
+      "explanation": "Quando un blocco cambia il numero di canali o lo stride spaziale, il percorso identità non può essere sommato direttamente al ramo principale perché le forme differiscono. Lo shortcut diventa una convoluzione 1x1 con stride=2 e C_out canali in uscita, seguita opzionalmente dalla batch norm. L'identità pura si usa solo quando in_c == out_c e stride == 1."
+    },
+    {
+      "stage": "post",
+      "question": "ResNet-18 ha circa 11.7M parametri e eguaglia o supera VGG-16 (138M parametri) su ImageNet. Che cosa implica questo su VGG?",
+      "options": ["L'accuratezza di VGG su ImageNet era stata misurata in modo errato nel paper originale", "VGG era stata addestrata con un optimizer peggiore e un learning rate mal calibrato", "La maggior parte dei parametri di VGG sta nella sua testa fully connected e in una profondità ridondante", "I kernel 3x3 di VGG erano troppo piccoli per apprendere buone feature nei layer più alti"],
+      "correct": 2,
+      "explanation": "Il numero di parametri di VGG-16 è dominato dal suo enorme classificatore fully connected (tre layer densi su 25088 attivazioni), e la sua pila profonda semplice non riesce ad aggiungere layer con la stessa efficienza di una pila residuale. ResNet-18 sostituisce la testa FC con un global average pool più un solo layer lineare e usa blocchi residuali, che insieme danno circa 12 volte più efficienza in parametri a parità di accuratezza."
+    }
+  ]
+}

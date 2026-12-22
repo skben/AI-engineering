@@ -1,0 +1,67 @@
+[
+  {
+    "id": "ensemble-pre-1",
+    "stage": "pre",
+    "question": "Perché combinare più classificatori deboli in un ensemble migliora l'accuratezza?",
+    "options": [
+      "I classificatori deboli sono più veloci, quindi l'ensemble finisce prima",
+      "Ogni classificatore debole memorizza una parte diversa del test set",
+      "Gli ensemble usano sempre più dati di addestramento di qualsiasi singolo modello",
+      "Se i classificatori sbagliano in modi diversi, il voto annulla gli errori dei singoli"
+    ],
+    "correct": 3,
+    "explanation": "La chiave è la diversità. Se i classificatori commettono errori indipendenti, con il voto a maggioranza una risposta sbagliata deve ingannare più della metà dei modelli. Gli errori si compensano e l'accuratezza dell'ensemble supera quella di ogni singolo modello."
+  },
+  {
+    "id": "ensemble-pre-2",
+    "stage": "pre",
+    "question": "Qual è la differenza principale tra bagging e boosting?",
+    "options": [
+      "Il bagging richiede dati etichettati e un set di validazione separato; il boosting funziona senza etichette",
+      "Il bagging addestra in parallelo su sottoinsiemi casuali; il boosting addestra in sequenza sugli errori",
+      "Il bagging riduce il bias facendo crescere alberi più profondi; il boosting riduce la varianza con la potatura",
+      "Il bagging usa reti neurali profonde come learner; il boosting usa decision stump"
+    ],
+    "correct": 1,
+    "explanation": "Il bagging addestra i modelli in modo indipendente su campioni bootstrap (in parallelo, riduce la varianza). Il boosting addestra i modelli in sequenza: ogni nuovo modello si concentra sugli errori commessi finora dall'ensemble (riduce il bias)."
+  },
+  {
+    "id": "ensemble-post-1",
+    "stage": "post",
+    "question": "In AdaBoost, che cosa succede al peso di un punto di addestramento classificato in modo errato dopo ogni round?",
+    "options": [
+      "Aumenta, così il weak learner successivo si concentra su questo esempio difficile",
+      "Diminuisce, così il learner successivo può concentrarsi sugli esempi più facili",
+      "Resta invariato, perché vengono aggiornati solo i pesi dei learner",
+      "Viene rimosso dal training set e passato a un modello separato"
+    ],
+    "correct": 0,
+    "explanation": "AdaBoost aumenta i pesi dei campioni classificati male dopo ogni round. Questo costringe il weak learner successivo a dare più attenzione agli esempi che l'ensemble sbaglia in questo momento."
+  },
+  {
+    "id": "ensemble-post-2",
+    "stage": "post",
+    "question": "Una random forest con 100 alberi ha la stessa accuratezza sul test di una con 200 alberi. Anche con 500 alberi non si vede alcun miglioramento. Perché?",
+    "options": [
+      "La random forest è in underfitting e serve un algoritmo diverso",
+      "La libreria limita le foreste a 100 alberi, quindi quelli in più vengono ignorati",
+      "La riduzione della varianza raggiunge un plateau: altri alberi aggiungono poco e non causano overfitting",
+      "Gli alberi sono copie identiche, quindi aggiungerne altri non ha alcun effetto"
+    ],
+    "correct": 2,
+    "explanation": "Le random forest non vanno in overfitting con più alberi (a differenza del boosting). Tuttavia la riduzione della varianza si stabilizza una volta mediati abbastanza alberi diversi. Più alberi aumentano solo il costo di calcolo senza migliorare l'accuratezza."
+  },
+  {
+    "id": "ensemble-post-3",
+    "stage": "post",
+    "question": "A quale quantità adatta ogni nuovo albero il gradient boosting?",
+    "options": [
+      "Alle predizioni dell'albero precedente nella sequenza",
+      "Ai valori target originali, riaddestrati su un nuovo campione",
+      "A sottoinsiemi casuali delle feature a ogni livello di split",
+      "Ai residui delle predizioni dell'ensemble corrente"
+    ],
+    "correct": 3,
+    "explanation": "Nel gradient boosting ogni nuovo albero viene addestrato a predire i residui (il gradiente negativo della loss) dell'ensemble corrente. In questo modo l'errore residuo si riduce in sequenza."
+  }
+]

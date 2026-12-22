@@ -1,0 +1,102 @@
+{
+  "lesson": "07-pos-tagging-parsing",
+  "title": "POS Tagging and Syntactic Parsing",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è l'obiettivo del POS tagging?",
+      "options": [
+        "Tradurre la frase in un'altra lingua, parola per parola",
+        "Rilevare la polarità del sentiment di ogni token nel contesto",
+        "Estrarre le entità nominate e collegarle a una knowledge base",
+        "Assegnare una categoria grammaticale (nome, verbo) a ogni token"
+      ],
+      "correct": 3,
+      "explanation": "Il POS tagging etichetta ogni token con la sua parte del discorso."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale tagset è il default per il lavoro cross-linguistico?",
+      "options": [
+        "Penn Treebank",
+        "CoNLL-2003",
+        "Stanford Dependencies",
+        "Universal Dependencies"
+      ],
+      "correct": 3,
+      "explanation": "Universal Dependencies offre un set più grossolano e indipendente dalla lingua, di 17 tag."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa modella un POS tagger HMM a bigrammi?",
+      "options": [
+        "Parsing a dipendenze che collegano le parole alle loro teste",
+        "Solo P(tag)",
+        "P(tag | tag precedente) più P(parola | tag)",
+        "Similarità tra embedding di parole adiacenti"
+      ],
+      "correct": 2,
+      "explanation": "L'HMM a bigrammi usa le transizioni tra tag e le emissioni delle parole; Viterbi trova la sequenza a probabilità massima."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa calcola l'algoritmo di Viterbi per un tagger HMM?",
+      "options": [
+        "La matrice di transizione, stimata dai conteggi dei bigrammi di tag nel corpus",
+        "La probabilità marginale di ogni tag a ogni posizione, sommata sui cammini",
+        "Solo le probabilità forward, sommate su ogni possibile cammino di tag",
+        "L'unica sequenza di tag più probabile, trovata con la programmazione dinamica"
+      ],
+      "correct": 3,
+      "explanation": "Viterbi trova la sequenza argmax con una programmazione dinamica O(n * |T|^2)."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa produce il dependency parsing?",
+      "options": [
+        "Un albero di costituenti con etichette di sintagmi NP/VP/PP sugli span",
+        "Un albero in cui ogni parola ha una testa e una relazione etichettata",
+        "Una catena di coreferenza che collega i pronomi alle menzioni precedenti",
+        "Una sequenza BIO piatta di etichette, un tag per ogni token"
+      ],
+      "correct": 1,
+      "explanation": "I parse a dipendenze danno archi (testa, relazione) per ogni parola; quelli a costituenti danno strutture di sintagmi annidate."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il tetto di accuratezza sul POS tagging di PTB è intorno al 97-98%?",
+      "options": [
+        "Gli annotatori umani concordano solo circa il 97% delle volte",
+        "I modelli non possono superare il 98% di accuratezza in nessun compito NLP",
+        "Le linee guida di annotazione UD limitano l'accuratezza del tagging al 98%",
+        "La memoria della GPU limita la dimensione del modello addestrabile"
+      ],
+      "correct": 0,
+      "explanation": "Il disaccordo tra annotatori pone un limite all'accuratezza raggiungibile; numeri molto alti spesso segnalano overfitting."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il POS tagging conta ancora nelle pipeline con LLM del 2026?",
+      "options": [
+        "Lemmatizzazione, sentiment per aspetto e scomposizione delle query usano ancora POS o parse",
+        "Sostituisce i transformer nel ragionamento a contesto lungo negli stack LLM moderni",
+        "Gli LLM non possono funzionare senza, perché il loro layer di input si aspetta ID di tag POS",
+        "È ancora richiesto da ogni tokenizer subword per decidere come dividere le parole"
+      ],
+      "correct": 0,
+      "explanation": "POS e parse a dipendenze alimentano molti compiti strutturati a valle, anche quando sono gli LLM a generare la prosa."
+    },
+    {
+      "stage": "post",
+      "question": "Quale libreria dovresti scegliere per la maggior parte dei compiti di POS / parsing in produzione?",
+      "options": [
+        "scikit-learn",
+        "spaCy, o stanza/trankit per una copertura linguistica più ampia",
+        "NumPy",
+        "Scrivere da zero il proprio parser per ogni lingua"
+      ],
+      "correct": 1,
+      "explanation": "spaCy include parser POS + dipendenze veloci e di livello produttivo; stanza/trankit coprono più lingue."
+    }
+  ]
+}

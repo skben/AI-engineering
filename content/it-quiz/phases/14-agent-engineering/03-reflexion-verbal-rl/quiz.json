@@ -1,0 +1,90 @@
+{
+  "lesson": "03-reflexion-verbal-rl",
+  "title": "Reflexion: Verbal Reinforcement Learning",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa sostituisce Reflexion nell'apprendimento per rinforzo standard?",
+      "options": [
+        "La memoria episodica con una memoria parametrica memorizzata nei pesi del modello",
+        "Gli aggiornamenti del gradiente con riflessioni in linguaggio naturale conservate tra una prova e l'altra",
+        "Le reti di policy con una ricerca casuale su un insieme fisso di azioni candidate",
+        "Il reward shaping con una ricompensa costante aggiunta a ogni passo dell'ambiente"
+      ],
+      "correct": 1,
+      "explanation": "Reflexion usa riflessioni in linguaggio naturale nella memoria episodica al posto degli aggiornamenti dei pesi."
+    },
+    {
+      "stage": "pre",
+      "question": "Quali tre componenti definiscono un sistema Reflexion?",
+      "options": [
+        "Planner, Worker, Solver",
+        "Selector, Expander, Backpropagator",
+        "Generator, Critic, Optimizer",
+        "Actor, Evaluator, Self-Reflector"
+      ],
+      "correct": 3,
+      "explanation": "Reflexion scompone l'agent in un Actor che esegue le traiettorie, un Evaluator che le valuta e un Self-Reflector che scrive le lezioni apprese."
+    },
+    {
+      "stage": "check",
+      "question": "Quale tipo di evaluator usa un segnale binario esterno come un unit test o una risposta corretta nota?",
+      "options": [
+        "Heuristic",
+        "Scalar",
+        "Self-evaluated",
+        "Vote-based"
+      ],
+      "correct": 1,
+      "explanation": "Gli evaluator scalar leggono segnali pass/fail dalla verità di riferimento (successo in ALFWorld, test di HumanEval)."
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'autovalutazione è un segnale più debole del feedback scalar?",
+      "options": [
+        "È più lenta da calcolare perché il giudice deve rileggere l'intera traiettoria ogni volta",
+        "Non può usare strumenti, quindi il giudice non vede alcun output reale dell'ambiente",
+        "Un modello che giudica se stesso non ha un ancoraggio esterno, quindi può approvare in automatico la propria risposta",
+        "Richiede sempre un modello più grande di quello che ha prodotto la risposta originale"
+      ],
+      "correct": 2,
+      "explanation": "L'autovalutazione manca di un controllo esterno, quindi un'allucinazione sicura di sé ottiene un buon punteggio; va abbinata a una verifica ancorata agli strumenti."
+    },
+    {
+      "stage": "check",
+      "question": "Quale caso la lezione indica come un punto in cui Reflexion NON aiuta?",
+      "options": [
+        "Un guasto esterno transitorio, come la rete non disponibile",
+        "Domande multi-hop di HotpotQA risolte con uno strumento di ricerca su Wikipedia",
+        "Generazione di codice in cui gli unit test possono valutare ogni tentativo",
+        "Compiti di navigazione ALFWorld in una casa simulata"
+      ],
+      "correct": 0,
+      "explanation": "Riflettere su un'interruzione esterna transitoria produce una riflessione che non aiuta le esecuzioni future."
+    },
+    {
+      "stage": "post",
+      "question": "Cos'è il memory rot nel pattern Reflexion?",
+      "options": [
+        "Le riflessioni vengono cifrate dal provider, quindi le prove successive non possono leggerle",
+        "Il prompt di riflessione supera la finestra di contesto e le voci più vecchie vengono tagliate",
+        "Il buffer episodico si riempie di riflessioni obsolete o sbagliate che influenzano le prove successive",
+        "Le riflessioni si perdono ogni volta che il processo dell'agent si riavvia tra due prove"
+      ],
+      "correct": 2,
+      "explanation": "Le riflessioni obsolete o sbagliate accumulate degradano il comportamento; si mitiga con compattazione o TTL."
+    },
+    {
+      "stage": "post",
+      "question": "Quale pattern di produzione è la corrispondenza più chiara di Reflexion nella lezione?",
+      "options": [
+        "Gli apprendimenti di CLAUDE.md di Claude Code anteposti alle sessioni future",
+        "Il prompt caching di Anthropic per un lungo prefisso di system prompt condiviso",
+        "Il flusso apply-edits di Cursor che fonde un diff del modello in un file",
+        "La batch API di OpenAI per completamenti asincroni scontati"
+      ],
+      "correct": 0,
+      "explanation": "Gli apprendimenti di CLAUDE.md, la learn-rule di pro-workflow e il sleep-time compute di Letta esternalizzano tutti il buffer di riflessioni episodiche."
+    }
+  ]
+}

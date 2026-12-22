@@ -1,0 +1,78 @@
+{
+  "lesson": "15-mcp-security-tool-poisoning",
+  "title": "MCP Security: Poisoned Metadata, Routing, and MRTR State",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale campo MCP è sicuro da usare come identità autenticata del client?",
+      "options": [
+        "Nessuno dei campi clientInfo auto-dichiarati",
+        "clientInfo.name",
+        "clientInfo.version",
+        "clientCapabilities inviato a ogni richiesta"
+      ],
+      "correct": 0,
+      "explanation": "Le informazioni e le capability del client sono metadati di protocollo, non prove di autenticazione."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa dovrebbe sottoporre a hash un gateway dopo aver approvato un tool?",
+      "options": [
+        "Il nome visualizzato del server e la data di approvazione del tool",
+        "L'identificatore della sessione corrente e l'ora della richiesta di approvazione",
+        "Il descrittore completo in forma canonica, con descrizione, schema e annotazioni",
+        "Il nome del tool e il nome visualizzato del server mostrato nel catalogo"
+      ],
+      "correct": 2,
+      "explanation": "Il pinning dell'intero descrittore rileva le modifiche a schema e annotazioni che un hash della sola descrizione non vede."
+    },
+    {
+      "stage": "check",
+      "question": "Come dovrebbe un gateway esporre due tool di backend entrambi chiamati search?",
+      "options": [
+        "Chiedere al modello di dedurre il server giusto dalla descrizione del tool",
+        "Scegliere a caso un backend per ogni chiamata e memorizzare in cache quella scelta",
+        "Usare nomi qualificati stabili come notes.search e issues.search",
+        "Tenere l'ultimo tool scoperto e scartare il duplicato precedente"
+      ],
+      "correct": 2,
+      "explanation": "I nomi qualificati fanno sì che routing, approvazione, audit e validazione degli header si riferiscano a un unico tool stabile."
+    },
+    {
+      "stage": "check",
+      "question": "Quali dichiarazioni di capability del client supportano un'elicitation MCP in modalità form?",
+      "options": [
+        "Sia elicitation: {} in modo implicito sia elicitation: {form: {}} in modo esplicito",
+        "Qualsiasi oggetto extensions non vuoto, qualunque chiave di estensione contenga",
+        "Solo una sessione di protocollo che il client ha aperto con la modalità form abilitata",
+        "elicitation: {url: {}} in modo esplicito"
+      ],
+      "correct": 0,
+      "explanation": "Un oggetto elicitation vuoto implica il supporto form, mentre form: {} lo dichiara in modo esplicito. Il solo supporto URL non basta per una richiesta form."
+    },
+    {
+      "stage": "post",
+      "question": "Perché requestState deve essere protetto da integrità e legato agli argomenti esatti?",
+      "options": [
+        "Per selezionare uno scope di cache per la risposta inviata al client",
+        "Per sostituire OAuth dimostrando chi è l'utente nelle richieste successive",
+        "Per impedire a un client di alterare o riusare una conferma per un'altra azione",
+        "Per rendere il JSON più piccolo, così la richiesta di retry costa meno da inviare"
+      ],
+      "correct": 2,
+      "explanation": "requestState fa un giro completo attraverso un peer non attendibile, quindi il server deve rilevare manomissioni e cambi di contesto. Un claim atomico condiviso di un nonce impedisce il riuso tra istanze diverse del handler."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è l'ordine corretto per un gateway moderno?",
+      "options": [
+        "Fidarsi di clientInfo, eseguire la chiamata, fare l'audit dopo, poi revocare in caso di errore",
+        "Accettare le capability dichiarate come permesso, autenticare, poi eseguire la chiamata",
+        "Autenticare, validare la richiesta, controllare le capability, autorizzare, poi eseguire",
+        "Creare una sessione, instradare secondo l'ordine di discovery, autorizzare, poi fare l'audit ed eseguire"
+      ],
+      "correct": 2,
+      "explanation": "Ambiguità sul wire e identità vanno risolte prima di autorizzazione ed esecuzione."
+    }
+  ]
+}

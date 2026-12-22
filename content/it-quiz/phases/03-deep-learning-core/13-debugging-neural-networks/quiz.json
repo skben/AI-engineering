@@ -1,0 +1,37 @@
+[
+  {
+    "question": "Perché il debug delle reti neurali è più difficile del debug del software tradizionale?",
+    "options": ["Non esistono strumenti di debug per le reti neurali, quindi ogni bug va trovato leggendo i pesi", "Le reti possono sbagliare senza errori né crash: il codice gira ma i risultati sono scorretti in silenzio", "Le reti neurali usano linguaggi di programmazione diversi che i debugger standard non riescono a seguire passo passo", "Le reti neurali non si possono testare, perché i loro output cambiano a ogni input, quindi nessun controllo è valido"],
+    "correct": 1,
+    "explanation": "I bug tradizionali causano crash o sollevano eccezioni. I bug delle reti neurali producono semplicemente un numero sbagliato: una loss che non scende, un'accuratezza che si ferma su un plateau o output sottilmente scorretti. Nessun messaggio di errore ti dice cosa è andato storto.",
+    "stage": "pre"
+  },
+  {
+    "question": "Che cos'è la tecnica di debug 'overfit one batch'?",
+    "options": ["Addestrare sull'intero dataset finché va in overfitting, poi fermarsi al miglior checkpoint di validazione", "Mandare in overfitting il validation set di proposito per misurare il miglior score che il modello può raggiungere", "Usare un batch size molto grande in modo che ogni stima del gradiente sia esatta e il modello vada in overfitting", "Addestrare su un solo piccolo batch finché la loss si avvicina a zero, provando che il modello sa memorizzare gli esempi"],
+    "correct": 3,
+    "explanation": "Se il tuo modello non riesce a memorizzare un piccolo batch (per esempio 4-8 campioni) fino a una loss vicina a zero, c'è qualcosa di fondamentalmente rotto: architettura sbagliata, funzione di loss difettosa o training loop errato. È la prima diagnosi da eseguire.",
+    "stage": "pre"
+  },
+  {
+    "question": "La tua loss diventa NaN dopo pochi step di addestramento. Qual è la causa più probabile?",
+    "options": ["Il modello ha troppi pochi parametri", "La funzione di attivazione è sbagliata per il task", "Esplosione dei gradienti od overflow numerico, per un learning rate troppo alto o l'assenza di gradient clipping", "Il dataset è troppo piccolo, quindi gli stessi pochi batch continuano a produrre valori di loss infiniti a ogni epoch"],
+    "correct": 2,
+    "explanation": "Una loss NaN di solito deriva da overflow numerico: i gradienti esplodono, i pesi crescono senza limiti e operazioni come log(0) o exp(1000) producono infinito/NaN. Abbassa il learning rate o aggiungi il gradient clipping.",
+    "stage": "post"
+  },
+  {
+    "question": "La loss di addestramento diminuisce ma la loss di validazione resta piatta fin dall'inizio. Che cosa indica?",
+    "options": ["Il modello va in overfitting nelle fasi avanzate dell'addestramento, dopo aver memorizzato il training set", "Il learning rate è troppo basso, quindi la loss di validazione non si muove anche se quella di addestramento continua a scendere", "I pattern di addestramento non generalizzano, probabilmente per una discrepanza tra dati di train e validazione o per un overfitting grave", "Il modello ha bisogno di più layer perché non ha la capacità di adattarsi affatto al validation set"],
+    "correct": 2,
+    "explanation": "Se la loss di validazione non migliora mai, o il modello sta memorizzando il rumore dell'addestramento (overfitting), oppure c'è un bug nella pipeline dei dati per cui le distribuzioni di train e validazione sono fondamentalmente diverse.",
+    "stage": "post"
+  },
+  {
+    "question": "Che cosa dovresti controllare per prima cosa quando la curva della loss è completamente piatta (la loss non diminuisce affatto)?",
+    "options": ["Provare un'architettura diversa con più layer e una dimensione nascosta più ampia prima di qualsiasi altra cosa", "Passare a un optimizer diverso come Adam, poi rieseguire la stessa configurazione per confronto", "Verificare che i gradienti siano diversi da zero, che il learning rate sia abbastanza alto e che la loss dipenda dalle predizioni", "Aggiungere più dati di addestramento, così il modello vede esempi abbastanza vari da iniziare a ridurre la loss"],
+    "correct": 2,
+    "explanation": "Una loss piatta significa che il modello non si aggiorna. Cause comuni: gradienti nulli (neuroni morti, tensori staccati dal grafo), learning rate troppo piccolo o una funzione di loss che non fa fluire i gradienti verso il modello (per esempio usando .item() prima di .backward()).",
+    "stage": "post"
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cos'è il «single-agent ceiling»?",
+      "options": ["Quando un compito supera la finestra di contesto, le competenze o la capacità di lavorare in parallelo di un singolo agent", "Il limite di chiamate API al minuto che un agent può fare prima di essere limitato", "Il numero massimo di strumenti che un agent può usare prima che la scelta degli strumenti diventi casuale", "La dimensione massima di modello che entra in una singola GPU prima che la memoria si esaurisca e l'addestramento si blocchi"],
+      "correct": 0,
+      "explanation": "Un singolo agent ha una sola finestra di contesto, un solo prompt di sistema ed elabora in sequenza. Quando i compiti richiedono di leggere 50 file (overflow di contesto), di passare dalla ricerca alla programmazione (competenze miste) o di svolgere lavoro indipendente in contemporanea (parallelismo), un singolo agent non regge."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché usare più agent specializzati invece di un solo agent generalista potente?",
+      "options": ["Ogni agent ha un prompt mirato, un contesto più piccolo e strumenti specializzati per il suo sotto-compito", "Più agent costano sempre meno di un unico modello grande", "Gli agent generalisti non possono usare strumenti, quindi servono agent specializzati per chiamare qualsiasi API", "Più agent possono condividere la stessa finestra di contesto"],
+      "correct": 0,
+      "explanation": "Un agent ricercatore ottimizzato per la ricerca, un agent programmatore ottimizzato per l'implementazione e un agent revisore ottimizzato per la qualità del codice svolgono ciascuno il proprio lavoro meglio di un singolo agent che prova a essere tutti e tre insieme."
+    },
+    {
+      "stage": "post",
+      "question": "Quando un pattern multi-agent a pipeline (sequenziale) è migliore di un fan-out parallelo?",
+      "options": ["Quando ogni fase ha bisogno dell'output della precedente, come ricerca, poi codice, poi revisione", "Quando hai più GPU che compiti, così ogni fase può girare su un proprio dispositivo contemporaneamente", "Quando vuoi minimizzare la latenza totale di fasi che possono girare nello stesso momento", "Quando tutti i sotto-compiti sono indipendenti tra loro e i risultati vengono uniti alla fine"],
+      "correct": 0,
+      "explanation": "I pattern a pipeline sono giusti quando il lavoro è intrinsecamente sequenziale: il programmatore ha bisogno dell'output del ricercatore e il revisore ha bisogno dell'output del programmatore. Il fan-out parallelo è migliore quando i sotto-compiti sono indipendenti."
+    },
+    {
+      "stage": "post",
+      "question": "Che cos'è il pattern supervisor nei sistemi multi-agent?",
+      "options": ["Un umano assegna manualmente i compiti a ogni agent e rivede ogni risultato prima di procedere", "Un pattern in cui agent pari rispondono ciascuno al compito e poi votano la risposta migliore", "Un agent centrale che divide il compito, delega ai worker e raccoglie i loro risultati", "Un livello di monitoraggio che registra ogni azione e chiamata di strumento degli agent per il debug successivo"],
+      "correct": 2,
+      "explanation": "L'agent supervisor agisce come un project manager: scompone il compito in sotto-compiti, li assegna a worker specializzati, rivede il loro output e decide se iterare o finalizzare. Questo offre un controllo centralizzato sul flusso di lavoro."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è il compromesso principale dei sistemi multi-agent rispetto ai singoli agent?",
+      "options": ["I sistemi multi-agent producono sempre risultati di qualità inferiore a un singolo agent, su qualsiasi compito", "I sistemi multi-agent non possono usare strumenti esterni, perché ogni agent lavora solo dal proprio prompt", "I sistemi multi-agent richiedono più dati di addestramento, perché ogni agent è addestrato separatamente", "Più complessità, latenza e costo dovuti alle chiamate LLM aggiuntive, in cambio della capacità di gestire compiti complessi"],
+      "correct": 3,
+      "explanation": "Ogni agent in più significa più chiamate LLM (costo), più round trip (latenza) e più modalità di fallimento (complessità di debug). Il multi-agent vale la pena solo quando il compito supera davvero ciò che un singolo agent può gestire."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché Mask R-CNN ha sostituito RoIPool con RoIAlign?",
+      "options": ["RoIPool è stato rimosso per una licenza che gli autori non potevano usare nel codice", "L'arrotondamento di RoIPool disallinea le feature; RoIAlign campiona in modo bilineare senza arrotondare", "RoIPool funziona solo su CPU, quindi bloccava del tutto l'addestramento su GPU della mask head", "RoIAlign è più veloce sulle GPU: salta l'operazione di max che RoIPool applica"],
+      "correct": 1,
+      "explanation": "L'arrotondamento di RoIPool costa un disallineamento fino a uno stride (ad es. 32 pixel su una feature map con stride 32). RoIAlign campiona alle coordinate float esatte tramite interpolazione bilineare. Nel paper originale la modifica ha alzato l'AP delle maschere di 3-4 punti su COCO ed è ormai standard in ogni detector che tiene alla localizzazione."
+    },
+    {
+      "stage": "pre",
+      "question": "La mask head di Mask R-CNN produce una maschera 28x28 per classe per ogni proposta. Perché per classe?",
+      "options": ["Il paper lo richiedeva perché i canali delle maschere fossero allineati con gli output della regressione dei box", "Le maschere binarie traboccano da un singolo canale di output quando più oggetti condividono una proposta", "Le maschere sono predette per classe, quindi la classificazione si limita a selezionare quale canale leggere", "Perché le maschere binarie richiedono canali per classe per la backprop attraverso la loss sigmoide"],
+      "correct": 2,
+      "explanation": "Produrre una maschera per classe per proposta separa l'apprendimento della forma della maschera dalla classificazione. In inferenza leggi solo il canale corrispondente alla classe predetta. Questa separazione multi-task conta perché forma della maschera e probabilità di classe sono target diversi che si addestrano con gradienti diversi."
+    },
+    {
+      "stage": "post",
+      "question": "Nel dizionario di predizione di Mask R-CNN di torchvision, le `labels` partono da 1, non da 0. Perché?",
+      "options": ["torchvision usa l'indicizzazione da 1 ovunque, anche per tensori e shape", "Un bug di indicizzazione storico che i maintainer hanno mantenuto per retrocompatibilità", "È imposto dall'optimizer, che salta l'indice 0 per evitare un gradiente nullo", "La classe 0 è riservata allo sfondo, quindi il classificatore la tratta come una classe reale"],
+      "correct": 3,
+      "explanation": "La maggior parte dei detector tratta lo sfondo come classe 0 e le classi di primo piano esplicite come 1..C. La softmax su (C+1) classi permette alla rete di imparare a predire attivamente «nessun oggetto qui», invece di avere solo una bassa confidenza su tutte le classi. Un dataset con 4 classi reali richiede num_classes = 5 quando si sostituisce il predictor."
+    },
+    {
+      "stage": "post",
+      "question": "Fai il fine-tuning di Mask R-CNN su un dataset di 500 immagini e la mAP di validazione si stabilizza mentre la train loss continua a scendere. Qual è la prima cosa da provare?",
+      "options": ["Aggiungere più epoch, così la mAP di validazione può raggiungere la train loss che scende", "Usare un learning rate più alto, così l'optimizer esce dal plateau di validazione", "Passare a una U-Net di segmentazione, dato che non può andare in overfitting su 500 immagini", "Congelare backbone e FPN; 500 immagini sono troppo poche per aggiornare così tanti parametri"],
+      "correct": 3,
+      "explanation": "Sui dataset piccoli non hai abbastanza segnale per fare il fine-tuning di ogni parametro. Congelare backbone e FPN preaddestrati (feature ImageNet + COCO) e addestrare solo la objectness head della RPN e le due head di classificatore/maschera è la ricetta standard e di solito risolve questo plateau in un solo addestramento."
+    },
+    {
+      "stage": "post",
+      "question": "La FPN dentro Mask R-CNN ha quattro livelli (P2, P3, P4, P5) con stride 4, 8, 16, 32. Perché non usarne uno solo?",
+      "options": ["Per ridurre il numero di parametri, perché quattro livelli sottili richiedono meno pesi di uno", "Quattro livelli sono una scelta arbitraria e un solo livello dà la stessa accuratezza", "Gli oggetti variano di scala, quindi ogni proposta usa il livello FPN che corrisponde alla sua dimensione", "Per usare più memoria GPU, che permette alla rete di tenere residenti batch più grandi"],
+      "correct": 2,
+      "explanation": "Un oggetto piccolo su una feature map con stride 32 occupa una sola cella, che ha quasi nessuna informazione spaziale. La FPN invia gli oggetti piccoli ai livelli superficiali ad alta risoluzione (P2) e quelli grandi ai livelli profondi a bassa risoluzione (P5), facendo corrispondere il campo ricettivo alla dimensione dell'oggetto. Per questo ogni detector moderno ha una piramide."
+    }
+  ]
+}

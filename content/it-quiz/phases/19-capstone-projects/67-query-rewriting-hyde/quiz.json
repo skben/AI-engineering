@@ -1,0 +1,78 @@
+{
+  "lesson": "67-query-rewriting-hyde",
+  "title": "Query Rewriting: HyDE, Multi-Query, and Decomposition",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è il meccanismo di base di HyDE (Hypothetical Document Embeddings)?",
+      "options": [
+        "Codificare la query della persona con un modello più grande, poi fare la media del suo vettore con il centroide del corpus",
+        "Calcolare l'hash della query e cercarlo in una cache di risposte precedenti, saltando il retrieval in caso di hit",
+        "Eseguire la query su più retriever in parallelo e scegliere quello con il punteggio massimo più alto",
+        "Generare una risposta fittizia con un LLM, calcolarne l'embedding e fare retrieval su quel vettore invece che su quello della query"
+      ],
+      "correct": 3,
+      "explanation": "HyDE scrive un passaggio con la forma di un documento, nella voce del corpus, e fa retrieval su quell'embedding; il vettore della query viene sostituito."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché è accettabile che il documento ipotetico generato dall'LLM in HyDE sia fattualmente sbagliato?",
+      "options": [
+        "Il reranker ripara gli errori fattuali del documento ipotetico prima che il passaggio recuperato venga scelto",
+        "La chiamata all'LLM viene annullata quando l'ipotetico è sbagliato e la query viene inviata di nuovo al modello",
+        "Al retriever interessa la distribuzione dei token, non i fatti, quindi il vettore dell'ipotetico cade vicino al passaggio reale",
+        "La persona non vede mai l'ipotetico, quindi un errore fattuale al suo interno non può arrivare alla risposta finale"
+      ],
+      "correct": 2,
+      "explanation": "Il retrieval è similarità nello spazio degli embedding; se il vocabolario dell'ipotetico coincide con quello del corpus, il vettore cade nella regione giusta."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la differenza tra espansione multi-query e decomposizione della query?",
+      "options": [
+        "La multi-query crea N parafrasi di una domanda; la decomposizione crea sotto-domande che coprono una domanda multi-argomento",
+        "La decomposizione gira in locale con un modello piccolo; la multi-query richiede un modello remoto per ogni parafrasi",
+        "Sono identiche nell'output e differiscono per la formulazione del prompt dato al riscrittore LLM",
+        "La multi-query fa retrieval con la similarità del coseno sull'indice dense; la decomposizione con BM25"
+      ],
+      "correct": 0,
+      "explanation": "Le parafrasi conservano l'intento; le sotto-domande dividono una query multi-argomento in parti a cui si può rispondere in modo indipendente."
+    },
+    {
+      "stage": "check",
+      "question": "Quando la decomposizione della query divide troppo e danneggia il retrieval?",
+      "options": [
+        "Quando BM25 è disattivato",
+        "Quando il corpus è troppo piccolo per contenere più di un chunk per ogni argomento indicizzato",
+        "Quando la query è atomica, il decompositore inventa sotto-domande e i retrieval restituiscono lo stesso documento",
+        "Quando la query è troppo lunga per il contesto dell'LLM, quindi il decompositore tronca le sotto-domande"
+      ],
+      "correct": 2,
+      "explanation": "Decomporre una query atomica la divide in sotto-domande fittizie; i loro retrieval diluiscono il merge e il documento giusto scende di rango."
+    },
+    {
+      "stage": "check",
+      "question": "Perché le tre strategie di riscrittura si fondono con la RRF invece che con l'interpolazione dei punteggi?",
+      "options": [
+        "L'interpolazione dei punteggi richiede una calibrazione per corpus; la RRF combina contributi basati sul rango senza bisogno di calibrare",
+        "L'interpolazione dei punteggi non gestisce più di due liste perché i suoi pesi devono sommare esattamente a uno",
+        "La RRF gira su GPU e l'interpolazione dei punteggi no, quindi la fusione delle riscritture finisce molto prima",
+        "La RRF è l'unica operazione supportata dalla libreria standard di Python per unire liste ordinate"
+      ],
+      "correct": 0,
+      "explanation": "Stessa argomentazione della lezione 65; la fusione basata sul rango non richiede la regolazione di un alpha per corpus e resta stabile al variare degli output del riscrittore."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è il limite inferiore di latenza eseguendo in parallelo tutti e tre i riscrittori?",
+      "options": [
+        "Tre chiamate all'LLM in serie, ciascuna in attesa del riscrittore precedente",
+        "Il singolo retrieval più lento, perché le riscritture vengono prodotte prima che parta qualsiasi chiamata",
+        "Una chiamata all'LLM (i riscrittori e i retrieval girano in parallelo; la chiamata all'LLM è il limite inferiore)",
+        "Zero: i riscrittori mettono tutto in cache e rispondono dalla memoria"
+      ],
+      "correct": 2,
+      "explanation": "Tutti e tre i riscrittori si diramano verso una chiamata al modello; se girano in parallelo il limite inferiore è la latenza di una chiamata al modello, poi i retrieval girano in parallelo."
+    }
+  ]
+}

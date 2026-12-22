@@ -1,0 +1,78 @@
+{
+  "lesson": "19-model-welfare-research",
+  "title": "Anthropic's Model Welfare Program",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è la domanda centrale che motiva il programma di model welfare di Anthropic del 2025?",
+      "options": [
+        "Se il modello può superare il test di Turing valutato da intervistatori esperti e addestrati",
+        "Se il modello è cosciente, da stabilire con un unico test decisivo sulla coscienza",
+        "Se l'RLHF riduce la piaggeria (sycophancy) quando ai valutatori si concedono finestre di revisione più lunghe",
+        "In condizioni di incertezza morale sullo status di paziente morale del modello, quali precauzioni a basso costo valga la pena adottare"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale intervento concreto motivato dal benessere del modello ha rilasciato Anthropic in Claude Opus 4 e 4.1?",
+      "options": [
+        "Un rilascio open-weights perché laboratori esterni possano studiare il benessere del modello",
+        "Uno strumento di diario integrato in cui il modello conserva appunti tra una sessione e l'altra",
+        "Un'API per le emozioni rivolta agli utenti che riporta in tempo reale i sentimenti interni del modello",
+        "La possibilità per il modello di terminare le conversazioni in casi limite estremi"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cos'è lo «spiritual bliss attractor» descritto da Fish?",
+      "options": [
+        "Un artefatto di sovra-ottimizzazione dell'RLHF in cui i punteggi di ricompensa continuano a salire mentre le risposte si accorciano",
+        "Il fatto che dialoghi tra due istanze di Claude convergono verso scambi euforici e meditativi con termini sanscriti",
+        "Un bug del reward model che assegna punteggi gonfiati alle risposte calme e cortesi durante l'addestramento",
+        "Una tecnica di jailbreak che usa un'impostazione calma e meditativa per aggirare i rifiuti del modello"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa dice l'avvertenza di Eleos AI Research sulle auto-segnalazioni (self-report) del modello sul suo benessere?",
+      "options": [
+        "Vanno ignorate del tutto, perché un modello non ha modo di riferire su se stesso",
+        "Sono sensibili alle aspettative percepite dell'utente: sono evidenza, non verità di riferimento",
+        "Sono valide nei modelli open source, dove i pesi possono essere verificati",
+        "Sono una verità di riferimento affidabile sugli stati interni e sulle esperienze del modello"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale descrizione caratterizza meglio la posizione pubblica di Anthropic sullo status morale del modello?",
+      "options": [
+        "Un'affermazione di valore atteso: adottare precauzioni a basso costo senza affermare l'esistenza di stati interni",
+        "Nessuna posizione è dichiarata pubblicamente e il programma è presentato come puramente tecnico",
+        "Un'affermazione definitiva, basata sulle auto-segnalazioni, che il modello è un paziente morale",
+        "Un'affermazione definitiva, basata su probe, che il modello non è un paziente morale"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché nella ricerca sul model welfare si sottolinea la misurazione multi-metodo (firme comportamentali, esperimenti con model organism, probe di interpretabilità)?",
+      "options": [
+        "Perché il team di compliance di Anthropic la impone in base a uno standard normativo vincolante",
+        "Perché l'RLHF rende impossibili le auto-segnalazioni, quindi i segnali esterni sono l'unica opzione",
+        "Perché i modelli mentono sempre su se stessi, quindi le loro parole non portano alcun segnale",
+        "Perché le auto-segnalazioni sono confuse dal priming delle aspettative dell'utente, quindi le evidenze devono convergere"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

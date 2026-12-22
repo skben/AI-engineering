@@ -1,0 +1,90 @@
+{
+  "lesson": "17-claude-agent-sdk",
+  "title": "The Harness as a Library — Subagents and Session Store",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è la differenza tra l'Anthropic Client SDK e il Claude Agent SDK?",
+      "options": [
+        "Il Client SDK è la Messages API grezza; l'Agent SDK aggiunge tool integrati, hook, subagent e sessioni",
+        "Non c'è differenza; l'Agent SDK è lo stesso Client SDK ripubblicato con un nuovo nome di pacchetto",
+        "Il Client SDK è solo per Python; l'Agent SDK è la versione TypeScript e Go dello stesso pacchetto",
+        "Il Client SDK si paga a chiamata ed è misurato; l'Agent SDK è gratuito e incluso in un piano Claude Code"
+      ],
+      "correct": 0,
+      "explanation": "Il Client SDK ti dà il ciclo; l'Agent SDK lo fornisce già pronto."
+    },
+    {
+      "stage": "pre",
+      "question": "Quali sono i due scopi documentati dei subagent?",
+      "options": [
+        "Autenticazione e autorizzazione",
+        "Parallelizzazione e isolamento del contesto",
+        "Logging e aggregazione di metriche",
+        "Prompt caching e limitazione di frequenza"
+      ],
+      "correct": 1,
+      "explanation": "I subagent eseguono lavoro indipendente in parallelo e preservano il budget di contesto dell'orchestratore isolando il contesto."
+    },
+    {
+      "stage": "check",
+      "question": "Quale metodo NON fa parte della superficie del session store?",
+      "options": [
+        "append",
+        "compile_prompt",
+        "load",
+        "list_subkeys"
+      ],
+      "correct": 1,
+      "explanation": "Il session store fornisce append, load, list_sessions, delete, list_subkeys; compile_prompt non è un'API di sessione."
+    },
+    {
+      "stage": "check",
+      "question": "Quale NON è un hook del ciclo di vita del Claude Agent SDK?",
+      "options": [
+        "PreEmbedding",
+        "PreToolUse",
+        "PostToolUse",
+        "PreCompact"
+      ],
+      "correct": 0,
+      "explanation": "Gli hook includono PreToolUse, PostToolUse, SessionStart/End, UserPromptSubmit, PreCompact, Stop, Notification. PreEmbedding non è un hook."
+    },
+    {
+      "stage": "check",
+      "question": "Come si propaga il contesto di trace tra l'agent e il sottoprocesso CLI?",
+      "options": [
+        "Tramite il W3C trace context passato al sottoprocesso CLI",
+        "Tramite la dashboard del provider al termine di ogni esecuzione",
+        "Solo tramite variabili d'ambiente, impostate una volta all'avvio",
+        "Tramite un file di trace scritto sul file system condiviso"
+      ],
+      "correct": 0,
+      "explanation": "Gli span OTel del chiamante si propagano al sottoprocesso CLI tramite il W3C trace context, così l'intera esecuzione multi-processo è un'unica trace."
+    },
+    {
+      "stage": "post",
+      "question": "Cos'è l'over-spawn dei subagent e quando accade?",
+      "options": [
+        "Avviare più subagent dei core CPU della macchina host",
+        "Avviare un subagent prima che scatti l'hook SessionStart nel genitore",
+        "Avviare 100 subagent per 100 compiti minuscoli, così l'overhead domina; meglio raggrupparli in batch",
+        "Dimenticare di chiudere i subagent, lasciando le loro sessioni in esecuzione sull'host"
+      ],
+      "correct": 2,
+      "explanation": "I subagent hanno un overhead; raggruppa in batch i compiti piccoli invece di avviarne uno per ciascuno."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa cede Claude Managed Agents rispetto all'SDK self-hosted?",
+      "options": [
+        "Il tracing in cambio dello streaming: le esecuzioni gestite restituiscono un risultato finale senza span",
+        "I tool in cambio della memoria, perché gli agent gestiti espongono un memory store ma nessun tool personalizzato",
+        "La latenza in cambio del costo: le esecuzioni gestite sono più lente ma più economiche per token",
+        "Il controllo in cambio di un'infrastruttura gestita (lavoro asincrono di lunga durata, caching e compattazione integrati)"
+      ],
+      "correct": 3,
+      "explanation": "Managed Agents è l'alternativa ospitata per il lavoro asincrono di lunga durata; meno controllo, meno superficie operativa."
+    }
+  ]
+}

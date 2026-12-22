@@ -1,0 +1,23 @@
+{
+  "latent diffusion = VAE + diffusion, separately trained": "diffusione latente = VAE + diffusione, addestrati separatamente",
+  "stage 1: train VAE (encoder + decoder), freeze": "fase 1: addestra il VAE (encoder + decoder), poi congela",
+  "image x": "immagine x",
+  "encoder E": "encoder E",
+  "latent z": "latente z",
+  "64 &#215; 64 &#215; 4  (1/16 of pixels)": "64 &#215; 64 &#215; 4  (1/16 dei pixel)",
+  "decoder D": "decoder D",
+  "x&#770;  (reconstruction)": "x&#770;  (ricostruzione)",
+  "L1 + LPIPS + GAN": "L1 + LPIPS + GAN",
+  "stage 2: train diffusion on z-space": "fase 2: addestra la diffusione nello spazio z",
+  "z_T ~ N(0, I)": "z_T ~ N(0, I)",
+  "U-Net / DiT": "U-Net / DiT",
+  "&#949;_&#952;(z_t, t, text_embed)": "&#949;_&#952;(z_t, t, text_embed)",
+  "iterate T-&gt;0": "itera T-&gt;0",
+  "z_0": "z_0",
+  "D(z_0)": "D(z_0)",
+  "decoded image": "immagine decodificata",
+  "text encoder (CLIP / T5) -&gt; cross-attention in each U-Net block": "encoder di testo (CLIP / T5) -&gt; cross-attention in ogni blocco U-Net",
+  "same loss as pixel-space DDPM:  L = E || &#949; - &#949;_&#952;(z_t, t, c) ||&#178;": "stessa loss del DDPM nello spazio dei pixel:  L = E || &#949; - &#949;_&#952;(z_t, t, c) ||&#178;",
+  "~64x fewer FLOPs than pixel diffusion for the same quality": "~64x meno FLOPs della diffusione sui pixel a parità di qualità",
+  "CFG:  &#949;_cfg = (1+w) &#183; &#949;_cond - w &#183; &#949;_uncond  (w &#8776; 3-7)": "CFG:  &#949;_cfg = (1+w) &#183; &#949;_cond - w &#183; &#949;_uncond  (w &#8776; 3-7)"
+}

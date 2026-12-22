@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Come trasforma un ViT un'immagine in una sequenza di token?",
+      "options": [
+        "Una conv con kernel = stride = dimensione della patch divide l'immagine in patch e proietta ciascuna",
+        "Appiattisce l'intera immagine in un unico vettore e lo taglia in chunk di uguale lunghezza",
+        "Esegue prima una CNN e usa la sua feature map come token",
+        "Ordina le intensità dei pixel e raggruppa i pixel di pari intensità in un token per ogni bin"
+      ],
+      "correct": 0,
+      "explanation": "Il primo layer di un ViT è una conv con kernel_size = stride = 16, che trasforma un'immagine 224x224 in una griglia 14x14 di patch 16x16, ciascuna proiettata a dim=768. Quella singola conv esegue sia la suddivisione in patch sia la proiezione. Il risultato sono 196 token che un encoder transformer standard può elaborare."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cos'è il token [CLS] in ViT e perché serve?",
+      "options": [
+        "Un token segnaposto che sostituisce le patch mancanti o mascherate nell'input",
+        "Uno speciale valore di pixel che marca il bordo dell'immagine prima del patch embedding",
+        "Una maschera di dropout applicata ai pesi di attenzione in ogni layer durante l'addestramento",
+        "Un vettore appreso anteposto ai token, il cui output alimenta la testa di classificazione"
+      ],
+      "correct": 3,
+      "explanation": "ViT segue la convenzione di BERT: antepone un vettore appreso (il token CLS) alla sequenza di patch. La self-attention permette a ogni token di vedere tutti gli altri, quindi il token CLS aggrega informazione globale da tutte le patch. Il classificatore legge solo l'output di CLS. Progetti alternativi usano l'average pooling su tutti i token delle patch (come ConvNeXt e molti modelli successivi a ViT)."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il paper originale di ViT aveva bisogno del pretraining su JFT-300M per battere ResNet, e perché DeiT no?",
+      "options": [
+        "DeiT usa un meccanismo di attenzione diverso, che richiede molti meno dati del blocco ViT originale",
+        "Il paper di ViT era sbagliato, e lavori successivi hanno mostrato che eguaglia ResNet senza dati di pretraining",
+        "ViT ha bias induttivi più deboli e va in overfitting con meno dati; la forte data augmentation di DeiT lo risolve",
+        "ViT non funziona senza JFT-300M"
+      ],
+      "correct": 2,
+      "explanation": "La mancanza di bias induttivo in ViT (nessuna località, nessuna equivarianza alla traslazione incorporata) significa che la rete deve impararli dai dati. Con 1M di immagini ImageNet è difficile; con 300M di immagini JFT è facile. DeiT ha sostituito i dati con miglioramenti della ricetta di addestramento: augmentation intensa, stochastic depth e distillazione da un teacher CNN, tutti elementi che compensano la mancanza di priori."
+    },
+    {
+      "stage": "post",
+      "question": "Pre-LayerNorm (`x = x + sublayer(LN(x))`) contro post-LayerNorm (`x = LN(x + sublayer(x))`): quale si usa nei transformer moderni e perché?",
+      "options": [
+        "Post-LN; mantiene normalizzato il residual stream, quindi pile molto profonde si addestrano senza warmup",
+        "Nessuno dei due; i transformer moderni saltano LayerNorm e usano invece BatchNorm dentro ogni blocco",
+        "Pre-LN; addestra reti profonde in modo stabile senza warmup ed evita l'instabilità del gradiente della post-LN",
+        "Sono identici, perché LayerNorm commuta con la somma residua e con il sublayer"
+      ],
+      "correct": 2,
+      "explanation": "La post-LN era il transformer originale (2017) e richiedeva un warmup accurato e learning rate piccoli oltre i 6-8 layer. La pre-LN (Xiong et al., 2020; usata da ViT, GPT-2 e successivi, ogni LLM moderno) è numericamente più stabile: il residual stream si accumula senza passare per LN e ogni sublayer lavora su un input normalizzato. Ogni transformer con più di 12 layer usa la pre-LN."
+    },
+    {
+      "stage": "post",
+      "question": "Lo Swin Transformer introduce l'attenzione a finestre. Quale problema risolve?",
+      "options": [
+        "BatchNorm non supportata dentro i blocchi di attenzione quando la griglia di patch non è quadrata",
+        "L'overfitting sulla texture, perché l'attenzione globale si aggrappa alla texture locale e ignora la forma",
+        "I gradienti che svaniscono nelle pile profonde di transformer, che le finestre accorciano saltando layer",
+        "L'attenzione completa è quadratica nelle dimensioni dell'immagine; Swin usa finestre locali, spostate tra un blocco e l'altro"
+      ],
+      "correct": 3,
+      "explanation": "Un'immagine 224x224 con patch 4x4 ha 56*56 = 3136 token; l'attenzione completa richiede 3136^2 = ~10M di coppie per layer. Swin applica l'attenzione solo dentro finestre 7x7, con 49^2 = 2401 coppie per finestra (più il numero di finestre). Le finestre spostate nei blocchi alternati mescolano l'informazione tra le finestre nel giro di pochi layer. Così il transformer recupera un prior di località simile a quello delle CNN senza rinunciare all'attenzione."
+    }
+  ]
+}

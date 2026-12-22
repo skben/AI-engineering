@@ -1,0 +1,78 @@
+{
+  "lesson": "15-batch-apis",
+  "title": "Batch APIs — the 50% Discount as Industry Standard",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è l'offerta batch-API comune a OpenAI, Anthropic e Google nel 2026?",
+      "options": [
+        "Sconto del 90% con tempi di consegna di 7 giorni",
+        "Sconto del 50% con tempi di consegna di 24 ore",
+        "Sconto del 10% con tempi di consegna di 1 ora",
+        "Gratis sotto i 1k token"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Cosa garantisce davvero \"24 ore di consegna\" secondo l'impostazione della lezione?",
+      "options": [
+        "24h è il TTL della cache",
+        "Il provider promette la restituzione entro 24 ore, con un P50 tipico intorno alle 2-6 ore",
+        "Il batch richiede sempre esattamente 24 ore, quindi i risultati arrivano alla scadenza",
+        "Si qualificano i batch sotto le 1k richieste, mentre per quelli più grandi non c'è alcuna promessa di 24 ore"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Come cambia la fattura sommando batch e input in cache, rispetto al sincrono senza cache, su un carico con system prompt condiviso?",
+      "options": [
+        "Aiuta solo se il modello gira su Vertex, l'unico che somma i due",
+        "Può scendere a circa il 10% della baseline sincrona senza cache",
+        "Aumenta il costo del 50%",
+        "Non ha effetto perché la cache è già automatica nei prezzi batch"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale corsia di triage del carico di lavoro è sbagliato scegliere come predefinita nel 2026 per pipeline di contenuti ed etichettatura offline?",
+      "options": [
+        "Batch e cache combinati (ibrido)",
+        "Interattiva, perché suona urgente",
+        "Batch, perché l'utente non vede un ritardo di 24h",
+        "Semi-interattiva con coda asincrona"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Qual è la trappola dello schema di output tra i provider?",
+      "options": [
+        "Tutti i provider condividono lo stesso formato JSONL di OpenAI, ma i risultati arrivano in ordine diverso",
+        "I formati dei file batch differiscono da provider a provider, quindi un client portabile ha bisogno di adapter per ciascun provider",
+        "Vertex richiede solo input Parquet e rifiuta i file JSONL di qualsiasi altro client",
+        "JSONL non è supportato da Anthropic, la cui API batch accetta invece upload di CSV compressi in zip"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Secondo la lezione, qual è la regola decisionale più semplice per assegnare un carico al batch?",
+      "options": [
+        "Se il prompt è sotto i 1k token, mettilo in batch per evitare il sovrapprezzo di scrittura in cache",
+        "Se l'utente non noterebbe un ritardo di 24 ore, mettilo in batch e somma la cache",
+        "Usa il batch solo quando lo richiede il gateway o il provider è soggetto a rate limit",
+        "Se usa strumenti, mettilo in batch perché le chiamate agli strumenti sono gratuite nei job batch"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "lesson": "09-sequence-to-sequence",
+  "title": "Sequence-to-Sequence Models",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è il ruolo dell'encoder in un modello seq2seq in stile 2014?",
+      "options": [
+        "Genera i token di destinazione un passo alla volta a partire dalla sorgente",
+        "Esegue la beam search sulle traduzioni candidate di destinazione",
+        "Calcola i pesi di attenzione sugli output passati del decoder",
+        "Legge la sorgente e produce un vettore di contesto di dimensione fissa"
+      ],
+      "correct": 3,
+      "explanation": "La RNN encoder comprime la sorgente in uno stato nascosto finale usato dal decoder."
+    },
+    {
+      "stage": "pre",
+      "question": "Cos'è il teacher forcing durante l'addestramento seq2seq?",
+      "options": [
+        "Etichettare manualmente ogni passo del decoder con un revisore umano",
+        "Aggiungere una rete insegnante in inferenza per guidare il decoder",
+        "Raddoppiare la batch size a ogni epoch man mano che la loss scende",
+        "Dare in input al decoder il token precedente reale (ground truth)"
+      ],
+      "correct": 3,
+      "explanation": "Il teacher forcing stabilizza l'addestramento usando i veri token precedenti; senza, i primi errori si propagano a cascata."
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'accuratezza del seq2seq con vettore di contesto fisso cala al crescere della lunghezza dell'input?",
+      "options": [
+        "I token di padding si accumulano nello stato dell'encoder e sommergono il contenuto",
+        "Il vocabolario diventa troppo grande per il layer softmax di output",
+        "L'intera sorgente deve stare in un unico stato di dimensione fissa, perdendo dettaglio",
+        "La cross-entropy diverge quando le sequenze di destinazione superano i cinquanta token"
+      ],
+      "correct": 2,
+      "explanation": "Il collo di bottiglia del vettore di contesto fisso fa sì che gli input lunghi non possano essere riassunti senza perdite."
+    },
+    {
+      "stage": "check",
+      "question": "Cos'è l'exposure bias?",
+      "options": [
+        "Un bias negli embedding dell'encoder ereditato dalle fonti testuali di pretraining",
+        "Un bias verso le classi frequenti causato dallo sbilanciamento del vocabolario di destinazione",
+        "Uno scarto: l'addestramento usa i token reali, l'inferenza usa quelli del modello stesso",
+        "Un disaccordo tra annotatori su quale traduzione di riferimento tenere"
+      ],
+      "correct": 2,
+      "explanation": "Durante l'addestramento il modello non si è mai esercitato a riprendersi dai propri errori, quindi in inferenza gli errori si propagano a cascata."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la beam search spesso supera la decodifica greedy nella generazione?",
+      "options": [
+        "La beam search è più veloce perché espande meno candidati per passo",
+        "La beam search abbassa la loss di addestramento smussando i target delle etichette",
+        "La beam search evita l'exposure bias campionando dalle vere etichette",
+        "Mantiene vive le top-k sequenze parziali invece di impegnarsi subito"
+      ],
+      "correct": 3,
+      "explanation": "La greedy decide a ogni passo; la beam search esplora più ipotesi e poi sceglie la migliore tra quelle complete."
+    },
+    {
+      "stage": "post",
+      "question": "Quale famiglia architetturale ha sostituito il seq2seq a RNN nei compiti generativi generali?",
+      "options": [
+        "Classificatori Naive Bayes su feature di conteggio di n-grammi",
+        "Graph neural network su alberi di dipendenza e grafi di parsing",
+        "CNN 1D",
+        "Modelli transformer encoder-decoder (BART, T5, mBART, NLLB)"
+      ],
+      "correct": 3,
+      "explanation": "Gli encoder-decoder transformer hanno abbandonato la ricorrenza e oggi dominano i compiti di generazione."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa fa lo scheduled sampling?",
+      "options": [
+        "Aggiunge rumore casuale agli embedding secondo una schedule decrescente",
+        "Riduce gradualmente il rapporto di teacher forcing durante l'addestramento",
+        "Riordina il training set dal facile al difficile nel corso delle epoch",
+        "Programma il decadimento del learning rate man mano che la loss di campionamento si appiattisce"
+      ],
+      "correct": 1,
+      "explanation": "Lo scheduled sampling mescola gradualmente le predizioni del modello per colmare il divario tra addestramento e inferenza."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la sola decodifica greedy spesso fallisce nella generazione rivolta agli utenti?",
+      "options": [
+        "Può ripetersi e non può tornare indietro da un token localmente ottimo ma scadente",
+        "Non può usare gli embedding dei token che ha già generato",
+        "Sceglie sempre <EOS> per primo quando la sequenza è troppo lunga per essere completata",
+        "Richiede più memoria della beam search per memorizzare i candidati"
+      ],
+      "correct": 0,
+      "explanation": "La scelta irrevocabile a ogni passo della decodifica greedy causa loop e ripetizioni in assenza di beam search o campionamento."
+    }
+  ]
+}

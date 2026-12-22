@@ -1,0 +1,90 @@
+{
+  "lesson": "14-autogen-actor-model",
+  "title": "The Actor Model for Agents — Async Messages and Typed Runtimes",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è l'unico modo lecito di interazione tra gli attori in AutoGen v0.4?",
+      "options": [
+        "Accesso diretto a un dict condiviso tenuto dal processo runtime",
+        "Modificarsi a vicenda i prompt tramite un file di configurazione condiviso",
+        "Transazioni SQL condivise su un unico database comune",
+        "Messaggi asincroni tramite inbox; nessuna memoria condivisa"
+      ],
+      "correct": 3,
+      "explanation": "Gli attori hanno stato privato e una inbox; i messaggi sono l'unica interazione."
+    },
+    {
+      "stage": "pre",
+      "question": "Quali sono i tre livelli API di AutoGen v0.4?",
+      "options": [
+        "Core, AgentChat, Extensions",
+        "Frontend, Backend, Database",
+        "Tool, Modelli, Memoria",
+        "Pianifica, Agisci, Rifletti"
+      ],
+      "correct": 0,
+      "explanation": "Core è il framework a basso livello degli attori, AgentChat è l'API di alto livello orientata ai compiti, Extensions sono le integrazioni."
+    },
+    {
+      "stage": "check",
+      "question": "Perché separare la consegna dalla gestione garantisce l'isolamento dei guasti?",
+      "options": [
+        "Il runtime intercetta i fallimenti dell'handler di B senza mandare in crash A; la send() di A è tornata subito",
+        "Ogni attore gira su una macchina separata",
+        "Gli handler sono funzioni pure, quindi non possono sollevare un errore che raggiunga il mittente",
+        "Il runtime riavvia l'intero sistema operativo in caso di guasto"
+      ],
+      "correct": 0,
+      "explanation": "send() mette il messaggio nella inbox del destinatario e ritorna; il crash di un handler resta locale a quell'attore."
+    },
+    {
+      "stage": "check",
+      "question": "Quale topologia di AgentChat ruota gli agent in ordine fisso?",
+      "options": [
+        "SelectorGroupChat",
+        "Magentic-One",
+        "RoundRobinGroupChat",
+        "Supervisor"
+      ],
+      "correct": 2,
+      "explanation": "RoundRobinGroupChat è una rotazione fissa; SelectorGroupChat usa un selector per scegliere il prossimo."
+    },
+    {
+      "stage": "check",
+      "question": "Cos'è Magentic-One in questa lezione?",
+      "options": [
+        "Un team multi-agent di riferimento per compiti su web, codice e file, costruito su AgentChat",
+        "Un exporter OTel che invia gli span di AutoGen a un backend di tracing per le dashboard",
+        "Un nuovo LLM di Microsoft addestrato per la pianificazione multi-agent",
+        "Un formato di serializzazione per salvare su disco lo stato dell'agent e la cronologia dei messaggi"
+      ],
+      "correct": 0,
+      "explanation": "Magentic-One è il team di riferimento di Microsoft che dimostra l'API AgentChat."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è lo stato di AutoGen v0.4 all'inizio del 2026 secondo la lezione?",
+      "options": [
+        "Deprecato e rimosso da PyPI, senza ulteriori patch di sicurezza",
+        "Sostituito da LangGraph, che Microsoft ha adottato come nuovo default",
+        "Appena annunciato come anteprima, senza release stabile né guida alla migrazione",
+        "Stabile, in modalità di manutenzione; il successore è Microsoft Agent Framework"
+      ],
+      "correct": 3,
+      "explanation": "AutoGen v0.7.x è stabile per la ricerca; lo sviluppo attivo si è spostato su Microsoft Agent Framework."
+    },
+    {
+      "stage": "post",
+      "question": "Quale standard di osservabilità emette AutoGen v0.4 per impostazione predefinita?",
+      "options": [
+        "Trace Datadog APM inviate tramite un agent del vendor installato su ogni host",
+        "Solo metriche Prometheus, raccolte da un endpoint /metrics su ogni runtime",
+        "Span OpenTelemetry con attributi gen_ai.* (convenzioni semantiche GenAI)",
+        "Contatori e timer StatsD inviati via UDP a un demone aggregatore locale"
+      ],
+      "correct": 2,
+      "explanation": "Ogni messaggio emette uno span; le chiamate ai tool portano attributi gen_ai.* secondo le convenzioni OTel GenAI."
+    }
+  ]
+}

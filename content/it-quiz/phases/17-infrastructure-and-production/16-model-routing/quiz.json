@@ -1,0 +1,78 @@
+{
+  "lesson": "16-model-routing",
+  "title": "Model Routing as a Cost-Reduction Primitive",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è l'idea di fondo del model cascading?",
+      "options": [
+        "Instradare sempre per peso casuale, inviando una quota fissa di richieste a ciascun livello di modello",
+        "Eseguire due modelli in parallelo e fare la media dei loro output per ridurre i tassi di errore per token",
+        "Eseguire ogni richiesta prima sul modello più costoso, poi ripiegare su uno economico",
+        "Eseguire prima un modello economico e passare a un modello frontier in caso di bassa confidenza o rifiuto"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quali quattro segnali elenca la lezione per le decisioni di routing?",
+      "options": [
+        "Livello utente, con ogni livello di abbonamento associato a un modello fisso e nessun altro input",
+        "Solo il numero di token, con una soglia fissa che invia i prompt lunghi al modello più grande",
+        "Classe del task, lunghezza del prompt, somiglianza con un insieme noto come difficile e autoconfidenza al primo passaggio",
+        "Temperatura della GPU, velocità delle ventole, umidità della stanza, ora del giorno e posizione del rack nel data center"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il profilo di latenza atteso di un router a cascata?",
+      "options": [
+        "Sempre più veloce del pre-route perché il modello economico salta il classificatore",
+        "Circa 1.2x la latenza mediana, circa 2x sulle richieste con escalation (~10% del traffico)",
+        "Identico al modello frontier, dato che la verifica non aggiunge ritardo misurabile",
+        "10x più lento su ogni richiesta"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale pattern di routing aggiunge 5-10ms di latenza iniziale ed è il più veloce nel complesso?",
+      "options": [
+        "Cascata",
+        "Route a ensemble",
+        "Round-robin casuale",
+        "Pre-route con un classificatore"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Che cos'è il drift del modello economico nel routing?",
+      "options": [
+        "Il traffico cambia ma il router addestrato continua a scegliere il modello economico, degradando silenziosamente la qualità",
+        "La cascata ripiega sul frontier il 100% delle volte",
+        "Un drift di latenza nel modello economico che spinge lentamente le risposte oltre la soglia di timeout",
+        "Il modello economico diventa più costoso quando il provider alza i prezzi per token dopo una release"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale protezione raccomanda la lezione per individuare il drift del routing?",
+      "options": [
+        "Metriche di qualità online: feedback per route, LLM-judge su campioni, tassi di escalation e di rifiuto",
+        "Una revisione ingegneristica trimestrale che confronta il costo per modello dalla dashboard finanziaria",
+        "Solo insiemi di eval offline, rieseguiti ogni mese su uno snapshot congelato dei prompt del trimestre scorso",
+        "Disattivare il routing in produzione e inviare tutto il traffico al modello frontier come baseline"
+      ],
+      "correct": 0,
+      "explanation": ""
+    }
+  ]
+}

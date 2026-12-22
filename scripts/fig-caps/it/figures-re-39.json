@@ -1,0 +1,3 @@
+{
+  "re-39-idioms-by-level": "Le righe blu sono la divisione e il modulo per 10, le righe ambra sono il lowering dello switch, le righe verdi sono il ciclo vettorizzato, le righe viola sono la select senza salti. Le righe senza colore sono prologo, controllo del ciclo o mov che il riconoscitore non rivendica. Su x86-64 a -O0 la divisione è già una moltiplicazione magica, il modulo è una idivl hardware e lo switch è una jump table. Su arm64 a -O0 entrambi usano sdiv e lo switch è una catena di confronti. A -O1 lo switch diventa una lookup table su entrambe. A -O2 e -O3 il ciclo è vettorizzato, lo switch su x86-64 torna a essere una jump table e quello su arm64 è un albero di confronti."
+}

@@ -1,88 +1,116 @@
-# 翻译规范（Translation Brief）
+# Linee guida di traduzione (Translation Brief)
 
-把课程 `docs/en.md` 翻译成简体中文 `docs/zh.md`。目标读者是在学 AI 工程的中文开发者。
+Traduzione dall'inglese all'**italiano** del corso *AI Engineering from Scratch*.
+Pubblico: sviluppatori italiani che studiano AI engineering. Registro: tecnico,
+chiaro, diretto (si dà del **tu** al lettore, come nell'originale inglese).
 
-## 绝对不能动的（保持逐字节一致）
+Sorgente inglese (sola lettura): `upstream/` (clone di
+`rohitg00/ai-engineering-from-scratch`, commit fissato in `config.js`).
 
-1. **所有代码块**（``` 围栏内的全部内容，含语言标注行）。代码注释保留英文。
-2. **`mermaid` 块** — 原样保留。
-3. **`figure` 块** — 原样保留（就一行 key，如 `segmentation-flood`）。
-4. **数学公式**（`$...$`、`$$...$$`、`\(...\)`）— 原样保留。
-5. **四行元数据** `**Type:**` / `**Languages:**` / `**Prerequisites:**` / `**Time:**` — 原样保留英文（构建系统解析它们）。
-6. **链接 URL、图片路径** — 不改。链接文字 `[...]` 里的描述可译。
-7. **行内代码 `` `code` `` 里的内容** — 不译。
-8. **HTML 标签、markdown 结构**（标题层级、列表、表格、引用）— 结构完全一致。
-9. **锚点目标**：如果正文有 `[text](#some-heading)` 站内锚点，且目标标题被翻译，需要同步把锚点留作原英文 slug 形式是做不到的——**直接保留锚点原样**（构建器会尽量对齐，个别锚点失效可接受）。
+| Cosa | Sorgente | Destinazione |
+|---|---|---|
+| Lezione | `upstream/phases/<fase>/<lezione>/docs/en.md` | `content/it/phases/<fase>/<lezione>/docs/it.md` |
+| Quiz | `upstream/phases/<fase>/<lezione>/quiz.json` | `content/it-quiz/phases/<fase>/<lezione>/quiz.json` |
+| Testi nelle figure SVG | chiavi di `content/it-figures/.../<stem>.json` | stesso file, valori tradotti |
+| Didascalie figure interattive | `scripts/fig-caps/en/<provider>.txt` (righe `chiave<TAB>"testo JSON"`) | `scripts/fig-caps/it/<provider>.json` (`{ "chiave": "traduzione" }`) |
+| Learning path | `upstream/learning-paths/<id>.json` | `src/data/paths-it/<id>.json` |
 
-## 要翻译的
+Dopo ogni file: `node scripts/check-it.mjs <tipo> <percorso>` deve stampare `OK`.
 
-- H1 标题（第一行 `# ...`）→ 简体中文
-- blockquote 引言（`>` 开头）
-- 正文所有散文段落、列表项文字、表格单元格文字
-- H2/H3 标题 → 中文（"Learning Objectives" → "学习目标"；"Build It" → "构建它"；"Use It" → "使用它"；"Problem" → "问题"；"Concept" → "概念"；"Hints" → "提示"；"Summary" → "小结"；"Ship It" → "交付它"；"Verify It" → "验证它"；"Practice Lab" → "实践练习"；"Interactive Lab" → "交互实验"；"Capstone Connection" → "毕业项目关联"）
-- 图片 alt 文字
+## Da NON toccare (identico byte per byte)
 
-## 术语表（必须遵守）
+1. **Blocchi di codice** (tutto ciò che sta dentro le recinzioni ```` ``` ````, compresa la riga con il linguaggio). I commenti nel codice restano in inglese.
+2. Blocchi **`mermaid`** e **`figure`**: copiati così come sono.
+3. **Formule matematiche** (`$...$`, `$$...$$`, `\(...\)`, `\[...\]`).
+4. Le quattro righe di metadati **`**Type:**` / `**Languages:**` / `**Prerequisites:**` / `**Time:**`**: identiche all'inglese (le legge il build).
+5. **URL dei link e percorsi delle immagini**. Il testo tra `[...]` si traduce.
+6. **Codice inline** `` `così` ``.
+7. **Tag HTML e struttura markdown**: stessi livelli di titolo, stesse liste, tabelle (stesso numero di colonne) e citazioni, nello stesso ordine.
+8. **Ancore** `(#slug-inglese)`: lasciale invariate.
 
-**保留英文不译**：token、embedding（首次出现可写「嵌入（embedding）」）、softmax、logit、dropout、batch、epoch、checkpoint、prompt、inference、pipeline、fine-tune（可写「微调（fine-tuning）」）、RAG、LoRA、KV cache、tool calling、function calling、MCP、A2A、RAG、CoT（思维链）、GPU、TPU、CUDA、API、SDK、CLI、YAML、JSON、WebGPU、Docker、Kubernetes、GitHub、Hugging Face、PyTorch、TensorFlow、JAX、numpy、torchvision、transformers、vLLM、SGLang、OpenTelemetry、LangChain、LlamaIndex、OpenAI、Anthropic、Claude、GPT、LLaMA、Mistral、DeepSeek、Qwen、whisper、ONNX、TensorRT、Triton、Inference（作推断讲时可译「推理」）。
+## Da tradurre
 
-**固定译法**：
+- Titolo H1 (prima riga `# ...`), citazione iniziale (`> ...`), tutta la prosa, le voci di elenco, le celle di tabella, l'alt delle immagini, i titoli H2/H3.
+- Titoli di sezione ricorrenti, con traduzione fissa:
 
-| 英文 | 中文 |
+| Inglese | Italiano |
 |---|---|
-| attention | 注意力 |
-| transformer | Transformer（不译） |
-| neural network | 神经网络 |
-| convolution | 卷积 |
-| pooling | 池化 |
-| overfitting / underfitting | 过拟合 / 欠拟合 |
-| gradient descent | 梯度下降 |
-| backpropagation | 反向传播 |
-| loss function | 损失函数 |
-| learning rate | 学习率 |
-| supervised / unsupervised | 监督 / 无监督 |
-| reinforcement learning | 强化学习 |
-| reward | 奖励 |
-| agent | Agent（不译） |
-| multi-agent | 多 Agent |
-| tool use | 工具使用 |
-| context window | 上下文窗口 |
-| fine-tuning | 微调 |
-| quantization | 量化 |
-| distillation | 蒸馏 |
-| retrieval-augmented | 检索增强 |
-| vector database | 向量数据库 |
-| chunk / chunking | 分块 |
-| hallucination | 幻觉 |
-| guardrail | 防护栏 |
-| prompt injection | 提示注入 |
-| jailbreak | 越狱 |
-| red teaming | 红队测试 |
-| feature | 特征 |
-| label | 标签 |
-| dataset | 数据集 |
-| segmentation | 分割 |
-| object detection | 目标检测 |
-| bounding box | 边界框 |
-| keypoint | 关键点 |
-| frame / sampling | 帧 / 采样 |
-| stream / streaming | 流 / 流式 |
-| cache | 缓存 |
-| throughput / latency | 吞吐量 / 延迟 |
-| scale / scaling | 规模 / 扩展 |
-| shard / sharding | 分片 |
-| quota / rate limit | 配额 / 速率限制 |
+| Learning Objectives | Obiettivi di apprendimento |
+| The Problem / Problem | Il problema / Problema |
+| The Concept / Concept | Il concetto / Concetto |
+| Build It | Costruiscilo |
+| Use It | Usalo |
+| Ship It | Mettilo in produzione |
+| Verify It | Verificalo |
+| Exercises | Esercizi |
+| Key Terms | Termini chiave |
+| Further Reading | Letture consigliate |
+| Hints | Suggerimenti |
+| Summary | Riepilogo |
+| Practice Lab | Laboratorio pratico |
+| Interactive Lab | Laboratorio interattivo |
+| Capstone Connection | Collegamento al progetto finale |
+| Prerequisites | Prerequisiti |
+| Pitfalls | Insidie |
 
-**风格**：
-- 简体中文，技术写作语气，不口语化也不生硬。
-- 中英文之间加空格（如「使用 PyTorch 实现」），数字与中文之间加空格。
-- 标点用全角（，。：；（）「」），代码/单位内保持半角。
-- 长句拆短，一句只说一件事；专有名词首次出现给英文原文。
-- 不确定的专业说法宁可保留英文，不要硬译。
+Intestazione della tabella dei termini: `| Term | What people say | What it actually means |` diventa `| Termine | Cosa si dice | Cosa significa davvero |`. `node scripts/normalize-it.mjs` uniforma titoli e intestazioni ricorrenti.
 
-## 流程
+## Glossario
 
-1. 读指定的 `docs/en.md`（路径为 `D:\project\ai-engineering-from-scratch\phases\<phase>\<lesson>\docs\en.md`）。
-2. 整体翻译后，用 Write 工具写入 `D:\project\ai-engineer\content\zh\phases\<phase>\<lesson>\docs\zh.md`（UTF-8）。
-3. 自检：zh.md 的 ``` 围栏数量与 en.md 完全一致；四行元数据原样在；H1 已翻译且无重复片段。
-4. 一节课写完再写下一节。全部完成后报告：完成的课数 + 任何跳过原因。
+**Restano in inglese** (è l'uso corrente tra gli sviluppatori italiani): token, embedding, prompt, softmax, logit, dropout, batch, epoch, checkpoint, pipeline, fine-tuning, RAG, LoRA, KV cache, tool calling, function calling, agent (plurale: *agent*), multi-agent, transformer, encoder/decoder, benchmark, dataset, framework, deploy, runtime, cache, layer, tensor (oppure *tensore*), feature (in senso ML puoi usare anche *caratteristica*), score, loss, router, retriever, guardrail, red teaming, jailbreak, prompt injection, chunk/chunking, MCP, A2A, GPU, TPU, CUDA, API, SDK, CLI, YAML, JSON, Docker, Kubernetes, PyTorch, NumPy, Hugging Face, OpenAI, Anthropic, Claude, e tutti i nomi di prodotti, librerie e paper.
+
+**Traduzioni fisse**:
+
+| Inglese | Italiano |
+|---|---|
+| attention | attenzione (es. *meccanismo di attenzione*, *self-attention* resta) |
+| neural network | rete neurale |
+| convolution / pooling | convoluzione / pooling |
+| overfitting / underfitting | overfitting / underfitting |
+| gradient descent | discesa del gradiente |
+| backpropagation | backpropagation (o *retropropagazione*) |
+| loss function | funzione di loss (o *funzione di perdita*) |
+| learning rate | learning rate (tasso di apprendimento) |
+| supervised / unsupervised learning | apprendimento supervisionato / non supervisionato |
+| reinforcement learning | apprendimento per rinforzo (RL) |
+| reward | ricompensa (reward) |
+| tool use | uso degli strumenti |
+| context window | finestra di contesto |
+| inference | inferenza |
+| quantization | quantizzazione |
+| distillation | distillazione |
+| retrieval-augmented | potenziato dal recupero (retrieval-augmented) |
+| vector database | database vettoriale |
+| hallucination | allucinazione |
+| label | etichetta |
+| weights | pesi |
+| training / train | addestramento / addestrare |
+| evaluation / eval | valutazione / eval |
+| segmentation | segmentazione |
+| object detection | rilevamento di oggetti |
+| bounding box | bounding box |
+| sampling | campionamento |
+| streaming | streaming |
+| throughput / latency | throughput / latenza |
+| scaling | scalabilità / scaling |
+| sharding | sharding |
+| rate limit | limite di frequenza (rate limit) |
+| speech recognition | riconoscimento vocale |
+| alignment | allineamento |
+
+## Stile
+
+- Italiano naturale, non un calco dall'inglese: frasi brevi, una cosa per frase.
+- Seconda persona singolare ("costruisci", "noterai").
+- Virgolette: usa quelle dell'originale, oppure « » solo se servono nel testo; mai dentro il codice.
+- Numeri: mantieni il formato dell'originale (punto decimale), perché spesso compaiono accanto a codice e output.
+- Alla prima occorrenza di un termine tecnico tradotto puoi indicare l'inglese tra parentesi.
+- Nel dubbio, lascia il termine tecnico in inglese invece di forzare una traduzione.
+
+## Quiz
+
+Traduci `question`, ogni voce di `options` ed `explanation`. Non cambiare `stage`, `correct`, eventuali `id`, né l'ordine o il numero di domande e opzioni. Il codice inline e i nomi di API restano uguali.
+
+## Testi delle figure SVG
+
+Sono etichette brevi dentro diagrammi: traduzioni **compatte**, di lunghezza simile all'inglese (lo spazio è fisso). Lascia identici numeri, sigle, nomi propri, formule, nomi di variabili e codice (in quel caso valore = chiave).

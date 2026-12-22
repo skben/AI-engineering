@@ -1,0 +1,78 @@
+{
+  "lesson": "25-skill-invocation-and-routing",
+  "title": "Skill Invocation and Routing",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale evento è un esempio di attivazione programmatica di una skill dal punto di vista dell'host?",
+      "options": [
+        "Un harness di valutazione sceglie una skill con nome per uno scenario",
+        "Un utente sceglie una skill con nome dal menu slash dell'interfaccia dell'host",
+        "Un modello deduce una skill dalla rilevanza semantica rispetto al prompt",
+        "Un catalogo legge le descrizioni durante la discovery all'avvio dell'host"
+      ],
+      "correct": 0,
+      "explanation": "L'attivazione programmatica deriva dal flusso di controllo del runtime o dell'harness, ad esempio una valutazione che seleziona una skill esatta. La scelta umana è un'attivazione esplicita dell'utente, mentre la corrispondenza semantica è un'attivazione implicita del modello."
+    },
+    {
+      "stage": "check",
+      "question": "Un host riconosce `user-invocable: false`. Come dovrebbe descrivere questo campo una guida alla portabilità?",
+      "options": [
+        "Un bit di permesso del filesystem applicato alla directory della skill",
+        "Un sostituto della descrizione della skill usato durante l'instradamento",
+        "Un'estensione di invocazione specifica dell'host, interpretata da un adapter",
+        "Un campo obbligatorio in ogni Agent Skill che un validatore controlla"
+      ],
+      "correct": 2,
+      "explanation": "Un host particolare può assegnare un significato a un'estensione senza renderla universale. Gli strumenti portabili dovrebbero preservare o adattare esplicitamente il campo ed evitare di promettere un comportamento identico nei runtime che non lo riconoscono."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa dovrebbe fare un router implicito del modello con una query quasi corrispondente, sotto la soglia di attivazione?",
+      "options": [
+        "Attivare la prima skill in ordine alfabetico che abbia corrisposto in qualche misura",
+        "Abbassare in silenzio la soglia per quella richiesta e poi attivare",
+        "Convertire la query in un comando slash umano ed eseguirlo",
+        "Rifiutare l'attivazione e proseguire, oppure chiedere un chiarimento"
+      ],
+      "correct": 3,
+      "explanation": "I negativi quasi corrispondenti sono il punto in cui compare l'over-triggering. Una soglia è utile solo se il router la rispetta, segnala la mancata attivazione e lascia proseguire il normale ragionamento o il chiarimento."
+    },
+    {
+      "stage": "check",
+      "question": "Nella matrice 2x2 umano/modello, cosa significa `human=true, model=false`?",
+      "options": [
+        "La skill ha autorità illimitata sugli strumenti una volta invocata da un umano",
+        "Un umano può invocarla esplicitamente, ma il modello non dovrebbe sceglierla",
+        "Un harness di valutazione può attivarla, in un'esecuzione pianificata",
+        "Il modello può attivarla solo dopo aver fatto una richiesta di rete"
+      ],
+      "correct": 1,
+      "explanation": "Gli assi descrivono canali di attivazione, non permessi. Questo quadrante supporta la selezione deliberata da parte dell'utente e sopprime l'instradamento automatico del modello, utile per flussi di lavoro costosi o invasivi."
+    },
+    {
+      "stage": "post",
+      "question": "Perché un harness di valutazione di solito attiva una skill per nome esatto?",
+      "options": [
+        "Rende superflue le descrizioni, dato che l'harness legge il corpo della skill",
+        "Il nome esatto concede privilegi di fuga dalla sandbox al bundle di skill selezionato",
+        "Isola il comportamento della skill dalla varianza dell'instradamento, così le esecuzioni sono confrontabili",
+        "Dimostra che tutti gli host condividono un'unica sintassi di comando per i nomi delle skill"
+      ],
+      "correct": 2,
+      "explanation": "Spesso un harness deve testare la skill stessa, non il modello di discovery. La selezione programmatica esatta elimina una fonte di varianza; valutazioni di trigger separate possono poi misurare precisione e recall dell'instradamento implicito."
+    },
+    {
+      "stage": "post",
+      "question": "Quale design mantiene correttamente separate invocazione e autorità?",
+      "options": [
+        "Consentire l'attivazione del modello solo quando il bundle contiene uno script di shell",
+        "Se un utente invoca una skill, approvare da quel momento ogni azione che richiede",
+        "Instradare l'attivazione attraverso la policy dell'host, poi rivedere ogni azione separatamente",
+        "Lasciare che i metadati di estensione sostituiscano i controlli di policy su filesystem e rete"
+      ],
+      "correct": 2,
+      "explanation": "L'attivazione decide se le istruzioni entrano nel contesto. La revisione dei permessi decide se letture, scritture, comandi o chiamate di rete proposti possono avvenire. Tenere separati questi controlli evita che individuabilità o invocazione diventino autorità accidentale."
+    }
+  ]
+}

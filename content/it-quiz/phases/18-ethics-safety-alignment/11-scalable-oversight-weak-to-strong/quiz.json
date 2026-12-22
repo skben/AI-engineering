@@ -1,0 +1,78 @@
+{
+  "lesson": "11-scalable-oversight-weak-to-strong",
+  "title": "Scalable Oversight and Weak-to-Strong Generalization",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è la domanda di fondo dell'agenda Superalignment?",
+      "options": [
+        "I valutatori umani sono più accurati dei reward model sui compiti difficili?",
+        "RLHF può ancora scalare oltre 1B di parametri con un budget di calcolo fisso?",
+        "Un supervisore più debole può supervisionare in modo affidabile un modello più forte e allineato?",
+        "L'adversarial training può rimuovere tutte le backdoor da un modello grande?"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "In Burns et al. (2023) sulla weak-to-strong generalization, qual è la configurazione?",
+      "options": [
+        "Un reward model è addestrato solo su dati sintetici, poi usato per valutare gli output di GPT-4",
+        "Due modelli forti dibattono tra loro mentre un giudice umano sceglie la risposta vincente",
+        "Un modello forte è sottoposto a fine-tuning su etichette di un modello debole, poi confrontato con il suo limite massimo",
+        "GPT-2 è sottoposto a fine-tuning su etichette di GPT-4"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Come si definisce il Performance Gap Recovered (PGR)?",
+      "options": [
+        "(fine-tuned - weak) / (ceiling - weak)",
+        "(weak - ceiling) / ceiling",
+        "fine-tuned / ceiling",
+        "(ceiling - fine-tuned) / weak"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale dei seguenti NON è un meccanismo di scalable oversight elencato nella lezione?",
+      "options": [
+        "Recursive Reward Modeling",
+        "Tokenizer Distillation",
+        "Task Decomposition",
+        "Debate"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "In che senso scalable oversight e W2SG sono complementari?",
+      "options": [
+        "Entrambi richiedono accesso white-box ai pesi e alle attivazioni del modello supervisionato",
+        "Entrambi puntano alla stessa metrica, cioè l'accuratezza del gruppo di annotatori umani",
+        "L'oversight migliora il segnale del supervisore; W2SG colma il divario lasciato da un supervisore imperfetto",
+        "Si escludono a vicenda, perché ciascuno presuppone un diverso tipo di supervisore"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Qual è l'assunzione centrale del meccanismo di AI safety via debate?",
+      "options": [
+        "Trovare una risposta vera e convincente è più facile che trovarne una falsa e convincente",
+        "Le trascrizioni dei dibattiti sono sempre più corte delle risposte dirette e quindi più economiche da giudicare",
+        "Il giudice è più capace dei dibattenti e può verificare direttamente ogni affermazione",
+        "Entrambi i dibattenti dicono la verità perché l'addestramento li ha resi del tutto onesti"
+      ],
+      "correct": 0,
+      "explanation": ""
+    }
+  ]
+}

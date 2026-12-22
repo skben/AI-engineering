@@ -1,0 +1,19 @@
+{
+  "MCP resources, prompts, and subscriptions": "Risorse, prompt e sottoscrizioni MCP",
+  "A stateless client reads resources and prompts, then opens a filtered subscription response stream.": "Un client stateless legge risorse e prompt, poi apre uno stream di risposta filtrato per la sottoscrizione.",
+  "Addressable context in MCP 2026-07-28": "Contesto indirizzabile in MCP 2026-07-28",
+  "Resources": "Risorse",
+  "URI-addressed content": "Contenuti indirizzati via URI",
+  "resources/list, resources/read": "resources/list, resources/read",
+  "Prompts": "Prompt",
+  "User-selected templates": "Template scelti dall'utente",
+  "prompts/list, prompts/get": "prompts/list, prompts/get",
+  "Tools": "Tool",
+  "Model-selected operations": "Operazioni scelte dal modello",
+  "tools/list, tools/call": "tools/list, tools/call",
+  "subscriptions/listen POST-response stream": "stream di risposta POST di subscriptions/listen",
+  "1. Client sends explicit notification filter": "1. Il client invia un filtro esplicito di notifiche",
+  "2. Server acknowledges before the first event": "2. Il server conferma prima del primo evento",
+  "3. Every event carries io.modelcontextprotocol/subscriptionId": "3. Ogni evento porta io.modelcontextprotocol/subscriptionId",
+  "server/discover advertises resources + prompts; every request carries version + capabilities": "server/discover annuncia risorse + prompt; ogni richiesta porta versione + capability"
+}

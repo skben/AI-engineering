@@ -1,0 +1,90 @@
+{
+  "lesson": "07-end-to-end-fine-tuning-pipeline",
+  "title": "Capstone 07 — End-to-End Fine-Tuning Pipeline (Data to SFT to DPO to Serve)",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Da cosa protegge il controllo di contaminazione durante la preparazione dei dati?",
+      "options": [
+        "Dal drift del tokenizer tra le fasi SFT e DPO dopo modifiche al vocabolario",
+        "Dal leakage del test set da benchmark come MMLU-Pro nei dati di addestramento",
+        "Da incompatibilità dei driver GPU tra host di addestramento e di serving al deploy",
+        "Dallo sfasamento di versione GGUF tra le build di llama.cpp usate in inferenza"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "Perché la pipeline compone SFT e poi DPO (o GRPO) invece del solo DPO?",
+      "options": [
+        "DPO non può girare su pesi quantizzati, quindi SFT deve venire prima",
+        "Axolotl non include un trainer DPO, quindi si deve usare prima SFT",
+        "SFT costruisce il comportamento di dominio, poi DPO o GRPO allinea le preferenze",
+        "DPO richiede un'architettura di modello base diversa da quella delle run SFT"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Cosa apporta EAGLE-3 allo stadio di serving con vLLM?",
+      "options": [
+        "Una policy OPA che fa da gate alle tool call prima della loro esecuzione",
+        "Un passo automatico di deduplica dei dati che gira prima dell'avvio del serving",
+        "Un nuovo livello di prompt caching che riusa i blocchi KV tra utenti",
+        "Draft head che propongono N token che il modello target verifica in un solo passaggio"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale metrica indica quanto un draft di speculative decoding è allineato al modello target?",
+      "options": [
+        "Acceptance rate",
+        "Perplexity",
+        "PSI",
+        "Coverage delta"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale trio di quantizzazioni rilascia la pipeline per avere flessibilità di deploy?",
+      "options": [
+        "GPTQ-INT4-Marlin, AWQ-INT4 e GGUF-Q4_K_M",
+        "FP32, FP16, BF16",
+        "Solo INT8, esportato per tre runtime diversi",
+        "Export ONNX, CoreML e TFLite per il deploy su mobile"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale convenzione di framework segue la model card 2026 in questo capstone?",
+      "options": [
+        "Front-matter YAML di HuggingFace con il solo blocco delle metriche",
+        "Il template Model Openness Framework (MOF) 2026 per i rilasci",
+        "Datasheets for Datasets con la sua lista di domande documentata",
+        "Il formato system card di OpenAI con una sezione sui risultati di red team"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale metrica HPA si usa per fare autoscaling delle repliche di serving?",
+      "options": [
+        "Temperatura della GPU",
+        "Utilizzo della CPU",
+        "Tempo di attesa in coda",
+        "Byte di egress di rete"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "text → triples → knowledge graph (with provenance)": "testo → triple → knowledge graph (con provenienza)",
+  "source text": "testo sorgente",
+  "\"Tim Cook became CEO of Apple in 2011. Steve Jobs founded Apple in 1976.\"": "\"Tim Cook became CEO of Apple in 2011. Steve Jobs founded Apple in 1976.\"",
+  "triples (AEVS-verified, with source spans)": "triple (verificate AEVS, con span sorgente)",
+  "(Tim Cook, P169 \"CEO of\", Apple)   span=[0, 30]   \"Tim Cook became CEO of Apple\"": "(Tim Cook, P169 \"CEO of\", Apple)   span=[0, 30]   \"Tim Cook became CEO of Apple\"",
+  "(Steve Jobs, P112 \"founded\", Apple) span=[38, 63]  \"Steve Jobs founded Apple\"": "(Steve Jobs, P112 \"founded\", Apple) span=[38, 63]  \"Steve Jobs founded Apple\"",
+  "each triple carries char-span + evidence phrase — audit trail non-negotiable in production": "ogni tripla porta span di caratteri + frase di prova — audit trail irrinunciabile in produzione",
+  "knowledge graph": "knowledge graph",
+  "Tim Cook": "Tim Cook",
+  "Q265852 (PERSON)": "Q265852 (PERSON)",
+  "Apple": "Apple",
+  "Q312 (ORG)": "Q312 (ORG)",
+  "Steve Jobs": "Steve Jobs",
+  "Q19837 (PERSON)": "Q19837 (PERSON)",
+  "P169": "P169",
+  "CEO of": "CEO di",
+  "P112": "P112",
+  "founded": "fondò",
+  "query with SPARQL / Cypher / graph traversal — each edge traces back to source span": "interroga con SPARQL / Cypher / visita del grafo — ogni arco risale allo span sorgente"
+}

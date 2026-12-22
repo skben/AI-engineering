@@ -1,0 +1,12 @@
+{
+  "capstone: a decoder-only transformer, end to end": "progetto finale: un transformer decoder-only, end to end",
+  "token IDs (B, N)": "ID dei token (B, N)",
+  "token emb + positional emb": "emb. token + emb. posizionale",
+  "repeat L times": "ripeti L volte",
+  "RMSNorm": "RMSNorm",
+  "causal multi-head self-attention": "self-attention multi-head causale",
+  "SwiGLU FFN": "FFN SwiGLU",
+  "lm_head (tied to token emb)": "lm_head (legata all'emb. token)",
+  "shift-by-one cross-entropy": "cross-entropy con shift di uno",
+  "one config, thirteen lessons compressed into a single training script.": "una configurazione, tredici lezioni condensate in un unico script di addestramento."
+}

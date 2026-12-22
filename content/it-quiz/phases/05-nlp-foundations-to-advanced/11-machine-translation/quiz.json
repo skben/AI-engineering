@@ -1,0 +1,102 @@
+{
+  "lesson": "11-machine-translation",
+  "title": "Machine Translation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa misura BLEU?",
+      "options": [
+        "La precisione degli n-grammi rispetto al riferimento, con una penalità di brevità",
+        "La similarità coseno tra gli embedding di ipotesi e riferimento",
+        "L'accuratezza dell'identificazione della lingua dell'ipotesi generata",
+        "Il F-score a livello di carattere calcolato sul vocabolario di destinazione"
+      ],
+      "correct": 0,
+      "explanation": "BLEU è la media geometrica delle precisioni da 1 a 4-grammi rispetto ai riferimenti, più una penalità di brevità."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché usare sacrebleu invece di implementare da sé il proprio BLEU?",
+      "options": [
+        "Gira su GPU, quindi il calcolo dei punteggi è molto più veloce su test set grandi",
+        "È più accurato perché usa gli embedding invece degli n-grammi",
+        "Normalizza la tokenizzazione, così i punteggi sono confrontabili tra paper diversi",
+        "Supporta la valutazione in streaming dell'output parziale del decoder"
+      ],
+      "correct": 2,
+      "explanation": "sacrebleu fissa la tokenizzazione ed elimina una fonte comune di valori BLEU non confrontabili."
+    },
+    {
+      "stage": "check",
+      "question": "Quale impostazione specifica di NLLB controlla la lingua di destinazione durante la decodifica?",
+      "options": [
+        "src_lang",
+        "forced_bos_token_id",
+        "num_beams",
+        "length_penalty"
+      ],
+      "correct": 1,
+      "explanation": "NLLB forza il primo token decodificato a un codice di lingua di destinazione tramite forced_bos_token_id."
+    },
+    {
+      "stage": "check",
+      "question": "Quale famiglia di metriche è lo standard 2026 per la qualità della MT in produzione quando esistono dati etichettati?",
+      "options": [
+        "La distanza di edit tra token dopo aver normalizzato maiuscole e spaziatura",
+        "La latenza misurata per frase sull'hardware di produzione",
+        "Il solo BLEU, calcolato rispetto a un singolo riferimento umano",
+        "Metriche apprese come COMET, addestrate su giudizi umani"
+      ],
+      "correct": 3,
+      "explanation": "Metriche apprese come COMET correlano con il giudizio umano più di BLEU/chrF da soli."
+    },
+    {
+      "stage": "check",
+      "question": "Quando chrF tende a essere più informativo di BLEU?",
+      "options": [
+        "Per lingue morfologicamente ricche con molte forme flesse",
+        "Quando si usa la beam search con un'ampia beam width su input brevi",
+        "Su frasi molto brevi, come output di una o due parole",
+        "Ogni volta che esiste un riferimento, perché non richiede tokenizzazione"
+      ],
+      "correct": 0,
+      "explanation": "Il F-score a livello di carattere coglie corrispondenze morfologiche parziali che il BLEU a livello di parola sottostima."
+    },
+    {
+      "stage": "post",
+      "question": "Che cos'è la off-target generation nella MT multilingue?",
+      "options": [
+        "Un output che omette le entità nominate, come nomi di persone e luoghi",
+        "Il modello decodifica nella lingua sbagliata, ad esempio spagnolo invece di francese",
+        "Un output troppo breve rispetto alla lunghezza della sorgente",
+        "Un output privo dei segni di punteggiatura alla fine di ogni frase"
+      ],
+      "correct": 1,
+      "explanation": "La off-target generation è frequente sulle coppie di lingue rare; un controllo di language ID dopo la traduzione la intercetta."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il fine-tuning su poche migliaia di coppie di dominio di alta qualità spesso batte dati web molto più grandi ma rumorosi?",
+      "options": [
+        "La qualità e l'aderenza al dominio contano più del volume, perché le coppie rumorose causano deriva",
+        "I dataset più piccoli si addestrano più in fretta, quindi nel budget entrano più epoch",
+        "Nella maggior parte dei paesi è illegale usare dati web per addestrare modelli",
+        "Dataset più grandi saturano la memoria della GPU anche con batch piccoli"
+      ],
+      "correct": 0,
+      "explanation": "Coppie pulite e allineate al dominio sono la leva di produzione più importante; i dati rumorosi degradano l'adattamento."
+    },
+    {
+      "stage": "post",
+      "question": "Quando è probabile che un LLM (ad es. GPT-4) superi un modello MT specializzato nel 2026?",
+      "options": [
+        "Traduzione critica per la latenza dentro un'estensione del browser",
+        "Testo idiomatico, contesto lungo o controllo del tono tramite prompt",
+        "Traduzione batch ad alto throughput di grandi archivi di documenti",
+        "Coppie di lingue minori con milioni di frasi parallele"
+      ],
+      "correct": 1,
+      "explanation": "Gli LLM vincono su traduzioni idiomatiche, a contesto lungo o con stile controllato; la MT specializzata vince su throughput e latenza."
+    }
+  ]
+}

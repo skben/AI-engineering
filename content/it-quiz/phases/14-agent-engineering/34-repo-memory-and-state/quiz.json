@@ -1,0 +1,90 @@
+{
+  "lesson": "34-repo-memory-and-state",
+  "title": "Repo Memory and Durable State",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è il test di durabilità che decide se un'informazione appartiene alla memoria del repo?",
+      "options": [
+        "Se l'utente l'ha segnata come importante nella chat prima della fine della sessione",
+        "Se è JSON valido che viene analizzato senza errori al caricamento successivo",
+        "Se aiuta una riesecuzione della CI tra tre mesi; se sì, repo; se no, telemetria",
+        "Se sta in 4 kB"
+      ],
+      "correct": 2,
+      "explanation": "La memoria del repo serve per lo stato durevole, utile fra tre mesi; i dati transitori sono telemetria."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale campo dello schema porta la versione del contratto dell'agent?",
+      "options": [
+        "schema_version",
+        "model_id",
+        "session_uuid",
+        "build_hash"
+      ],
+      "correct": 0,
+      "explanation": "schema_version è il contratto intero; il manager rifiuta di caricare da una versione sconosciuta."
+    },
+    {
+      "stage": "check",
+      "question": "Come funziona la scrittura atomica?",
+      "options": [
+        "tempfile.mkstemp nella stessa directory, scrittura, fsync, os.replace sopra il file di destinazione",
+        "Scritture append-only con un controllo CRC su ogni record quando il file viene caricato",
+        "Cifrare il nuovo stato e sovrascrivere il file di destinazione con una sola chiamata di scrittura",
+        "Troncare il file di destinazione, poi scrivere direttamente il nuovo stato al suo interno e chiudere"
+      ],
+      "correct": 0,
+      "explanation": "Il rename atomico su POSIX e Windows è ciò che previene la corruzione da scritture parziali."
+    },
+    {
+      "stage": "check",
+      "question": "Perché servono chiavi di idempotenza per le chiamate a tool non idempotenti?",
+      "options": [
+        "Per la fatturazione, perché i provider misurano ogni chiamata a un tool in base alla sua chiave di idempotenza e fanno pagare per chiave",
+        "Per accorciare l'output, lasciando che il modello salti la ripetizione degli argomenti delle chiamate precedenti dell'esecuzione",
+        "Un crash dopo una chiamata ma prima del checkpoint deve poter essere ritentato in sicurezza; registra prima l'ID della chiamata e saltala al retry",
+        "Per deduplicare i log, così la stessa chiamata a un tool non viene scritta due volte nell'audit trail di una lunga esecuzione dell'agent"
+      ],
+      "correct": 2,
+      "explanation": "pending_calls.jsonl contiene gli ID delle chiamate; il recupero controlla e salta il lavoro già eseguito."
+    },
+    {
+      "stage": "check",
+      "question": "Dove dovrebbero stare gli artefatti grandi (CSV, trascrizioni lunghe, file generati) rispetto allo stato?",
+      "options": [
+        "Concatenati in un unico gigantesco file di log a cui ogni checkpoint aggiunge e che poi riscrive",
+        "In variabili d'ambiente impostate all'inizio di ogni sessione, così ogni tool può leggerle",
+        "Inline in agent_state.json",
+        "Come file separati (o in object storage) con il percorso conservato nello stato, così i checkpoint restano piccoli"
+      ],
+      "correct": 3,
+      "explanation": "Gli artefatti separati crescono indipendentemente dallo stato; i checkpoint restano economici da leggere e scrivere."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa ottieni con l'event sourcing per l'audit più gli snapshot per la ripresa?",
+      "options": [
+        "Riprodurre le decisioni alla lettera: leggi lo snapshot, poi riesegui gli eventi successivi (come un WAL di Postgres)",
+        "Inferenza più veloce, perché il modello legge un log di eventi compatto",
+        "Minore uso del disco: gli snapshot sostituiscono il log degli eventi, che poi viene eliminato",
+        "Supporto vocale nativo, perché ogni evento conserva l'audio grezzo di un singolo turno di conversazione"
+      ],
+      "correct": 0,
+      "explanation": "Aggiungi a state.events.jsonl a ogni mutazione; fai snapshot periodici in state.json; riesegui gli eventi successivi al timestamp dello snapshot."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa dice la lezione che succede quando schema_version non corrisponde?",
+      "options": [
+        "Il manager aggiorna il file in silenzio e continua a caricare i vecchi campi",
+        "Lo stato viene eliminato e l'agent riparte da un file vuoto",
+        "L'agent ritenta il caricamento tre volte, poi parte dai valori predefiniti",
+        "Il manager rifiuta di caricare finché tools/migrate_state.py non migra il file"
+      ],
+      "correct": 3,
+      "explanation": "Migrazioni dello schema oppure rifiuto di caricare; mai un aggiornamento silenzioso."
+    }
+  ]
+}

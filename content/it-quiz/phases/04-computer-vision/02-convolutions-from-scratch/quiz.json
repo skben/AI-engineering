@@ -1,0 +1,39 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Dai un'immagine RGB 224x224 a una convoluzione con kernel_size=3, stride=1, padding=0. Qual è la dimensione spaziale dell'output?",
+      "options": ["222x222", "224x224", "74x74", "112x112"],
+      "correct": 0,
+      "explanation": "Dimensione output = (H - K + 2P) / S + 1 = (224 - 3 + 0) / 1 + 1 = 222. Senza padding, ogni convoluzione 3x3 riduce la feature map di 2 pixel su ogni asse — un pixel per ogni bordo."
+    },
+    {
+      "stage": "pre",
+      "question": "Un layer convoluzionale ha in_channels=3, out_channels=64, kernel_size=3, con bias. Quanti parametri apprendibili ha?",
+      "options": ["576", "1,792", "1,728", "192"],
+      "correct": 1,
+      "explanation": "C_out * C_in * K * K + C_out = 64 * 3 * 3 * 3 + 64 = 1,728 + 64 = 1,792. Il +C_out è un bias per ogni canale di output. Confrontalo con un layer denso sullo stesso input (224*224*3 -> 64 = circa 9.6M parametri) e capirai perché la convoluzione è il prior giusto per le immagini."
+    },
+    {
+      "stage": "post",
+      "question": "Perché le CNN moderne preferiscono pile di convoluzioni 3x3 a una singola convoluzione 5x5 o 7x7?",
+      "options": ["3x3 è l'unica dimensione di kernel che supporta il padding nei framework più comuni", "I kernel più grandi saturano i registri della GPU, quindi il layer non può essere compilato", "Le convoluzioni 3x3 sono accelerate in hardware; i kernel più grandi ricadono sulla CPU", "Due convoluzioni 3x3 coprono un campo 5x5 con meno parametri e una ReLU in più"],
+      "correct": 3,
+      "explanation": "Impilare convoluzioni 3x3 dà lo stesso campo recettivo di una convoluzione grande ma con meno parametri e più non linearità, il che aumenta il potere espressivo. VGG lo ha dimostrato empiricamente e ogni famiglia moderna (ResNet, ConvNeXt) ha ereditato questo schema."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa fa realmente la trasformazione im2col?",
+      "options": ["Converte i pixel float32 in int8 così le convoluzioni usano un'aritmetica intera più veloce", "Dispone le finestre grandi quanto il kernel come colonne, così la convoluzione diventa una sola moltiplicazione di matrici", "Appiattisce ogni immagine in un unico lungo vettore e concatena l'intero batch", "Comprime l'immagine con un codec con perdita perché stia nella cache della GPU"],
+      "correct": 1,
+      "explanation": "im2col rimodella l'input in modo che ogni colonna sia un campo recettivo appiattito. Appiattendo il kernel in una riga, la convoluzione si riduce a cols @ w_flat.T, una singola chiamata GEMM che le GPU eseguono migliaia di volte più velocemente di un ciclo Python a quattro livelli. Ogni libreria di convoluzione di produzione è una variante di questo schema."
+    },
+    {
+      "stage": "post",
+      "question": "Impili quattro convoluzioni 3x3 (tutte con stride 1, senza pooling). Qual è il campo recettivo di un neurone dell'ultimo layer?",
+      "options": ["3x3 — ogni convoluzione è 3x3", "5x5 — due convoluzioni danno 5x5 e la profondità non aiuta", "9x9 — ogni convoluzione aggiunge 2 per lato: 1 + 4*(3-1) = 9", "15x15 — ogni convoluzione triplica il campo recettivo"],
+      "correct": 2,
+      "explanation": "Per L convoluzioni K x K impilate con stride 1, campo recettivo = 1 + L * (K - 1). Con L=4 e K=3 fa 1 + 4*2 = 9. La stessa formula si generalizza con lo stride: il campo recettivo cresce in modo moltiplicativo attraverso i layer con stride, ed è per questo che una rete profonda con downsampling può coprire l'intera immagine in dieci o quindici blocchi."
+    }
+  ]
+}

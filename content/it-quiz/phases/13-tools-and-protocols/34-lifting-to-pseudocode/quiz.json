@@ -1,0 +1,78 @@
+{
+  "lesson": "34-lifting-to-pseudocode",
+  "title": "Lifting to Pseudocode: IR, SSA, and Structuring From Scratch",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Ghidra ha decompilato percent_change, partendo da un file oggetto corretto, come una funzione che restituisce 16 byte e prende tre parametri. Il sorgente ha due parametri int e restituisce int. Che cosa dimostra?",
+      "options": [
+        "Che lo pseudocodice è un'affermazione derivata, le cui ipotesi sui tipi possono essere sbagliate anche se ogni istruzione è giusta",
+        "Che Ghidra non sa leggere gli oggetti rilocabili ELF",
+        "Che il file oggetto è corrotto, e ciò ha danneggiato i registri dei parametri nel listato",
+        "Che clang ha compilato male la funzione, quindi le istruzioni non corrispondono alla firma del sorgente"
+      ],
+      "correct": 0,
+      "explanation": "Le istruzioni sono corrette e il decompilatore le ha lette correttamente. Le sue ipotesi sul valore di ritorno e sul terzo parametro derivano dal fatto che idiv scrive sia rax sia rdx, senza un chiamante che dica altro."
+    },
+    {
+      "stage": "check",
+      "question": "Nella calling convention System V AMD64, quale registro porta il secondo argomento intero di una funzione?",
+      "options": [
+        "%rcx",
+        "%rdx",
+        "%rsi",
+        "%rax"
+      ],
+      "correct": 2,
+      "explanation": "La sequenza è %rdi, %rsi, %rdx, %rcx, %r8, %r9 (psABI sezione 3.2.3). Il risultato viene restituito in %rax."
+    },
+    {
+      "stage": "check",
+      "question": "Il lifter vede cmpl $0x4, %ecx seguita da ja. Per quale condizione C il salto viene eseguito?",
+      "options": [
+        "ecx >= 4 come confronto con segno",
+        "ecx > 4 come confronto con segno",
+        "(unsigned int)ecx > 4",
+        "ecx != 4"
+      ],
+      "correct": 2,
+      "explanation": "ja verifica CF = 0 e ZF = 0, la condizione unsigned above. Un ecx negativo è un valore unsigned molto grande, quindi il salto copre anche i punteggi inferiori a 60 in grade."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la costruzione SSA inserisce una funzione phi per la somma nell'header del ciclo in total?",
+      "options": [
+        "Ogni header di ciclo riceve una phi per ogni registro, che il suo valore cambi o no",
+        "L'header legge dalla memoria, e ogni lettura dalla memoria richiede una phi per ordinare i load",
+        "Il registro dei flag cambia dentro il ciclo, e una phi deve unire i vecchi flag",
+        "All'header arrivano due definizioni della somma: lo zero iniziale e l'aggiornamento del ciclo"
+      ],
+      "correct": 3,
+      "explanation": "Una phi viene inserita nella dominance frontier di ogni definizione. L'header è il punto di giunzione in cui si incontrano il blocco di setup e l'arco all'indietro del ciclo, quindi le due definizioni che lo raggiungono richiedono un unico nome unito."
+    },
+    {
+      "stage": "post",
+      "question": "grade moltiplica il punteggio esteso con segno per 0x66666667, sposta il prodotto a destra di 34 e aggiunge il bit di segno del prodotto. Che cosa calcola?",
+      "options": [
+        "score * 10",
+        "score % 10",
+        "un hash del punteggio e del suo bit di segno",
+        "score / 10, troncato verso zero"
+      ],
+      "correct": 3,
+      "explanation": "0x66666667 è l'arrotondamento per eccesso di 2^34 / 10. La moltiplicazione e lo shift danno floor(score / 10) per i punteggi non negativi. Il bit di segno aggiunto sposta i quozienti negativi verso zero, come fa la divisione in C."
+    },
+    {
+      "stage": "post",
+      "question": "Il nostro lifter ha stampato int total(int *param_1, int param_2), mentre Ghidra ha stampato int total(long param_1, uint param_2). Quale affermazione sulle due firme è corretta?",
+      "options": [
+        "Il lifter sbaglia perché il sorgente dichiara const int *, quindi il tipo deve coincidere",
+        "Entrambe sono compatibili con le istruzioni: il lifter ha dedotto un puntatore dal load scalato di 4 byte",
+        "Ghidra sbaglia perché param_1 è usato come puntatore e un long non può contenere un indirizzo",
+        "Le due firme provano che l'oggetto è stato compilato due volte con flag diversi"
+      ],
+      "correct": 1,
+      "explanation": "Il codice macchina non ha tipi. Il lifter ha trasformato il load da rdi + rdx * 4 in un accesso a un elemento int, mentre Ghidra ha mantenuto un intero a 64 bit. Nessuno dei due può recuperare il qualificatore const."
+    }
+  ]
+}

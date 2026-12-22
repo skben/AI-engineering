@@ -1,0 +1,23 @@
+{
+  "entity linking — mention → candidates → disambiguated KB id": "entity linking — menzione → candidati → id KB disambiguato",
+  "input": "input",
+  "Jordan": "Jordan",
+  "scored 45 points against the Lakers last night.\"": "scored 45 points against the Lakers last night.\"",
+  "candidate generation (alias-index lookup for \"Jordan\")": "generazione candidati (ricerca nell'indice alias per \"Jordan\")",
+  "Q41421": "Q41421",
+  "Michael Jordan": "Michael Jordan",
+  "Q810": "Q810",
+  "Jordan (country)": "Jordan (paese)",
+  "Q254110": "Q254110",
+  "Michael B. Jordan": "Michael B. Jordan",
+  "Q3308285": "Q3308285",
+  "Michael I. Jordan (ML)": "Michael I. Jordan (ML)",
+  "disambiguation — score each candidate against context": "disambiguazione — valuta ogni candidato rispetto al contesto",
+  "score = Jaccard(context, description) + 0.1 × P(entity | \"Jordan\")": "score = Jaccard(contesto, descrizione) + 0.1 × P(entità | \"Jordan\")",
+  "score 0.109": "score 0.109",
+  "basketball match": "match di basket",
+  "Lakers not in country desc": "Lakers assenti nella desc. del paese",
+  "no film keywords in context": "nessuna keyword di film nel contesto",
+  "no ML keywords in context": "nessuna keyword di ML nel contesto",
+  "top score wins → Q41421 (Michael Jordan, basketball) — output linked to Wikidata": "vince lo score più alto → Q41421 (Michael Jordan, basket) — output collegato a Wikidata"
+}

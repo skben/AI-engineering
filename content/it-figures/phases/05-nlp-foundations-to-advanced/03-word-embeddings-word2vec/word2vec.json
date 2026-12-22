@@ -1,0 +1,18 @@
+{
+  "Skip-gram window (size 2)": "Finestra skip-gram (dim. 2)",
+  "\"The cat sat on the mat\"": "\"The cat sat on the mat\"",
+  "center = cat": "centro = cat",
+  "context = {The, sat, on}": "contesto = {The, sat, on}",
+  "network learns: dot(v_cat, u_sat) high, dot(v_cat, u_random) low": "la rete impara: dot(v_cat, u_sat) alto, dot(v_cat, u_random) basso",
+  "Embedding space (2D projection of learned vectors)": "Spazio di embedding (proiezione 2D dei vettori appresi)",
+  "cat": "cat",
+  "dog": "dog",
+  "puppy": "puppy",
+  "kitten": "kitten",
+  "king": "king",
+  "man": "man",
+  "queen": "queen",
+  "woman": "woman",
+  "king - man ≈ queen - woman": "king - man ≈ queen - woman",
+  "co-occurring words cluster. analogy vectors are directions.": "le parole co-occorrenti formano gruppi. i vettori di analogia sono direzioni."
+}

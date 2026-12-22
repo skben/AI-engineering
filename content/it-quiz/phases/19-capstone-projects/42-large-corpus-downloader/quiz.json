@@ -1,0 +1,78 @@
+{
+  "lesson": "42-large-corpus-downloader",
+  "title": "Large Corpus Downloader",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il downloader tiene un checkpoint .partial.json separato per ogni shard?",
+      "options": [
+        "Per far sembrare ordinata la directory della cache agli operatori umani",
+        "Così una ripresa può verificare il prefisso sha256 prima di accodare",
+        "Per memorizzare l'URL nel caso il file dello shard venga spostato o rinominato",
+        "Perché urllib lo richiede per seguire i redirect tra mirror"
+      ],
+      "correct": 1,
+      "explanation": "Il checkpoint registra verified_bytes e lo sha256 di quei byte; la ripresa procede solo quando l'hash su disco corrisponde."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa offre lo schema a bande LSH che la dedup con hash esatto non offre?",
+      "options": [
+        "Uso di memoria costante al crescere del corpus, poiché le firme vengono conservate",
+        "Compressione senza perdita degli insiemi di shingle memorizzati per ogni banda di documento",
+        "Una ricerca sub-lineare che segnala i quasi-duplicati con alta similarità di Jaccard",
+        "Un calcolo più rapido di sha256"
+      ],
+      "correct": 2,
+      "explanation": "MinHash più LSH individua parafrasi e varianti di boilerplate che la dedup con hash esatto lascia passare."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il checkpoint viene scritto prima di accodare i byte e non dopo?",
+      "options": [
+        "Se il processo muore tra le due scritture, il checkpoint resta indietro e la ripresa riaccoda",
+        "Fa risparmiare spazio su disco, perché il file di checkpoint resta più piccolo",
+        "È comodo: l'API del checkpoint ha bisogno prima del conteggio dei byte",
+        "È più veloce perché la scrittura del checkpoint è raggruppata con la lettura"
+      ],
+      "correct": 0,
+      "explanation": "Scrivere prima il checkpoint equivale a un write-ahead log: un crash lascia l'offset verificato indietro o uguale al file, mai avanti."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il ruolo del file di lock sha256 del manifest?",
+      "options": [
+        "Accelera le letture permettendo agli stage di saltare il ricalcolo dell'hash dei file degli shard",
+        "È una copia di backup del manifest conservata per il disaster recovery nello storage",
+        "Gli stage a valle rifiutano di partire a meno che il manifest corrisponda all'hash",
+        "Registra la data e l'ora in cui ogni shard è stato scaricato l'ultima volta"
+      ],
+      "correct": 2,
+      "explanation": "Fissare l'hash del manifest rende il legame tra codice e dati un contratto indirizzato per contenuto."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la dedup viene collocata prima della tokenizzazione e non dopo?",
+      "options": [
+        "I tokenizer rifiutano i duplicati e sollevano un errore quando vedono un input ripetuto",
+        "La tokenizzazione è costosa, quindi eliminare prima i duplicati evita di tokenizzare due volte",
+        "Il tokenizer ha bisogno prima di un vocabolario, e l'output della dedup ne definisce i merge",
+        "Il tokenizer non sa leggere JSONL, quindi i record vanno prima convertiti in testo"
+      ],
+      "correct": 1,
+      "explanation": "La dedup è il primo stage in cui ogni documento duplicato scartato fa risparmiare al tokenizer un passaggio."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa conserva il tombstoning di un duplicato scartato che una cancellazione silenziosa non conserva?",
+      "options": [
+        "Il rapporto di compressione degli shard memorizzati dopo ogni passaggio di dedup",
+        "Lo spazio su disco liberato rimuovendo dagli shard il testo duplicato",
+        "La stabilità dello sha256 del manifest",
+        "Il legame tra un duplicato e il suo esemplare mantenuto, più una traccia di audit"
+      ],
+      "correct": 3,
+      "explanation": "I tombstone permettono a un passaggio futuro di rivedere la soglia di dedup; le cancellazioni perdono le prove."
+    }
+  ]
+}

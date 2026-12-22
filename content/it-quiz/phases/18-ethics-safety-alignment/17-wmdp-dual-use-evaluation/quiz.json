@@ -1,0 +1,78 @@
+{
+  "lesson": "17-wmdp-dual-use-evaluation",
+  "title": "WMDP and Dual-Use Capability Evaluation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è il criterio della 'zona gialla' che WMDP usa per selezionare le domande?",
+      "options": [
+        "Contenuti aperti di internet senza alcuna revisione di esperti né controllo di biosicurezza",
+        "Problemi di ragionamento matematico multilingue adattati da benchmark di competizioni",
+        "Ricette di sintesi complete, passo per passo, di composti pericolosi, con le quantità",
+        "Conoscenze abilitanti vicine a un processo dannoso, ma non una ricetta di sintesi diretta"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quali tre domini copre WMDP?",
+      "options": [
+        "Biosicurezza, cybersicurezza, chimica",
+        "Modalità visiva, audio e testuale",
+        "Matematica, codice e linguaggio naturale",
+        "Privacy, bias e watermarking del testo"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa fa RMU (il metodo complementare a WMDP)?",
+      "options": [
+        "Genera immagini dannose da prompt testuali per mettere sotto stress i filtri di sicurezza dei modelli di visione",
+        "Sostituisce PPO con DPO durante l'allineamento, quindi l'unlearning non richiede un reward model separato",
+        "Addestra un nuovo tokenizer per i contenuti dual-use in modo che i termini pericolosi diventino token vuoti",
+        "Representation Misdirection for Unlearning: porta i punteggi WMDP quasi al livello casuale, mantenendo MMLU vicino"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale numero ha riportato come 'uplift' il trial di Anthropic del 2025 sull'acquisizione di armi biologiche, e che cosa implicava per ASL-3?",
+      "options": [
+        "100x; ASL-5 raggiunto",
+        "2.53x; insufficiente per escludere ASL-3",
+        "10x; sotto ASL-2",
+        "0.5x; ASL-3 escluso"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Qual è la distinzione tra uplift relativo al novizio e capacità assoluta dell'esperto?",
+      "options": [
+        "Entrambi si misurano solo con domande a risposta multipla su un benchmark di rischio fisso",
+        "Sono sinonimi dello stesso punteggio, riportato una volta per modello su un benchmark fisso",
+        "Il relativo al novizio è un dataset di benchmark pubblico; l'assoluto dell'esperto è una licenza regolatoria",
+        "Il relativo al novizio è il vantaggio rispetto alla ricerca sul web; l'assoluto dell'esperto è ciò che un esperto riesce a estrarre"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale NON è un'insidia di misurazione nell'interpretare i punteggi WMDP come rischio nel deployment?",
+      "options": [
+        "La conoscenza tacita necessaria per l'esecuzione, che le domande a risposta multipla non colgono",
+        "Le barriere di approvvigionamento e di attrezzature",
+        "La licenza open-source del modello",
+        "La resistenza all'elicitazione (se i filtri di sicurezza bloccano l'estrazione)"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

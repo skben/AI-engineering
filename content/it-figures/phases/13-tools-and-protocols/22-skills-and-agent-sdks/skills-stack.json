@@ -1,0 +1,19 @@
+{
+  "the three-layer agent context stack": "lo stack di contesto dell'agent a tre livelli",
+  "AGENTS.md (project level, session start)": "AGENTS.md (livello progetto, avvio sessione)",
+  "adopted by 60k+ repos as of April 2026": "adottato da oltre 60k repo ad aprile 2026",
+  "/repo-root/AGENTS.md": "/repo-root/AGENTS.md",
+  "# Project: my-service": "# Project: my-service",
+  "## Conventions: TypeScript, pnpm, Pydantic models, RFC 2119 MUST": "## Conventions: TypeScript, pnpm, Pydantic models, RFC 2119 MUST",
+  "## Commands: pnpm dev, pnpm build, pnpm test": "## Commands: pnpm dev, pnpm build, pnpm test",
+  "SKILL.md (reusable know-how, loaded on invoke)": "SKILL.md (know-how riusabile, caricato all'invocazione)",
+  "Anthropic Agent Skills, open standard, December 2025": "Anthropic Agent Skills, standard aperto, dicembre 2025",
+  "/skills/release-notes-writer/SKILL.md": "/skills/release-notes-writer/SKILL.md",
+  "name: release-notes-writer": "name: release-notes-writer",
+  "description: Write a changelog entry for the latest PRs.": "description: Write a changelog entry for the latest PRs.",
+  "MCP server (tools the skill invokes)": "server MCP (tool che la skill invoca)",
+  "Phase 13 / 06-14 covers the protocol": "Fase 13 / 06-14 copre il protocollo",
+  "notes-server  +  github-server  +  gateway": "notes-server  +  github-server  +  gateway",
+  "MCP = \"what tools exist\"; Skill = \"how to use them\"; AGENTS.md = \"project rules\"": "MCP = \"quali tool esistono\"; Skill = \"come usarli\"; AGENTS.md = \"regole del progetto\"",
+  "Apps SDK (OpenAI) is MCP + widget metadata for ChatGPT UI.": "Apps SDK (OpenAI) è MCP + metadati widget per la UI di ChatGPT."
+}

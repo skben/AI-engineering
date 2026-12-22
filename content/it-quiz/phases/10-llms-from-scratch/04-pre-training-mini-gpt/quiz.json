@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Quale obiettivo di addestramento usa GPT durante il pre-addestramento?",
+    "options": [
+      "Classificazione di frasi: etichettare ogni input completo con una categoria",
+      "Predizione del token successivo: dati i token precedenti, predire il prossimo",
+      "Allineamento immagine-testo: abbinare ogni didascalia alla sua immagine",
+      "Masked language modeling: riempire token nascosti a caso nell'input"
+    ],
+    "correct": 1,
+    "explanation": "GPT è un modello di linguaggio causale (autoregressivo) addestrato con la predizione del token successivo. Dati i token [t1, t2, ..., tn], impara a predire tn+1. La loss è la cross-entropy tra i token successivi predetti e quelli reali.",
+    "stage": "pre"
+  },
+  {
+    "question": "Quanti layer transformer, head di attenzione e dimensioni di embedding ha GPT-2 Small (124M)?",
+    "options": [
+      "24 layer, 16 head, 1024 dimensioni",
+      "6 layer, 6 head, 512 dimensioni",
+      "48 layer, 25 head, 1600 dimensioni",
+      "12 layer, 12 head, 768 dimensioni"
+    ],
+    "correct": 3,
+    "explanation": "GPT-2 Small ha 12 layer transformer, 12 head di attenzione per layer ed embedding a 768 dimensioni. Questa architettura ha 124 milioni di parametri e può essere addestrata su una singola GPU in poche ore.",
+    "stage": "pre"
+  },
+  {
+    "question": "Qual è il ruolo della maschera di attenzione causale in GPT?",
+    "options": [
+      "Blocca l'attenzione ai token futuri, così le predizioni usano solo il contesto passato",
+      "Riduce l'uso di memoria durante l'addestramento eliminando gli score di attenzione distanti",
+      "Azzera gli score di attenzione che cadono sotto una soglia di confidenza appresa",
+      "Impedisce l'attenzione ai token di padding nei batch di testi di lunghezza mista"
+    ],
+    "correct": 0,
+    "explanation": "La maschera causale è una matrice triangolare che imposta le posizioni future a -infinito prima della softmax. Il token in posizione 5 può prestare attenzione alle posizioni 1-5 ma non dalla 6 in poi. Questo garantisce che il modello generi i token da sinistra a destra.",
+    "stage": "post"
+  },
+  {
+    "question": "Che cosa controlla la 'temperature' durante la generazione di testo?",
+    "options": [
+      "La casualità del campionamento: più bassa è più deterministica, più alta è più varia",
+      "La velocità di generazione dei token, con valori più alti che danno un output più veloce",
+      "Il numero massimo di token generati prima che l'output venga troncato",
+      "Una soglia di confidenza sotto la quale il modello rifiuta di emettere un token"
+    ],
+    "correct": 0,
+    "explanation": "La temperature divide i logit prima della softmax. Temperature=0.1 rende la distribuzione molto piccata (quasi deterministica). Temperature=1.0 è la distribuzione di addestramento. Temperature>1.0 la appiattisce, aumentando la casualità.",
+    "stage": "post"
+  },
+  {
+    "question": "Perché il pre-addestramento richiede molto più calcolo del fine-tuning?",
+    "options": [
+      "Il pre-addestramento vede trilioni di token; il fine-tuning ne vede migliaia di esempi",
+      "Il pre-addestramento usa un'architettura diversa e molto più profonda rispetto al fine-tuning",
+      "Il pre-addestramento usa batch molto più grandi, che da soli causano il costo extra",
+      "Il fine-tuning non usa i gradienti, quindi salta del tutto il passaggio backward"
+    ],
+    "correct": 0,
+    "explanation": "Il pre-addestramento costruisce tutta la conoscenza linguistica a partire da pesi casuali su trilioni di token. Il fine-tuning parte da questi pesi appresi e li modifica su un dataset molto più piccolo (da migliaia a milioni di esempi).",
+    "stage": "post"
+  }
+]

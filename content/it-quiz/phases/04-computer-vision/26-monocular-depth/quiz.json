@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è la differenza principale tra profondità relativa e profondità metrica?",
+      "options": [
+        "La profondità relativa dà un ordinamento senza unità reali; quella metrica dà distanze in metri",
+        "La profondità metrica usa un output in scala di grigi, mentre quella relativa è resa con mappe di colore",
+        "La profondità relativa ha sempre una risoluzione più bassa perché il decoder produce una mappa sottocampionata",
+        "Non c'è differenza; i due termini descrivono lo stesso output con nomi diversi"
+      ],
+      "correct": 0,
+      "explanation": "La profondità relativa conserva ordinamento e rapporti, ma non ha un ancoraggio alle unità del mondo reale: la predizione di MiDaS o Depth Anything richiede un allineamento prima di poterla confrontare con una misura di riferimento in metri. I modelli di profondità metrica (ZoeDepth, UniDepth, Metric3D) producono distanze calibrate, al prezzo di una sensibilità ai parametri intrinseci della camera e alla copertura dei dati di addestramento."
+    },
+    {
+      "stage": "pre",
+      "question": "Depth Anything V3 usa un encoder DINOv2 congelato più un decoder in stile DPT. Perché congelare l'encoder?",
+      "options": [
+        "Altrimenti DINOv2 imparerebbe feature scadenti dalle etichette di profondità rade e rumorose",
+        "Le sue feature codificano già la struttura della scena utile alla profondità, quindi basta una head piccola",
+        "Risparmia calcolo solo in fase di addestramento, senza alcun effetto sull'accuratezza delle mappe di profondità",
+        "Congelarlo è un obbligo legale della licenza di DINOv2 per ogni modello di profondità derivato"
+      ],
+      "correct": 1,
+      "explanation": "I ViT auto-supervisionati come DINOv2 / DINOv3 hanno già feature che si trasferiscono ai compiti densi con un fine-tuning minimo. Un encoder congelato più un decoder di profondità leggero significa addestrare un numero minuscolo di parametri sui dati di profondità, ereditando gratis la generalizzazione cross-dominio di DINOv2 (interni, esterni, medicale, satellitare). Il fine-tuning del backbone a volte peggiora le cose se il dataset di profondità è più ristretto della distribuzione di pretraining di DINOv2."
+    },
+    {
+      "stage": "post",
+      "question": "Per portare in 3D un pixel (u, v) con profondità predetta d, si usa X = (u - cx) * d / fx, Y = (v - cy) * d / fy, Z = d. Cosa sono fx, fy, cx, cy?",
+      "options": [
+        "Pesi della loss di addestramento che bilanciano i termini di profondità e di gradient matching",
+        "Costanti di normalizzazione che riscalano i valori di profondità nell'intervallo da 0 a 1",
+        "Parametri intrinseci della camera pinhole: lunghezze focali e punto principale, in pixel",
+        "Pesi appresi dal decoder di profondità per proiettare i pixel nello spazio 3D"
+      ],
+      "correct": 2,
+      "explanation": "La formula della camera pinhole richiede i parametri intrinseci della camera. fx, fy sono le lunghezze focali in unità di pixel; cx, cy sono il punto principale (di solito vicino al centro dell'immagine). Senza i parametri intrinseci puoi solo assumere un FOV generico (~60 gradi), sufficiente per la visualizzazione ma non per la misura. Molte pipeline del 2026 stimano i parametri intrinseci automaticamente dal contenuto dell'immagine (Perspective Fields, UniDepth)."
+    },
+    {
+      "stage": "post",
+      "question": "Quando valuti un modello di profondità relativa (MiDaS, Depth Anything), perché applichi un allineamento di scala e traslazione prima di calcolare AbsRel?",
+      "options": [
+        "Pytorch non può calcolare AbsRel senza allineamento, perché la divisione non è definita",
+        "Per gonfiare il punteggio della metrica, così i modelli relativi sembrano accurati quanto quelli metrici",
+        "Le predizioni hanno scala e offset arbitrari, quindi un fit ai minimi quadrati rende equa la valutazione",
+        "Per abilitare l'inferenza su GPU, perché le mappe di profondità non allineate non possono essere spostate sul device"
+      ],
+      "correct": 2,
+      "explanation": "I modelli in stile MiDaS producono output in cui hanno significato solo l'ordinamento e i rapporti. Calcolare AbsRel direttamente senza allineamento misura il disallineamento di scala, non la qualità effettiva del modello. L'allineamento ai minimi quadrati trova la trasformazione lineare che minimizza l'errore quadratico; il residuo dopo l'allineamento è ciò che si riporta. Ogni paper su MiDaS / Depth Anything usa questo protocollo."
+    },
+    {
+      "stage": "post",
+      "question": "La predizione di Depth Anything su un bancone della reception con la parte frontale in vetro riporta una profondità plausibile ma chiaramente sbagliata nella regione del vetro. Perché?",
+      "options": [
+        "La risoluzione dell'immagine è sbagliata, perché il modello richiede multipli esatti di 14 pixel",
+        "Il modello è rotto, e i suoi pesi sono stati corrotti durante il download del checkpoint",
+        "Il modello è stato addestrato senza dati con vetro, e una sola foto di vetro aggiunta risolverebbe il problema",
+        "Il vetro manda in crisi gli indizi che il modello usa, quindi riporta la profondità di ciò che sta dietro"
+      ],
+      "correct": 3,
+      "explanation": "La profondità monoculare si basa su gradienti di texture, ordine di occlusione e indizi prospettici. Le superfici riflettenti o trasparenti li confondono tutti: uno specchio mostra una scena con la propria profondità; il vetro mostra il contenuto che sta dietro. Il modello riempie con una profondità plausibile ed è sicuro del proprio errore. È un limite fondamentale della profondità monoculare, non un bug. Si rimedia fondendo i dati con camere stereo, LiDAR o a polarizzazione quando materiali come il vetro contano."
+    }
+  ]
+}

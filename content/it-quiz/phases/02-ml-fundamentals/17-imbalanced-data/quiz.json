@@ -1,0 +1,67 @@
+[
+  {
+    "id": "imbalanced-pre-1",
+    "stage": "pre",
+    "question": "Un dataset per il rilevamento di frodi ha il 99.9% di transazioni legittime e lo 0.1% di frodi. Un modello predice 'legittima' per ogni transazione. Qual è la sua accuracy?",
+    "options": [
+      "99.9%",
+      "0.1%",
+      "50%",
+      "100%"
+    ],
+    "correct": 0,
+    "explanation": "Accuracy = 999/1000 = 99.9%. Il modello non individua nessuna frode ma sembra ottimo secondo l'accuracy. È esattamente per questo che l'accuracy è pericolosa sui dataset sbilanciati."
+  },
+  {
+    "id": "imbalanced-pre-2",
+    "stage": "pre",
+    "question": "Quale metrica identificherebbe correttamente come inutile il modello che predice sempre la classe negativa?",
+    "options": [
+      "Accuracy (99.9%)",
+      "True negative rate (100%)",
+      "Recall (0%) o F1 score (0%)",
+      "Specificity (100%)"
+    ],
+    "correct": 2,
+    "explanation": "Recall = TP/(TP+FN) = 0/total_positives = 0%. F1 = 2*0*0/(0+0) = 0. Entrambe mostrano correttamente che il modello non individua nulla della classe positiva. L'accuracy nasconde questo fallimento."
+  },
+  {
+    "id": "imbalanced-post-1",
+    "stage": "post",
+    "question": "Come genera SMOTE i campioni sintetici della classe minoritaria?",
+    "options": [
+      "Invertendo le etichette dei campioni della classe maggioritaria vicini al confine",
+      "Interpolando tra un campione minoritario e un suo vicino minoritario",
+      "Generando punti casuali ovunque nello spazio delle feature e poi etichettandoli",
+      "Duplicando esattamente i campioni minoritari esistenti finché le classi sono bilanciate"
+    ],
+    "correct": 1,
+    "explanation": "SMOTE sceglie un punto minoritario, seleziona uno dei suoi K vicini minoritari più prossimi e crea un nuovo punto sul segmento che li unisce: new = x + rand(0,1) * (neighbor - x). Così si ottengono campioni plausibili e non duplicati."
+  },
+  {
+    "id": "imbalanced-post-2",
+    "stage": "post",
+    "question": "Abbassi la soglia di classificazione da 0.5 a 0.3 su un dataset sbilanciato. Cosa succede a precision e recall?",
+    "options": [
+      "Precision e recall aumentano entrambe perché vengono segnalati più campioni",
+      "La precision sale perché vengono segnalati meno positivi, e la recall scende",
+      "La recall sale perché vengono catturati più positivi, ma la precision scende",
+      "Nessuna delle due cambia -- la soglia influisce solo sulla velocità di inferenza"
+    ],
+    "correct": 2,
+    "explanation": "Abbassare la soglia significa che più campioni vengono predetti come positivi. Si catturano più veri positivi (recall in aumento) ma si aggiungono anche più falsi positivi (precision in calo). La regolazione della soglia scambia precision con recall."
+  },
+  {
+    "id": "imbalanced-post-3",
+    "stage": "post",
+    "question": "Perché l'AUPRC (Area Under Precision-Recall Curve) è più informativa dell'AUC-ROC per dataset molto sbilanciati?",
+    "options": [
+      "L'AUC-ROC non può essere calcolata su dati sbilanciati perché una classe è troppo piccola",
+      "L'AUPRC non richiede alcuna soglia, mentre l'AUC-ROC richiede un cutoff fisso",
+      "L'AUPRC è sempre più alta dell'AUC-ROC per qualsiasi classificatore sugli stessi dati",
+      "Un classificatore casuale ottiene un'AUPRC pari al tasso di positivi, ma 0.5 di AUC-ROC"
+    ],
+    "correct": 3,
+    "explanation": "Sui dati sbilanciati l'AUC-ROC può sembrare ingannevolmente buona perché l'elevato numero di veri negativi gonfia il true negative rate. La baseline dell'AUPRC è uguale al tasso di positivi, quindi i miglioramenti reali nel rilevare la classe minoritaria risultano molto più evidenti."
+  }
+]

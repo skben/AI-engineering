@@ -1,0 +1,90 @@
+{
+  "lesson": "16-github-issue-to-pr-agent",
+  "title": "Capstone 16 — GitHub Issue-to-PR Autonomous Agent",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Come viene attivato in produzione l'agent di coding asincrono nel cloud?",
+      "options": [
+        "Un webhook GitHub scatenato da un'etichetta su un'issue o da un commento a una PR",
+        "Un upload manuale dell'archivio del repo su una console web",
+        "Una sessione SSH di lunga durata in una VM che fa polling del repo",
+        "Un job cron pianificato che interroga il repo a intervalli fissi"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "Perché l'agent deve girare con un installation token di GitHub App di breve durata invece che con un personal access token?",
+      "options": [
+        "I personal access token non possono aprire PR dall'interno di un worker in sandbox",
+        "I token delle App danno credenziali con scope limitato e di breve durata per i worker di ogni task",
+        "Le App evitano del tutto i rate limit di GitHub sui repo in cui sono installate",
+        "Le App richiedono meno codice di setup dei PAT per autenticarsi e clonare"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quali due protezioni impediscono all'agent di sovrascrivere main?",
+      "options": [
+        "Disattivare git sul worker e fare commit tramite l'API REST dei contents",
+        "La branch protection blocca i push diretti, con l'app fuori dalla lista di bypass",
+        "Richiedere un captcha a ogni push, risolto dal dispatcher prima di ogni commit",
+        "Cifrare il repo prima del clone, con la chiave tenuta dal dispatcher"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché la protezione per percorso di .github/workflows è imposta sul worker e non come permesso della GitHub App?",
+      "options": [
+        ".github/workflows è un percorso virtuale",
+        "I permessi delle App non sono limitati per percorso, quindi il worker usa una allow-list dei percorsi del diff",
+        "Limitare per percorso è impossibile in ogni forma per i token emessi a un'App",
+        "I workflow sono memorizzati fuori dal repo, nelle impostazioni dell'organizzazione"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale gating avviene dopo la conclusione del loop dell'agent, prima di aprire una PR?",
+      "options": [
+        "Il modello revisore riscrive il diff per correggere lo stile prima dell'apertura della PR",
+        "La PR si apre subito senza controlli, e la CI gira su GitHub in seguito",
+        "Gira la CI completa e si calcola la coverage; le regressioni ricevono l'etichetta needs-review",
+        "Il repo riceve un force-push su main appena termina un unit test locale verde"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quali manopole di budget impone il dispatcher per repo al giorno?",
+      "options": [
+        "Un tetto di turni per loop dell'agent, impostato dal dispatcher nella config",
+        "Un tetto in dollari per PR più un numero massimo di PR per repo al giorno",
+        "PR illimitate e costo illimitato, limitati solo dai rate limit di GitHub",
+        "Solo un tetto di wall-clock per task, impostato nella config del dispatcher"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Cosa va nel corpo della PR che l'agent pubblica?",
+      "options": [
+        "Il diff, dato che i revisori leggono la motivazione in un ticket",
+        "Motivazione, riepilogo del diff, URL della trace, costo e numero di turni",
+        "Niente; la PR ha un corpo vuoto e un'etichetta bot",
+        "Solo un changelog generato, copiato dai messaggi di commit"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

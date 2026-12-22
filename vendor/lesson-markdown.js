@@ -688,6 +688,8 @@
 
   return {
     parseMd: parseMd,
+    // PATCH (ai-engineer): used by the lesson-file viewer pages.
+    renderCodeBlock: renderCodeBlock,
     extractMath: extractMath,
     splitInlineMath: splitInlineMath,
     slugify: slugify,

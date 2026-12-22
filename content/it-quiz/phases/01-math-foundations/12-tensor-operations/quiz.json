@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa descrive la 'shape' (forma) di un tensore?",
+      "options": [
+        "Una tupla che elenca la dimensione lungo ogni asse",
+        "L'indirizzo di memoria del tensore",
+        "Il numero totale di elementi nel tensore",
+        "Il tipo di dato degli elementi del tensore"
+      ],
+      "correct": 0,
+      "explanation": "La shape è una tupla che elenca la dimensione lungo ogni asse. Per esempio, un tensore con shape (2, 3, 4) ha 2 elementi lungo l'asse 0, 3 lungo l'asse 1 e 4 lungo l'asse 2."
+    },
+    {
+      "stage": "pre",
+      "question": "In PyTorch, quale layout usa per impostazione predefinita un tensore che contiene un batch di immagini?",
+      "options": [
+        "CHWN (canali, altezza, larghezza, batch)",
+        "NHWC (batch, altezza, larghezza, canali)",
+        "WHCN (larghezza, altezza, canali, batch)",
+        "NCHW (batch, canali, altezza, larghezza)"
+      ],
+      "correct": 3,
+      "explanation": "PyTorch usa per impostazione predefinita il layout NCHW (canali prima). TensorFlow usa NHWC (canali alla fine). Layout non corrispondenti causano errori silenziosi o problemi di prestazioni."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è la shape del risultato quando fai il broadcasting di tensori con shape (8, 1, 6, 1) e (7, 1, 5)?",
+      "options": [
+        "(8, 7, 6, 5)",
+        "(8, 1, 6, 5)",
+        "(8, 7, 6, 1)",
+        "Il broadcasting fallisce: le shape sono incompatibili"
+      ],
+      "correct": 0,
+      "explanation": "Allinea le shape da destra: (8,1,6,1) e (1,7,1,5). Le dimensioni sono compatibili quando sono uguali o una delle due vale 1. Il risultato prende il massimo lungo ogni asse: (8, 7, 6, 5)."
+    },
+    {
+      "stage": "post",
+      "question": "Nell'espressione einsum 'bhtd,bhsd->bhts', che cosa succede all'indice 'd'?",
+      "options": [
+        "Viene trasposto tra i due tensori di input prima della moltiplicazione",
+        "Viene mantenuto nell'output come nuovo asse finale del tensore risultato",
+        "Viene esteso con il broadcasting su entrambi i tensori per allinearne le shape",
+        "Viene contratto, perché compare in entrambi gli input ma non nell'output"
+      ],
+      "correct": 3,
+      "explanation": "In einsum, ogni indice che compare negli input ma non nell'output viene sommato. L'indice 'd' compare sia in 'bhtd' sia in 'bhsd' ma non nell'output 'bhts', quindi viene contratto (moltiplicato e sommato)."
+    },
+    {
+      "stage": "post",
+      "question": "Perché in PyTorch la chiamata a .view() fallisce su un tensore trasposto?",
+      "options": [
+        "Il tensore trasposto non è contiguo in memoria, e view richiede dati contigui",
+        "I tensori trasposti passano a un tipo di dato diverso, che view non sa rimodellare",
+        "La trasposizione cambia il numero totale di elementi, quindi la dimensione della view non corrisponde più",
+        "View funziona solo sui tensori 2D, e un tensore trasposto ha un rango più alto"
+      ],
+      "correct": 0,
+      "explanation": "La trasposizione scambia gli stride senza spostare i dati, e così il tensore non è più contiguo. L'operazione .view() richiede un layout di memoria contiguo. Usa .reshape() oppure chiama prima .contiguous()."
+    }
+  ]
+}

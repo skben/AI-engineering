@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché le pipeline di visione in produzione usano modelli Pydantic (o equivalenti) a ogni confine tra gli stadi?",
+      "options": [
+        "Pydantic è più veloce dell'accesso a un dict semplice, perché i suoi validatori sono compilati in C",
+        "Aiuta l'allocazione della GPU riservando in anticipo la memoria dei tensori per ogni stadio",
+        "Pydantic è richiesto da FastAPI per ogni chiamata di funzione interna tra gli stadi",
+        "Gli schemi tipizzati fanno emergere in modo esplicito i problemi di interfaccia, invece di produrre in silenzio ritagli vuoti"
+      ],
+      "correct": 3,
+      "explanation": "I bug di interfaccia silenziosi sono il dolore tipico delle pipeline ML. Ogni confine ha un sistema di coordinate, un ordine dei canali, un intervallo di valori e una forma. Validare al confine con Pydantic trasforma ogni incongruenza in un errore immediato. Il costo è di pochi microsecondi; il risparmio è di ore di debug."
+    },
+    {
+      "stage": "pre",
+      "question": "In una pipeline di visione solo CPU, quale stadio è più spesso il blocco di latenza maggiore?",
+      "options": [
+        "La lettura del corpo della richiesta HTTP, perché i caricamenti grandi arrivano lentamente in streaming",
+        "Il preprocessing dell'immagine (decodifica, conversione, resize), che è CPU-bound",
+        "La scrittura della risposta JSON, perché serializzare i box in Python è lento",
+        "La NMS finale del detector, il cui ciclo di IoU a coppie cresce in modo quadratico"
+      ],
+      "correct": 1,
+      "explanation": "Su CPU il preprocessing è spesso il singolo costo maggiore. La decodifica JPEG può richiedere millisecondi, la conversione del colore di più, il resize alla dimensione di input del modello un'altra fetta. La regola è semplice: fai il profiling prima di ottimizzare. Su GPU di solito domina il detector, ma non darlo per scontato su CPU."
+    },
+    {
+      "stage": "post",
+      "question": "Il classificatore della pipeline va in crash quando un rilevamento ha un box di 3x4 pixel. Qual è la correzione giusta?",
+      "options": [
+        "Aumentare la dimensione del batch, così i ritagli minuscoli vengono riempiti dai vicini più grandi",
+        "Riaddestrare il classificatore su immagini molto più piccole, finché accetta input di 3x4 pixel",
+        "Impostare una soglia min_crop e saltare la classificazione per i rilevamenti più piccoli, registrando nel log ogni salto",
+        "Aggiungere un try/except globale attorno all'intera pipeline e restituire classificazioni vuote"
+      ],
+      "correct": 2,
+      "explanation": "I ritagli minuscoli sono una modalità di fallimento legittima: il classificatore è stato addestrato su input 224x224 e non può classificare in modo affidabile patch di 3 pixel. Una soglia (min_crop) li salta, conserva il rilevamento e produce una risposta completa e onesta. Un try/except generico nasconde la condizione; non restituire alcuna classificazione nasconde fallimenti reali; la mossa giusta è un salto con nome e registrato nel log."
+    },
+    {
+      "stage": "post",
+      "question": "Aggiungi il batching al classificatore (attendi fino a 10 ms, raggruppa tutti i ritagli in attesa, un solo forward su GPU). Qual è l'effetto atteso?",
+      "options": [
+        "La latenza diminuisce sempre, una volta che un solo passaggio GPU più grande sostituisce tanti passaggi piccoli",
+        "Nessun effetto: la GPU elabora già ogni ritaglio alla massima velocità",
+        "Il throughput aumenta, mentre la latenza per richiesta cresce fino alla durata della finestra di batching",
+        "Il throughput diminuisce perché ogni richiesta ora aspetta prima l'intera finestra"
+      ],
+      "correct": 2,
+      "explanation": "Il batching è un compromesso tra throughput e latenza. Ogni richiesta attende fino alla durata della finestra, il che aggiunge latenza. Il forward pass in batch è più efficiente per immagine, quindi il throughput scala con la dimensione del batch. Usa il batching quando i QPS sono alti e la latenza della singola richiesta ha margine; evitalo quando lo SLA di latenza è sotto i 50ms."
+    },
+    {
+      "stage": "post",
+      "question": "La risposta della tua pipeline è un errore 500 quando un utente carica un JPEG corrotto. Come lo correggi?",
+      "options": [
+        "Lo ignori; l'utente riproverà con un altro file quando vedrà il messaggio 500",
+        "Intercetti presto i fallimenti di decodifica e restituisci un 400 con un codice come 'image_decode_failed'",
+        "Restituisci sempre 200 con un risultato vuoto, così i client non devono gestire gli errori",
+        "Sposti la decodifica nello stadio del classificatore, così un'immagine errata fallisce più avanti nella pipeline"
+      ],
+      "correct": 1,
+      "explanation": "Un 500 causato da un input utente corrotto è un bug del contratto API. Gli input errati devono restituire 4xx, così il client sa che il problema è suo; le risposte 5xx segnalano un problema del server e attivano la logica di retry del client con lo stesso input errato, amplificando il carico. Codici di errore con nome (image_decode_failed, image_too_large, unsupported_content_type) permettono ai client di reagire correttamente."
+    }
+  ]
+}

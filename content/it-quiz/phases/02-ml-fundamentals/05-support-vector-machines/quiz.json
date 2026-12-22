@@ -1,0 +1,67 @@
+[
+  {
+    "id": "svm-pre-1",
+    "stage": "pre",
+    "question": "Cosa sono i support vector in una SVM?",
+    "options": [
+      "Tutti i punti di addestramento che cadono dal lato corretto del confine",
+      "I vettori di feature dopo che il kernel li ha mappati in dimensioni superiori",
+      "I vettori dei pesi che l'ottimizzatore apprende per ogni confine di classe",
+      "I punti di addestramento più vicini al confine che determinano l'iperpiano"
+    ],
+    "correct": 3,
+    "explanation": "I support vector sono i punti di addestramento che stanno esattamente sui bordi del margine. Sono gli unici punti che determinano l'iperpiano decisionale. Rimuovere i punti che non sono support vector non cambia il confine."
+  },
+  {
+    "id": "svm-pre-2",
+    "stage": "pre",
+    "question": "Cosa massimizza la SVM quando cerca il confine decisionale?",
+    "options": [
+      "La complessità del confine, così da poter curvare attorno a ogni punto",
+      "Il numero di punti classificati correttamente, ignorando la larghezza del margine",
+      "La somma delle distanze da ogni punto di addestramento al confine",
+      "Il margine: la distanza tra il confine e i punti più vicini"
+    ],
+    "correct": 3,
+    "explanation": "Le SVM cercano l'iperpiano che massimizza il margine tra le due classi. Un margine più ampio porta a una migliore generalizzazione su dati mai visti."
+  },
+  {
+    "id": "svm-post-1",
+    "stage": "post",
+    "question": "Cosa succede quando aumenti il parametro C in una SVM?",
+    "options": [
+      "Il margine si allarga e sono consentite più classificazioni errate",
+      "Il numero di support vector aumenta sempre al crescere di C",
+      "Il margine si restringe, si tollerano meno errori e può verificarsi overfitting",
+      "La funzione kernel passa automaticamente da lineare a RBF"
+    ],
+    "correct": 2,
+    "explanation": "Un C grande penalizza pesantemente le classificazioni errate e produce un margine stretto che segue da vicino i dati di addestramento. Questo può portare a overfitting. Un C piccolo ammette più violazioni, con un margine più largo e più regolarizzato."
+  },
+  {
+    "id": "svm-post-2",
+    "stage": "post",
+    "question": "In che modo il kernel trick permette alle SVM di apprendere confini non lineari?",
+    "options": [
+      "Sostituisce la SVM con una piccola rete neurale che apprende il confine",
+      "Ottiene i prodotti scalari in alta dimensione senza mappare lì i dati",
+      "Rimuove outlier ed etichette rumorose dal dataset prima dell'addestramento",
+      "Aggiunge feature polinomiali all'input e le tiene in memoria"
+    ],
+    "correct": 1,
+    "explanation": "Il kernel trick sostituisce ogni prodotto scalare x_i . x_j con K(x_i, x_j), calcolando il prodotto scalare in uno spazio di feature ad alta dimensione (addirittura infinita per RBF) senza mai costruirlo."
+  },
+  {
+    "id": "svm-post-3",
+    "stage": "post",
+    "question": "La hinge loss è zero quando y * f(x) >= 1. Cosa significa in termini di classificazione?",
+    "options": [
+      "Il punto è un campione rumoroso che la funzione di loss ignora",
+      "Il punto sta esattamente sull'iperpiano del confine decisionale",
+      "Il punto è classificato male e sta oltre il margine opposto",
+      "Il punto è classificato correttamente e sta fuori dal margine"
+    ],
+    "correct": 3,
+    "explanation": "Quando y * f(x) >= 1, il punto è classificato correttamente E sta sul bordo del margine o oltre. Solo i punti dentro il margine o classificati male (y * f(x) < 1) contribuiscono alla hinge loss."
+  }
+]

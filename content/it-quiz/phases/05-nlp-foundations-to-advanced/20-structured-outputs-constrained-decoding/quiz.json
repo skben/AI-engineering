@@ -1,0 +1,102 @@
+{
+  "lesson": "20-structured-outputs-constrained-decoding",
+  "title": "Structured Outputs & Constrained Decoding",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il solo prompt 'restituisci JSON' non basta in produzione?",
+      "options": [
+        "I prompt diventano troppo lunghi quando si aggiunge allo input uno schema JSON completo",
+        "Con un prompt non si possono descrivere in linguaggio naturale schemi annidati",
+        "I modelli rispettano il formato quasi sempre, ma gli output malformati rompono i parser",
+        "JSON è troppo verboso e spreca gran parte del limite di token di output sulle chiavi"
+      ],
+      "correct": 2,
+      "explanation": "La struttura ottenuta solo via prompt funziona circa l'80% delle volte sui modelli di frontiera; la produzione richiede garanzie più solide."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa modifica la constrained decoding a ogni passo di generazione?",
+      "options": [
+        "I logit, mascherando i token che violerebbero la grammatica di destinazione",
+        "La loss di addestramento, aggiungendo una penalità per i token di grammatica non valida",
+        "Il vocabolario del tokenizer, eliminando i token che rompono la grammatica",
+        "La KV cache, espellendo le voci che violerebbero la regola della grammatica"
+      ],
+      "correct": 0,
+      "explanation": "Un logit processor imposta a -inf i token non validi, così la softmax non può campionarli."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la constrained decoding può essere più veloce della generazione libera?",
+      "options": [
+        "Il modello è più piccolo, perché le regole di grammatica sostituiscono vari layer del decoder",
+        "Salta la backprop, quindi ogni passo di generazione non richiede calcolo del gradiente",
+        "I token di struttura vengono emessi senza campionamento e lo spazio dei token si restringe",
+        "Evita del tutto la softmax prendendo a ogni passo l'unico token valido"
+      ],
+      "correct": 2,
+      "explanation": "I token determinati saltano il campionamento e gli insiemi ridotti di token validi abbassano il costo di decodifica."
+    },
+    {
+      "stage": "check",
+      "question": "Quale scelta nel disegno dello schema evita che il modello si impegni troppo presto?",
+      "options": [
+        "Mettere per primo il campo 'answer', così viene deciso subito",
+        "Collocare i campi di ragionamento prima del campo della risposta",
+        "Usare chiavi più corte, così ogni campo costa meno token",
+        "Usare snake_case"
+      ],
+      "correct": 1,
+      "explanation": "L'ordine dei campi è logica: mettendo prima il ragionamento, il modello può pensare prima di fissare una risposta."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il limite degli strumenti di constrained decoding basati su FSM come Outlines?",
+      "options": [
+        "Supportano solo valori enum, senza campi stringa di testo libero",
+        "Ti vincolano ai modelli OpenAI tramite un'interfaccia proprietaria di logit-bias",
+        "Gli schemi ricorsivi vanno appiattiti; la vera ricorsione richiede un motore CFG",
+        "Non sono deterministici, perché l'FSM sceglie a caso tra gli stati"
+      ],
+      "correct": 2,
+      "explanation": "Le FSM non possono rappresentare ricorsione illimitata; i motori CFG sì."
+    },
+    {
+      "stage": "post",
+      "question": "Perché si dice che Instructor non modifica i logit?",
+      "options": [
+        "Modifica il prompt aggiungendo un file di grammatica che il server deve leggere",
+        "Inserisce lo schema nel prompt, poi analizza l'output e riprova",
+        "Usa aggiornamenti del gradiente per adattare il modello allo schema a ogni chiamata",
+        "Lo richiede Anthropic, la cui API rifiuta ogni richiesta basata su schema"
+      ],
+      "correct": 1,
+      "explanation": "Instructor usa l'output strutturato lato provider più validazione e retry lato client, non il masking dei logit."
+    },
+    {
+      "stage": "post",
+      "question": "Quale problema può introdurre una regex rigida come date='YYYY-MM-DD'?",
+      "options": [
+        "Rompe il parsing JSON perché i trattini vanno sottoposti a escape nelle stringhe",
+        "Non lascia via d'uscita per i valori ignoti, quindi il modello inventa una data",
+        "Richiede il supporto CFG perché una regex non può esprimere un anno a quattro cifre",
+        "Le regex sono lente e aggiungono interi secondi di ritardo a ogni token generato"
+      ],
+      "correct": 1,
+      "explanation": "Le grammatiche troppo rigide costringono il modello a inventare valori; consenti sempre null o un valore sentinella per gli ignoti."
+    },
+    {
+      "stage": "post",
+      "question": "Quando conviene la guided decoding di vLLM rispetto a un'API di output strutturato di un vendor?",
+      "options": [
+        "Nel serving self-hosted, quando vuoi garanzie a livello di logit senza retry",
+        "Sempre il vendor, perché le API hosted offrono garanzie più forti delle maschere sui logit",
+        "Ogni volta che il tokenizer è BPE a livello di byte",
+        "Per schemi piccoli, perché il costo del masking cresce a ogni campo aggiunto"
+      ],
+      "correct": 0,
+      "explanation": "La guided decoding di vLLM si adatta al serving self-hosted con vincoli a livello di logit; le API dei vendor ti legano al loro stack."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "65-hybrid-retrieval-bm25-dense",
+  "title": "Hybrid Retrieval with BM25 and Dense Embeddings",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché un endpoint RAG di produzione ha bisogno contemporaneamente di retrieval lessicale e semantico?",
+      "options": [
+        "La ricerca lessicale è richiesta per legge ai fini della conformità, quindi il retrieval semantico viene aggiunto sopra",
+        "Il retrieval semantico è sempre più accurato, ma la ricerca lessicale viene tenuta come fallback economico",
+        "Dimezza la dimensione dell'indice perché gli indici lessicale e semantico condividono un'unica posting list",
+        "Il mix di query contiene identificatori letterali e query parafrasate; ciascuna modalità fallisce su una delle due classi"
+      ],
+      "correct": 3,
+      "explanation": "BM25 domina sui simboli letterali; il dense domina sulle parafrasi. Un endpoint reale riceve entrambe le classi dagli stessi utenti."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cos'è il parametro b di BM25 al valore predefinito 0.75?",
+      "options": [
+        "Il numero di campi del documento che l'indice lessicale valuta per ogni query",
+        "Un esponente applicato in fase di query alla similarità del coseno che rende più netto il punteggio di ranking fuso",
+        "Un moltiplicatore del termine IDF che dà più peso alle parole rare in ogni documento corrispondente",
+        "Una manopola di normalizzazione della lunghezza: i documenti più lunghi sono penalizzati, ma non in modo lineare"
+      ],
+      "correct": 3,
+      "explanation": "b interpola tra nessuna normalizzazione della lunghezza (0) e normalizzazione completa (1); 0.75 è il valore raccomandato nella letteratura."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa calcola la Reciprocal Rank Fusion per ogni candidato?",
+      "options": [
+        "La media dei punteggi BM25 e dense dopo la normalizzazione min-max",
+        "La somma di 1 / (k + rank) su ogni lista ordinata che contiene il candidato",
+        "Il prodotto delle similarità del coseno tra le modalità",
+        "Il rango mediano tra le modalità"
+      ],
+      "correct": 1,
+      "explanation": "La RRF somma i contributi 1 / (k + rank) per ogni lista ordinata; k = 60 è il valore predefinito pubblicato."
+    },
+    {
+      "stage": "check",
+      "question": "Perché si preferisce la fusione basata sul rango a un'interpolazione lineare dei punteggi BM25 e del coseno?",
+      "options": [
+        "I punteggi del coseno sono illimitati mentre i punteggi BM25 stanno tra 0 e 1, quindi l'interpolazione dà troppo peso al coseno",
+        "I punteggi BM25 sono illimitati e dipendono dal corpus mentre il coseno è limitato tra -1 e 1, quindi le scale non sono confrontabili",
+        "I punteggi BM25 non si possono ordinare quando due documenti sono in parità, quindi l'interpolazione lineare rompe l'ordine",
+        "L'interpolazione lineare richiede il supporto GPU per le moltiplicazioni di matrici su entrambe le liste di punteggi"
+      ],
+      "correct": 1,
+      "explanation": "L'interpolazione dei punteggi si rompe a ogni reindicizzazione perché le distribuzioni dei punteggi cambiano; i ranghi sono confrontabili tra modalità per costruzione."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa succede alla RRF quando rendi la costante k molto piccola?",
+      "options": [
+        "La fusione diventa equivalente a una somma lineare dei punteggi sui ranghi normalizzati min-max",
+        "Il contributo del primo posto domina la fusione; i ranghi profondi contribuiscono quasi per nulla",
+        "I termini fuori corpus ricevono un punteggio positivo dal termine di smoothing al denominatore",
+        "La fusione ignora la seconda modalità una volta che i suoi ranghi superano la soglia di dieci documenti"
+      ],
+      "correct": 1,
+      "explanation": "Un k piccolo concentra il contributo del rango 1; un k grande appiattisce la curva dei contributi e lascia votare anche i candidati più in basso."
+    },
+    {
+      "stage": "post",
+      "question": "Quale modalità di fallimento evita in particolare la ponderazione dei campi tramite ripetizione dei token?",
+      "options": [
+        "Aggiungere un secondo passaggio di aggregazione dei punteggi in fase di query; la matematica resta identica",
+        "Gli embedding fuori vocabolario, perché i token ripetuti danno alle parole rare un vettore noto",
+        "Il collasso a zero dell'IDF di BM25",
+        "Il coseno che diventa negativo, perché i token ripetuti invertono il segno del vettore"
+      ],
+      "correct": 0,
+      "explanation": "Ripetere i token in fase di indicizzazione moltiplica la term frequency, il che lascia il calcolo del punteggio BM25 come un'unica sommatoria invece di un combinatore separato dei punteggi per campo."
+    }
+  ]
+}

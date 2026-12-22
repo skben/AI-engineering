@@ -1,0 +1,90 @@
+{
+  "lesson": "36-scope-contracts",
+  "title": "Scope Contracts and Task Boundaries",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché lo scope creep è considerato la modalità di fallimento meno monitorata?",
+      "options": [
+        "È troppo raro per giustificare un monitor dedicato",
+        "I test lo intercettano automaticamente in CI prima della review",
+        "Manda in crash l'agent in modo rumoroso, quindi lo si nota subito nei log di esecuzione e lo si corregge",
+        "Ogni modifica aveva una ragione plausibile; insieme formano un cambiamento diverso da quello revisionato"
+      ],
+      "correct": 3,
+      "explanation": "Gli agent raccontano ogni passo in buona fede; il totale silenzioso è lo scope creep."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale campo del contratto la lezione definisce metà del contratto?",
+      "options": [
+        "approvals_required",
+        "forbidden_files (lo spazio negativo)",
+        "goal (cosa deve fare l'agent)",
+        "task_id"
+      ],
+      "correct": 1,
+      "explanation": "Un contratto senza forbidden_files è incompleto; lo spazio negativo è metà del contratto."
+    },
+    {
+      "stage": "check",
+      "question": "Perché definire allowed/forbidden con glob anziché con percorsi espliciti?",
+      "options": [
+        "I glob cifrano meglio, perché i pattern nascondono i nomi reali dei file",
+        "I glob sono più veloci da confrontare dei percorsi espliciti in un repository grande",
+        "I percorsi espliciti non sono serializzabili in JSON tra sistemi operativi diversi",
+        "I repository reali spostano i file; i glob sopravvivono ai refactoring tra una sessione e l'altra"
+      ],
+      "correct": 3,
+      "explanation": "I glob (app/**/*.py) mantengono valido il contratto attraverso i refactoring."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa fa il pattern 'violation budget'?",
+      "options": [
+        "Le piccole infrazioni entro un budget sono avvisi; solo l'eccesso blocca il merge, così il gate resta attivo",
+        "Addebita al team una tariffa per ogni violazione, aggiunta ogni volta alla fattura mensile di utilizzo del modello",
+        "Limita le chiamate al modello quando un agent ha registrato troppe violazioni in una singola sessione",
+        "Imposta un budget mensile in dollari per l'agent e lo ferma quando il denaro finisce"
+      ],
+      "correct": 0,
+      "explanation": "agent-guardrails usa violationBudget in modo che il gate sia utilizzabile nel flusso quotidiano."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa ha riportato il professionista di specsmaxxing?",
+      "options": [
+        "La latenza è scesa del 90%",
+        "Il costo è aumentato di 5 volte",
+        "Il tasso di rabbit-hole è sceso dal 52% al 21% senza cambiare l'agent",
+        "I test sono rallentati perché i controlli del contratto giravano a ogni commit"
+      ],
+      "correct": 2,
+      "explanation": "Definire i contratti di scope in YAML prima di invocare l'agent ha dimezzato il tasso di rabbit-hole senza cambiare modello."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è la semantica di merge di più contratti (privilegio minimo)?",
+      "options": [
+        "Vince l'ultimo contratto e tutti i precedenti vengono scartati quando ne viene caricato uno successivo",
+        "Intersezione di allowed_files, unione di forbidden_files, time_budget minimo, approvazioni accumulate",
+        "Spareggio casuale, con un contratto scelto all'avvio della sessione e mantenuto per tutta l'esecuzione",
+        "Vince il primo contratto e tutti i successivi vengono ignorati una volta caricato il primo"
+      ],
+      "correct": 1,
+      "explanation": "Merge a privilegio minimo: intersezione sui permessi, unione sui divieti, tempo più restrittivo, approvazioni accumulate."
+    },
+    {
+      "stage": "post",
+      "question": "Perché anche i budget di tempo e di rete appartengono al contratto?",
+      "options": [
+        "I provider li richiedono e rifiutano ogni richiesta che arriva senza un budget di tempo",
+        "Il tempo reale e l'accesso a host esterni sono dimensioni dello scope; i soli glob di file non bastano",
+        "Rendono il JSON più piccolo, perché i campi numerici si comprimono meglio delle liste di glob",
+        "Sono richiesti da Apache 2.0, che limita il tempo di esecuzione di qualsiasi software con licenza"
+      ],
+      "correct": 1,
+      "explanation": "time_budget_minutes e le allowlist di network_egress sono dimensioni dello scope oltre ai glob di file."
+    }
+  ]
+}

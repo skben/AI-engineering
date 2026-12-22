@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è la proprietà che definisce una funzione convessa?",
+      "options": [
+        "Ha esattamente un punto critico, e quel punto è un minimo globale",
+        "Il segmento tra due punti qualsiasi del suo grafico sta sopra il grafico o su di esso",
+        "La sua derivata è positiva, quindi la funzione cresce ovunque",
+        "Si può definire solo sui numeri reali positivi, non sui negativi"
+      ],
+      "correct": 1,
+      "explanation": "Una funzione è convessa se per due punti qualsiasi x, y e per ogni t in [0,1] vale: f(tx + (1-t)y) <= t*f(x) + (1-t)*f(y). Geometricamente, la corda tra due punti qualsiasi del grafico non scende mai sotto il grafico stesso."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale di questi problemi di ML ha un paesaggio della loss convesso?",
+      "options": [
+        "Addestrare una rete neurale a 3 layer con attivazioni ReLU",
+        "La fattorizzazione di matrici per le raccomandazioni",
+        "Il clustering k-means",
+        "La regressione logistica con loss di cross-entropy"
+      ],
+      "correct": 3,
+      "explanation": "La regressione logistica ha una loss convessa (la log-loss è convessa nei pesi). Reti neurali, k-means e fattorizzazione di matrici sono tutti problemi non convessi. Nei problemi convessi, ogni minimo locale è il minimo globale."
+    },
+    {
+      "stage": "post",
+      "question": "In quanti passi il metodo di Newton converge al minimo di f(x) = 5x^2 + 3x + 1?",
+      "options": [
+        "Circa 100 passi",
+        "1 passo, perché è esatto sulle quadratiche",
+        "Circa 10 passi",
+        "Dipende dal learning rate e dal punto di partenza"
+      ],
+      "correct": 1,
+      "explanation": "Il metodo di Newton costruisce un'approssimazione quadratica locale e salta al suo minimo. Per una funzione davvero quadratica l'approssimazione è esatta, quindi il metodo di Newton converge in un solo passo, qualunque sia il punto di partenza."
+    },
+    {
+      "stage": "post",
+      "question": "Nelle condizioni KKT, che cosa significa la 'complementarità' (complementary slackness, lambda_i * g_i(x) = 0)?",
+      "options": [
+        "Tutti i vincoli devono essere attivi nel punto ottimo, con moltiplicatori positivi",
+        "O un vincolo è attivo (g_i = 0) oppure il suo moltiplicatore è zero (lambda_i = 0)",
+        "I gradienti di tutti i vincoli devono essere ortogonali tra loro nel punto ottimo",
+        "La lagrangiana vale sempre zero nel punto ottimo, qualunque siano i moltiplicatori"
+      ],
+      "correct": 1,
+      "explanation": "La complementarità significa che ogni vincolo è o vincolante (g_i = 0, si trova sul bordo) o irrilevante (lambda_i = 0, non influisce sulla soluzione). Nelle SVM è per questo che solo i support vector (vincoli attivi con lambda_i > 0) determinano il confine di decisione."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la SGD trova buone soluzioni nei paesaggi non convessi delle reti neurali, nonostante manchino le garanzie della convessità?",
+      "options": [
+        "La SGD trova sempre il minimo globale perché la loss è convessa vicino a ogni soluzione",
+        "La funzione di loss non conta per le prestazioni del modello, quindi qualsiasi peso funziona allo stesso modo",
+        "La maggior parte dei punti critici sono punti di sella e non cattivi minimi locali, e il rumore della SGD aiuta a sfuggirvi",
+        "Le reti neurali sono segretamente convesse in alta dimensionalità una volta normalizzati i dati"
+      ],
+      "correct": 2,
+      "explanation": "Negli spazi dei parametri ad alta dimensionalità, i punti critici casuali sono in larghissima parte punti di sella. I pochi minimi locali esistenti tendono ad avere valori di loss vicini al minimo globale. Il rumore stocastico della SGD aiuta a sfuggire ai punti di sella, e la sovraparametrizzazione rende il paesaggio più regolare."
+    }
+  ]
+}

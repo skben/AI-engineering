@@ -1,0 +1,18 @@
+{
+  "video diffusion: patchify, DiT, decode": "diffusione video: patchify, DiT, decode",
+  "raw video": "video grezzo",
+  "T &#215; H &#215; W &#215; 3  (240 frames @ 1080p)": "T &#215; H &#215; W &#215; 3  (240 frame @ 1080p)",
+  "3-D VAE encoder": "encoder VAE 3D",
+  "spatiotemporal latent": "latente spazio-temporale",
+  "patchify": "patchify",
+  "t_p &#215; h_p &#215; w_p blocks": "blocchi t_p &#215; h_p &#215; w_p",
+  "spatiotemporal DiT": "DiT spazio-temporale",
+  "factorized: spatial then temporal attn": "fattorizzata: attn spaziale poi temporale",
+  "cross-attn to T5-XXL text": "cross-attn al testo T5-XXL",
+  "same DDPM loss over spatiotemporal latents": "stessa loss DDPM sui latenti spazio-temporali",
+  "L = E || &#949; - &#949;_&#952;( z_t, t, text, first_frame_opt ) ||&#178;": "L = E || &#949; - &#949;_&#952;( z_t, t, text, first_frame_opt ) ||&#178;",
+  "flicker: independent per-frame sampling": "flicker: campionamento indipendente per frame",
+  "per-frame noise is independent =&gt; jagged motion": "il rumore per frame è indipendente =&gt; movimento a scatti",
+  "coherent: joint sequence diffusion": "coerente: diffusione congiunta della sequenza",
+  "shared noise + temporal attention =&gt; smooth motion": "rumore condiviso + attenzione temporale =&gt; movimento fluido"
+}

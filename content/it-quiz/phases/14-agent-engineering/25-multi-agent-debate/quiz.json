@@ -1,0 +1,90 @@
+{
+  "lesson": "25-multi-agent-debate",
+  "title": "Multi-Agent Debate and Collaboration",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa fanno fare a N istanze di modello il protocollo Society of Minds?",
+      "options": [
+        "Negoziare tra loro il prezzo dei token prima di ogni round di risposte",
+        "Addestrarsi su un dataset condiviso finché i loro output concordano su ogni domanda di test",
+        "Ciascuna esegue un benchmark diverso e il punteggio migliore è riportato come risposta",
+        "Propongono risposte in modo indipendente, poi si criticano a vicenda le proposte per R round"
+      ],
+      "correct": 3,
+      "explanation": "N proponenti, R round, critica incrociata e convergenza: è il dibattito canonico di Du et al."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché il dibattito tra modelli diversi (es. ChatGPT + Bard) rende più del dibattito con un solo modello?",
+      "options": [
+        "Modelli diversi condividono meno punti ciechi, quindi la critica incrociata coglie più errori",
+        "Vendor diversi negoziano i prezzi, quindi il modello più economico vince ogni round",
+        "I vendor condividono i pesi, quindi entrambi i modelli partono dagli stessi parametri addestrati",
+        "È più economico, perché due vendor si dividono il conto dei token dello stesso dibattito"
+      ],
+      "correct": 0,
+      "explanation": "Mescolare i modelli porta distribuzioni di errore indipendenti, e questo alza il tetto del dibattito."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il principale vantaggio di costo in token di una topologia sparsa rispetto alla full mesh?",
+      "options": [
+        "Ogni debater legge solo alcuni peer, quindi le operazioni di critica calano mentre l'accuratezza spesso resta uguale",
+        "Elimina l'LLM dal passo di critica e lo sostituisce con un controllo basato su regole",
+        "La topologia sparsa raddoppia i round, quindi ogni modello ha bisogno di molti meno token per round",
+        "La topologia sparsa non richiede modelli dopo il primo round, quindi i round successivi sono gratuiti"
+      ],
+      "correct": 0,
+      "explanation": "Le topologie sparse (stella, anello, hub-and-spoke) riducono le operazioni di critica senza perdere accuratezza in molti task."
+    },
+    {
+      "stage": "check",
+      "question": "Quale caso la lezione indica come quello in cui il dibattito peggiora le cose?",
+      "options": [
+        "Una semplice ricerca di fatti, dove una chiamata costa meno di cinque dibattiti",
+        "Il ragionamento aperto, dove i debater esplorano percorsi di soluzione diversi",
+        "La validità di una mossa a scacchi, dove un motore di regole può verificare ogni mossa proposta",
+        "La generazione di biografie, dove i debater verificano i fatti a vicenda"
+      ],
+      "correct": 0,
+      "explanation": "Le ricerche banali, sensibili a latenza e costo, non traggono vantaggio da un dibattito N x R."
+    },
+    {
+      "stage": "check",
+      "question": "Cos'è il convergence collapse?",
+      "options": [
+        "Un crash di processo che abbatte ogni agent; riavvia sotto un supervisor",
+        "Tutti gli agent si assestano sulla prima risposta sbagliata; si risolve con round di disaccordo forzato",
+        "Un'interruzione di rete tra gli agent; riprova le richieste con exponential backoff",
+        "Un errore di handshake TLS tra gli agent; rinnova i certificati su ogni host"
+      ],
+      "correct": 1,
+      "explanation": "L'accordo precoce su una risposta sbagliata si mitiga forzando proposte distinte nel round 1."
+    },
+    {
+      "stage": "post",
+      "question": "Perché l'omogeneizzazione dei prompt mina il dibattito?",
+      "options": [
+        "Viola Apache 2.0",
+        "Aggira il supervisor, quindi gli agent agiscono sul prompt senza alcun routing",
+        "Prompt identici danno risposte quasi identiche, eliminando il segnale della critica incrociata",
+        "Usa troppi token, perché ogni agent ripete lo stesso prompt lungo"
+      ],
+      "correct": 2,
+      "explanation": "Prompt diversi (e idealmente modelli diversi) mantengono ampia la distribuzione delle proposte."
+    },
+    {
+      "stage": "post",
+      "question": "Quale pattern di produzione è una variante del dibattito secondo la lezione?",
+      "options": [
+        "RAG single-shot puro, senza critica né sintesi",
+        "Indicizzazione vettoriale dei documenti per il recupero successivo",
+        "Anthropic orchestrator-workers con un passo di sintesi",
+        "Schedulazione solo cron che esegue un agent ogni notte"
+      ],
+      "correct": 2,
+      "explanation": "Orchestrator-workers con sintesi è un pattern in produzione che ha la forma di un dibattito."
+    }
+  ]
+}

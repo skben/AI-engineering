@@ -1,0 +1,90 @@
+{
+  "lesson": "13-langgraph-stateful-graphs",
+  "title": "Stateful Graph Orchestration — Durable Execution and Checkpoints",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa considera LangGraph come unità centrale dell'agent?",
+      "options": [
+        "Un indice vettoriale dei messaggi passati usato per recuperare il contesto precedente",
+        "Una macchina a stati con stato tipizzato, nodi-funzione e archi condizionali",
+        "Un unico registro di tool che il modello chiama da una lista piatta",
+        "Una chiamata LLM libera avvolta in un ciclo di retry con timeout fisso"
+      ],
+      "correct": 1,
+      "explanation": "LangGraph modella l'agent come un grafo di stato: i nodi sono funzioni pure, gli archi sono transizioni, lo stato è tipizzato e immutabile."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale problema risolve la durable execution?",
+      "options": [
+        "Ridurre il costo di inferenza mettendo in cache chiamate al modello ripetute tra esecuzioni diverse",
+        "Generare embedding più velocemente raggruppando i chunk dei documenti tra worker paralleli",
+        "Riprendere dal passo 38 un'esecuzione di 40 passi fallita, con lo stato esatto, senza ricominciare",
+        "Tradurre tra provider normalizzando schemi dei tool e formati dei messaggi"
+      ],
+      "correct": 2,
+      "explanation": "I checkpoint dopo ogni nodo permettono al runtime di riprendere dall'ultimo passo riuscito."
+    },
+    {
+      "stage": "check",
+      "question": "Quale di queste NON è una delle tre topologie supportate da LangGraph?",
+      "options": [
+        "Gradient ring",
+        "Gerarchica (sottografi annidati)",
+        "Supervisor",
+        "Swarm (peer-to-peer)"
+      ],
+      "correct": 0,
+      "explanation": "Le topologie sono supervisor, swarm e gerarchica. Gradient ring non è una topologia di LangGraph."
+    },
+    {
+      "stage": "check",
+      "question": "Perché i nodi devono essere deterministici perché la ripresa funzioni bene?",
+      "options": [
+        "Lo richiede il GIL, che serializza l'esecuzione dei nodi su un unico thread dell'interprete",
+        "Il determinismo riduce il costo in token perché il provider fattura una sola volta i prompt identici per ogni esecuzione del grafo",
+        "La ripresa presuppone che gli stessi input producano lo stesso aggiornamento di stato; seed, orologi e API vanno catturati",
+        "I provider richiedono il determinismo e rifiutano qualsiasi nodo i cui output differiscano tra due chiamate"
+      ],
+      "correct": 2,
+      "explanation": "Se un nodo dipende da un non-determinismo non catturato, la ripresa non può ricostruire lo stato successivo al passo."
+    },
+    {
+      "stage": "check",
+      "question": "Cos'è un arco condizionale?",
+      "options": [
+        "Un arco con TTL che scade se nessun nodo lo legge in tempo",
+        "Un arco scelto da una funzione dello stato per ramificare il grafo",
+        "Un arco che gira solo su worker GPU quando lo stato è grande",
+        "Un arco pesato dalla loss di addestramento e potato dopo ogni epoch"
+      ],
+      "correct": 1,
+      "explanation": "Gli archi condizionali ramificano in base allo stato; abusarne rende il grafo difficile da comprendere."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa va storto quando i checkpoint sono troppo piccoli?",
+      "options": [
+        "Il disco si riempie di checkpoint di ogni singolo passo precedente",
+        "Il grafo non può raggiungere END perché il nodo finale riceve uno stato vuoto",
+        "Si perdono lo stato dei tool e le scritture in memoria; serializza lo stato completo",
+        "Il modello produce risposte più corte perché viene rieseguita meno cronologia"
+      ],
+      "correct": 2,
+      "explanation": "Salvare solo i turni di conversazione lascia lo stato dei tool e le scritture in memoria fuori dalla portata della ripresa."
+    },
+    {
+      "stage": "post",
+      "question": "Dove si inserisce lo human-in-the-loop nel design di LangGraph?",
+      "options": [
+        "Si mette in pausa prima di un nodo critico, si mostra lo stato a una persona, si accettano modifiche, poi si riprende dal checkpoint",
+        "Solo a START e END, perché il grafo non può mettersi in pausa né riprendere in nessun punto tra quei due nodi",
+        "Tramite un'API separata del provider che invia richieste di approvazione in streaming al dispositivo di un revisore",
+        "Richiede un fork del runtime che modifica ogni nodo per bloccarsi su una chiamata input() da console"
+      ],
+      "correct": 0,
+      "explanation": "Poiché lo stato è già serializzato tra i nodi, la revisione e la modifica umana sono un naturale pattern di pausa e ripresa."
+    }
+  ]
+}

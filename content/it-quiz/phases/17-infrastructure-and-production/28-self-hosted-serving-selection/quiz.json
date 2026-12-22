@@ -1,0 +1,78 @@
+{
+  "lesson": "28-self-hosted-serving-selection",
+  "title": "Self-Hosted Serving Selection — Matching Engine to Hardware and Scale",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale motore sceglie la lezione come predefinito a un solo comando per il laptop di sviluppo?",
+      "options": [
+        "llama.cpp",
+        "vLLM",
+        "TGI",
+        "Ollama"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale evento del 2025 sposta il predefinito lontano da TGI per i nuovi progetti?",
+      "options": [
+        "TGI è entrato in modalità di manutenzione l'11 dicembre 2025, quindi seguiranno solo correzioni di bug",
+        "TGI ha abbandonato il supporto a CUDA nella release del 2025 e ora punta agli acceleratori ROCm",
+        "TGI ha alzato i prezzi dopo che Hugging Face ha spostato il server a una licenza a pagamento nel 2025",
+        "TGI è stato acquisito da Anthropic nel 2025 e integrato nel suo stack di inferenza"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale vincolo hardware impone llama.cpp ed esclude vLLM / TRT-LLM?",
+      "options": [
+        "Solo CPU (nessun acceleratore)",
+        "AMD MI300X",
+        "GPU NVIDIA Hopper con memoria HBM3",
+        "Apple M4"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale motore la lezione indica per carichi agentici multi-turno e ricchi di prefissi grazie a RadixAttention?",
+      "options": [
+        "SGLang",
+        "Ollama",
+        "TGI",
+        "llama.cpp"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale pipeline da sviluppo a produzione raccomanda la lezione sugli stessi pesi GGUF o HF?",
+      "options": [
+        "TGI in sviluppo, staging e produzione, su un'unica immagine di container condivisa",
+        "Ollama in sviluppo e produzione, scalato dietro un unico load balancer",
+        "Ollama in sviluppo, llama.cpp in staging, vLLM o SGLang in produzione",
+        "Solo TRT-LLM in sviluppo, staging e produzione, compilato una volta per ogni tipo di GPU"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché Ollama è sconsigliato per la produzione condivisa?",
+      "options": [
+        "Non può caricare file GGUF; i modelli vanno prima convertiti in safetensors",
+        "Gira solo su Windows, dato che il suo runtime dipende da DirectML",
+        "È closed source, quindi i team non possono verificare il percorso di serving né modificarlo per l'uso in produzione",
+        "La serializzazione HTTP in Go aggiunge overhead, il controllo della concorrenza è più semplice e il supporto a OpenTelemetry è in ritardo"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

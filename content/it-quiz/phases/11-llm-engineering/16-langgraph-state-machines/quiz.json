@@ -1,0 +1,65 @@
+{
+  "lesson": "phase-11/16-langgraph-state-machines",
+  "questions": [
+    {
+      "stage": "post",
+      "question": "Perché il campo `messages` in un TypedDict State di LangGraph ha bisogno di `Annotated[list, add_messages]`?",
+      "options": [
+        "Comprime la lista dei messaggi con gzip quando i checkpoint vengono scritti su disco.",
+        "Abilita lo streaming dei delta di token dal modello al client man mano che arrivano.",
+        "Converte a runtime i dict semplici in oggetti messaggio di LangChain prima di ogni nodo.",
+        "Senza il reducer, gli aggiornamenti dei nodi sovrascrivono la lista invece di aggiungervi elementi."
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Qual è la differenza tra `interrupt_before=['tools']` e `interrupt_after=['tools']`?",
+      "options": [
+        "`interrupt_before` mette in pausa prima che i tool vengano eseguiti; `interrupt_after` li mette in pausa dopo la loro esecuzione.",
+        "`interrupt_before` esegue prima il tool in una sandbox; `interrupt_after` lo esegue in produzione.",
+        "Nessuna differenza: sono alias dello stesso hook di pausa nel ciclo di esecuzione del grafo compilato.",
+        "`interrupt_before` è pensato per gli unit test; `interrupt_after` è pensato per le esecuzioni in produzione."
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Data la cronologia dei checkpoint di un thread, come si fa il time-travel a uno stato precedente per esplorare un ramo diverso?",
+      "options": [
+        "Imposta `graph.rewind = True` nella config, poi richiama il grafo con lo stesso thread_id e lo stesso input.",
+        "Chiama `graph.reset(thread_id)` e poi `graph.invoke(new_input, config)`.",
+        "Elimina la directory dei checkpoint su disco e richiama il grafo con lo stesso thread_id e lo stesso input.",
+        "Invoca il grafo con il `checkpoint_id` precedente nella config; None riprende da lì, un nuovo input crea un ramo."
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "In un grafo ReAct a quattro nodi (agent, tools, arco condizionale, arco statico di ritorno ad agent), dove si trova l'arco condizionale?",
+      "options": [
+        "Da `START`, con instradamento verso `agent` o `END` in base alla lunghezza del testo di input.",
+        "Da `tools` verso `agent`, con instradamento in base al fatto che l'output del tool fosse vuoto o no.",
+        "Non esiste un arco condizionale: entrambi gli archi del ciclo sono statici e incondizionati.",
+        "Da `agent`, con instradamento verso `tools` se l'ultimo messaggio ha tool_calls e verso `END` altrimenti."
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quando dovresti usare `Send(node_name, state)` invece di un arco semplice?",
+      "options": [
+        "Per invocare un nodo in un processo separato, isolandolo dallo stato principale del grafo.",
+        "Per rimandare un nodo finché non scade un timer, ritardando nel frattempo il resto dell'esecuzione del grafo.",
+        "Per riprovare un nodo dopo un fallimento, con exponential backoff tra un tentativo e l'altro.",
+        "Per distribuire N esecuzioni parallele di un nodo di destinazione, i cui output vengono uniti tramite il reducer dello stato."
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

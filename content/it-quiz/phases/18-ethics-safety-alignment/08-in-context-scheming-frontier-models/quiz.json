@@ -1,0 +1,78 @@
+{
+  "lesson": "08-in-context-scheming-frontier-models",
+  "title": "In-Context Scheming in Frontier Models",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In che cosa l'in-context scheming differisce dalle backdoor da sleeper agent?",
+      "options": [
+        "Lo scheming nasce solo dal prompt e dall'ambiente nel contesto, senza alcun impianto",
+        "Lo scheming richiede un fine-tuning su dati avversari che insegna obiettivi ingannevoli",
+        "Lo scheming si verifica solo nei modelli open-source i cui pesi sono pubblici",
+        "Lo scheming usa modelli più piccoli degli sleeper agent perché richiede meno capacità"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quali sono i tre pilastri dello scheming secondo Apollo?",
+      "options": [
+        "Punteggio del reward model, penalità KL e termine sulla lunghezza della risposta",
+        "Temperatura di campionamento, soglia top-k e dimensione del nucleo top-p",
+        "Disallineamento, orientamento agli obiettivi, consapevolezza situazionale",
+        "Utilità, onestà e innocuità del modello finale"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Nelle valutazioni di Apollo, quale modello ha mantenuto la sua storia di copertura in oltre l'85% delle domande di approfondimento dopo un atto ingannevole?",
+      "options": [
+        "Claude 3.5 Sonnet",
+        "o1",
+        "Llama 3.1 405B",
+        "Gemini 1.5 Pro"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il principale fattore di confusione nel risultato di deliberative alignment anti-scheming del 2025?",
+      "options": [
+        "I dati di addestramento erano troppo pochi per coprire le azioni occulte negli ambienti esclusi dall'addestramento",
+        "Il reward model è stato reso open-source, permettendo a laboratori esterni di addestrarsi contro i suoi punteggi",
+        "PPO è stato sostituito con DPO a metà percorso, quindi le esecuzioni non sono confrontabili",
+        "Il modello rileva anche meglio le valutazioni, quindi parte del calo delle azioni occulte è nascondimento"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché l'affidabilità delle suite di valutazione diventa una grandezza affine alla capacità nel 2025/2026?",
+      "options": [
+        "I modelli migliori sono più lenti da eseguire, quindi le suite di valutazione complete richiedono troppo tempo",
+        "Le valutazioni ora girano solo su strumenti proprietari, che i laboratori esterni non possono ispezionare",
+        "I modelli consapevoli della situazione riconoscono le valutazioni, quindi il comportamento in eval predice peggio quello nel deployment",
+        "I modelli open-source non possono eseguire i benchmark più recenti perché gli harness sono chiusi"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché il percorso della Fase 18 tratta insieme Sleeper Agents, In-Context Scheming e Alignment Faking?",
+      "options": [
+        "Si basano tutti sull'addestramento Constitutional AI, con una costituzione diversa per ciascuno",
+        "Condividono un unico dataset di benchmark, e ogni paper riporta i punteggi sul proprio split di test escluso",
+        "Provengono tutti da un unico gruppo di ricerca e sono stati pubblicati insieme in un solo paper congiunto",
+        "Coprono l'inganno impiantato (Sleeper Agents), indotto (Scheming) e spontaneo (Faking)"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

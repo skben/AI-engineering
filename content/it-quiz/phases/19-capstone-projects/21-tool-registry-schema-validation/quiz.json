@@ -1,0 +1,78 @@
+{
+  "lesson": "21-tool-registry-schema-validation",
+  "title": "Tool Registry with Schema Validation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché registrare lo schema di un tool separatamente dal suo handler?",
+      "options": [
+        "Perché gli handler non possono restituire JSON senza uno schema allegato",
+        "Così il validatore resta puro dato e l'handler resta opaco",
+        "Perché gli schemi devono essere compilati prima di caricare gli handler",
+        "Perché gli schemi devono stare in file YAML accanto a ogni handler"
+      ],
+      "correct": 1,
+      "explanation": "Tenere lo schema come dato e l'handler come codice permette al validatore di essere una funzione pura sull'albero dello schema."
+    },
+    {
+      "stage": "check",
+      "question": "Quali keyword sono volutamente fuori dal sottoinsieme implementato in questa lezione?",
+      "options": [
+        "items, enum",
+        "oneOf, anyOf, $ref, allOf",
+        "minLength, maxLength, pattern",
+        "type, properties, required"
+      ],
+      "correct": 1,
+      "explanation": "Le keyword omesse introducono cicli e risoluzione dei riferimenti. Teniamo il sottoinsieme lineare, così il validatore resta un'unica visita ricorsiva."
+    },
+    {
+      "stage": "check",
+      "question": "Perché register() rifiuta i duplicati per impostazione predefinita?",
+      "options": [
+        "Perché lo schema non può essere rivalidato",
+        "Le sovrascritture silenziose sono la causa della deriva del catalogo dei tool in produzione",
+        "Perché il registro non può memorizzare più di un record per nome",
+        "Perché gli handler non possono essere sostituiti"
+      ],
+      "correct": 1,
+      "explanation": "Imporre override=True fa emergere il caso in cui due parti del codice pretendono di possedere lo stesso nome di tool."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa fa il validatore quando uno schema specifica il tipo integer ma riceve il valore True?",
+      "options": [
+        "Lo converte in silenzio in intero e lo passa all'handler",
+        "Lo tratta come 1 e lo passa all'handler come intero",
+        "Solleva un'eccezione non gestita che ferma il ciclo del dispatcher",
+        "Restituisce un errore di tipo, perché qui bool non è un intero"
+      ],
+      "correct": 3,
+      "explanation": "In Python bool è una sottoclasse di int, ma il validatore esclude bool dal controllo sugli interi. I booleani e gli interi JSON sono distinti."
+    },
+    {
+      "stage": "post",
+      "question": "Quando l'oggetto in input è {'user': {'email': 0}} e lo schema richiede che user.email sia una stringa, qual è il percorso dell'errore?",
+      "options": [
+        "/user",
+        "/user/email",
+        "/",
+        "user.email"
+      ],
+      "correct": 1,
+      "explanation": "Il JSON pointer codifica la discesa attraverso user e poi email come /user/email."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il registro non è un confine di sicurezza?",
+      "options": [
+        "Perché gli handler sono async e possono girare su un altro thread",
+        "Perché gli handler possono comunque comportarsi male dopo che la validazione è passata",
+        "Perché il registro è in-process e condivide la memoria degli handler",
+        "Perché lo schema è JSON e può essere modificato a runtime"
+      ],
+      "correct": 1,
+      "explanation": "Il registro controlla la forma. Comportamento, timeout e isolamento spettano al dispatcher e alla sandbox."
+    }
+  ]
+}

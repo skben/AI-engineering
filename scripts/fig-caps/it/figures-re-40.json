@@ -1,0 +1,3 @@
+{
+  "re-40-call-through-three-formats": "I riquadri pieni sono fasi già raggiunte, il contorno blu è la fase corrente, i riquadri tratteggiati sono fasi ancora da venire. Nella griglia una cella blu significa che il metodo ha trovato o nominato l'inizio di quella funzione, una cella grigia che l'ha mancato, e una cella ambra indicherebbe una firma associata al nome sbagliato."
+}

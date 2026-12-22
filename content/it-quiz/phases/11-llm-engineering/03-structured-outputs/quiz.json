@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Perché è difficile ottenere un output JSON strutturato dagli LLM?",
+    "options": [
+      "JSON è un formato troppo complesso per gli LLM, quindi i loro layer di output non riescono a rappresentare parentesi graffe e virgolette",
+      "I modelli generano testo token per token, quindi possono comparire JSON non validi, per esempio con parentesi mancanti o testo extra",
+      "Gli LLM non possono generare JSON perché i loro tokenizer non hanno token per parentesi graffe, virgolette o due punti",
+      "Gli LLM producono solo testo semplice, quindi formati strutturati come JSON sono fuori dalla loro portata"
+    ],
+    "correct": 1,
+    "explanation": "Gli LLM generano token in modo autoregressivo. Possono aggiungere una virgola finale, dimenticare una parentesi di chiusura, includere formattazione markdown attorno al JSON o inventare campi extra (allucinazioni). Ogni token è indipendente, quindi la validità strutturale non è garantita.",
+    "stage": "pre"
+  },
+  {
+    "question": "Che cos'è il constrained decoding?",
+    "options": [
+      "Limitare in modo permanente la dimensione del vocabolario del modello eliminando i token rari dal suo tokenizer",
+      "Usare un modello più piccolo il cui spazio di output è più ristretto di quello del modello originale",
+      "Comprimere il testo di output dopo la generazione perché rientri in un budget fisso di token",
+      "Limitare i token consentiti a ogni step perché l'output rispetti una grammatica o uno schema"
+    ],
+    "correct": 3,
+    "explanation": "Il constrained decoding maschera i token non validi a ogni step di generazione. Dopo una parentesi graffa di apertura sono ammesse solo chiavi JSON valide. Dopo i due punti, solo token di valore validi. Questo garantisce la validità strutturale a livello di token.",
+    "stage": "pre"
+  },
+  {
+    "question": "Qual è il vantaggio di usare i modelli Pydantic per validare l'output degli LLM?",
+    "options": [
+      "Definiscono schemi tipizzati che validano, analizzano e rifiutano gli output malformati con errori chiari",
+      "Rendono più veloci le chiamate API mettendo in cache gli output validati tra richieste ripetute al modello",
+      "Riducono l'uso di token comprimendo il JSON in un formato binario più corto prima dell'invio",
+      "Migliorano l'accuratezza del modello facendo fine-tuning sui nomi e sui tipi dei campi dello schema"
+    ],
+    "correct": 0,
+    "explanation": "Pydantic fa rispettare tipi, campi obbligatori, vincoli sui valori e strutture annidate. Quando l'LLM produce un output non valido, Pydantic fornisce messaggi di errore specifici che si possono rimandare al modello per l'autocorrezione.",
+    "stage": "post"
+  },
+  {
+    "question": "Che cosa fare quando l'LLM restituisce JSON non valido nonostante le istruzioni?",
+    "options": [
+      "Passare a un altro modello, perché quello attuale non è proprio in grado di produrre JSON valido",
+      "Riprovare rimandando al modello l'errore di validazione come contesto per un tentativo corretto",
+      "Aumentare la temperatura perché il modello campioni più formati finché uno non viene analizzato correttamente",
+      "Correggere il JSON a mano ogni volta che una risposta fallisce, poi riutilizzare la copia riparata"
+    ],
+    "correct": 1,
+    "explanation": "Funziona bene un ciclo di retry con feedback sull'errore: analizza l'output, intercetta gli errori di validazione, rimanda il messaggio di errore come contesto ('Il tuo output aveva questo errore: ... Correggilo'). La maggior parte dei modelli si autocorregge al secondo tentativo.",
+    "stage": "post"
+  },
+  {
+    "question": "Quando usare la modalità JSON nativa dell'API rispetto all'estrazione JSON basata sul prompt?",
+    "options": [
+      "Modalità nativa per una struttura garantita; basata sul prompt quando il modello deve ragionare su cosa estrarre",
+      "Usa sempre la modalità JSON nativa, perché ragiona meglio del prompting su cosa estrarre",
+      "Usa l'estrazione basata sul prompt; i provider hanno dichiarato obsoleta la modalità JSON nativa",
+      "Producono risultati identici; differiscono il prezzo per chiamata e la latenza"
+    ],
+    "correct": 0,
+    "explanation": "La modalità JSON nativa (response_format di OpenAI, tool_use di Anthropic) garantisce una struttura JSON valida. L'estrazione basata sul prompt è più flessibile per ragionamenti complessi su quali campi popolare. Usa la modalità nativa quando la struttura conta di più.",
+    "stage": "post"
+  }
+]

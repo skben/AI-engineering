@@ -1,0 +1,102 @@
+{
+  "lesson": "17-chatbots-rule-to-neural",
+  "title": "Chatbots — Rule-Based to Neural to LLM Agents",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa fa una macchina a stati di slot filling in un chatbot basato su regole?",
+      "options": [
+        "Sceglie la risposta più fluida da un elenco ordinato di candidati generati",
+        "Calcola l'embedding del messaggio dell'utente e restituisce il testo di risposta memorizzato più vicino",
+        "Tiene traccia degli slot obbligatori ancora mancanti e li chiede uno alla volta",
+        "Rileva il sarcasmo nel messaggio dell'utente, poi ammorbidisce il tono della risposta"
+      ],
+      "correct": 2,
+      "explanation": "Lo slot filling raccoglie in modo iterativo i parametri strutturati di cui ha bisogno un gestore di task."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché la chat basata sul recupero resiste alle allucinazioni?",
+      "options": [
+        "Usa BM25",
+        "Usa embedding che verificano ogni risposta rispetto a un database di fatti",
+        "Rifiuta tutte le query fuori dalla distribuzione dei dati di addestramento",
+        "Restituisce risposte preconfezionate da un insieme curato invece di generare"
+      ],
+      "correct": 3,
+      "explanation": "Il recupero propone risposte già scritte; senza generazione non ci sono contenuti inventati."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa distingue un loop di agent LLM da una singola chiamata a un LLM?",
+      "options": [
+        "Una finestra di contesto più grande che contiene l'intera cronologia degli output degli strumenti",
+        "L'uso della decodifica greedy invece del campionamento per ogni argomento di tool call",
+        "L'uso di una softmax su un vocabolario di azioni più grande a ogni passo",
+        "Un controller che alterna chiamate all'LLM e chiamate a strumenti fino a una risposta finale"
+      ],
+      "correct": 3,
+      "explanation": "Gli agent aggiungono un ciclo pianifica-agisci-osserva con tool call e una condizione di terminazione."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il routing ibrido (regole + recupero + agent LLM) è lo standard di produzione nel 2026?",
+      "options": [
+        "Evita del tutto gli embedding, costosi da aggiornare su scala di produzione",
+        "Nessun singolo design si adatta a tutte le richieste, quindi regole, recupero e agent si dividono il lavoro",
+        "È più economico da mantenere, perché un singolo prompt di agent sostituisce ogni altra regola",
+        "Elimina la necessità di valutazione perché ogni stadio del router è deterministico"
+      ],
+      "correct": 1,
+      "explanation": "I sistemi ibridi usano regole deterministiche per le azioni rischiose e riservano gli agent LLM alle query aperte."
+    },
+    {
+      "stage": "check",
+      "question": "Che cos'è la prompt injection?",
+      "options": [
+        "Un tipo di attacco al tokenizer che corrompe gli ID dei token nel file del vocabolario",
+        "L'iniezione di token extra negli embedding per alterare i punteggi di similarità",
+        "Solo una variante della SQL injection, rivolta alle query al database vettoriale",
+        "Testo diretto o trasportato da documenti che tenta di scavalcare il system prompt"
+      ],
+      "correct": 3,
+      "explanation": "La prompt injection riscrive il comportamento dell'agent tramite testo non fidato nell'input dell'utente o negli output degli strumenti."
+    },
+    {
+      "stage": "post",
+      "question": "Quale rischio della OWASP Top 10 (LLM Apps 2025) è classificato come LLM01?",
+      "options": [
+        "SQL injection nel livello delle query al database",
+        "Controllo degli accessi errato sugli endpoint di amministrazione",
+        "Deserializzazione insicura dei file del modello",
+        "Prompt injection (diretta e indiretta)"
+      ],
+      "correct": 3,
+      "explanation": "La prompt injection è LLM01 nella OWASP LLM Apps Top 10 (2025)."
+    },
+    {
+      "stage": "post",
+      "question": "Quale pattern di mitigazione riduce la prompt injection indiretta separando la pianificazione dall'esecuzione?",
+      "options": [
+        "Plan-Verify-Execute: prima si pianifica, poi si verifica ogni azione rispetto al piano",
+        "Finestre di contesto più corte, così il testo iniettato viene troncato prima dell'uso",
+        "Temperature più bassa, così l'agent ignora le istruzioni che non ha pianificato",
+        "Un modello più grande che resiste alle istruzioni nascoste nell'output degli strumenti"
+      ],
+      "correct": 0,
+      "explanation": "PVE controlla ogni passo rispetto al piano concordato, così le istruzioni iniettate dagli output degli strumenti vengono respinte."
+    },
+    {
+      "stage": "post",
+      "question": "Perché le azioni distruttive (pagamenti, cancellazioni) devono passare da un flusso strutturato anche in un sistema ad agent LLM?",
+      "options": [
+        "Un LLM non può chiamare direttamente gli strumenti a meno che un flusso racchiuda ogni chiamata",
+        "La beam search non è sicura perché ordina le azioni di pagamento in base alla probabilità grezza",
+        "Invenzioni e injection fanno sì che un LLM da solo non possa autorizzare atti irreversibili",
+        "Gli LLM sono troppo lenti, quindi le chiamate di pagamento andrebbero in timeout prima della fine della generazione"
+      ],
+      "correct": 2,
+      "explanation": "Allucinazione e injection rendono insicure le azioni irreversibili affidate a puri agent LLM; servono flussi di conferma deterministici."
+    }
+  ]
+}

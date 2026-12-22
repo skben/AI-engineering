@@ -1,0 +1,102 @@
+{
+  "lesson": "16-text-generation-pre-transformer",
+  "title": "Text Generation Before Transformers — N-gram Language Models",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa stima un language model a n-grammi?",
+      "options": [
+        "Embedding di documenti a partire da conteggi di co-occorrenza",
+        "La distanza di edit tra parole vicine nel testo",
+        "P(parola successiva | n-1 parole precedenti) a partire dai conteggi",
+        "P(etichetta | documento)"
+      ],
+      "correct": 2,
+      "explanation": "Un LM a n-grammi modella P(w | ultime n-1 parole) tramite le occorrenze contate."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale problema risolve lo smoothing nei modelli a n-grammi?",
+      "options": [
+        "La perdita di precisione numerica nel conteggio di n-grammi lunghi",
+        "Gli n-grammi mai visti ottengono probabilità zero, azzerando intere frasi",
+        "L'uso di memoria delle tabelle di conteggio su vocabolari molto grandi",
+        "Il disallineamento di tokenizzazione tra i corpus di addestramento e di test"
+      ],
+      "correct": 1,
+      "explanation": "Lo smoothing ridistribuisce la massa di probabilità in modo che gli n-grammi mai visti abbiano probabilità non nulla."
+    },
+    {
+      "stage": "check",
+      "question": "Quale intuizione rende lo smoothing di Kneser-Ney migliore del semplice absolute discounting?",
+      "options": [
+        "Usa un n più grande, così i contesti più rari sono coperti meglio",
+        "Usa pesi TF-IDF per decidere quali n-grammi tenere o potare",
+        "Usa la discesa del gradiente per adattare lo sconto a ogni ordine di n-gramma",
+        "Valuta gli ordini inferiori in base ai contesti distinti, non alla frequenza grezza"
+      ],
+      "correct": 3,
+      "explanation": "La probabilità di continuazione premia la diversità dei contesti, non solo il conteggio grezzo."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa misura la perplexity?",
+      "options": [
+        "Il numero di n-grammi distinti osservati nel corpus di controllo",
+        "L'esponenziale della log-verosimiglianza negativa media per token di controllo",
+        "La cross-entropy delle etichette sull'insieme di classificazione di controllo",
+        "Il throughput di generazione in token al secondo su una GPU"
+      ],
+      "correct": 1,
+      "explanation": "Perplexity = exp(- media di log P); un valore più basso significa che il modello è meno sorpreso dal testo di test."
+    },
+    {
+      "stage": "check",
+      "question": "Perché training e test set devono usare la stessa tokenizzazione quando si confrontano i valori di perplexity?",
+      "options": [
+        "Per evitare token OOV che compaiono nel test set ma non nel training",
+        "La perplexity dipende dalla tokenizzazione, quindi valori con tokenizzazioni diverse non sono confrontabili",
+        "Lo richiede la discesa del gradiente affinché l'ottimizzatore converga in modo affidabile",
+        "Per controllare la dimensione del batch usata nel valutare entrambi gli split"
+      ],
+      "correct": 1,
+      "explanation": "Tokenizzazioni diverse cambiano il numero di token e la verosimiglianza, rendendo i valori di perplexity non confrontabili."
+    },
+    {
+      "stage": "post",
+      "question": "Perché le frasi generate da un LM a trigrammi sembrano localmente fluide ma globalmente incoerenti?",
+      "options": [
+        "Il contesto locale a trigrammi guida ogni parola, ma la memoria si ferma a n-1 token",
+        "Omettono la punteggiatura, quindi i confini delle frasi si confondono",
+        "Usano lo smoothing di Laplace, che sparge massa su parole casuali",
+        "La beam search fallisce perché i punteggi dei trigrammi sono troppo piatti per ordinare i percorsi"
+      ],
+      "correct": 0,
+      "explanation": "Condizionare solo sugli ultimi n-1 token rende casuale la coerenza a lungo raggio."
+    },
+    {
+      "stage": "post",
+      "question": "Dove i modelli a n-grammi sono ancora in produzione nel 2026?",
+      "options": [
+        "Nella traduzione multilingue, dove le tabelle di conteggio gestiscono bene il riordino delle parole",
+        "Nel riassunto di documenti lunghi, con punteggio delle frasi basato sui conteggi",
+        "Nei chatbot open-domain, dove i conteggi di trigrammi producono risposte aperte fluide",
+        "Nei percorsi critici per la latenza, come il rescoring ASR e l'autocompletamento on-device"
+      ],
+      "correct": 3,
+      "explanation": "I modelli a n-grammi in stile KenLM servono ancora come componenti veloci on-device o di rescoring."
+    },
+    {
+      "stage": "post",
+      "question": "Perché si raccomanda ancora di calcolare una baseline a n-grammi prima di dichiarare 'buono' un LM neurale?",
+      "options": [
+        "Accelera l'addestramento perché i suoi conteggi inizializzano i pesi neurali",
+        "Lo richiede ROUGE, perché la metrica è definita rispetto ai modelli a n-grammi",
+        "Rimuove i token OOV dai dati di test del modello neurale prima del calcolo del punteggio",
+        "Se un LM transformer batte di poco un Kneser-Ney ben tarato, la pipeline ha qualcosa che non va"
+      ],
+      "correct": 3,
+      "explanation": "Le baseline KN sono sorprendentemente forti; un LM neurale dovrebbe vincere con ampio margine, altrimenti c'è un bug."
+    }
+  ]
+}

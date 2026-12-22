@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è la differenza principale tra un container Docker e una macchina virtuale?",
+      "options": [
+        "Nessuna differenza reale: entrambi avviano un kernel guest separato",
+        "I container sono più lenti delle VM ma isolano in modo più sicuro",
+        "I container condividono il kernel dell'host; le VM eseguono un intero OS guest",
+        "I container possono eseguire solo Linux, mentre le VM supportano qualsiasi OS"
+      ],
+      "correct": 2,
+      "explanation": "I container condividono il kernel dell'host e isolano a livello di processo, quindi si avviano in pochi secondi. Le VM eseguono un OS guest completo con il proprio kernel: richiedono più risorse e si avviano più lentamente."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cos'è un Dockerfile?",
+      "options": [
+        "Un file di configurazione con le impostazioni del daemon Docker",
+        "Le istruzioni per costruire un'immagine Docker, un layer alla volta",
+        "Un file che elenca i container in esecuzione sull'host",
+        "Un file di log che registra l'attività di ogni container"
+      ],
+      "correct": 1,
+      "explanation": "Un Dockerfile contiene istruzioni in sequenza (FROM, RUN, COPY, ecc.) che Docker esegue per costruire un'immagine. Ogni istruzione crea un layer messo in cache."
+    },
+    {
+      "stage": "post",
+      "question": "Perché i volume mount sono fondamentali per lo sviluppo di AI con Docker?",
+      "options": [
+        "Conservano modelli, dataset e codice quando ricostruisci i container",
+        "I volumi sono necessari perché i pacchetti Python si installino correttamente",
+        "I volumi permettono a più container di condividere la stessa GPU",
+        "I volumi velocizzano i container sfruttando la velocità del disco dell'host"
+      ],
+      "correct": 0,
+      "explanation": "Senza volumi, tutto ciò che sta dentro un container va perso quando si ferma. I volume mount mappano directory dell'host nel container, così i pesi dei modelli (14+ GB) e i dataset sopravvivono alle ricostruzioni."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa rende possibile l'NVIDIA Container Toolkit?",
+      "options": [
+        "Installare i driver CUDA dentro il container",
+        "Eseguire container per GPU NVIDIA su hardware AMD",
+        "Esporre le GPU dell'host ai container Docker tramite il flag --gpus",
+        "Compilare codice CUDA durante la build Docker"
+      ],
+      "correct": 2,
+      "explanation": "L'NVIDIA Container Toolkit è un hook del runtime che espone le GPU dell'host ai container. Il toolkit CUDA vive dentro il container, ma il driver della GPU è condiviso dall'host."
+    },
+    {
+      "stage": "post",
+      "question": "In un file Docker Compose per l'AI, come raggiunge il servizio 'ai-dev' il database vettoriale 'qdrant'?",
+      "options": [
+        "Montando un volume condiviso tra i due container",
+        "Usando l'indirizzo IP della macchina host e la porta mappata",
+        "Configurando un tunnel VPN tra i due container",
+        "Usando 'qdrant' come hostname sulla rete condivisa di Compose"
+      ],
+      "correct": 3,
+      "explanation": "Docker Compose crea automaticamente una rete condivisa in cui i servizi si raggiungono per nome. Il container ai-dev si collega a 'http://qdrant:6333' usando il nome del servizio come hostname."
+    }
+  ]
+}

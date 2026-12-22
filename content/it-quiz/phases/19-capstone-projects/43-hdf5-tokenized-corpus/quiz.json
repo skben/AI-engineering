@@ -1,0 +1,78 @@
+{
+  "lesson": "43-hdf5-tokenized-corpus",
+  "title": "HDF5 Tokenized Corpus",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché memorizzare il corpus tokenizzato in un dataset HDF5 ridimensionabile e suddiviso in chunk anziché in JSONL?",
+      "options": [
+        "HDF5 offre letture a chunk, adatte alla cache, con accesso casuale O(1)",
+        "JSONL è deprecato nella libreria standard di Python dalla versione 3.11",
+        "Nessun vantaggio reale; è una scelta di stile dell'autore della lezione",
+        "HDF5 ha un logo più piccolo e un'installazione più leggera sui nodi di addestramento"
+      ],
+      "correct": 0,
+      "explanation": "Il dataloader vuole un flusso piatto di token con porzioni indirizzabili; HDF5 lo fornisce in modo nativo."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la regola giusta per dimensionare il chunk HDF5 rispetto al window_size del trainer?",
+      "options": [
+        "Scegliere il chunk più grande che entra nella RAM, così le letture richiedono meno seek",
+        "Scegliere sempre chunk=1",
+        "Impostare il chunk a un multiplo di window_size così i campioni cadono in uno o due chunk",
+        "Scegliere un chunk uguale alla lunghezza del documento così ogni documento è una sola lettura"
+      ],
+      "correct": 2,
+      "explanation": "Chunk non allineati dimezzano il throughput perché ogni campione a cavallo di due chunk invece di uno."
+    },
+    {
+      "stage": "check",
+      "question": "Perché token_count è memorizzato come attributo HDF5 e non dedotto dalla forma del dataset?",
+      "options": [
+        "L'ultimo chunk può essere pieno solo in parte, quindi i lettori hanno bisogno della fine reale",
+        "Le forme sono lente da leggere dai metadati del file a ogni apertura del dataset",
+        "Gli attributi sono più facili da leggere nei visualizzatori di file rispetto alle forme dei dataset",
+        "Gli attributi sono obbligatori per i dataset scritti dalla libreria HDF5"
+      ],
+      "correct": 0,
+      "explanation": "Il layout a chunk a volte lascia slot finali inutilizzati; l'attributo riporta il valore vero."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa ottiene il writer facendo buffering dei token fino a chunk_size prima di ogni resize?",
+      "options": [
+        "Le scritture restano allineate ai chunk, evitando la frammentazione da resize di un token alla volta",
+        "Riduce la dimensione del vocabolario fondendo i token rari prima di ogni scrittura",
+        "Accelera sha256",
+        "Risparmia qualche ciclo di CPU saltando la contabilità del resize per ogni token"
+      ],
+      "correct": 0,
+      "explanation": "Accumulare e poi estendere alla dimensione del chunk è l'unico modo per mantenere i chunk HDF5 contigui su disco."
+    },
+    {
+      "stage": "post",
+      "question": "Perché swmr=True si apre lato lettore e non lato writer?",
+      "options": [
+        "La modalità SWMR permette ai worker del dataloader di leggere il file in sicurezza",
+        "Preferenza casuale degli autori della libreria del dataloader",
+        "Prestazioni, perché i lettori saltano i controlli del lock del file all'apertura",
+        "Sicurezza, perché i lettori non devono modificare gli shard condivisi"
+      ],
+      "correct": 0,
+      "explanation": "Mescolare le due modalità è la causa più comune degli errori 'file is locked'."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa serve a rendere esplicito il token id di confine?",
+      "options": [
+        "La compressione dei documenti ripetuti dentro una finestra impacchettata",
+        "I limiti della dimensione del vocabolario per le finestre di addestramento impacchettate",
+        "Dati casuali inseriti tra le finestre di addestramento impacchettate",
+        "I confini tra documenti dentro una finestra di addestramento impacchettata"
+      ],
+      "correct": 3,
+      "explanation": "Senza un confine esplicito il trainer impara i confini come rumore; con esso il confine diventa un separatore utilizzabile."
+    }
+  ]
+}

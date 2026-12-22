@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale differenza architetturale distingue un world model condizionato dalle azioni (Genie 3) da un modello di pura generazione video (Sora 2)?",
+      "options": [
+        "Cambiano i dataset di addestramento, mentre architettura e condizionamento sono identici",
+        "I world model funzionano solo su scene 3D renderizzate da un game engine, non su video del mondo reale",
+        "I generatori video seguono un prompt da t=0; i world model prendono un'azione per frame per guidare la scena",
+        "I modelli condizionati dalle azioni sono più piccoli, con molti meno parametri dei generatori video"
+      ],
+      "correct": 2,
+      "explanation": "Sora 2 è autoregressivo su token spazio-temporali; il suo prompt imposta la scena, ma non puoi cambiare direzione a metà rollout. Genie 3 inferisce o riceve un'azione latente a ogni passo e condiziona su di essa la predizione del frame successivo, permettendo all'utente di interagire con il mondo simulato. Questa interattività è ciò che rende un modello un \"simulatore di mondi\" anziché un generatore video."
+    },
+    {
+      "stage": "pre",
+      "question": "Cosa significa attenzione divisa (divided attention) in un transformer per video?",
+      "options": [
+        "Metà dei token viene mascherata a caso in ogni blocco per ridurre il costo dell'attenzione",
+        "L'attenzione è divisa tra le GPU, con ogni dispositivo che gestisce un diverso insieme di frame",
+        "Ogni blocco esegue prima l'attenzione temporale, poi quella spaziale, invece di un'unica attenzione congiunta",
+        "Solo metà dei layer esegue l'attenzione, mentre l'altra metà usa convoluzioni temporali più economiche"
+      ],
+      "correct": 2,
+      "explanation": "L'attenzione congiunta completa sui token spazio-temporali è proibitiva: per T=150 token temporali e una griglia spaziale 60x45 (2700 token spaziali), la congiunta (T*H*W)^2 ≈ 1.6e11 coppie. L'attenzione divisa esegue quella temporale a ogni posizione spaziale (H*W * T^2 ≈ 6.1e7) e quella spaziale a ogni istante (T * (H*W)^2 ≈ 1.1e9): vari ordini di grandezza in meno. TimeSformer ha introdotto questo schema; quasi ogni DiT video del 2026 (Sora, Wan, HunyuanVideo) usa una variante divisa o a finestre."
+    },
+    {
+      "stage": "post",
+      "question": "Il rilascio 2026 di Sora 2 pubblicizzava una migliore plausibilità fisica. Quali modalità di fallimento specifiche prendeva di mira?",
+      "options": [
+        "Peso, equilibrio, permanenza degli oggetti e causa-effetto, come le collisioni",
+        "La durata del video, così che le clip lunghe non finiscano più bruscamente a metà scena",
+        "Il rendering del testo nelle immagini, come cartelli e didascalie leggibili nei frame",
+        "Bilanciamento del colore e contrasto, come un'esposizione stabile tra le inquadrature di una clip"
+      ],
+      "correct": 0,
+      "explanation": "I modelli video della generazione precedente fallivano notoriamente su scene come mangiare spaghetti, bere da un bicchiere e oggetti persistenti: le mani attraversavano gli oggetti, gli elementi sparivano a metà azione. Sora 2 dichiara esplicitamente miglioramenti su peso, equilibrio, permanenza degli oggetti e causa-effetto, misurati su benchmark di plausibilità interni e pubblici. Sono i difetti di qualità dominanti su cui il settore sta ancora lavorando."
+    },
+    {
+      "stage": "post",
+      "question": "Nello stack robotico emergente (VLM + generazione video + inverse dynamics), cosa fa il modello di inverse dynamics?",
+      "options": [
+        "Mappa un'osservazione corrente e una successiva desiderata nell'azione motoria che le collega",
+        "Etichetta ogni frame di addestramento con una didascalia testuale degli oggetti e della scena visibili",
+        "Genera il frame successivo a partire dal frame corrente e dall'azione motoria scelta",
+        "Addestra il VLM sui rollout del modello video, usando le azioni che predice"
+      ],
+      "correct": 0,
+      "explanation": "Il VLM pianifica, il modello video immagina e il modello di inverse dynamics trasforma l'immaginazione in comandi motori. Date due osservazioni consecutive, l'inverse dynamics si chiede: quale azione ha prodotto questa transizione? Questo stack a tre componenti permette a un robot di addestrarsi in gran parte in un simulatore appreso, usando il modello video per generare i dati e quello di inverse dynamics per eseguire."
+    },
+    {
+      "stage": "post",
+      "question": "I team di guida autonoma usano i world model (Cosmos-Drive, Gaia-2, DrivingWorld) per sostituire quale costo?",
+      "options": [
+        "La svalutazione dei veicoli, dovuta alla perdita di valore di rivendita di ogni auto di test",
+        "I premi assicurativi effettivi della flotta di auto",
+        "I pedaggi stradali, perché i viaggi di test simulati non passano da un casello",
+        "Il costo della raccolta di dati reali per i casi limite rari o pericolosi"
+      ],
+      "correct": 3,
+      "explanation": "Raccogliere dati di guida su casi limite richiede milioni di miglia nel mondo reale. Cosmos-Drive, Gaia-2 e DrivingWorld li generano condizionati su traiettorie e mappe. I team usano questi dati per ampliare i set di addestramento, valutare i planner in condizioni riproducibili e ridurre il rischio di scenari che non potrebbero guidare nella realtà per ragioni etiche. Sostituire una parte della raccolta reale con la sintesi è una delle vittorie più nette in produzione per i world model video nel 2026."
+    }
+  ]
+}

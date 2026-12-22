@@ -1,0 +1,102 @@
+{
+  "lesson": "25-entity-linking",
+  "title": "Entity Linking & Disambiguation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa aggiunge l'entity linking rispetto al NER?",
+      "options": [
+        "La polarità del sentiment per ogni menzione di entità trovata nel testo",
+        "I tag di parte del discorso per ogni menzione di entità nel testo della frase",
+        "Associa ogni menzione rilevata a una voce univoca della knowledge base",
+        "Le traduzioni di ogni menzione di entità in diverse altre lingue"
+      ],
+      "correct": 2,
+      "explanation": "L'EL trasforma una menzione in un id canonico della KB, disambiguando tra entità con lo stesso nome."
+    },
+    {
+      "stage": "pre",
+      "question": "Quali sono i due sotto-task principali dell'entity linking?",
+      "options": [
+        "Generazione dei candidati (si preselezionano le voci) e disambiguazione (se ne sceglie una)",
+        "Calcolare l'embedding di ogni menzione, poi raggruppare i vettori in entità",
+        "POS tagging e lemmatizzazione di ogni menzione prima della ricerca nella KB",
+        "Tokenizzazione e dependency parsing della frase attorno a ogni menzione"
+      ],
+      "correct": 0,
+      "explanation": "L'EL si scompone in proposta dei candidati e successivo ranking in base all'aderenza al contesto."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la mention recall va riportata insieme all'accuratezza della disambiguazione?",
+      "options": [
+        "La disambiguazione non può recuperare i candidati che la generazione ha mancato",
+        "La mention recall è obbligatoria secondo il GDPR per i campi di dati personali",
+        "La recall è richiesta da spaCy prima che il suo entity linker funzioni",
+        "La recall sostituisce la precision come metrica standard per il linking"
+      ],
+      "correct": 0,
+      "explanation": "Se i candidati non contengono l'entità corretta, nessun disambiguatore può rimediare; la recall pone un limite alla qualità della pipeline."
+    },
+    {
+      "stage": "check",
+      "question": "Come esegue l'entity linking GENRE?",
+      "options": [
+        "Decodifica il nome dell'entità token per token su un trie di nomi validi",
+        "Calcolando il TF-IDF tra ogni menzione e le descrizioni delle voci della KB",
+        "Tramite BM25",
+        "Tramite PageRank sul grafo dei link ipertestuali tra le voci della knowledge base"
+      ],
+      "correct": 0,
+      "explanation": "GENRE genera il nome canonico della KB con decodifica vincolata, garantendo un id valido."
+    },
+    {
+      "stage": "check",
+      "question": "Che cos'è la gestione NIL nell'entity linking?",
+      "options": [
+        "Saltare ogni menzione che ha più di un candidato",
+        "Restituire l'intera lista dei candidati per una revisione a valle",
+        "Convertire l'input in minuscolo così i candidati corrispondono senza distinguere le maiuscole",
+        "Predire 'non presente nella KB' quando nessun candidato è una corrispondenza reale"
+      ],
+      "correct": 3,
+      "explanation": "La predizione NIL evita di indovinare id sbagliati della KB per entità che la KB non copre."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il popularity bias danneggia l'entity linking nei domini specializzati?",
+      "options": [
+        "La popolarità aiuta la recall, quindi le voci specializzate vengono potenziate troppo",
+        "La popolarità elimina le predizioni NIL forzando ogni menzione a essere collegata",
+        "Favorisce solo le entità più vecchie, perché quelle nuove non hanno alcuna pagina",
+        "I modelli addestrati sul web predicono troppo spesso le entità frequenti rispetto a quelle più rare"
+      ],
+      "correct": 3,
+      "explanation": "I prior di popolarità spostano le predizioni lontano dalle omonimie meno comuni e specifiche del dominio."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è un pattern sicuro di EL con LLM nel 2026?",
+      "options": [
+        "Dare il prompt 'trova l'entità' e fidarsi della risposta generata",
+        "Fornire i candidati e vincolare l'output JSON a id della KB validi",
+        "Generazione libera dei nomi delle entità, con corrispondenza fatta dopo",
+        "Saltare la generazione dei candidati e lasciare che l'LLM ricordi da solo gli id"
+      ],
+      "correct": 1,
+      "explanation": "Vincolare l'LLM a una lista di candidati valida impedisce id della KB inventati e mantiene l'output interrogabile."
+    },
+    {
+      "stage": "post",
+      "question": "Perché i confini delle menzioni NER devono essere esatti perché l'entity linking funzioni?",
+      "options": [
+        "La precisione dei confini influisce solo sulle metriche NER, non sulla qualità del link",
+        "I confini rompono le ricerche su Wikipedia perché i titoli ignorano gli spazi",
+        "Tagliare 'Bank of America' in 'Bank' fa emergere candidati sbagliati",
+        "I confini cambiano la tokenizzazione, il che rompe le ricerche degli id della KB"
+      ],
+      "correct": 2,
+      "explanation": "Le menzioni con confini sbagliati recuperano l'insieme di alias sbagliato, propagando gli errori nella disambiguazione."
+    }
+  ]
+}

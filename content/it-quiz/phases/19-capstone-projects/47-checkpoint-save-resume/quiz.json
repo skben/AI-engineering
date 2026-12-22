@@ -1,0 +1,78 @@
+{
+  "lesson": "47-checkpoint-save-resume",
+  "title": "Checkpoint Save and Resume",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale insieme descrive meglio un checkpoint di addestramento completo?",
+      "options": [
+        "Qualsiasi cosa torch.save() sappia serializzare, inclusi i file handle aperti e il data loader attivo",
+        "Stato di modello, optimizer e scheduler, contatori degli step, storico della loss e ogni stato RNG in uso",
+        "Solo i pesi del modello, poiché lo stato di optimizer e scheduler si ricostruisce da essi alla ripresa",
+        "Solo lo storico della loss e il contatore degli step, poiché i pesi si possono rigiocare dai log"
+      ],
+      "correct": 1,
+      "explanation": "La ripresa deve percorrere la stessa traiettoria. Senza i momenti dell'optimizer, la posizione dello scheduler e lo stato RNG, la loss ripresa è una curva diversa."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché il saver scrive su un file temporaneo e poi rinomina invece di scrivere direttamente il nome di destinazione?",
+      "options": [
+        "I/O più veloce",
+        "Il rename POSIX dentro una directory è atomico, quindi un crash a metà scrittura lascia al suo posto il file buono precedente",
+        "Deduplica il file calcolando l'hash della copia temporanea e creando hard link a shard identici tra le run",
+        "Aggira fsync, perché il rename costringe il kernel a scaricare su disco i blocchi di dati"
+      ],
+      "correct": 1,
+      "explanation": "atomic_save chiama os.replace partendo da un file temporaneo nella stessa directory. I rename tra dispositivi diversi perdono l'atomicità, ed ecco perché il file temporaneo deve stare nella directory di destinazione."
+    },
+    {
+      "stage": "check",
+      "question": "Perché un checkpoint a shard memorizza in index.json uno sha256 per ogni shard?",
+      "options": [
+        "Così il loader può rilevare uno shard troncato o manomesso invece di fondere silenziosamente uno state_dict corrotto",
+        "Perché torch.load rifiuta di aprire uno shard a meno che nell'indice ci sia un digest corrispondente",
+        "Così shard identici possono essere deduplicati tra le run per indirizzo di contenuto in uno store condiviso",
+        "Per comprimere ogni shard sostituendo i blocchi di tensori ripetuti con un riferimento al digest"
+      ],
+      "correct": 0,
+      "explanation": "load_sharded_checkpoint confronta l'hash reale di ogni shard con quello registrato, e anche l'hash del file meta, e solleva un errore prima di fondere in caso di qualsiasi discrepanza. La corruzione silenziosa è la peggiore modalità di fallimento."
+    },
+    {
+      "stage": "check",
+      "question": "Come fa la ripresa a continuare dall'offset giusto dentro l'epoch corrente?",
+      "options": [
+        "Salta al successivo confine di epoch e rigioca dal log gli aggiornamenti dell'epoch parziale",
+        "Interroga un piccolo database degli id di campione consumati e li filtra dal loader a ogni epoch",
+        "Riparte sempre dallo step 0 e lascia che il warmup dello scheduler recuperi il progresso perso",
+        "TrainState registra (epoch, batch_in_epoch) e l'RNG viene ripristinato, così il loader salta i batch già consumati"
+      ],
+      "correct": 3,
+      "explanation": "Senza (epoch, batch_in_epoch) si scatta al successivo confine di epoch sprecando lavoro. Senza RNG si vedono batch diversi. Servono entrambi."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa ti offre il campo schema nel payload?",
+      "options": [
+        "Un checksum dei pesi, per rifiutare un file i cui tensori sono stati modificati",
+        "Compressione: il loader sceglie un codec dalla stringa dello schema",
+        "Un hook di migrazione: i cambi di formato incrementano la stringa dello schema e il loader smista in base a essa",
+        "Un prefisso del nome file, così la policy di rotazione può ordinare ed eliminare i vecchi checkpoint per versione"
+      ],
+      "correct": 2,
+      "explanation": "La lezione usa ckpt.v1; la versione successiva è ckpt.v2 con una funzione migrate. Senza il campo, l'evoluzione del formato richiede di rompere la compatibilità."
+    },
+    {
+      "stage": "post",
+      "question": "Leggendo il riepilogo della demo di ripresa, che cosa dimostra un max_loss_diff_after_resume vicino a 0?",
+      "options": [
+        "Che il file di checkpoint è stato scritto abbastanza in fretta da non perdere alcuno step di addestramento durante il salvataggio",
+        "Che la traiettoria della loss ripresa coincide con la baseline ininterrotta, quindi RNG e stato dell'optimizer sono stati ripristinati",
+        "Che il modello ripreso batte la baseline ininterrotta in accuratezza sull'held-out dopo gli stessi step",
+        "Che la run ripresa legge i batch più velocemente della baseline perché gli shard restano nella page cache"
+      ],
+      "correct": 1,
+      "explanation": "Se dimentichi l'RNG vedi una curva diversa e una differenza non trascurabile. Se dimentichi lo stato dell'optimizer la differenza è enorme. Il numero vicino a zero è il contratto."
+    }
+  ]
+}

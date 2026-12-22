@@ -1,0 +1,20 @@
+{
+  "AI Control: usefulness-safety frontier (Greenblatt et al. 2024)": "AI Control: frontiera utilità-sicurezza (Greenblatt et al. 2024)",
+  "usefulness (useful outputs / total) -&gt;": "utilità (output utili / totale) -&gt;",
+  "safety (1 - backdoor ship rate) -&gt;": "sicurezza (1 - tasso di backdoor rilasciate) -&gt;",
+  "baseline (no protocol)": "baseline (nessun protocollo)",
+  "upfront audit (H)": "audit iniziale (H)",
+  "trusted editing": "trusted editing",
+  "untrusted monitoring": "untrusted monitoring",
+  "protocol roles": "ruoli del protocollo",
+  "U = untrusted strong": "U = forte non fidato",
+  "T = trusted weak": "T = debole fidato",
+  "H = trusted human": "H = umano fidato",
+  "baseline : ship U": "baseline : rilascia U",
+  "upfront  : audit all w/ H": "upfront  : audit di tutto con H",
+  "t-edit   : T gate, H on low conf": "t-edit   : filtro T, H se bassa conf.",
+  "u-monitor: U on U, H on flag": "u-monitor: U su U, H se segnalato",
+  "trusted editing Pareto-dominates untrusted monitoring on the Greenblatt 2024 code-backdoor task.": "il trusted editing domina secondo Pareto l'untrusted monitoring nel task di backdoor nel codice di Greenblatt 2024.",
+  "collusion risk: two U instances can coordinate via steganography or shared training priors.": "rischio di collusione: due istanze di U possono coordinarsi via steganografia o prior di addestramento condivisi.",
+  "limits: H does not scale; T-to-U capability gap caps editing signal; control is not alignment.": "limiti: H non scala; il divario di capacità T-U limita il segnale di editing; il controllo non è allineamento."
+}

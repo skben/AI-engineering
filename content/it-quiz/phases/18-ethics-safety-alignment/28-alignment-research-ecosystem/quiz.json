@@ -1,0 +1,78 @@
+{
+  "lesson": "28-alignment-research-ecosystem",
+  "title": "Alignment Research Ecosystem - MATS, Redwood, Apollo, METR",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa fa MATS e qual è la sua scala approssimativa?",
+      "options": [
+        "ML Alignment & Theory Scholars: un programma di mentorship di ricerca con oltre 527 scholar dal 2021, oltre 180 paper e circa l'80% degli ex partecipanti precedenti al 2025 che lavora su safety/security",
+        "Un servizio di addestramento di reward model che vende pipeline ospitate di etichettatura delle preferenze e run di fine-tuning ai laboratori privi di team di annotazione interni",
+        "Un istituto di sicurezza frontier di proprietà dell'UE, finanziato tramite l'AI Office, che esegue valutazioni pre-deployment dei modelli general-purpose per ogni Stato membro",
+        "Un ente regolatore che rilascia licenze di esportazione dell'IA, esamina i pesi dei modelli frontier prima del rilascio all'estero e pubblica audit annuali di conformità per i laboratori che ha autorizzato"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale agenda ha introdotto Redwood Research?",
+      "options": [
+        "Differential privacy per gli LLM, tramite addestramento con gradienti rumorosi e contabilità",
+        "Watermarking con SynthID: bias sui token della green list applicato durante la decodifica",
+        "Constitutional AI: addestramento con feedback dell'IA rispetto a un elenco scritto di principi",
+        "AI Control (Lezione 10): sicurezza nonostante la sovversione tramite protocolli U / T / H"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale organizzazione ha scritto il paper In-Context Scheming e il framework «Towards Safety Cases for AI Scheming»?",
+      "options": [
+        "Eleos AI",
+        "METR",
+        "Apollo Research",
+        "MATS"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Qual è lo stile metodologico distintivo di METR nell'ecosistema dell'allineamento?",
+      "options": [
+        "Addestramento avversario dei modelli base su insiemi curati di prompt di red team",
+        "Inferenza verificabile attestata dall'hardware ed eseguita in enclave di esecuzione attendibili",
+        "Solo red teaming a codice chiuso, senza resoconti pubblici dei suoi metodi",
+        "Valutazioni delle capacità basate su compiti e studi sull'orizzonte temporale dei compiti autonomi"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché la co-paternità di più organizzazioni è importante per le affermazioni sulla sicurezza?",
+      "options": [
+        "I laboratori che valutano i propri modelli hanno un conflitto di interessi; i valutatori esterni possono verificare i fallimenti",
+        "Aumenta il numero di citazioni, che i finanziatori usano per classificare e rinnovare le organizzazioni di sicurezza",
+        "È imposta dall'EU AI Act a qualsiasi laboratorio che rilasci un modello general-purpose in Europa",
+        "Accelera la pubblicazione, perché i paper congiunti saltano la consueta fase di peer review nelle sedi di pubblicazione"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Qual è il contributo principale di Eleos AI Research all'ecosistema?",
+      "options": [
+        "La stesura della legge californiana sui dati di addestramento, compresi i requisiti di trasparenza per gli sviluppatori di IA generativa nello Stato",
+        "Standard di watermarking per i media generati dall'IA, compresi i segnali di provenienza incorporati al momento della generazione",
+        "Valutazioni pre-deployment del benessere dei modelli (Lezione 19), compresa la valutazione esterna del benessere nella system card di Claude Opus 4",
+        "Benchmark di AI Control che misurano quanto bene i monitor attendibili individuano la sovversione da parte di modelli non attendibili"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "55-critic-loop",
+  "title": "Critic Loop",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il critic assegna punteggi su cinque dimensioni fisse invece di restituire un paragrafo libero?",
+      "options": [
+        "Perché i modelli non riescono a generare paragrafi in modo abbastanza affidabile perché il reviser li legga",
+        "Perché il reviser accetta solo input JSON e rifiuta qualsiasi testo al di fuori di cinque chiavi numeriche",
+        "Perché LaTeX richiede un campo score nel preambolo del documento prima che il paper venga compilato",
+        "Perché un vettore fisso permette all'harness di rilevare regressioni per dimensione da un round all'altro"
+      ],
+      "correct": 3,
+      "explanation": "Un vettore di dimensioni fisso trasforma la critica in dati strutturati che l'harness può confrontare tra i round. La critica libera non è verificabile; i vettori rendono visibili le regressioni."
+    },
+    {
+      "stage": "pre",
+      "question": "In che ordine il ciclo controlla le condizioni di arresto alla fine di un round?",
+      "options": [
+        "Plateau, poi target, poi budget",
+        "Budget, poi plateau, poi target",
+        "Quella che scatta per prima, con spareggio casuale",
+        "Target, poi plateau, poi budget"
+      ],
+      "correct": 3,
+      "explanation": "Il target raggiunto vince (il lavoro è finito). Poi il plateau (non è più possibile alcun progresso). Poi il budget (limite rigido). L'ordine rende il risultato deterministico quando potrebbe scattare più di una condizione."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il rilevamento del plateau richiede due round piatti consecutivi invece di uno?",
+      "options": [
+        "Perché il modello restituisce score non deterministici che devono essere messi in cache per due round",
+        "Perché gli score portano rumore a ogni round, quindi un solo round piatto non è un segnale sufficiente",
+        "Perché la dataclass richiede una lista di almeno due score in ogni voce della trace",
+        "Perché la dashboard si aspetta due punti per serie prima di tracciare una linea"
+      ],
+      "correct": 1,
+      "explanation": "Anche l'output di uno scorer deterministico cambia da un round all'altro a seconda di quali suggerimenti sono stati applicati. Richiedere due round piatti filtra quel rumore."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa riceve in input il reviser a ogni round?",
+      "options": [
+        "Il sorgente LaTeX grezzo",
+        "Un paragrafo generato dal modello",
+        "L'intero oggetto Critique inclusi gli score",
+        "Il paper e la lista di record Suggestion"
+      ],
+      "correct": 3,
+      "explanation": "Reviser.__call__ prende (paper, suggestions). Ogni Suggestion porta una dimensione, una sezione di destinazione e un'istruzione di modifica. Il reviser non vede gli score. Questa separazione permette di sostituire uno dei due lati senza toccare l'altro."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa contiene la trace per ogni round?",
+      "options": [
+        "Solo la bozza finale del paper più il manifest dell'ultimo round",
+        "Solo il verdetto di convergenza e il numero di round a cui è scattato",
+        "Il prompt e il testo di completamento del modello per ogni chiamata al critic",
+        "Numero del round, vettore degli score, media, suggerimenti applicati, verdetto"
+      ],
+      "correct": 3,
+      "explanation": "La trace è il log degli eventi per round. Le dashboard la mostrano come grafico degli score nel tempo; la fase successiva la legge per decidere se il ramo vale la pena di essere mantenuto."
+    },
+    {
+      "stage": "post",
+      "question": "Un critic che continua a emettere suggerimenti che non migliorano mai alcuno score produrrà quale verdetto terminale?",
+      "options": [
+        "converged, perché i suggerimenti sono stati applicati e il ciclo ha esaurito quelli nuovi",
+        "target, perché il budget nasconde il bug e l'obiettivo di score viene comunque raggiunto",
+        "plateau o budget, perché l'harness si accorgerà della mancanza di progresso",
+        "Un'eccezione, perché il ciclo va in crash quando nessun suggerimento cambia alcuno score"
+      ],
+      "correct": 2,
+      "explanation": "Scatta o il plateau (due round piatti) o il budget (limite rigido). Entrambi i verdetti portano il bug in superficie. Il ciclo non ha mai un successo silenzioso."
+    }
+  ]
+}

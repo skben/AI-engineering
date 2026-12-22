@@ -1,0 +1,21 @@
+{
+  "skill-package-anatomy": "L'integrità del pacchetto include ogni file citato dal workflow. Convalida l'albero prima di pubblicare la voce nel catalogo.",
+  "skill-runtime-lifecycle": "Diagnostica i guasti per fase del ciclo di vita. Scoperta, selezionata, attivata, eseguita e verificata sono stati diversi.",
+  "skill-tool-orthogonality": "Un ciclo di feedback in cui una skill attivata guida la procedura, mentre uno strumento dell'host restituisce le osservazioni per l'artefatto finale.",
+  "skill-validation-order": "I controlli strutturali economici devono fallire prima che gli errori di contenuto secondari possano nascondere la prima invariante violata.",
+  "skill-discovery-pipeline": "Le radici configurate attraversano enumerazione, validazione del pacchetto, provenienza, risoluzione delle collisioni, budget e pubblicazione nel catalogo.",
+  "skill-disclosure-levels": "Tre livelli sovrapposti mostrano i metadati del catalogo, il corpo di SKILL.md attivo e le risorse specifiche di ogni ramo.",
+  "skill-reference-map": "Una mappa decisionale diretta batte uno scarico di argomenti. Ogni file di supporto dovrebbe avere una condizione di caricamento dichiarata.",
+  "skill-resource-containment": "Un albero decisionale rifiuta percorsi assoluti, risalite nelle directory padre, fughe tramite symlink, tipi di file errati e risorse troppo grandi.",
+  "skill-invocation-stages": "Un singolo flag skill_used nasconde il punto in cui sono falliti routing, policy, capacità o verifica.",
+  "skill-routing-abstention": "Una richiesta supera l'idoneità dell'attore e il confronto con la descrizione prima che una decisione di corrispondenza chiara possa attivare, chiedere o astenersi.",
+  "skill-argument-boundaries": "Il testo dell'utente diventa argomenti analizzati, contesto della skill, una chiamata a strumento tipizzata e un input di esecuzione validato.",
+  "skill-host-adapter": "Un bundle di skill portabile e un adattatore dell'host forniscono input diversi allo stesso confine di attivazione a runtime.",
+  "skill-authority-chain": "Una skill attivata influenza una proposta del modello che deve superare capacità, permessi, approvazione, isolamento e verifica.",
+  "skill-trust-surface": "Istruzioni del pacchetto, riferimenti, contenuto del task, script, strumenti dell'host, file, rete, credenziali ed effetti esterni formano un'unica superficie di minaccia.",
+  "skill-approval-decision": "Un albero decisionale indirizza le azioni locali reversibili all'esecuzione in sandbox, quelle fuori ambito all'approvazione e le approvazioni negate all'arresto.",
+  "skill-workflow-extraction": "Un task passa attraverso classificazione del modello, riferimenti di ramo, raccolta deterministica di evidenze, interpretazione del modello, un contratto per l'artefatto e verifica.",
+  "skill-eval-layers": "Sei livelli di valutazione alimentano un gate di rilascio: struttura, routing, comportamento, script, sicurezza e portabilità.",
+  "skill-package-install": "Un bundle di skill sorgente diventa un manifest, un albero installato completo, un pacchetto verificato, una voce di catalogo scoperta e uno smoke test di eval.",
+  "skill-authoring-loop": "Un workflow viene osservato, formalizzato in un contratto, impacchettato, valutato, classificato per livello di guasto, riparato e rilasciato solo dopo che il gate è superato."
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "18-mcp-auth-production",
+  "title": "MCP Auth in Production: Issuer-Bound Enrollment and Tokens",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Un client MCP scopre un issuer di authorization server diverso per la stessa risorsa. Cosa dovrebbe fare con la registrazione e l'access token esistenti?",
+      "options": [
+        "Riutilizzare solo l'access token, cambiandone localmente l'audience",
+        "Registrarsi presso il nuovo issuer e tenere le credenziali isolate per issuer",
+        "Riutilizzare entrambi perché l'URL della risorsa MCP non è cambiato",
+        "Salvare entrambi sotto il nome dello strumento invece che dell'issuer"
+      ],
+      "correct": 1,
+      "explanation": "Gli identificatori del client e le credenziali di registrazione appartengono all'issuer dell'authorization server che li ha creati. Un cambio di issuer richiede un'enrollment indipendente, e ogni access token è messo in cache sia per quell'issuer sia per la sua audience di risorsa."
+    },
+    {
+      "stage": "check",
+      "question": "Quale approccio di enrollment è preferito dal profilo di autorizzazione MCP 2026-07-28?",
+      "options": [
+        "RFC 7591 Dynamic Client Registration per ogni richiesta",
+        "Un Client ID Metadata Document servito dall'URL HTTPS del client",
+        "Una sessione di protocollo che memorizza un unico identificatore client globale",
+        "Un client secret condiviso incorporato in ogni client desktop"
+      ],
+      "correct": 1,
+      "explanation": "CIMD permette all'authorization server di risolvere i metadati del client a partire da un identificatore client HTTPS. DCR è deprecata e resta solo per compatibilità."
+    },
+    {
+      "stage": "check",
+      "question": "Una richiesta DCR deprecata descrive un client desktop loopback. Quali metadati sono essenziali per classificarlo correttamente?",
+      "options": [
+        "Mcp-Session-Id",
+        "Un redirect URI con wildcard",
+        "application_type impostato a native",
+        "Un bearer token riutilizzabile"
+      ],
+      "correct": 2,
+      "explanation": "Le indicazioni di compatibilità attuali richiedono il tipo di applicazione corretto. Un client desktop loopback è native; i client web usano redirect URI HTTPS."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il client valida il valore iss di RFC 9207 prima di riscattare un authorization code?",
+      "options": [
+        "Per evitare di riscattare il codice di un issuer onesto presso il token endpoint sbagliato",
+        "Per evitare di aggiornare la cache JWKS ogni volta che l'issuer ruota le chiavi",
+        "Per sostituire PKCE con i metadati di discovery dell'issuer durante lo scambio del codice",
+        "Per selezionare uno strumento da server/discover prima della chiamata al token"
+      ],
+      "correct": 0,
+      "explanation": "Il controllo dell'issuer difende dal mix-up dell'authorization server. Completa PKCE confermando che la risposta provenga dall'issuer registrato prima del redirect."
+    },
+    {
+      "stage": "post",
+      "question": "Dove dovrebbe un resource server MCP mettere in cache l'autorizzazione con l'attuale trasporto stateless?",
+      "options": [
+        "Sotto Mcp-Session-Id fino a quando il client invia DELETE o il token scade",
+        "Dentro il risultato di server/discover, riutilizzato per tutte le chiamate successive di quel client",
+        "Nello stato della connessione SSE finché lo stream si riconnette o il token scade",
+        "In nessun posto come decisione di sessione; validare il bearer token a ogni richiesta"
+      ],
+      "correct": 3,
+      "explanation": "MCP 2026-07-28 rimuove le sessioni di protocollo. Ogni richiesta attraversa il confine di autorizzazione in modo indipendente, quindi identità, audience, scadenza e scope vengono verificati ogni volta."
+    },
+    {
+      "stage": "post",
+      "question": "Quale evidenza di deployment è la più solida prima di fidarsi di un authorization server?",
+      "options": [
+        "I metadati scoperti dal target, verificati rispetto a PKCE, issuer, enrollment e binding della risorsa",
+        "Una tabella di categorie di vendor copiata da una lezione più vecchia e applicata a ogni server elencato",
+        "Una pagina di prodotto che dice che OAuth è supportato e rimanda alla panoramica di sicurezza del vendor",
+        "Un login riuscito e una risposta con token che non ispeziona il claim di audience del token"
+      ],
+      "correct": 0,
+      "explanation": "Le capacità cambiano per deployment e versione. Il documento di discovery live è il contratto concreto da verificare, seguito da una validazione end-to-end di issuer e audience."
+    }
+  ]
+}

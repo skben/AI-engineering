@@ -1,0 +1,78 @@
+{
+  "lesson": "14-model-context-protocol",
+  "title": "Model Context Protocol",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In MCP 2026-07-28, dove invia un client la versione del protocollo e le proprie capability?",
+      "options": [
+        "Solo in una richiesta initialize",
+        "Nel cookie HTTP",
+        "In params._meta di ogni richiesta",
+        "In un record di sessione lato server"
+      ],
+      "correct": 2,
+      "explanation": "L'MCP moderno è stateless. Ogni richiesta porta la versione del protocollo e le capability del client in params._meta."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa deve implementare ogni server MCP moderno per la scoperta anticipata di versione e capability?",
+      "options": [
+        "server/discover",
+        "sessions/create",
+        "logging/setLevel",
+        "initialize"
+      ],
+      "correct": 0,
+      "explanation": "server/discover dichiara le versioni supportate, le capability del server e la sua identità."
+    },
+    {
+      "stage": "check",
+      "question": "Quale forma di Streamable HTTP è quella corrente in MCP 2026-07-28?",
+      "options": [
+        "Una richiesta DELETE dopo ogni chiamata a un tool, per rilasciare le risorse del server",
+        "Uno stream GET di lunga durata più un endpoint POST separato che accetta i messaggi del client",
+        "Una POST per ogni messaggio JSON-RPC; le POST di richiesta ricevono JSON o SSE limitato alla richiesta",
+        "Una sessione WebSocket identificata da Mcp-Session-Id, tenuta aperta per ciascun client"
+      ],
+      "correct": 2,
+      "explanation": "Il transport corrente ha un solo endpoint POST. Le POST di richiesta ricevono JSON o SSE limitato alla richiesta; una POST di notifica accettata riceve HTTP 202 senza corpo."
+    },
+    {
+      "stage": "check",
+      "question": "Come dovrebbe un server distinguere i metadati di versione del protocollo mancanti da una versione ben formata ma non supportata?",
+      "options": [
+        "Accettare la versione mancante come predefinita e restituire -32601 per una versione non supportata",
+        "Restituire HTTP 301 per una versione mancante e generare Mcp-Session-Id per una versione non supportata",
+        "Restituire -32022 in entrambi i casi e includere nei dati dell'errore l'elenco delle versioni supportate",
+        "-32602 per metadati mancanti o non stringa; -32022 con supported/requested per una stringa non supportata"
+      ],
+      "correct": 3,
+      "explanation": "Un campo obbligatorio mancante o di tipo errato indica params JSON-RPC malformati. UnsupportedProtocolVersionError si applica solo quando la stringa di versione fornita non è implementata."
+    },
+    {
+      "stage": "post",
+      "question": "Un tool a più passaggi ha bisogno di continuità tra le chiamate. Qual è il design MCP moderno?",
+      "options": [
+        "Mettere lo stato mutabile in clientInfo perché il server lo legga più tardi",
+        "Ripristinare Mcp-Session-Id per questo solo tool e indicizzarne lo stato su di esso",
+        "Generare un handle opaco e richiederlo come argomento di una chiamata successiva al tool",
+        "Conservare lo stato dietro la connessione TCP aperta dal client"
+      ],
+      "correct": 2,
+      "explanation": "Lo stato tra una chiamata e l'altra è stato esplicito dell'applicazione. Un handle generato dal server viaggia come normale argomento, soggetto ad autorizzazione."
+    },
+    {
+      "stage": "post",
+      "question": "Come chiede un server moderno un input dell'utente, del modello o delle root durante un'operazione di un tool?",
+      "options": [
+        "Scrive la domanda su stderr",
+        "Apre una seconda connessione SSE",
+        "Restituisce input_required e il client riprova con inputResponses",
+        "Invia una richiesta JSON-RPC indipendente dal server al client"
+      ],
+      "correct": 2,
+      "explanation": "Il pattern Multi Round-Trip Requests incorpora inputRequests in un risultato input_required e riprova l'operazione originale."
+    }
+  ]
+}

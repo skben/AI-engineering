@@ -1,0 +1,3 @@
+{
+"demo-token-bucket": "Ogni richiesta prende un token dal bucket del proprio client. Il bucket si ricarica a un ritmo fisso e non contiene mai più della sua capacità. La capacità fissa il burst più grande che la demo accetta. Il ritmo di ricarica fissa la frequenza costante delle richieste. Una richiesta rifiutata riceve HTTP 429 con un header Retry-After, e il modello non viene eseguito."
+}

@@ -1,0 +1,20 @@
+{
+  "whisper — encoder-decoder for speech recognition": "whisper — encoder-decoder per il riconoscimento vocale",
+  "audio @ 16 kHz, 30 s window": "audio a 16 kHz, finestra di 30 s",
+  "log-mel: 80 bins × 3000 frames": "log-mel: 80 bin × 3000 frame",
+  "conv1d × 2": "conv1d × 2",
+  "stride 2 → 1500": "stride 2 → 1500",
+  "encoder transformer (24 layers for large)": "encoder transformer (24 layer per large)",
+  "self-attention + GELU FFN + sinusoidal positional encoding": "self-attention + FFN GELU + positional encoding sinusoidale",
+  "output: 1500 × 1280 hidden states": "output: 1500 × 1280 stati nascosti",
+  "&lt;|startoftranscript|&gt; &lt;|en|&gt; &lt;|transcribe|&gt;": "&lt;|startoftranscript|&gt; &lt;|en|&gt; &lt;|transcribe|&gt;",
+  "task tokens — 4-token prefix controls behavior": "token di task — un prefisso di 4 token controlla il comportamento",
+  "decoder transformer": "decoder transformer",
+  "masked self-attn + cross-attn to encoder + FFN": "self-attn mascherata + cross-attn verso l'encoder + FFN",
+  "32 layers (large) or 4 layers (turbo)": "32 layer (large) o 4 layer (turbo)",
+  "BPE vocabulary: GPT-2 + audio specials": "vocabolario BPE: GPT-2 + speciali audio",
+  "beam search width 5 at inference": "beam search di ampiezza 5 in inferenza",
+  "cross-attn": "cross-attn",
+  "\"attention is all you need\"": "\"attention is all you need\"",
+  "encoder runs once. decoder runs autoregressively. task token decides transcribe vs translate.": "l'encoder gira una volta. il decoder è autoregressivo. il token di task decide trascrivi o traduci."
+}

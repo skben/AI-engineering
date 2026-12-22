@@ -1,0 +1,102 @@
+{
+  "lesson": "21-nli-textual-entailment",
+  "title": "Natural Language Inference — Textual Entailment",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quali tre etichette assegna l'NLI a una coppia (premessa, ipotesi)?",
+      "options": [
+        "Vero / falso / sconosciuto",
+        "Causa / effetto / non correlato",
+        "Implicazione (entailment) / contraddizione / neutro",
+        "Positivo / negativo / neutro"
+      ],
+      "correct": 2,
+      "explanation": "L'NLI è una classificazione a 3 classi tra entailment, contraddizione e neutro."
+    },
+    {
+      "stage": "pre",
+      "question": "Come si usa l'NLI come classificatore di testo zero-shot?",
+      "options": [
+        "Facendo il prompt a un LLM con pochi esempi etichettati di ogni classe candidata",
+        "Esprimendo ogni etichetta come ipotesi e scegliendo il punteggio di entailment più alto",
+        "Calcolando la similarità TF-IDF tra il testo e la stringa del nome di ogni etichetta",
+        "Facendo la media degli embedding di testo ed etichette e prendendo il più vicino"
+      ],
+      "correct": 1,
+      "explanation": "NLI-come-classificatore trasforma le etichette in ipotesi; il modello sceglie l'etichetta con entailment massimo."
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'NLI è un controllo di faithfulness per gli output RAG?",
+      "options": [
+        "È multilingue, quindi verifica le affermazioni in qualsiasi lingua senza tuning",
+        "È economico perché non richiede alcun modello e usa solo regole su parole chiave",
+        "Usa i tokenizer per confrontare l'ortografia esatta di risposta e contesto",
+        "Stabilire se il contesto implica ogni affermazione della risposta è esattamente ciò per cui l'NLI è addestrato"
+      ],
+      "correct": 3,
+      "explanation": "Allucinazione = affermazioni della risposta non implicate dal contesto recuperato; l'NLI misura direttamente l'entailment."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa mette in luce la baseline basata solo sull'ipotesi?",
+      "options": [
+        "Deriva del tokenizer tra l'encoder della premessa e quello dell'ipotesi",
+        "Inferenza lenta causata dalla codifica doppia della premessa per ogni coppia",
+        "Lacune multilingue tra le lingue della premessa e dell'ipotesi",
+        "Dataset in cui la sola ipotesi predice l'etichetta (leakage)"
+      ],
+      "correct": 3,
+      "explanation": "Un punteggio alto con la sola ipotesi su SNLI ha rivelato artefatti di annotazione; è utile per fare debug dei tuoi dati."
+    },
+    {
+      "stage": "check",
+      "question": "Quale famiglia di modelli NLI guida le classifiche 2026 come strumento standard di lavoro?",
+      "options": [
+        "Varianti di DeBERTa-v3 sottoposte a fine-tuning su MNLI/FEVER/ANLI",
+        "Word2Vec semplice",
+        "GPT-2",
+        "Classificatori fastText a bigrammi addestrati su coppie SNLI"
+      ],
+      "correct": 0,
+      "explanation": "DeBERTa-v3 con fine-tuning su MNLI e corpus affini è lo strumento NLI open di riferimento nel 2026."
+    },
+    {
+      "stage": "post",
+      "question": "Perché i modelli NLI a livello di frase perdono accuratezza su premesse lunghe come un documento?",
+      "options": [
+        "Sono stati addestrati su premesse brevi e falliscono nell'inferenza multi-hop",
+        "Input più grandi sono più lenti e causano timeout prima della fine del calcolo del punteggio",
+        "La similarità coseno decade quando la premessa supera una pagina di testo",
+        "I documenti causano deriva del tokenizer dentro i layer dell'encoder della premessa"
+      ],
+      "correct": 0,
+      "explanation": "Disallineamento della distribuzione di addestramento: i modelli NLI a singola frase perdono più di 20 punti di F1 su input lunghi come documenti."
+    },
+    {
+      "stage": "post",
+      "question": "Perché l'accuratezza zero-shot può oscillare di oltre 10 punti in base al template dell'ipotesi?",
+      "options": [
+        "I template cambiano l'insieme di etichette che il classificatore può predire",
+        "I modelli sono sensibili alla formulazione del template dell'ipotesi",
+        "I template cambiano il comportamento del tokenizer su tutto il batch",
+        "I template influenzano i pesi del modello tramite aggiornamenti al momento del test"
+      ],
+      "correct": 1,
+      "explanation": "La formulazione del template sposta in modo sostanziale i punteggi di entailment; tarala su un piccolo insieme di controllo."
+    },
+    {
+      "stage": "post",
+      "question": "Quale affermazione prudente si può fare sull'NLI per il rilevamento delle allucinazioni?",
+      "options": [
+        "Riduce il rischio di allucinazioni ma non lo elimina; aggiungi una revisione umana",
+        "Funziona solo su testo inglese, perché tutti i modelli NLI sono addestrati sull'inglese",
+        "Elimina le allucinazioni una volta che la soglia di entailment è ben tarata",
+        "Richiede gli LLM come giudice, perché i modelli NLI encoder non possono verificare le affermazioni"
+      ],
+      "correct": 0,
+      "explanation": "L'NLI è un segnale utile ma non una soluzione completa; abbinalo a metriche di recupero e controlli a campione umani."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "64-chunking-strategies-advanced",
+  "title": "Chunking Strategies, Compared",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché la scelta del chunking è un limite superiore alla qualità del retrieval e non solo un iperparametro?",
+      "options": [
+        "Perché l'LLM non legge mai i chunk direttamente, quindi solo lo step di embedding ne vede i confini",
+        "Perché BM25 non ha alcun ruolo nel RAG moderno, quindi la dimensione dei chunk non può essere corretta dai punteggi lessicali",
+        "Perché nessun embedding, reranker o LLM a valle può recuperare un intervallo di risposta che è stato spezzato",
+        "Perché il modello di embedding è fissato al momento dell'addestramento e non può adattarsi alla dimensione dei chunk"
+      ],
+      "correct": 2,
+      "explanation": "Se il chunk che contiene l'intervallo di risposta è incoerente, l'embedding finisce nel cluster sbagliato e i componenti a valle non possono riparare il danno."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale strategia è il miglior default a strategia singola quando non conosci il corpus?",
+      "options": [
+        "Sentence packer",
+        "Finestra fissa",
+        "Recursive split",
+        "Markdown strutturale"
+      ],
+      "correct": 2,
+      "explanation": "Il recursive split si adatta a ogni regione provando prima il separatore più forte e ripiegando sugli altri, quindi regge a una struttura incoerente."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa misura recall@k in questa lezione?",
+      "options": [
+        "Se i top-k chunk contengono la stringa letterale della query",
+        "La similarità del coseno tra la query e i top-k chunk",
+        "Il numero di documenti unici tra i top-k",
+        "Se almeno uno dei top-k chunk si sovrappone all'intervallo di risposta di riferimento (gold)"
+      ],
+      "correct": 3,
+      "explanation": "Ogni query ha offset gold; recall@k vale 1 se un qualsiasi top-k chunk si sovrappone all'intervallo gold, altrimenti 0; poi si fa la media sulle query."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il chunking a finestra fissa fallisce male su corpus di codice o YAML?",
+      "options": [
+        "Taglia a metà identificatori e coppie chiave-valore, producendo chunk il cui embedding è rumore",
+        "Perde i caratteri Unicode ai bordi della finestra perché lo splitter conta i byte",
+        "Non può essere parallelizzato perché ogni finestra dipende dall'offset della precedente",
+        "Produce chunk più grandi della finestra di contesto del modello di embedding in ogni file YAML"
+      ],
+      "correct": 0,
+      "explanation": "I tagli a livello di carattere dentro un simbolo distruggono il significato che il modello di embedding dovrebbe catturare."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il criterio di terminazione basato sul centroid drift nel chunking semantico?",
+      "options": [
+        "La similarità del coseno tra il vettore medio corrente e la frase successiva scende sotto una soglia",
+        "Il numero di caratteri del chunk corrente supera la lunghezza massima impostata nella configurazione del chunker",
+        "Il numero di frasi del chunk corrente supera un limite fisso di venti frasi",
+        "Il chunker ha consumato l'intero budget di token di embedding per il batch di documenti corrente"
+      ],
+      "correct": 0,
+      "explanation": "Il chunking semantico taglia quando il centroide corrente non corrisponde più alla frase successiva secondo una soglia di similarità configurata."
+    },
+    {
+      "stage": "post",
+      "question": "Quale modalità di fallimento da embedding obsoleti (stale) introduce il chunking semantico e che le altre quattro strategie non hanno?",
+      "options": [
+        "Chunk troppo piccoli per la finestra di contesto dell'embedding",
+        "I confini dei chunk cambiano ogni volta che cambi il chunk-model, richiedendo una ricostruzione coordinata",
+        "I chunk non sono più indicizzabili da BM25",
+        "I chunk perdono gli offset di inizio e fine perché lo splitter lavora sugli embedding delle frasi"
+      ],
+      "correct": 1,
+      "explanation": "Il clustering semantico dipende da un modello di embedding; cambiare modello cambia i confini, quindi il chunk-model va fissato separatamente oppure ricostruito insieme al modello di retrieval."
+    }
+  ]
+}

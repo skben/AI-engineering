@@ -1,0 +1,47 @@
+{
+  "id": "applied-ai-engineer",
+  "title": "Ingegneria di prodotto con gli LLM",
+  "summary": "Trasforma la capacità dei modelli linguistici in un comportamento di prodotto valutato, sicuro e attento ai costi, che regge il traffico di produzione.",
+  "decisionPrompt": "Vuoi trasformare la capacità dei modelli linguistici in una funzionalità di prodotto affidabile, con comportamento degli utenti misurabile?",
+  "responsibilities": [
+    "Plasma il comportamento del modello con prompt, schemi, contesto, retrieval e strumenti.",
+    "Definisci set di valutazione e guardrail in base ai requisiti di prodotto.",
+    "Bilancia qualità, latenza, costo e rischio operativo.",
+    "Rilascia attraverso interfacce di produzione e fasi di rollout controllate."
+  ],
+  "goodFitIf": [
+    "Vuoi collegare il comportamento del modello direttamente a un prodotto rivolto agli utenti.",
+    "Ti piace bilanciare qualità, sicurezza, latenza e costo.",
+    "Preferisci il comportamento di prodotto misurato a demo di modelli isolate."
+  ],
+  "portfolio": {
+    "title": "Funzionalità LLM in produzione",
+    "description": "Costruisci una funzionalità LLM ancorata ai dati, con contratto utente chiaro, qualità misurabile, controlli di sicurezza e piano di rilascio a stadi."
+  },
+  "stages": [
+    {
+      "id": "common-core",
+      "title": "Nucleo comune",
+      "outcome": "Plasma il comportamento del modello linguistico con prompt, schemi, contesto, retrieval e strumenti.",
+      "artifact": "Un prototipo di funzionalità ancorato ai dati, con contratto utente tipizzato e comportamento di strumenti o retrieval osservabile."
+    },
+    {
+      "id": "role-practice",
+      "title": "Pratica del ruolo",
+      "outcome": "Misura la qualità e controlla costo e sicurezza prima dell'esposizione in produzione.",
+      "artifact": "Una suite di valutazione con test sui guardrail e uno scorecard di qualità, latenza e costo."
+    },
+    {
+      "id": "proof-project",
+      "title": "Progetto dimostrativo",
+      "outcome": "Impacchetta la funzionalità come applicazione in stile produzione, dietro controlli operativi.",
+      "artifact": "Una funzionalità LLM in deploy con routing, limiti, hook di osservabilità e comportamento in caso di errore documentato."
+    },
+    {
+      "id": "interview-readiness-evidence",
+      "title": "Colloquio ed evidenze di prontezza",
+      "outcome": "Mostra come la funzionalità avanza attraverso un'esposizione controllata, con evidenze di rollback.",
+      "artifact": "Un caso di studio di prodotto con risultati di eval, compromessi di costo, gate di rilascio e una decisione di rollback."
+    }
+  ]
+}

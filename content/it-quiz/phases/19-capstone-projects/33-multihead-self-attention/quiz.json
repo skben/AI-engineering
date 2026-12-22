@@ -1,0 +1,78 @@
+{
+  "lesson": "33-multihead-self-attention",
+  "title": "Multi-Head Self-Attention",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché un blocco di self-attention efficiente usa un unico layer lineare che produce 3*D feature?",
+      "options": [
+        "Equivale a tre layer Linear(D, D) ma viene eseguito come un'unica matmul",
+        "Riduce il numero di parametri del modello condividendo i bias",
+        "Impone la condivisione dei pesi tra le proiezioni Q, K e V",
+        "Evita la necessità di una maschera causale nel passo softmax"
+      ],
+      "correct": 0,
+      "explanation": "Impilare tre matrici di proiezione (D, D) in un'unica matrice (3D, D) produce gli stessi output, ma il forward è una sola matmul adatta agli acceleratori."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la relazione tra d_model, n_heads e d_head?",
+      "options": [
+        "d_head = d_model * n_heads",
+        "d_head = d_model + n_heads",
+        "d_head è indipendente da d_model",
+        "d_head = d_model // n_heads e d_model deve essere divisibile per n_heads"
+      ],
+      "correct": 3,
+      "explanation": "Il blocco divide d_model in parti uguali tra le head. Il vincolo d_model % n_heads == 0 viene imposto in fase di costruzione."
+    },
+    {
+      "stage": "check",
+      "question": "Quale valore va nel fattore di scala della scaled dot-product attention?",
+      "options": [
+        "sqrt(d_head)",
+        "sqrt(n_heads)",
+        "sqrt(d_model)",
+        "sqrt(seq_len)"
+      ],
+      "correct": 0,
+      "explanation": "I punteggi vengono divisi per sqrt(d_head), la dimensione della head su cui la matmul contrae. Questo mantiene limitata la varianza dei punteggi al crescere di d_head."
+    },
+    {
+      "stage": "check",
+      "question": "In che modo la maschera causale impone che la posizione t non possa prestare attenzione alla posizione t+1?",
+      "options": [
+        "Moltiplicando per zero le chiavi delle posizioni future prima del calcolo dei punteggi",
+        "Impostando a meno infinito i punteggi sopra la diagonale",
+        "Rimuovendo a ogni passo i token futuri dalla sequenza di input",
+        "Usando una head di attenzione diversa per le posizioni future"
+      ],
+      "correct": 1,
+      "explanation": "Impostare a -inf le voci future costringe il softmax a dare loro peso zero. Le posizioni passate e quella corrente mantengono una distribuzione di pesi valida."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il blocco termina con una proiezione di output Linear(D, D) dopo l'unione delle head?",
+      "options": [
+        "Per permettere al modello di mescolare le informazioni tra le head",
+        "Per corrispondere alla dimensione del vocabolario del modello",
+        "Per normalizzare le attivazioni a media zero",
+        "È necessaria perché autograd tracci i gradienti"
+      ],
+      "correct": 0,
+      "explanation": "Senza la proiezione di output, gli output delle head si combinerebbero solo nei layer successivi. La proiezione dà al blocco un punto in cui mescolare le head nello stesso passo."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa ti dice una matrice di pesi di attenzione di forma (B, H, T, T)?",
+      "options": [
+        "A quali posizioni delle chiavi ogni query presta attenzione, per head e per elemento del batch",
+        "La similarità del coseno tra i vettori query e value per ogni head",
+        "I logit di output per il token successivo a ogni posizione, per head",
+        "Quanti parametri ha ogni head nelle sue porzioni Q, K e V"
+      ],
+      "correct": 0,
+      "explanation": "La riga t della matrice di ogni head è la distribuzione sulle posizioni delle chiavi usata dalla query alla posizione t. Ispezionarla mostra dove guarda ciascuna head."
+    }
+  ]
+}

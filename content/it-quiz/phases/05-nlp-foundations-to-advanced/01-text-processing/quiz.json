@@ -1,0 +1,102 @@
+{
+  "lesson": "01-text-processing",
+  "title": "Text Processing — Tokenization, Stemming, Lemmatization",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché un modello linguistico ha bisogno di preprocessing prima dell'addestramento?",
+      "options": [
+        "I modelli leggono le stringhe direttamente",
+        "Il preprocessing migliora l'utilizzo della GPU",
+        "I modelli consumano token interi discreti, non testo grezzo",
+        "Il preprocessing serve solo per le lingue senza spazi tra le parole"
+      ],
+      "correct": 2,
+      "explanation": "I modelli operano su ID di token interi; il preprocessing fa da ponte tra il linguaggio continuo e gli input discreti."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale operazione di preprocessing consiste nel rimuovere i suffissi con regole?",
+      "options": [
+        "POS tagging",
+        "Stemming",
+        "Lemmatizzazione",
+        "Tokenizzazione"
+      ],
+      "correct": 1,
+      "explanation": "Lo stemming taglia i suffissi con delle regole; è veloce ma può sbagliare."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa restituisce il passo 1a dello stemmer di Porter per la parola 'ponies'?",
+      "options": [
+        "poni",
+        "ponies",
+        "pony",
+        "ponie"
+      ],
+      "correct": 0,
+      "explanation": "La regola 'ies' sostituisce il suffisso con 'i', producendo 'poni'; il passo 1b del vero Porter lo ripulisce."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la lemmatizzazione di solito ha bisogno di un tag POS?",
+      "options": [
+        "La normalizzazione Unicode differisce tra nomi e verbi",
+        "Velocità, perché le parole con tag saltano la ricerca nel dizionario",
+        "Il tag disambigua 'better' come aggettivo o come verbo",
+        "I tag permettono al lemmatizzatore di mettere in cache i risultati e andare più veloce"
+      ],
+      "correct": 2,
+      "explanation": "I lemmi dipendono dal ruolo grammaticale; senza il tag la ricerca è ambigua."
+    },
+    {
+      "stage": "check",
+      "question": "Quando si traducono i tag POS Penn Treebank di NLTK in tag WordNet, a cosa corrisponde un tag che inizia con 'V'?",
+      "options": [
+        "'r' (avverbio)",
+        "'a' (aggettivo)",
+        "'v' (verbo)",
+        "'n' (nome)"
+      ],
+      "correct": 2,
+      "explanation": "I tag Penn Treebank con prefisso V corrispondono a 'v' in WordNet."
+    },
+    {
+      "stage": "post",
+      "question": "Cos'è il 'training/inference mismatch' nel preprocessing NLP?",
+      "options": [
+        "Mescolare librerie di tokenizer nello stesso notebook corrompe il checkpoint salvato",
+        "Usare batch size diverse in addestramento e test sposta i pesi appresi",
+        "Addestramento e serving preprocessano il testo in modo diverso, quindi gli input cambiano in inferenza",
+        "La GPU esaurisce la memoria quando le sequenze di addestramento sono più lunghe di quelle di serving"
+      ],
+      "correct": 2,
+      "explanation": "Un preprocessing diverso tra addestramento e inferenza è il fallimento più comune dell'NLP in produzione."
+    },
+    {
+      "stage": "post",
+      "question": "Quale strumento useresti in una pipeline con transformer al posto del preprocessing classico?",
+      "options": [
+        "word_tokenize di NLTK",
+        "Il tokenizer del modello stesso",
+        "spaCy en_core_web_sm",
+        "Un tokenizer scritto a mano con regex"
+      ],
+      "correct": 1,
+      "explanation": "I modelli transformer vengono distribuiti con un tokenizer abbinato; il preprocessing classico viene saltato."
+    },
+    {
+      "stage": "post",
+      "question": "Perché fissare le versioni di NLTK e spaCy nei requirements?",
+      "options": [
+        "Le versioni più recenti passano a una licenza che blocca la redistribuzione commerciale",
+        "Le versioni più vecchie includono modelli linguistici che le più recenti hanno eliminato del tutto",
+        "L'output del tokenizer cambia tra le minor release, alterando le feature senza avvisare",
+        "Le versioni più recenti aggiungono fasi extra alla pipeline che rallentano sensibilmente l'inferenza"
+      ],
+      "correct": 2,
+      "explanation": "Gli aggiornamenti delle librerie possono cambiare l'output della tokenizzazione, allontanandosi dalla distribuzione di addestramento."
+    }
+  ]
+}

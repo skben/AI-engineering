@@ -1,0 +1,102 @@
+{
+  "lesson": "27-llm-evaluation-frameworks",
+  "title": "LLM Evaluation — RAGAS, DeepEval, G-Eval",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché Exact Match e token-F1 non bastano per valutare gli output degli LLM moderni?",
+      "options": [
+        "Non sono differenziabili, quindi non possono essere usati per ordinare gli output dei modelli",
+        "Non colgono l'equivalenza semantica tra risposte corrette formulate in modo diverso",
+        "Richiedono GPU per eseguire il confronto di stringhe su output lunghi dei modelli",
+        "Sono troppo lenti da eseguire su benchmark con migliaia di elementi"
+      ],
+      "correct": 1,
+      "explanation": "Exact-match/F1 non riconoscono parafrasi o differenze di formattazione che un umano considererebbe corrette."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa misura la metrica faithfulness di RAGAS?",
+      "options": [
+        "La latenza di ogni fase della pipeline RAG, end to end",
+        "I token al secondo prodotti dal modello durante la generazione",
+        "Se le affermazioni della risposta sono implicate dal contesto recuperato",
+        "La recall del retrieval dei passaggi necessari per la risposta"
+      ],
+      "correct": 2,
+      "explanation": "La faithfulness verifica ogni affermazione della risposta rispetto al contesto recuperato usando l'entailment NLI."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la calibrazione del modello giudice rispetto alle etichette umane è necessaria prima di fidarsi degli score?",
+      "options": [
+        "La calibrazione accelera il giudice mettendo in cache i suoi verdetti ripetuti",
+        "Se la correlazione di Spearman tra giudice e umani è troppo bassa, lo score è rumore",
+        "Lo richiede il GDPR ogni volta che un modello giudica dati personali",
+        "La calibrazione è un problema di tokenizzazione tra il testo del giudice e quello umano"
+      ],
+      "correct": 1,
+      "explanation": "Senza calibrazione non puoi sapere se gli score del giudice riflettono la qualità o il bias del modello."
+    },
+    {
+      "stage": "check",
+      "question": "Che cos'è il bias di auto-valutazione nelle configurazioni LLM-as-judge?",
+      "options": [
+        "I giudici valutano più in fretta gli output in cache, il che distorce i risultati",
+        "I giudici ignorano i prompt di sistema che indicano la rubrica",
+        "Minore latenza dovuta al riuso di un solo modello per entrambi i ruoli",
+        "Usare la stessa famiglia di LLM per generare e giudicare gonfia gli score"
+      ],
+      "correct": 3,
+      "explanation": "Generatore e giudice della stessa famiglia spingono gli score verso l'alto; usa una famiglia di modelli diversa per giudicare."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa aggiunge in particolare G-Eval rispetto a un ingenuo prompt 'dai un punteggio da 0 a 1'?",
+      "options": [
+        "Una rubrica chain-of-thought con passi di valutazione con un nome",
+        "Una finestra di contesto più ampia che il modello giudice può leggere",
+        "Uno scoring multilingue su molte lingue di destinazione",
+        "Costi inferiori raggruppando gli output in un'unica chiamata al giudice"
+      ],
+      "correct": 0,
+      "explanation": "I passi di valutazione strutturati di G-Eval producono score più affidabili dei prompt liberi del tipo 'valutalo'."
+    },
+    {
+      "stage": "post",
+      "question": "Perché riportare solo lo score medio aggregato è pericoloso?",
+      "options": [
+        "Gli aggregati ignorano il modello giudice e confrontano gli output grezzi",
+        "Gli aggregati sono troppo grandi per essere memorizzati insieme a ogni singolo caso di test",
+        "Una media di 0.85 può nascondere fallimenti catastrofici nel quantile inferiore",
+        "Gli aggregati richiedono memoria GPU che cresce con la dimensione del benchmark"
+      ],
+      "correct": 2,
+      "explanation": "Le medie nascondono i fallimenti nella coda; mostra il 10% peggiore per intercettare i problemi più gravi."
+    },
+    {
+      "stage": "post",
+      "question": "Perché fissare (pin) il modello giudice e la sua versione in CI?",
+      "options": [
+        "Lo richiede Anthropic per qualsiasi modello usato come giudice nelle esecuzioni CI",
+        "Aggiornare il giudice sposta ogni metrica e rompe i confronti nel tempo",
+        "Deriva del tokenizer tra il giudice e il modello sotto test nelle esecuzioni CI",
+        "Costo inferiore, perché le versioni fissate sono fatturate a una tariffa API scontata"
+      ],
+      "correct": 1,
+      "explanation": "L'aggiornamento del giudice sposta in silenzio la baseline della metrica; il pinning preserva la confrontabilità tra esecuzioni."
+    },
+    {
+      "stage": "post",
+      "question": "Dove si colloca DeepEval rispetto a RAGAS?",
+      "options": [
+        "Sostituisce RAGAS, con un sovrainsieme di tutte le sue metriche RAG",
+        "DeepEval è un tokenizer che RAGAS chiama per dividere i prompt del giudice",
+        "DeepEval è pytest per gli LLM; RAGAS è specializzato nel monitoraggio RAG",
+        "DeepEval è solo hosted, mentre RAGAS gira in locale in un notebook"
+      ],
+      "correct": 2,
+      "explanation": "DeepEval è il punto di riferimento per i test di regressione CI/CD; RAGAS gestisce il monitoraggio RAG senza riferimento."
+    }
+  ]
+}

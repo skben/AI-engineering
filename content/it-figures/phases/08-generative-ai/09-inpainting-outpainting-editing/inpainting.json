@@ -1,0 +1,23 @@
+{
+  "inpainting vs outpainting vs SDEdit": "inpainting vs outpainting vs SDEdit",
+  "inpainting": "inpainting",
+  "mask inside, pin outside": "maschera dentro, fissa fuori",
+  "9-channel U-Net:": "U-Net a 9 canali:",
+  "noisy | encoded_src | mask": "rumoroso | encoded_src | maschera",
+  "outpainting": "outpainting",
+  "invert the mask": "inverti la maschera",
+  "extend beyond the canvas": "estendi oltre la tela",
+  "same model, same loss": "stesso modello, stessa loss",
+  "SDEdit (no retraining)": "SDEdit (senza riaddestrare)",
+  "x_0 -&gt; add noise to t -&gt; denoise": "x_0 -&gt; aggiungi rumore fino a t -&gt; rimuovi il rumore",
+  "t/T = 0.3 &#8594; minor edits": "t/T = 0.3 &#8594; modifiche lievi",
+  "t/T = 0.6 &#8594; moderate edits": "t/T = 0.6 &#8594; modifiche moderate",
+  "t/T = 0.9 &#8594; near-random": "t/T = 0.9 &#8594; quasi casuale",
+  "no mask, just noise-level slider": "nessuna maschera, solo cursore del livello di rumore",
+  "inpainting inference loop": "ciclo di inferenza dell'inpainting",
+  "for t = T .. 1:  x_t[masked] = denoise;  x_t[unmasked] = noise(clean_source, t)": "for t = T .. 1:  x_t[masked] = denoise;  x_t[unmasked] = noise(clean_source, t)",
+  "replace unmasked region with a fresh forward-diffused clean image each step": "a ogni passo sostituisci la regione non mascherata con l'immagine pulita appena diffusa",
+  "final step: pin unmasked pixels to the clean source exactly": "ultimo passo: fissa i pixel non mascherati esattamente alla sorgente pulita",
+  "2026 editing stack": "stack di editing 2026",
+  "SAM 2 mask &#8594; SD-Inpaint / Flux-Fill / GPT-Image Edit &#8594; Flux-Kontext for instruction edits": "maschera SAM 2 &#8594; SD-Inpaint / Flux-Fill / GPT-Image Edit &#8594; Flux-Kontext per modifiche a istruzioni"
+}

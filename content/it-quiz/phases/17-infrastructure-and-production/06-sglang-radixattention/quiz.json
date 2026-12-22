@@ -1,0 +1,78 @@
+{
+  "lesson": "06-sglang-radixattention",
+  "title": "Prefix-Cache Serving — RadixAttention and KV Reuse",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale struttura dati di base sostiene il riuso della KV cache in SGLang?",
+      "options": [
+        "Un radix tree in cui ogni nodo possiede un intervallo di token e i suoi blocchi KV",
+        "Una skip list indicizzata per id di richiesta, con una voce KV per richiesta",
+        "Una hash table indicizzata dall'intera stringa del prompt, con una voce KV ciascuna",
+        "Un B-tree di score di attenzione le cui foglie contengono righe di softmax in cache"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché lo scheduling FCFS è sbagliato per il traffico ricco di prefissi su SGLang?",
+      "options": [
+        "FCFS fa morire di fame i prompt lunghi perché lo scheduler sceglie ogni volta la richiesta più corta",
+        "FCFS è incompatibile con PagedAttention",
+        "Può espellere un ramo di prefisso caldo prima che arrivi la prossima richiesta con prefisso lungo, rompendo il riuso",
+        "FCFS richiede code di stream ROCm ordinate"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale granularità di eviction usa lo scheduler cache-aware di SGLang per adattarsi alla forma del radix tree?",
+      "options": [
+        "Per richiesta, scartando la richiesta terminata più vecchia",
+        "Eviction casuale dei blocchi in cache lungo l'albero",
+        "Singoli token, partendo dai più vecchi in cache",
+        "Rami interi, partendo dalle foglie usate da meno tempo"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la leva più diretta per l'ingegnere per mantenere individuabile il prefisso condiviso nel radix tree?",
+      "options": [
+        "Disattivare il continuous batching così ogni richiesta tiene la propria prefix cache isolata",
+        "Ordinare il template del prompt in modo che il contenuto immutabile (system, strumenti, schemi) venga per primo",
+        "Usare lo static batching così ogni richiesta di un batch condivide un unico prefisso fisso con padding",
+        "Abbassare la manopola di utilizzo della memoria GPU così il radix tree ha più margine libero"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "In quale pattern di carico la lezione NON si aspetta che RadixAttention vinca?",
+      "options": [
+        "Agent che riusano gli stessi schemi degli strumenti a ogni turno di una sessione",
+        "Generazione single-shot con prompt unici e nessun prompt di sistema condiviso",
+        "Pipeline RAG che antepongono a ogni query un unico preambolo di recupero condiviso",
+        "Carichi vocali che ripetono lo stesso preambolo all'inizio di ogni chiamata"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Il deployment di ProjectDiscovery è passato dal 7% al 74% di hit rate della prefix cache facendo che cosa?",
+      "options": [
+        "Aumentando le GPU da 8 a 16",
+        "Disattivando il continuous batching",
+        "Spostando il contenuto dinamico fuori dal prefisso mettibile in cache",
+        "Passando da vLLM a SGLang senza alcuna modifica ai prompt"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

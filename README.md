@@ -1,74 +1,100 @@
-# AI Engineering from Scratch — 中英双语文档站
+# AI Engineering da zero — edizione italiana
 
-一个完全静态、零依赖的文档站点，用于呈现
-[AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch)
-课程：**542 节课程 · 20 个阶段 · English + 中文**。
+Sito statico, senza dipendenze, che presenta in **italiano** il corso
+[AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch):
+**542 lezioni · 20 fasi · 392 quiz · 13 percorsi per ruolo**.
 
-作者：[Musen.Lin](https://github.com/markhunter123?tab=repositories)。
+Deriva dal sito bilingue en/zh
+[markhunter123/AI-engineering](https://github.com/markhunter123/AI-engineering),
+trasformato in un sito solo italiano e completato nelle parti che mancavano.
 
-## 特性
+## Caratteristiche
 
-- **中英双语** — 每一课、每个阶段页面和所有界面文案都有英文与中文两个版本
-  （侧边栏、搜索、测验、翻页、页脚全覆盖）。切换语言时停留在当前页面的对应位置。
-- **深色 / 浅色主题** — DeepSeek 风格的设计令牌，加载时不闪烁，
-  在你手动选择之前会跟随系统偏好。
-- **交互式测验** — 392 节课自带课前 / 课中 / 课后检查，附解析和分阶段计分。
-- **Ctrl+K 搜索** — 按语言分索引，支持键盘导航。
-- **目录 + 滚动定位** — 右侧大纲跟随滚动位置高亮。
-- **数学公式与图表** — KaTeX 和 Mermaid 只在需要的页面上懒加载；
-  即使资源不可达，页面也保持可读。
-- **零 npm 依赖** — 生成器、服务器和站点运行时全部是纯 Node.js / 原生 JS。
+- **Tutto in italiano**: lezioni, quiz, interfaccia, titoli e descrizioni delle fasi, percorsi di apprendimento, testi dentro i diagrammi SVG e didascalie delle figure interattive.
+- **Fallback trasparente**: ciò che non è ancora tradotto viene mostrato in inglese con un avviso visibile, quindi il sito è sempre completo e navigabile.
+- **File delle esercitazioni nel sito**: il codice (`code/`), gli output (`outputs/`) e i test (`tests/`) di ogni lezione sono elencati in fondo alla lezione, consultabili in una pagina dedicata con evidenziazione della sintassi e scaricabili. I riferimenti nel testo, come «questa lezione produce `outputs/...`», sono link al file.
+- **Tema chiaro/scuro** senza flash al caricamento, che segue le preferenze di sistema.
+- **Quiz interattivi** prima, durante e dopo la lezione, con spiegazioni e punteggio.
+- **Ricerca Ctrl/⌘+K**: indicizza anche il titolo inglese di ogni lezione, così trovi la lezione anche cercando il termine originale.
+- **Formule e diagrammi**: KaTeX e Mermaid sono inclusi nel repo e caricati solo dove servono; funzionano anche offline.
+- **Zero dipendenze npm**: generatore, server e runtime sono Node.js e JavaScript puri.
 
-## 快速开始
+## Avvio rapido
+
+Serve Node.js ≥ 18 e git.
 
 ```bash
-node build.js          # 生成 dist/（约 1128 页，约 6 秒）
-node scripts/serve.mjs # 在 http://localhost:4173 提供 dist/ 静态服务
-node scripts/verify.mjs# 链接图 + 配对 + JSON 检查（exit 0 = 全部通过）
+node scripts/fetch-upstream.mjs   # clona il corso inglese in ./upstream (commit fissato)
+node build.js                     # genera dist/ (~565 pagine, pochi secondi)
+node scripts/serve.mjs            # http://localhost:4173
+node scripts/verify.mjs           # link, ancore, JSON e quiz (exit 0 = tutto ok)
 ```
 
-## 项目结构
+Il sorgente inglese resta fuori dal repo: puoi indicarne un altro con
+`SRC_REPO=/percorso/ai-engineering-from-scratch node build.js`.
+
+## Struttura
 
 ```text
-build.js               静态站点生成器（扫描 → 渲染 → 搜索/目录树 → 根页/404）
-config.js              源仓库路径、站点元数据、CDN 端点、阶段中文名
+build.js                    generatore statico (scansione → asset → pagine → ricerca → 404)
+config.js                   commit upstream, metadati del sito, titoli italiani delle fasi
+TRANSLATION-BRIEF.md        linee guida e glossario per tradurre
+content/
+  it/phases/<fase>/<lezione>/docs/it.md        lezioni tradotte
+  it-quiz/phases/<fase>/<lezione>/quiz.json    quiz tradotti
+  it-figures/phases/<fase>/<lezione>/<svg>.json testi dei diagrammi SVG
 scripts/
-  export-zh.mjs        一次性导出：git archive origin/translations i18n/zh → content/zh
-  serve.mjs            零依赖静态服务器，带 SPA 式 404 回退
-  verify.mjs           构建后完整性检查（约 9.5 万条链接）
-vendor/lesson-markdown.js  markdown 解析器（内联引入 + 本地补丁块）
+  fetch-upstream.mjs        clona l'upstream al commit fissato (o --latest)
+  check-it.mjs              valida le traduzioni rispetto all'inglese
+  prep-it.mjs               rigenera gli scheletri per i testi degli SVG
+  normalize-it.mjs          uniforma titoli e intestazioni ricorrenti delle lezioni
+  extract-figure-caps.js    estrae le didascalie inglesi delle figure interattive
+  fig-caps/en|it/           didascalie inglesi e traduzioni italiane
+  verify.mjs, serve.mjs     verifica post-build e server locale
 src/
-  templates/           布局 / 侧边栏 / 课程 / 阶段 / 首页 / 图标
-  css/                 设计令牌（DeepSeek 配色）→ 基础 → 布局 → 内容 → 组件
-  js/                  主题 / 应用 / 搜索 / 测验 / 增强（KaTeX+Mermaid）
-  data/ui-extra.json   上游没有的中文界面文案
-content/zh/            导出的中文课程源文件（已提交）
-dist/                  构建输出（已 gitignore）
+  templates/ css/ js/       layout, stili e runtime del sito
+  data/ui-it.json           stringhe dell'interfaccia
+  data/paths-it/            percorsi di apprendimento tradotti
+vendor/                     parser markdown, KaTeX, Mermaid, figure interattive
 ```
 
-## 刷新中文内容
+## Tradurre e aggiornare
 
-中文课程文本来自上游 `translations` 分支，导出一次后即可离线构建：
+Ogni file tradotto viene confrontato con l'originale da `scripts/check-it.mjs`.
+Lo script controlla che i blocchi di codice siano identici, che i metadati, i titoli e gli URL
+corrispondano e che non manchi del testo:
 
 ```bash
-node scripts/export-zh.mjs   # 从 origin/translations 重新导出（需先 fetch）
-node build.js
+node scripts/check-it.mjs lesson 07-transformers-deep-dive/02-self-attention
+node scripts/check-it.mjs all            # copertura e stato di tutto il corso
 ```
 
-## 部署
+Per aggiornare il corso a una versione più recente dell'upstream:
 
-`dist/` 是纯静态文件——任何静态托管都能用。
+```bash
+node scripts/fetch-upstream.mjs --latest
+node scripts/prep-it.mjs                 # aggiorna gli scheletri dei testi SVG
+node scripts/extract-figure-caps.js      # aggiorna le didascalie inglesi
+node scripts/check-it.mjs all            # elenca cosa è cambiato o manca
+node scripts/normalize-it.mjs            # dopo aver tradotto: uniforma le intestazioni
+```
 
-- **域名根路径**（Vercel、Netlify）：上传 `dist/` 即可。
-- **GitHub Pages 项目站**：以子路径为 base 构建：
-  ```bash
-  node build.js --base=/your-repo-name/
-  ```
-- **任意静态服务器**：`npx serve dist` 或 `python -m http.server -d dist`。
+Poi aggiorna `UPSTREAM.commit` in `config.js`.
 
-## 备注
+## Pubblicazione
 
-- 本项目对源课程仓库只读，不会向其写入任何内容。
-- 测验题目目前仅有英文（上游翻译分支未包含）；中文页面会在测验上方显示小提示。
-- 上游注册表中的交互式 `figure` 块会渲染成带 figure key 的占位卡片，
-  因为它们需要静态构建无法提供的运行时。
+`dist/` contiene solo file statici.
+
+- **Dominio radice** (Vercel, Netlify, Cloudflare Pages): pubblica `dist/`.
+- **GitHub Pages di progetto**: `node build.js --base=/nome-repo/` (verifica con `node scripts/verify.mjs --base=/nome-repo/`). Il workflow `.github/workflows/pages.yml` lo fa da solo a ogni push su `main`: basta impostare *Settings → Pages → Source: GitHub Actions*. Il sito è online su https://skben.github.io/AI-engineering/.
+- **Qualsiasi server**: `npx serve dist` oppure `python3 -m http.server -d dist`.
+
+## Note
+
+- Il repository del corso originale viene solo letto, mai modificato.
+- Le etichette *dentro* le figure interattive (pulsanti, assi, valori) restano in inglese: sono generate dal codice delle figure. Le loro didascalie descrittive sono invece tradotte.
+- Il codice e i commenti nel codice restano in inglese, come nell'originale.
+
+## Licenza
+
+MIT, come il corso originale. I contenuti delle lezioni sono © Rohit Ghumare e collaboratori.

@@ -1,0 +1,18 @@
+{
+  "Multi-agent debate topologies — MultiAgentBench (ACL 2025)": "Topologie di dibattito multi-agent — MultiAgentBench (ACL 2025)",
+  "star": "stella",
+  "hub": "hub",
+  "fast-factual wins here": "qui vince il factual veloce",
+  "chain": "catena",
+  "stepwise refinement": "raffinamento a passi",
+  "tree": "albero",
+  "hierarchical, divide-and-conquer": "gerarchico, dividi et impera",
+  "graph": "grafo",
+  "research wins here": "qui vince la ricerca",
+  "measured results from MultiAgentBench (MARBLE, ACL 2025)": "risultati misurati da MultiAgentBench (MARBLE, ACL 2025)",
+  "graph best for research; +3% milestone achievement over next-best topology": "il grafo è il migliore per la ricerca; +3% di milestone raggiunte sulla seconda topologia",
+  "coordination tax: past ~4 agents, wall-clock and token cost grow faster than accuracy": "tassa di coordinamento: oltre ~4 agent, tempo e costo in token crescono più dell'accuratezza",
+  "heterogeneity (different base models) consistently beats adding more homogeneous agents": "l'eterogeneità (modelli base diversi) batte sempre l'aggiunta di agent omogenei",
+  "bounded rounds (2-3) matter: unbounded debate rewards conformity, not correctness": "i round limitati (2-3) contano: il dibattito illimitato premia il conformismo, non la correttezza",
+  "star is the cost sweet spot when the hub is high-capability and workers are cheap": "la stella è il punto ideale di costo se l'hub è potente e i worker sono economici"
+}

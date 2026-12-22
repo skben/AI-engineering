@@ -1,0 +1,78 @@
+{
+  "lesson": "11-multi-region-kv-locality",
+  "title": "Multi-Region LLM Serving and KV Cache Locality",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il load balancing round-robin è attivamente dannoso per l'inferenza LLM con cache?",
+      "options": [
+        "Il round-robin rompe il riuso delle sessioni TLS, quindi ogni richiesta paga un nuovo handshake a ogni nodo",
+        "Il round-robin è valido solo per i database stateful, non per i servizi di inferenza stateless",
+        "Il round-robin richiede sessioni sticky, che vincolano ogni client a un solo nodo sovraccarico",
+        "Una richiesta che manca il nodo che detiene il suo prefisso paga il prefill completo invece di un hit di cache"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quali due input consuma un router cache-aware?",
+      "options": [
+        "Solo i campi user_id e tenant_id degli header della richiesta in arrivo",
+        "Contatori round-robin e chiavi di sessione TLS di ogni nodo replica",
+        "Eventi della KV cache dalle repliche e un hash del prefisso della richiesta in arrivo",
+        "Rimescolamenti casuali dell'elenco delle repliche e la dimensione in byte del corpo della richiesta"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Qual è all'incirca il divario di TTFT tra un cache hit e un prefill a freddo su un prompt da 2K token per Llama 3.3 70B FP8?",
+      "options": [
+        "Circa 1000x",
+        "Circa 10x (~80 ms contro ~800 ms)",
+        "Circa 1.1x",
+        "Identico entro il rumore (~800 ms in entrambi i casi)"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché il routing cross-region non batte sempre il routing regionale per i cache hit?",
+      "options": [
+        "Il routing cache-aware è impossibile tra regioni perché gli hash dei prefissi differiscono per regione",
+        "Il routing inter-region è vietato da tutti gli hyperscaler per il traffico di inferenza sulla fabric condivisa",
+        "La ricerca GORGO ha rilevato che i cache hit non aiutano la latenza quando i prompt superano qualche migliaio di token",
+        "L'RTT di rete si mangia gran parte del prefill risparmiato, ad esempio un RTT di 220 ms riduce un risparmio di 720 ms a ~500 ms"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa cita la lezione come causa del 32% dei fallimenti del DR per gli LLM?",
+      "options": [
+        "Backup che includono i pesi ma non i file del tokenizer o le configurazioni di quantizzazione",
+        "L'esaurimento della quota regionale, che blocca la nuova capacità GPU durante la finestra di failover",
+        "Load balancer configurati male che continuano a instradare il traffico verso la regione guasta",
+        "Backup non cifrati che falliscono la revisione di conformità prima che il failover possa iniziare"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa dice la lezione sulle offerte commerciali di inferenza cross-region come Bedrock CRI?",
+      "options": [
+        "Ottimizzano la disponibilità, non la TTFT, quindi serve comunque un router cache-aware a livello applicativo",
+        "Sono vietate dal GDPR perché le richieste lasciano la regione di origine del cliente",
+        "Sono consapevoli della KV cache e sostituiscono completamente qualsiasi routing cache-aware a livello applicativo",
+        "Funzionano solo in us-east-1 e non possono instradare verso nessun'altra regione"
+      ],
+      "correct": 0,
+      "explanation": ""
+    }
+  ]
+}

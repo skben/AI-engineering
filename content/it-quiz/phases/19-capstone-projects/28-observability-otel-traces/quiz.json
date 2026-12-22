@@ -1,0 +1,78 @@
+{
+  "lesson": "phase-19/28-observability-otel-traces",
+  "title": "Observability: OTel GenAI Spans and Prometheus Metrics",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Prima di leggere la lezione: qual è il vantaggio pratico di scrivere gli span del tuo harness nella forma degli attributi OTel GenAI?",
+      "options": [
+        "Ogni backend compatibile con OTel può leggerli senza un parser personalizzato.",
+        "OTel è uno standard solo Python, quindi l'harness ottiene i type hint.",
+        "È richiesto da HIPAA.",
+        "Gli span OTel si comprimono meglio su disco."
+      ],
+      "correct": 0,
+      "explanation": "Le convenzioni sono un contratto con l'ecosistema più ampio. Honeycomb, Grafana Tempo, Jaeger e Datadog analizzano gli attributi gen_ai.* subito, senza configurazione."
+    },
+    {
+      "stage": "check",
+      "question": "Viene sollevata un'eccezione all'interno di un contesto SpanBuilder.span(). Cosa registra il builder della lezione?",
+      "options": [
+        "lo status resta UNSET e l'eccezione viene ingoiata in silenzio.",
+        "Lo span viene scartato per non inquinare la trace con errori.",
+        "status=ERROR con il testo dell'eccezione, più un evento 'exception'",
+        "Lo span viene rinominato in 'error' e il suo status resta invariato."
+      ],
+      "correct": 2,
+      "explanation": "Status ERROR più un evento exception corrisponde alla specifica OTel. L'eccezione viene rilanciata, così il codice chiamante può reagire."
+    },
+    {
+      "stage": "check",
+      "question": "L'esposizione Prometheus di un istogramma include le righe _bucket, _sum e _count. Perché i conteggi dei bucket sono cumulativi (ogni bucket le include tutti quelli più piccoli)?",
+      "options": [
+        "I conteggi cumulativi riducono l'errore in virgola mobile quando i bucket vengono sommati.",
+        "I conteggi cumulativi permettono agli scraper di ricavare i conteggi per bucket per sottrazione",
+        "I conteggi cumulativi sono l'unico formato supportato da Grafana per gli istogrammi.",
+        "Non sono cumulativi; l'esposizione della lezione è una variante non standard."
+      ],
+      "correct": 1,
+      "explanation": "Scelta di progetto di Prometheus: un backend legge i conteggi cumulativi e calcola le differenze per bucket. Questo permette che la serie temporale sia un semplice contatore monotono per bucket."
+    },
+    {
+      "stage": "check",
+      "question": "L'harness racchiude l'esecuzione di un tool in uno span. Quali chiavi di attributo lo identificano come chiamata a un tool secondo le convenzioni GenAI?",
+      "options": [
+        "operation + tool.name.",
+        "agent.harness.tool + agent.harness.call.",
+        "gen_ai.system + gen_ai.request.model.",
+        "gen_ai.tool.name + gen_ai.tool.call.id."
+      ],
+      "correct": 3,
+      "explanation": "gen_ai.tool.name e gen_ai.tool.call.id sono le chiavi canoniche per le esecuzioni di tool nelle convenzioni GenAI."
+    },
+    {
+      "stage": "post",
+      "question": "Vuoi interrogare «qual è la latenza p95 delle chiamate a read_file». Quale artefatto interroghi?",
+      "options": [
+        "Il campo status_message di ogni span, aggregato per nome del tool",
+        "Il contatore tools_called_total, diviso per la finestra temporale.",
+        "L'istogramma Prometheus tool_latency_ms{tool=\"read_file\"}",
+        "Il duration_ms di ogni span in traces.jsonl, analizzato da uno script."
+      ],
+      "correct": 2,
+      "explanation": "Gli istogrammi sono lo strumento giusto per i percentili. Il contatore si limita a contare; la trace contiene gli span grezzi ma non è pre-aggregata."
+    },
+    {
+      "stage": "post",
+      "question": "Un revisore chiede perché la lezione implementa tutto a mano invece di importare opentelemetry-sdk. Quale risposta è corretta?",
+      "options": [
+        "Farlo a mano insegna il formato sul canale; l'SDK si inserisce in seguito",
+        "Farlo a mano è più veloce a runtime degli exporter dell'SDK.",
+        "L'SDK richiede una connessione di rete all'import per gli schemi",
+        "L'SDK non supporta ancora le convenzioni GenAI in Python"
+      ],
+      "correct": 0,
+      "explanation": "Le convenzioni sono stabili tra le implementazioni. La versione scritta a mano esiste per chiarezza; in produzione si integra l'SDK riutilizzando le stesse chiavi gen_ai.*."
+    }
+  ]
+}

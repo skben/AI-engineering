@@ -1,0 +1,23 @@
+{
+  "id": "reverse-engineering",
+  "title": "Reverse engineering",
+  "summary": "Leggi un programma compilato che hai costruito tu: analizza il file, decodifica le istruzioni, trasformale in pseudocodice, registra le evidenze e dimostra l'equivalenza di una ricostruzione. Poi impara il campo intorno a questa pipeline, con i suoi strumenti principali.",
+  "prerequisites": [
+    {
+      "title": "Python, esadecimale e riga di comando",
+      "description": "Sai leggere Python, eseguire un comando e convertire tra esadecimale e decimale. Non serve esperienza pregressa di assembly o analisi dei binari."
+    },
+    {
+      "title": "Python 3.10 o successivo",
+      "description": "Ogni reader, decoder, lifter e ledger del percorso usa solo la libreria standard di Python. Le fixture compilate sono nel repository."
+    },
+    {
+      "title": "clang per ricostruire le fixture e per la Lezione 36",
+      "description": "clang ricostruisce le fixture dai sorgenti e compila il driver differenziale della Lezione 36. Senza clang, la Lezione 36 legge gli oggetti già presenti e segnala le sue affermazioni sul comportamento come sconosciute."
+    },
+    {
+      "title": "Analizza solo programmi che hai costruito o che sei autorizzato ad analizzare",
+      "description": "Prima del laboratorio della Lezione 32, conferma che ogni bersaglio sia un programma che hai scritto e compilato tu, oppure uno con autorizzazione scritta. La Lezione 32 si apre con la legge e le regole di autorizzazione."
+    }
+  ]
+}

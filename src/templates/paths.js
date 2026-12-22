@@ -1,7 +1,7 @@
 /**
  * paths.js — the AI-engineer learning map: 13 role-based routes rendered
  * from the upstream learning-paths manifests (read-only source), localized
- * via src/data/paths-zh overlays. Sits above phase 00 in the sidebar.
+ * via src/data/paths-it overlays. Sits above phase 00 in the sidebar.
  */
 'use strict';
 
@@ -24,20 +24,17 @@ function lessonRow(l) {
 }
 
 /**
- * @param {object} o {lang, t, paths: [route], pageUrl}
+ * @param {object} o {lang, t (t.paths: page labels), paths: [route]}
  */
 function renderMain(o) {
-  const zh = o.lang === 'zh';
-  const L = (en, zhs) => (zh ? zhs : en);
+  const L = o.t.paths;
 
   let h = '<div class="content paths-page">';
-  h += '<h1>' + L('AI Engineer Learning Map', 'AI 工程师学习地图') + '</h1>';
-  h += '<p class="motto">' + L(
-    'Thirteen role-based routes through 542 lessons. Each is an ordered, testable path to a working portfolio — pick the role you are hiring for, or the one you want.',
-    '13 条面向在职工程师的角色路线，覆盖全部 542 课。每条都是有序、可验证的路线，通往可展示的实战作品——按目标岗位选一条开始。') + '</p>';
+  h += '<h1>' + esc(L.title) + '</h1>';
+  h += '<p class="motto">' + esc(L.intro) + '</p>';
 
   // quick jump
-  h += '<nav class="path-jump" aria-label="' + L('Routes', '路线索引') + '">';
+  h += '<nav class="path-jump" aria-label="' + esc(L.routes) + '">';
   for (const p of o.paths) {
     h += '<a href="#path-' + esc(p.id) + '">' + esc(p.title) + '</a>';
   }
@@ -51,31 +48,31 @@ function renderMain(o) {
     if (p.titleEn && p.titleEn !== p.title) h += '<p class="path-title-en">' + esc(p.titleEn) + '</p>';
     if (p.decisionPrompt) h += '<p class="path-decision">' + esc(p.decisionPrompt) + '</p>';
     h += '<div class="path-meta">'
-      + chip(p.lessonCount + ' ' + L('lessons', '节课'))
-      + (hours ? chip('~' + hours + ' ' + L('hours', '小时')) : '')
-      + chip(p.stages.length > 1 ? p.stages.length + ' ' + L('stages', '个阶段') : L('single track', '单线'))
+      + chip(p.lessonCount + ' ' + L.lessons)
+      + (hours ? chip('~' + hours + ' ' + L.hours) : '')
+      + chip(p.stages.length > 1 ? p.stages.length + ' ' + L.stages : L.singleTrack)
       + '</div>';
     h += '</header>';
 
     if (p.summary) h += '<p class="path-summary">' + esc(p.summary) + '</p>';
 
     if (p.responsibilities && p.responsibilities.length) {
-      h += '<h3>' + L('What the role does', '这个岗位做什么') + '</h3><ul class="path-list">';
+      h += '<h3>' + esc(L.whatRoleDoes) + '</h3><ul class="path-list">';
       for (const s of p.responsibilities) h += '<li>' + esc(s) + '</li>';
       h += '</ul>';
     }
     if (p.goodFitIf && p.goodFitIf.length) {
-      h += '<h3>' + L('Good fit if', '适合你，如果') + '</h3><ul class="path-list">';
+      h += '<h3>' + esc(L.goodFitIf) + '</h3><ul class="path-list">';
       for (const s of p.goodFitIf) h += '<li>' + esc(s) + '</li>';
       h += '</ul>';
     }
     if (p.prerequisites && p.prerequisites.length) {
-      h += '<h3>' + L('Prerequisites', '先修要求') + '</h3><ul class="path-list path-prereq">';
+      h += '<h3>' + esc(L.prerequisites) + '</h3><ul class="path-list path-prereq">';
       for (const s of p.prerequisites) h += '<li><strong>' + esc(s.title) + '</strong> — ' + esc(s.description) + '</li>';
       h += '</ul>';
     }
     if (p.portfolio) {
-      h += '<div class="path-portfolio"><h3>' + L('Portfolio proof', '实战作品') + '</h3>'
+      h += '<div class="path-portfolio"><h3>' + esc(L.portfolio) + '</h3>'
         + '<p><strong>' + esc(p.portfolio.title) + '</strong> — ' + esc(p.portfolio.description) + '</p></div>';
     }
 
@@ -87,7 +84,7 @@ function renderMain(o) {
         if (st.artifact) h += '<p class="path-artifact">' + esc(st.artifact) + '</p>';
       }
     } else if (p.lessons.length) {
-      h += '<h3>' + L('Ordered lessons', '课程顺序') + '</h3>';
+      h += '<h3>' + esc(L.ordered) + '</h3>';
       h += '<ol class="path-lessons">' + p.lessons.map(lessonRow).join('') + '</ol>';
     }
 

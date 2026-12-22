@@ -1,0 +1,90 @@
+{
+  "lesson": "44-binary-diffing-and-symbolic-execution",
+  "title": "Binary Diffing and Symbolic Execution: Matching Functions and Solving for Inputs",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Due build dello stesso sorgente vengono confrontate funzione per funzione. Nella strategia di BinDiff, quando una signature può creare una corrispondenza?",
+      "options": [
+        "Quando le due funzioni condividono almeno metà delle loro istruzioni",
+        "Quando le due funzioni hanno lo stesso indirizzo",
+        "Quando il valore della signature compare esattamente una volta in ciascun binario",
+        "Quando le due funzioni hanno la stessa dimensione"
+      ],
+      "correct": 2,
+      "explanation": "La pagina dei concetti di BinDiff descrive un attributo alla volta: un valore unico su entrambi i lati è una corrispondenza, un valore ambiguo viene approfondito con l'attributo successivo e un valore senza controparte resta senza corrispondenza."
+    },
+    {
+      "stage": "check",
+      "question": "grade è identica byte per byte in ledger-x86_64-O1.o e ledger-x86_64-O2.o, eppure il correlator Exact Function Bytes Match di Ghidra non l'ha abbinata. Perché?",
+      "options": [
+        "Ghidra confronta i mnemonici, non i byte, quindi il correlator ignora del tutto i byte grezzi identici",
+        "La funzione ha una dimensione diversa nei due programmi, perché la build O2 l'ha riempita con nop",
+        "I due oggetti sono stati compilati con compilatori diversi, quindi le codifiche delle istruzioni differiscono leggermente",
+        "Ghidra applica le relocation all'importazione e .rodata si trova 0x70 byte più avanti in O2, quindi la leaq differisce"
+      ],
+      "correct": 3,
+      "explanation": "Le immagini caricate differiscono in quattro byte dello spiazzamento della leaq (122 contro 234). Il correlator di istruzioni maschera gli operandi e trova la corrispondenza, e lo stadio a byte mascherati della lezione fa lo stesso."
+    },
+    {
+      "stage": "check",
+      "question": "radiff2 -AC riporta grade a -O0 contro -O1 come UNMATCH con ratio 0.426829, e la lezione riproduce quel numero solo confrontando 82 byte invece dei 118 della funzione. Cosa spiega gli 82?",
+      "options": [
+        "radare2 elimina prologo ed epilogo prima di calcolare l'impronta, lasciando solo la parte centrale della funzione",
+        "Il listato di grade a -O0 ha 82 istruzioni, quindi il ratio si confronta con quella lunghezza",
+        "radare2 misura il numero di istruzioni, non i byte, quindi 82 è il numero di istruzioni valutate",
+        "Senza relocation radare2 non può risolvere la jump table, quindi la sua impronta si ferma al salto indiretto"
+      ],
+      "correct": 3,
+      "explanation": "L'impronta è la concatenazione dei basic block trovati dall'analisi. Con -e bin.relocs.apply=true radare2 trova tutti i 118 byte e il ratio diventa 0.288136, che la lezione riproduce a sua volta."
+    },
+    {
+      "stage": "check",
+      "question": "Il matcher esegue lo stadio sulla forma del flow graph prima dello stadio sul nome e abbina percent_change a -O0 con grade_label a -O1. Cosa è andato storto?",
+      "options": [
+        "La symbol table era corrotta, quindi lo stadio sul nome dopo quello sulla forma non aveva nulla da abbinare",
+        "Una forma a diamante di quattro blocchi si adatta a ogni if-else che si ricongiunge prima del return, quindi era unica ma non specifica",
+        "Le due funzioni calcolano lo stesso valore, quindi abbinarle per forma ha trovato una vera equivalenza",
+        "Il matcher ha confrontato gli oggetti sbagliati, caricando i file O0 e O1 da progetti diversi"
+      ],
+      "correct": 1,
+      "explanation": "Per questo motivo lo stadio ha qualità media. BinDiff esegue presto l'abbinamento per nome quando i nomi esistono, e in quell'ordine tutte e quattro le funzioni corrispondono per nome."
+    },
+    {
+      "stage": "post",
+      "question": "Un esecutore simbolico esegue total con count vincolato a 0 <= count <= N e riporta 3, 5 e 9 percorsi per N = 2, 4, 8. Cosa fa un count senza vincoli?",
+      "options": [
+        "Fonde tutti i percorsi in uno, perché il solver tratta il ciclo come un unico vincolo",
+        "Produce esattamente un percorso in più rispetto al caso limitato, poi la ricerca si ferma in modo pulito",
+        "Fa restituire unsat al solver, dato che una variabile illimitata non ha un valore che la soddisfi",
+        "Produce un percorso per ogni possibile numero di iterazioni, quindi non termina mai senza un limite o un tetto"
+      ],
+      "correct": 3,
+      "explanation": "Ogni iterazione crea un percorso di uscita e un percorso di prosecuzione. La rassegna di Baldoni et al. indica i cicli su input simbolico come la causa principale dell'esplosione dei percorsi, e il tetto di 24 blocchi per percorso nella lezione mostra il taglio."
+    },
+    {
+      "stage": "post",
+      "question": "Per percent_change la ricerca limitata restituisce before = -10, after = -15, angr restituisce before = 21055744, after = 332315210 e z3 restituisce before = -25092599, after = 305712160 per la query result == 50. Quale affermazione è corretta?",
+      "options": [
+        "Tutti e tre sono modelli del vincolo; un solver restituisce un testimone qualsiasi, non uno specifico",
+        "angr e z3 non concordano sugli input, quindi il vincolo deve essere insoddisfacibile per entrambi",
+        "Solo una delle tre risposte può essere corretta e le altre falliscono un controllo che non hai eseguito",
+        "La ricerca limitata è sbagliata perché i suoi numeri sono piccoli e negativi invece che grandi"
+      ],
+      "correct": 0,
+      "explanation": "La lezione valuta ogni modello con l'evaluator dell'IR e tutti danno 50. Un modello dimostra la soddisfacibilità; per un input specifico serve un vincolo in più."
+    },
+    {
+      "stage": "post",
+      "question": "Ghidra Version Tracking ha abbinato grade a -O1 e -O2 solo tramite Exact Symbol Name. Il grade_case10_wrong.o abbinato ha gli stessi 46 byte di codice di grade. Quale controllo distingue i due casi?",
+      "options": [
+        "Leggere i byte a cui punta la relocation della lea: 1, 2, 3, 4, 4 contro 1, 2, 3, 4, 3",
+        "Un hash dei mnemonici dell'intero corpo della funzione, calcolato dopo l'applicazione delle relocation",
+        "Confrontare le dimensioni delle funzioni in byte, che la symbol table registra per ogni oggetto",
+        "Una signature sulla forma del flow graph costruita dal numero di blocchi e archi di ciascun corpo di funzione"
+      ],
+      "correct": 0,
+      "explanation": "Le signature su byte, mnemonici e forma passano tutte. Solo il controllo sui dati referenziati, che legge la tabella attraverso la relocation e il bounds check, riporta la costante cambiata."
+    }
+  ]
+}

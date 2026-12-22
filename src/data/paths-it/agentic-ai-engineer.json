@@ -1,0 +1,47 @@
+{
+  "id": "agentic-ai-engineer",
+  "title": "Ingegneria dei sistemi di agent",
+  "summary": "Progetta cicli di agent che usano strumenti, con contesto, memoria, orchestrazione, sicurezza, valutazione e controllo in produzione espliciti.",
+  "decisionPrompt": "Vuoi progettare sistemi che usano strumenti e i cui stato, decisioni, fallimenti e controlli restano osservabili?",
+  "responsibilities": [
+    "Progetta contratti per gli strumenti e chiudi il ciclo pensiero, azione, osservazione.",
+    "Controlla contesto, memoria, transizioni di stato e orchestrazione.",
+    "Modella i fallimenti e difendi i confini tra strumenti e istruzioni.",
+    "Valuta il comportamento e gestisci il runtime a partire da trace e controlli."
+  ],
+  "goodFitIf": [
+    "Ti piace ragionare su sistemi con stato, flusso di controllo e recupero dai fallimenti.",
+    "Vuoi che l'autonomia sia limitata da contratti ed evidenze espliciti.",
+    "Preferisci un'orchestrazione testabile a demo di agent opache."
+  ],
+  "portfolio": {
+    "title": "Sistema di agent osservabile",
+    "description": "Costruisci un workflow di agent circoscritto, di cui puoi ispezionare strumenti, stato, memoria, comportamento in caso di errore ed evidenze di rilascio."
+  },
+  "stages": [
+    {
+      "id": "common-core",
+      "title": "Nucleo comune",
+      "outcome": "Costruisci una superficie di strumenti tipizzata e un ciclo di agent circoscritto.",
+      "artifact": "Un ciclo di agent deterministico con strumenti tipizzati, validazione, condizioni di arresto e una trascrizione."
+    },
+    {
+      "id": "role-practice",
+      "title": "Pratica del ruolo",
+      "outcome": "Rendi espliciti e testabili contesto, memoria, stato e orchestrazione.",
+      "artifact": "Un workflow con stato, con budget di contesto, policy di memoria, checkpoint e percorsi di recupero."
+    },
+    {
+      "id": "proof-project",
+      "title": "Progetto dimostrativo",
+      "outcome": "Metti alla prova il sistema con fallimenti realistici e input non sicuri prima del rilascio.",
+      "artifact": "Un sistema di agent osservabile con test avversariali, valutazioni delle traiettorie e gate di rilascio espliciti."
+    },
+    {
+      "id": "interview-readiness-evidence",
+      "title": "Colloquio ed evidenze di prontezza",
+      "outcome": "Dimostra che il runtime può essere gestito a partire da controlli e trace.",
+      "artifact": "Un caso di studio con architettura, evidenze dei fallimenti, controlli di runtime, trace e compromessi motivati."
+    }
+  ]
+}

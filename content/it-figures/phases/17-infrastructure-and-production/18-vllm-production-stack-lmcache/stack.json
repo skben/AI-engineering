@@ -1,0 +1,19 @@
+{
+  "vLLM production-stack + LMCache — cross-engine KV reuse": "vLLM production-stack + LMCache — riuso della KV tra engine",
+  "router (cache-aware)": "router (cache-aware)",
+  "consumes KV events, hashes prefixes, routes to engine with local OR shared match": "legge i KV events, fa hash dei prefissi, instrada all'engine con match locale O condiviso",
+  "vLLM engine 1": "engine vLLM 1",
+  "H100 80GB": "H100 80GB",
+  "Connector API v0.9+": "Connector API v0.9+",
+  "0.11.0 async offload": "0.11.0 offload async",
+  "vLLM engine 2": "engine vLLM 2",
+  "vLLM engine 3": "engine vLLM 3",
+  "vLLM engine 4": "engine vLLM 4",
+  "LMCache — cluster-shared KV cache": "LMCache — KV cache condivisa nel cluster",
+  "CPU DRAM tier (512 GB+ per socket)": "livello DRAM CPU (512 GB+ per socket)",
+  "asynchronous via Connector API; offload is not user-facing": "asincrono via Connector API; l'offload non è visibile all'utente",
+  "decisive for: multi-tenant shared prompts, RAG chunk reuse, LoRA on shared base, preemption restore": "decisivo per: prompt condivisi multi-tenant, riuso chunk RAG, LoRA su base condivisa, ripristino dopo preemption",
+  "durable tier — Ceph / S3 / local NVMe": "livello durevole — Ceph / S3 / NVMe locale",
+  "for blocks evicted from DRAM; slower but infinite": "per i blocchi espulsi dalla DRAM; più lento ma infinito",
+  "16x H100 benchmark: LMCache helps when KV footprint exceeds HBM; matches baseline when it does not": "benchmark 16x H100: LMCache aiuta quando la KV supera la HBM; uguale alla baseline altrimenti"
+}

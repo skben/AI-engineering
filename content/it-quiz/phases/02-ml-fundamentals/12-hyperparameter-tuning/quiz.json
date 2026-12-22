@@ -1,0 +1,67 @@
+[
+  {
+    "id": "hptune-pre-1",
+    "stage": "pre",
+    "question": "Qual è la differenza tra un parametro e un iperparametro?",
+    "options": [
+      "Non c'è differenza: entrambi i termini indicano i pesi appresi durante l'addestramento",
+      "I parametri sono appresi dai dati; gli iperparametri sono impostati prima dell'addestramento",
+      "I parametri valgono solo per le reti neurali; gli iperparametri valgono per i modelli ad albero",
+      "I parametri sono impostati dall'utente; gli iperparametri sono appresi durante l'addestramento"
+    ],
+    "correct": 1,
+    "explanation": "I parametri sono appresi dall'algoritmo di ottimizzazione durante l'addestramento (ad es. i pesi). Gli iperparametri sono impostati prima dell'addestramento e controllano come avviene l'apprendimento (ad es. learning rate, intensità della regolarizzazione)."
+  },
+  {
+    "id": "hptune-pre-2",
+    "stage": "pre",
+    "question": "Quante valutazioni richiede una grid search su 4 iperparametri con 5 valori ciascuno?",
+    "options": [
+      "625",
+      "20",
+      "4",
+      "25"
+    ],
+    "correct": 0,
+    "explanation": "La grid search valuta ogni combinazione: 5^4 = 625. Questa crescita esponenziale rende la grid search poco pratica con molti iperparametri."
+  },
+  {
+    "id": "hptune-post-1",
+    "stage": "post",
+    "question": "Perché la random search spesso supera la grid search a parità di budget di valutazioni?",
+    "options": [
+      "La random search trova sempre l'ottimo globale perché campiona in modo uniforme",
+      "La grid search non gestisce gli iperparametri continui e fallisce su di essi",
+      "Pochi iperparametri contano davvero, e la random search li copre più densamente",
+      "La random search usa un algoritmo di ottimizzazione migliore che segue il gradiente"
+    ],
+    "correct": 2,
+    "explanation": "Di solito per un dato problema contano solo 1-2 iperparametri. La grid search spreca valutazioni variando quelli poco importanti. La random search assegna valori distinti a ogni parametro in ogni prova, coprendo più densamente le dimensioni importanti."
+  },
+  {
+    "id": "hptune-post-2",
+    "stage": "post",
+    "question": "Nell'ottimizzazione bayesiana, quali elementi bilancia la acquisition function?",
+    "options": [
+      "Bias e varianza delle predizioni del modello surrogato a ogni passo",
+      "Velocità di addestramento e accuratezza del modello per ogni configurazione campionata",
+      "Numero di feature e numero di campioni in ogni prova",
+      "Sfruttamento (vicino ai punti buoni noti) ed esplorazione (regioni incerte)"
+    ],
+    "correct": 3,
+    "explanation": "La acquisition function decide dove valutare successivamente bilanciando sfruttamento (vicino ai risultati buoni noti) ed esplorazione (dove il modello surrogato è incerto). Questo indirizza la ricerca in modo più efficiente della ricerca casuale."
+  },
+  {
+    "id": "hptune-post-3",
+    "stage": "post",
+    "question": "Ottimizzi gli iperparametri usando il test set e riporti la migliore prestazione sul test. Che cosa non va in questo approccio?",
+    "options": [
+      "Non c'è nulla di sbagliato: ottimizzare sul test set è una pratica standard",
+      "Il test set andrebbe usato per addestrare il modello finale, non per l'ottimizzazione",
+      "Gli iperparametri andrebbero ottimizzati solo su griglie di valori interi",
+      "Vai in overfitting sul test set, quindi il punteggio riportato è ottimistico"
+    ],
+    "correct": 3,
+    "explanation": "Ottimizzare sul test set significa aver scelto iperparametri che per caso funzionano bene su quei campioni specifici. È overfitting sul test set. Usa un set di validazione per l'ottimizzazione e riserva il test set alla valutazione finale."
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "lesson": "04-vllm-serving-internals",
+  "title": "Serving Engine Internals — PagedAttention, Continuous Batching, Chunked Prefill",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è il problema principale dello static batching classico con richieste di lunghezza mista?",
+      "options": [
+        "Richiede NVLink tra ogni coppia di GPU",
+        "Non può schedulare i kernel GPU, quindi ogni batch gira sulla CPU mentre la GPU resta inattiva",
+        "Il padding alla sequenza più lunga spreca memoria e il batch si blocca sulla richiesta più lenta",
+        "Funziona con pesi FP4 ma rifiuta i modelli BF16"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Come fa PagedAttention a ridurre la frammentazione della KV cache dal 60-80% a meno del 4%?",
+      "options": [
+        "Tenendo la KV dell'intero prompt nella RAM della CPU e trasmettendola alla GPU token per token",
+        "Memorizzando la KV cache in blocchi di dimensione fissa mappati tramite una block table per sequenza",
+        "Scartando la KV cache dopo ogni token e ricalcolando l'attenzione dal prompt",
+        "Comprimendo i pesi a INT4"
+      ],
+      "correct": 1,
+      "explanation": "vLLM v0.34.0 alloca di default blocchi da 64 token, oppure da 16 token con il backend ROCm ROCM_ATTN. Una sequenza prende un altro blocco quando i token che sta per calcolare, più gli eventuali token di lookahead della speculative decoding, non entrano più nei blocchi che possiede."
+    },
+    {
+      "stage": "check",
+      "question": "Quale invariante definisce il continuous batching nello scheduler V1 di vLLM?",
+      "options": [
+        "Ogni richiesta ottiene un proprio stream CUDA dedicato e una propria coda di lancio per tutta la sua durata",
+        "Lo scheduler attende finestre fisse di 10 ms per riempire un batch prima di eseguire ogni passata",
+        "Lo scheduler gira una volta per richiesta all'arrivo e la composizione del batch resta poi fissa",
+        "Lo scheduler gira a ogni iterazione di decode, ritirando le sequenze finite e ammettendo quelle in attesa"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale metrica di latenza protegge principalmente il chunked prefill sotto carico misto?",
+      "options": [
+        "Throughput medio in token/s",
+        "Tempo di cold start delle nuove repliche",
+        "RTT di rete dal client",
+        "Latenza inter-token (ITL) P99"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa dice la matrice di compatibilità delle funzionalità di vLLM v0.18.0 sulla speculative decoding con --enable-chunked-prefill?",
+      "options": [
+        "La matrice segna la combinazione come compatibile",
+        "Non possono essere combinate in nessuna configurazione",
+        "Le draft head EAGLE-1 funzionano con il chunked prefill, gli altri metodi no",
+        "Solo la speculazione con draft model funziona con il chunked prefill"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché il chunked prefill, da solo, non aumenta il throughput medio?",
+      "options": [
+        "Comprime i pesi in modo più aggressivo prima di ogni chunk di prefill",
+        "Si appoggia alla speculative decoding, che aggiunge l'overhead del draft model",
+        "Esegue i chunk di prefill su una GPU diversa da quella del batch di decode",
+        "Attenua il jitter del decode ma non cambia il lavoro totale svolto"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

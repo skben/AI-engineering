@@ -1,0 +1,78 @@
+{
+  "lesson": "49-map-assumptions-and-risk",
+  "title": "Map Assumptions and Risk",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa mette in luce una mappa delle assunzioni che una roadmap di feature nasconde?",
+      "options": [
+        "Le condizioni che devono essere vere perché la build meriti l'investimento",
+        "Le date di rilascio di ogni feature della roadmap e i rispettivi responsabili",
+        "I percorsi del codice sorgente che ogni feature della roadmap tocca nel repository",
+        "I nomi dei team che gestiscono ogni feature della roadmap in questo trimestre"
+      ],
+      "correct": 0,
+      "explanation": "Le assunzioni fanno emergere scommesse su valore, usabilità, fattibilità, sostenibilità e sicurezza."
+    },
+    {
+      "stage": "check",
+      "question": "Quale assunzione è falsificabile?",
+      "options": [
+        "Il design è moderno e gli utenti lo percepiscono pulito e attuale",
+        "Gli utenti lo adoreranno una volta provato il nuovo layout della dashboard",
+        "Otto ingegneri su dieci trovano il servizio giusto più in fretta nel replay",
+        "La feature è utile agli ingegneri durante i veri incidenti in reperibilità"
+      ],
+      "correct": 2,
+      "explanation": "Un'assunzione falsificabile ha una popolazione, un'osservazione e un possibile fallimento."
+    },
+    {
+      "stage": "check",
+      "question": "Perché valutare separatamente impatto, incertezza e irreversibilità?",
+      "options": [
+        "Per garantire il successo del piano di esperimenti",
+        "Per rendere esplicita la ragione dell'ordine dei rischi",
+        "Per eliminare il giudizio dall'ordinamento dei rischi",
+        "Per creare una formula universale per i punteggi di rischio"
+      ],
+      "correct": 1,
+      "explanation": "Le dimensioni mostrano perché un'incognita va risolta presto."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa dovrebbe avere come obiettivo il prossimo esperimento?",
+      "options": [
+        "Il rischio aperto più alto, con un test decisivo ed economico",
+        "L'idea più popolare tra gli stakeholder",
+        "La feature più facile da costruire nel prossimo sprint",
+        "Il task più lungo sul percorso critico del piano"
+      ],
+      "correct": 0,
+      "explanation": "Un ordine guidato dal rischio massimizza l'apprendimento prima dell'impegno."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa rende decisivo un esperimento?",
+      "options": [
+        "Produce una demo che gli stakeholder possono provare dal vivo",
+        "Ogni risultato porta a costruire di più, qualunque cosa mostri",
+        "I risultati positivo, negativo e ambiguo portano a decisioni successive dichiarate",
+        "Usa autorità di produzione, con dati reali dei clienti"
+      ],
+      "correct": 2,
+      "explanation": "Un test deve poter cambiare direzione."
+    },
+    {
+      "stage": "post",
+      "question": "Come dovrebbe cambiare l'ordine di build quando la reversibilità differisce?",
+      "options": [
+        "Il lavoro irreversibile viene per primo, perché richiede più tempo per essere completato",
+        "Conta solo il costo, quindi le voci più economiche vengono costruite prima delle altre",
+        "Non cambia; l'ordine di build segue la stessa classifica a prescindere dalla reversibilità",
+        "I test reversibili dovrebbero precedere gli impegni irreversibili ad alto impatto"
+      ],
+      "correct": 3,
+      "explanation": "Impara in sicurezza prima di assumerti autorità o costi di migrazione."
+    }
+  ]
+}

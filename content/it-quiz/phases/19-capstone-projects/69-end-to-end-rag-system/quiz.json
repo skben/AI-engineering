@@ -1,0 +1,78 @@
+{
+  "lesson": "69-end-to-end-rag-system",
+  "title": "End-to-End RAG System",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il test di integrazione è l'unica valutazione onesta di una pipeline RAG a sei componenti?",
+      "options": [
+        "I componenti girano su macchine diverse, quindi un singolo processo non può chiamarli tutti e sei in ordine durante i test",
+        "Il chunker è l'unico componente che conta, perché ogni stadio successivo eredita i suoi errori e non può correggerli",
+        "I server di produzione non possono eseguire test dei singoli stadi, dato che ogni stadio richiede l'indice live e l'intero corpus",
+        "Le metriche degli stadi isolati non predicono la metrica del sistema perché gli stadi interagiscono, quindi si valuta l'intera pipeline end to end"
+      ],
+      "correct": 3,
+      "explanation": "I miglioramenti isolati non si compongono; la pipeline si valuta sull'output congiunto."
+    },
+    {
+      "stage": "pre",
+      "question": "Qual è il ruolo del refuse-on-low-confidence nel generatore di risposte?",
+      "options": [
+        "Registra su disco ogni rifiuto così il generatore di risposte può riprodurlo alla prossima query simile",
+        "Restituisce 'I do not know' quando il punteggio top-1 del reranker è sotto una soglia, evitando risposte non fondate",
+        "Blocca prima del retrieval le query più lunghe di 100 token, dato che le query lunghe confondono il reranker",
+        "Attiva un nuovo retrieval con un chunker diverso quando il punteggio top-1 del reranker scende sotto la soglia"
+      ],
+      "correct": 1,
+      "explanation": "Un punteggio costantemente basso al primo posto è il modello che ti dice che nulla nel corpus risponde a questa query; meglio rifiutare che avere allucinazioni."
+    },
+    {
+      "stage": "check",
+      "question": "Perché le triple di addestramento del rerank sono tenute separate dalle query di eval?",
+      "options": [
+        "Per evitare il leakage tra train e test; se le query di eval si sovrappongono al set di addestramento del rerank, l'eval sembra magica",
+        "Perché la RRF non può fondere liste sovrapposte, quindi qualsiasi duplicato tra train ed eval genera un errore",
+        "Perché il cross-encoder richiede vocabolari distinti per le triple di addestramento e le query di eval",
+        "Per risparmiare memoria GPU tenendo le query di eval fuori dai batch di addestramento che il reranker vede"
+      ],
+      "correct": 0,
+      "explanation": "La separazione netta è l'igiene di base; altrimenti la metrica del rerank non predice il comportamento in produzione."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è lo scopo dell'exit code della demo che termina da sola?",
+      "options": [
+        "È richiesto da Python, che si rifiuta di terminare uno script a meno che imposti un exit code esplicito",
+        "Il reranker lo usa come segnale di addestramento per il round successivo, con zero che significa successo e uno fallimento",
+        "È estetico; cambia il colore della riga di riepilogo che la demo stampa alla fine di un'esecuzione da terminale",
+        "Codifica successo/fallimento rispetto alle soglie delle metriche; un test smoke in CI può bloccare il merge in caso di exit non zero"
+      ],
+      "correct": 3,
+      "explanation": "Exit code 0 significa soglie rispettate; non zero significa regressione. È il contratto che un gate CI consuma."
+    },
+    {
+      "stage": "check",
+      "question": "Che aspetto ha un'ancora di citazione in questa pipeline?",
+      "options": [
+        "Un envelope JSON-RPC",
+        "[doc_id:chunk_index]",
+        "Un link Markdown con l'URL della fonte",
+        "Il vettore di embedding letterale"
+      ],
+      "correct": 1,
+      "explanation": "Il generatore emette la tupla (doc_id, chunk_index) come ancora, così una UI a valle o un revisore può ricondurre ogni affermazione al chunk sorgente."
+    },
+    {
+      "stage": "post",
+      "question": "Quale modalità di fallimento è invisibile al generatore mock e va testata con un LLM reale prima del rilascio?",
+      "options": [
+        "La latenza degli stadi di retrieval e rerank, che il generatore mock gonfia con ritardi finti",
+        "L'allucinazione: il generatore mock emette solo testo preso dai chunk recuperati e non può inventare contenuto",
+        "I disallineamenti di tokenizzazione tra il generatore mock e il chunker che girano in fase di query",
+        "La crescita della dimensione dell'indice vettoriale al crescere del corpus, che il generatore mock non può misurare"
+      ],
+      "correct": 1,
+      "explanation": "Il mock non può verificare la sicurezza del generatore contro contenuti allucinati; solo la sostituzione con un modello reale può farlo."
+    }
+  ]
+}

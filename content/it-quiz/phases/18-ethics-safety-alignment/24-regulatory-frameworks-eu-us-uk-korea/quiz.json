@@ -1,0 +1,78 @@
+{
+  "lesson": "24-regulatory-frameworks-eu-us-uk-korea",
+  "title": "Regulatory Frameworks - EU, US, UK, Korea",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quando è entrato in vigore l'EU AI Act e quale categoria si è applicata per prima?",
+      "options": [
+        "Agosto 2025; tutte le categorie si sono applicate insieme",
+        "Gennaio 2024; i sistemi ad alto rischio si sono applicati quel giorno",
+        "Agosto 2024; le pratiche vietate e l'alfabetizzazione sull'IA si sono applicate dal 2 febbraio 2025",
+        "Agosto 2026; alla data di entrata in vigore si sono applicati solo i GPAI"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la sanzione pecuniaria massima prevista dall'EU AI Act applicabile dal 2 agosto 2026?",
+      "options": [
+        "Fino a 5 milioni di EUR o 1% del fatturato globale",
+        "Fino a 1 milione di EUR o 0,1% del fatturato globale",
+        "Fino a 15 milioni di EUR o 3% del fatturato globale",
+        "Illimitata"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quali tre capitoli compongono il GPAI Code of Practice (10 luglio 2025)?",
+      "options": [
+        "Capacità, Controllo, Rendicontazione della conformità",
+        "Trasparenza, Copyright, Sicurezza (Safety and Security)",
+        "Privacy, Bias, Watermarking e Provenienza",
+        "Dati di addestramento, Inferenza, Fasi di deploy"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa segnala il cambio di nome dell'AISI britannico in «AI Security Institute» nel febbraio 2025?",
+      "options": [
+        "Un'attenzione più ristretta alla sicurezza sulle capacità frontier, abbandonando le impostazioni su bias e libertà di espressione",
+        "La chiusura del lavoro di valutazione frontier del Regno Unito, con il personale trasferito nella pubblica amministrazione",
+        "La fusione con l'EU AI Office per condurre valutazioni frontier congiunte per entrambe le regioni",
+        "L'espansione al lavoro su bias algoritmico e libertà di espressione in tutti i servizi pubblici"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa segnala il cambio di nome del CAISI statunitense (giugno 2025) nell'orientamento politico?",
+      "options": [
+        "Il rilascio open source obbligatorio dei modelli frontier oltre una soglia di calcolo prestabilita",
+        "La fusione con la FDA, così che tutti i sistemi di IA siano regolati come prodotti medici",
+        "Uno spostamento verso «politiche di IA pro-crescita» e minore enfasi sulla valutazione pre-deployment",
+        "Una valutazione di sicurezza pre-deployment più severa, con previa approvazione governativa obbligatoria"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Qual è l'obbligo principale dell'AI Framework Act coreano (in vigore da gennaio 2026)?",
+      "options": [
+        "Adozione identica dell'EU AI Act, con gli stessi quattro livelli di rischio, le stesse sanzioni e un ufficio di controllo dell'UE aperto a Seul per condurre gli audit",
+        "Divieto totale per i fornitori di IA stranieri di operare in Corea, imposto bloccando le API di modelli esteri, gli app store e le regioni cloud",
+        "Rilascio open-weights obbligatorio per tutti i modelli generativi oltre una soglia di dimensione, con audit pubblici dell'intero dataset di addestramento",
+        "L'articolo 12 istituisce un AISI presso il MSIT e impone rappresentanti locali, valutazione del rischio e misure di sicurezza per l'IA ad alto impatto e generativa"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

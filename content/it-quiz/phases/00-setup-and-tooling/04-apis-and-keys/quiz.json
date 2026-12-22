@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A cosa serve una chiave API quando chiami un servizio LLM?",
+      "options": [
+        "A cifrare i dati inviati al server",
+        "Ad autenticare la tua identità e autorizzare le richieste",
+        "A comprimere le richieste per ridurre la banda",
+        "A scegliere quale linguaggio di programmazione usa il server"
+      ],
+      "correct": 1,
+      "explanation": "Una chiave API è una stringa univoca che identifica il tuo account e autorizza le tue richieste. Permette anche al provider di tracciare l'utilizzo e la fatturazione."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché le chiavi API non vanno mai scritte direttamente nel codice sorgente?",
+      "options": [
+        "Python non riesce a leggere stringhe letterali più lunghe di 50 caratteri",
+        "I provider di API bloccano le chiavi che compaiono nei file sorgente",
+        "Le chiavi scritte nel codice rallentano l'esecuzione",
+        "Possono finire per sbaglio in un commit git ed essere esposte pubblicamente"
+      ],
+      "correct": 3,
+      "explanation": "Le chiavi scritte nel codice sorgente rischiano di finire nel controllo di versione e di essere pubblicate su repository pubblici. Lì altri possono raccoglierle e abusarne."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è il modo consigliato per conservare le chiavi API durante lo sviluppo in locale?",
+      "options": [
+        "In un file .env elencato nel .gitignore",
+        "Nel README.md, per averle sempre a portata di mano",
+        "In una variabile Python all'inizio dello script",
+        "Nel requirements.txt, accanto alle versioni dei pacchetti"
+      ],
+      "correct": 0,
+      "explanation": "Un file .env conserva le chiavi come variabili d'ambiente e va aggiunto al .gitignore, così non finisce mai nel controllo di versione. Gli SDK leggono le chiavi dalle variabili d'ambiente in automatico."
+    },
+    {
+      "stage": "post",
+      "question": "Nella chiamata HTTP diretta all'API di Anthropic, quale header contiene la chiave API?",
+      "options": [
+        "Authorization: Bearer sk-ant-...",
+        "Content-Type: application/json",
+        "anthropic-version: 2023-06-01",
+        "x-api-key: sk-ant-..."
+      ],
+      "correct": 3,
+      "explanation": "L'API di Anthropic usa l'header 'x-api-key' per l'autenticazione, invece del più comune schema 'Authorization: Bearer'. È una scelta specifica del design della loro API."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa succede quando superi il limite di frequenza (rate limit) di un'API?",
+      "options": [
+        "La richiesta viene messa in coda ed elaborata più tardi in automatico",
+        "Il server restituisce HTTP 429 e devi aspettare prima di riprovare",
+        "La tua chiave API viene revocata e devi crearne una nuova",
+        "L'API scarta la richiesta in silenzio, senza alcuna risposta"
+      ],
+      "correct": 1,
+      "explanation": "Il rate limiting restituisce HTTP 429 (Too Many Requests). Devi aspettare e riprovare, di solito con un backoff esponenziale. I limiti di frequenza prevengono gli abusi e garantiscono un uso equo."
+    }
+  ]
+}

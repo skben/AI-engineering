@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In cosa ti aiuta principalmente il 'controllo di versione'?",
+      "options": [
+        "Trovare e correggere automaticamente i bug nel codice",
+        "Velocizzare l'esecuzione del codice mettendo in cache i file compilati",
+        "Tenere traccia delle modifiche ai file e collaborare con altri",
+        "Comprimere i file del progetto per risparmiare spazio su disco"
+      ],
+      "correct": 2,
+      "explanation": "I sistemi di controllo di versione come git registrano ogni modifica fatta ai file. Così puoi tornare a stati precedenti e collaborare con altri sulla stessa codebase."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cos'è un 'repository' nello sviluppo software?",
+      "options": [
+        "I file di un progetto più la loro storia completa delle versioni",
+        "Un database che conserva i dati degli utenti di un'applicazione",
+        "Un gestore di pacchetti per installare le librerie del progetto",
+        "Una cartella di archiviazione cloud come Google Drive o Dropbox"
+      ],
+      "correct": 0,
+      "explanation": "Un repository (repo) è una directory tracciata da git. Contiene tutti i file del progetto insieme alla storia completa delle modifiche fatte a quei file."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è la sequenza corretta per salvare il tuo lavoro in git e farne un backup?",
+      "options": [
+        "git push, git add, git commit",
+        "git clone, git add, git push",
+        "git add, git commit, git push",
+        "git commit, git add, git push"
+      ],
+      "correct": 2,
+      "explanation": "Prima metti in stage le modifiche con 'git add', poi salvi uno snapshot con 'git commit', infine lo carichi sul remote con 'git push'. È il flusso di lavoro quotidiano."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa fa 'git checkout -b experiment/new-optimizer'?",
+      "options": [
+        "Crea un nuovo branch chiamato experiment/new-optimizer e passa a quel branch",
+        "Elimina il branch experiment/new-optimizer",
+        "Scarica da GitHub un branch chiamato experiment/new-optimizer",
+        "Riporta tutti i file allo stato del branch experiment/new-optimizer"
+      ],
+      "correct": 0,
+      "explanation": "Il flag '-b' crea un nuovo branch con il nome indicato e ci passa subito. Così puoi sperimentare senza toccare il branch principale."
+    },
+    {
+      "stage": "post",
+      "question": "Perché dovresti aggiungere '.pt', '.pth' e '.safetensors' al tuo .gitignore?",
+      "options": [
+        "Sono checkpoint di modelli molto grandi che si possono rigenerare",
+        "Git non può tracciare file binari, quindi i commit fallirebbero",
+        "Sono fixture di test Python che devono restare in locale",
+        "Contengono chiavi API e altri segreti del modello"
+      ],
+      "correct": 0,
+      "explanation": "I file di checkpoint dei modelli (.pt, .pth, .safetensors) pesano spesso diversi gigabyte. Git non è pensato per file binari grandi, quindi vanno esclusi e rigenerati o archiviati a parte."
+    }
+  ]
+}

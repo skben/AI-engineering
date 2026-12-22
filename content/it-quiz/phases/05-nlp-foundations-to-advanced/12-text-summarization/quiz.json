@@ -1,0 +1,102 @@
+{
+  "lesson": "12-text-summarization",
+  "title": "Text Summarization",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è la differenza fondamentale di comportamento tra riassunto estrattivo e astrattivo?",
+      "options": [
+        "L'estrattivo copia le frasi alla lettera; l'astrattivo scrive testo nuovo",
+        "L'estrattivo usa pesi TF-IDF; l'astrattivo usa vettori Word2Vec",
+        "L'estrattivo funziona solo su testo multilingue; l'astrattivo no",
+        "L'estrattivo è più lento dell'astrattivo perché ordina ogni frase"
+      ],
+      "correct": 0,
+      "explanation": "L'estrattivo preleva le frasi alla lettera; l'astrattivo riscrive e rischia l'allucinazione."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa misura ROUGE?",
+      "options": [
+        "La perplexity a livello di token del riassunto sotto un language model",
+        "La similarità tra gli embedding del riassunto e del testo sorgente",
+        "La sovrapposizione di n-grammi e di sottosequenza comune più lunga con il riferimento",
+        "Il tempo di lettura stimato dal numero di parole e sillabe del riassunto"
+      ],
+      "correct": 2,
+      "explanation": "ROUGE-1/2/L misurano la sovrapposizione di unigrammi, bigrammi e LCS con i riferimenti."
+    },
+    {
+      "stage": "check",
+      "question": "Come assegna TextRank un punteggio alle frasi nel riassunto estrattivo?",
+      "options": [
+        "In base al numero di parole di ogni frase, con le più lunghe in cima",
+        "Confrontando ogni frase con un riassunto di riferimento umano",
+        "Con un'iterazione in stile PageRank su un grafo di similarità tra frasi",
+        "Con la similarità coseno tra gli embedding di ogni frase e il titolo del documento"
+      ],
+      "correct": 2,
+      "explanation": "TextRank applica PageRank a un grafo di similarità tra frasi; le frasi più connesse ottengono il punteggio più alto."
+    },
+    {
+      "stage": "check",
+      "question": "Perché abilitare lo stemming nel calcolo di ROUGE?",
+      "options": [
+        "Per velocizzare il calcolo di ROUGE riducendo il vocabolario",
+        "Lo stemming è richiesto perché il pacchetto rouge-score funzioni",
+        "Altrimenti 'running' e 'run' contano come token diversi",
+        "Lo stemming normalizza le maiuscole, così 'The' e 'the' coincidono"
+      ],
+      "correct": 2,
+      "explanation": "Lo stemming unifica le varianti morfologiche, così ROUGE riconosce come valide le forme semanticamente equivalenti."
+    },
+    {
+      "stage": "check",
+      "question": "Quale metrica del 2026 è pensata appositamente per rilevare le allucinazioni nei riassunti tramite entailment NLI?",
+      "options": [
+        "Controlli di faithfulness come FactCC, basati sull'entailment NLI",
+        "BLEU calcolato tra la sorgente e il riassunto",
+        "chrF calcolato tra la sorgente e il riassunto",
+        "ROUGE-L tra la sorgente e il testo del riassunto"
+      ],
+      "correct": 0,
+      "explanation": "Il punteggio di faithfulness basato su NLI segnala le affermazioni del riassunto che non sono implicate dalla sorgente."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il riassunto estrattivo è preferito per contenuti vicini alla compliance?",
+      "options": [
+        "L'estrattivo supporta output più lunghi dei modelli astrattivi",
+        "I punteggi ROUGE sono più alti sui documenti regolamentati per costruzione",
+        "È più veloce, perché non richiede la revisione del testo finale",
+        "Il testo è copiato alla lettera, il che elimina l'allucinazione astrattiva"
+      ],
+      "correct": 3,
+      "explanation": "L'estrazione alla lettera non può inventare contenuti, e questo conta dove la fattualità è regolamentata."
+    },
+    {
+      "stage": "post",
+      "question": "Quale di questi è un tipo di allucinazione astrattiva da monitorare?",
+      "options": [
+        "Frasi lunghe che superano la lunghezza massima di output del decoder",
+        "Scambi di entità, deriva dei numeri, inversioni di polarità o fatti inventati",
+        "Deriva della punteggiatura, con virgole che si spostano tra proposizioni vicine",
+        "Rimozione delle stopword dal testo del riassunto generato dal decoder"
+      ],
+      "correct": 1,
+      "explanation": "Scambi di entità, deriva numerica, inversioni di polarità e fatti inventati sono le tipiche modalità di fallimento dell'astrattivo."
+    },
+    {
+      "stage": "post",
+      "question": "Quando sceglieresti un checkpoint Pegasus al posto di BART-large-CNN?",
+      "options": [
+        "Quando valuti i punteggi BLEU delle traduzioni dei riassunti",
+        "Quando ti serve un output estrattivo copiato direttamente dal testo sorgente",
+        "Per abstract scientifici, dove il pretraining con gap-sentence è più adatto",
+        "Quando l'input è breve e il riassunto deve essere di una sola frase"
+      ],
+      "correct": 2,
+      "explanation": "L'obiettivo gap-sentence di Pegasus eccelle nel riassunto di dominio su testi lunghi (ad es. pubmed)."
+    }
+  ]
+}

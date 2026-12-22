@@ -1,0 +1,90 @@
+{
+  "lesson": "20-benchmarks-webarena-osworld",
+  "title": "Benchmarks: WebArena and OSWorld",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché WebArena ospita in self-hosting le sue quattro app di destinazione?",
+      "options": [
+        "Per evitare gli errori di handshake TLS che restituiscono i siti reali in produzione",
+        "Per fissare le versioni, così la valutazione è riproducibile e basata sull'esecuzione",
+        "Per risparmiare sulle tariffe API che i siti reali applicano a ogni agent",
+        "Per eseguire le quattro app web su GPU e rendere le pagine più velocemente"
+      ],
+      "correct": 1,
+      "explanation": "App self-hosted con versioni fissate rendono la valutazione basata sull'esecuzione affidabile e confrontabile nel tempo."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché OSWorld usa screenshot reali del sistema operativo invece delle API di accessibilità?",
+      "options": [
+        "Gli screenshot costano meno, perché richiedono meno token di qualsiasi albero di accessibilità",
+        "Le API di accessibilità espongono dati personali, perché mostrano ogni titolo di finestra e campo di testo",
+        "Le API di accessibilità sono troppo veloci",
+        "Gli screenshot impongono un vero grounding della GUI a 1920x1080, in linea con i vincoli di produzione"
+      ],
+      "correct": 3,
+      "explanation": "La valutazione guidata dagli screenshot impone il grounding da pixel a elemento, che è il vero vincolo di produzione."
+    },
+    {
+      "stage": "check",
+      "question": "Quali due modalità di fallimento principali fa emergere OSWorld?",
+      "options": [
+        "Latenza e banda",
+        "Allucinazione e rifiuto",
+        "Embedding drift e perdita di token",
+        "Grounding della GUI e conoscenza operativa"
+      ],
+      "correct": 3,
+      "explanation": "Il grounding (da pixel a elemento) e la conoscenza operativa (menu, scorciatoie) sono i principali ostacoli."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa aggiunge OSWorld-Human al benchmark di base?",
+      "options": [
+        "Traiettorie di azioni di riferimento curate, che rivelano un divario di inefficienza di passi degli agent di 1.4-2.7x",
+        "Una risoluzione dello schermo maggiore che rende più difficile il problema del grounding per ogni agent",
+        "Più task, con diverse centinaia di nuove app e workflow aggiunti al benchmark di base",
+        "Un nuovo sistema operativo, così il benchmark copre desktop Windows, macOS e Linux"
+      ],
+      "correct": 0,
+      "explanation": "Le traiettorie di riferimento rendono misurabile l'efficienza della traiettoria, non solo il tasso di successo."
+    },
+    {
+      "stage": "check",
+      "question": "Quale numero al momento del rilascio cita la lezione per WebArena?",
+      "options": [
+        "Miglior agent GPT-4 al 99% di successo contro il 100% umano",
+        "Miglior agent GPT-4 al 14.41% di successo contro il 78.24% umano",
+        "Miglior agent al 50% di successo, pari all'umano al 50%",
+        "Miglior agent GPT-4 allo 0% di successo su tutta la linea"
+      ],
+      "correct": 1,
+      "explanation": "Il divario 14.41% contro 78.24% è il numero di WebArena al momento del rilascio."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa avverte la lezione che accade con la valutazione basata solo su screenshot quando l'agent usa il DOM o le API di accessibilità?",
+      "options": [
+        "Non cambia nulla, perché entrambe le vie di input danno lo stesso punteggio",
+        "I test passano banalmente perché il testo del DOM rivela ogni risposta",
+        "Si supera rapidamente il limite di frequenza dell'API di accessibilità",
+        "Si salta la sfida del grounding che OSWorld è costruito per misurare"
+      ],
+      "correct": 3,
+      "explanation": "Valutare un agent con API di accessibilità su benchmark basati solo su screenshot salta il test di grounding."
+    },
+    {
+      "stage": "post",
+      "question": "Perché ignorare la lunghezza della traiettoria è un errore di benchmarking?",
+      "options": [
+        "La lunghezza è la metrica che conta di più, quindi il tasso di successo è secondario",
+        "Nasconde costo e inefficienza che il tasso di successo non vede (il divario 1.4-2.7x di OSWorld-Human)",
+        "Le traiettorie non sono misurabili, perché il numero di passi varia tra esecuzioni dello stesso task",
+        "La lunghezza della traiettoria coincide sempre con quella di riferimento"
+      ],
+      "correct": 1,
+      "explanation": "Due agent al 60% di successo possono differire di 2-3x nei passi; costo ed efficienza emergono solo se misuri la lunghezza della traiettoria."
+    }
+  ]
+}

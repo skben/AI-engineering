@@ -1,0 +1,78 @@
+{
+  "lesson": "50-hypothesis-generator",
+  "title": "Hypothesis Generator",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il generatore produce una coda ordinata invece di una singola ipotesi?",
+      "options": [
+        "Perché il runner ha bisogno di profondità per estrarre l'ipotesi successiva quando la prima fallisce",
+        "Perché il modello mock emette solo liste di bozze, quindi una singola ipotesi non può essere campionata",
+        "Perché il passo di embedding richiede più di un input per calcolare una distanza coseno",
+        "Perché il parser non riesce a leggere un singolo blocco di ipotesi senza un separatore finale"
+      ],
+      "correct": 0,
+      "explanation": "Lo scopo di generare una coda è ammortizzare il costo del campionamento lungo il ciclo. Quando la prima ipotesi fallisce il runner estrae la successiva senza un nuovo passaggio di campionamento."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa ottiene la rampa di temperature a ogni passaggio?",
+      "options": [
+        "Allarga la distribuzione di campionamento, così le bozze successive possono allontanarsi di più dal seed",
+        "Aumenta la dimensione dell'embedding, così le bozze successive hanno più spazio per differire",
+        "Alza la tolleranza del parser, così le bozze successive con formattazione approssimativa vengono comunque analizzate",
+        "Triplica il valore del seed a ogni passaggio, così le bozze successive partono da un nuovo punto"
+      ],
+      "correct": 0,
+      "explanation": "Una temperature più alta allarga la distribuzione di campionamento. La rampa spinge ogni passaggio a spostarsi più lontano, così il filtro di novità ha qualcosa da fare."
+    },
+    {
+      "stage": "check",
+      "question": "Quando il filtro di novità scarta una bozza?",
+      "options": [
+        "Quando il suo rank score scende sotto la soglia di rank configurata per il passaggio corrente",
+        "Quando la sua distanza coseno minima da qualsiasi sopravvissuta precedente scende sotto la soglia di novità",
+        "Quando il parser la accetta ma il suo numero di tag differisce da quello dell'ipotesi seed",
+        "Quando il numero del passaggio della bozza è maggiore della lunghezza della coda in quel punto dell'esecuzione"
+      ],
+      "correct": 1,
+      "explanation": "La novità è la distanza minima dalle sopravvissute precedenti. Se questa distanza è sotto la soglia, la bozza è un quasi duplicato e viene scartata."
+    },
+    {
+      "stage": "check",
+      "question": "Quali tre componenti si combinano nel rank score?",
+      "options": [
+        "Latenza, throughput, costo",
+        "Novità, specificità, verificabilità",
+        "Temperature, seed, indice del passaggio",
+        "Variabili, metrica, lunghezza della baseline"
+      ],
+      "correct": 1,
+      "explanation": "Il rank score è una somma pesata di novità, specificità e verificabilità. Ogni sotto-score sta tra zero e uno."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il modello linguistico mock usa come chiave un bucket di temperature invece del float grezzo?",
+      "options": [
+        "Perché i bucket rendono discreta la schedule, quindi una piccola variazione di temperature sceglie una bozza diversa",
+        "Perché il passo di embedding richiede una chiave di temperature discreta per cercare ogni vettore seed",
+        "Perché il parser ha bisogno di un campo temperature intero in ogni blocco di bozza che rilegge",
+        "Perché i float non possono essere sottoposti a hash, quindi il modello mock non può usarli come chiave per le sue bozze predefinite"
+      ],
+      "correct": 0,
+      "explanation": "I bucket discretizzano la schedule continua. Due temperature adiacenti possono finire in bucket diversi e prelevare bozze diverse dal banco predefinito: è così che il mock simula un campionamento variabile."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa succede se ogni bozza del modello mock fallisce il parser?",
+      "options": [
+        "Il generatore solleva un errore fatale e il runner si ferma prima del primo esperimento",
+        "La coda è vuota e ogni passaggio registra un rifiuto del parser, così la modalità di errore è verificabile",
+        "La soglia di novità viene abbassata automaticamente finché sopravvive almeno una bozza",
+        "Il runner riprova con un nuovo prompt a una temperature più alta finché una bozza viene analizzata"
+      ],
+      "correct": 1,
+      "explanation": "I fallimenti del parser sono registrati nei log con un motivo di rifiuto. La coda può risultare vuota senza mandare in crash il ciclo, e i log ne spiegano il perché."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "lesson": "30-eval-driven-agent-development",
+  "title": "Eval-Driven Agent Development",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quali sono i tre livelli di valutazione indicati dalla lezione?",
+      "options": [
+        "Unit test, integration test e test end-to-end dei tool",
+        "Smoke test, test di regressione e test di accettazione dei rilasci",
+        "Controlli pre-deploy, controlli in corso d'opera e revisione post-deploy",
+        "Benchmark statici, eval offline personalizzate, eval online in produzione"
+      ],
+      "correct": 3,
+      "explanation": "Statici (SWE-bench, GAIA), offline personalizzate (LLM-judge, exec, traiettoria), online (replay, alert, costo/latenza)."
+    },
+    {
+      "stage": "pre",
+      "question": "Qual è il punto di partenza consigliato da Anthropic?",
+      "options": [
+        "Partire dal multi-agent debate su ogni task, poi potare i debater quando il costo cresce",
+        "Partire da prompt semplici, ottimizzare con la valutazione e aggiungere sistemi agentici solo quando serve",
+        "Partire solo da un modello frontier, perché i modelli più piccoli non raggiungono la qualità da produzione",
+        "Partire dall'orchestrazione gerarchica con un supervisor per team, poi semplificare più avanti"
+      ],
+      "correct": 1,
+      "explanation": "Anthropic dice esplicitamente che la valutazione è il ciclo esterno che guida ogni altra scelta."
+    },
+    {
+      "stage": "check",
+      "question": "Cos'è il ciclo stretto evaluator-optimizer?",
+      "options": [
+        "Mettere in cache ogni risultato, riprovare sugli errori e far fallire l'esecuzione dopo tre tentativi falliti",
+        "Campionare molti output, ordinarli per score e deduplicare quelli quasi identici",
+        "Un proposer scrive una bozza, un evaluator la giudica e il ciclo la raffina finché l'evaluator non la approva",
+        "Addestrare su dati nuovi, valutare su un set di test e fare il deploy quando lo score migliora"
+      ],
+      "correct": 2,
+      "explanation": "È Self-Refine generalizzato: qualsiasi flusso può essere racchiuso in un ciclo propose-judge-refine."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la best practice del 2026 su dove vivono le eval?",
+      "options": [
+        "Eseguite ogni trimestre, come report condiviso con il team di prodotto",
+        "Di proprietà esclusiva del team QA, eseguite a mano prima di ogni rilascio",
+        "Accanto al codice, eseguite in CI a ogni PR, con i merge vincolati agli score delle eval",
+        "In una dashboard separata di un vendor, rivista dopo ogni deploy"
+      ],
+      "correct": 2,
+      "explanation": "Co-locate con il codice, vincolate dalla CI e con tracciamento delle regressioni: è lo standard."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la lezione sconsiglia un LLM-judge senza ancoraggio?",
+      "options": [
+        "Viola Apache 2.0",
+        "Anche i judge allucinano; ancora i loro verdetti a tool esterni, come in CRITIC",
+        "È troppo lento, perché ogni output giudicato richiede una chiamata extra completa al modello",
+        "Funziona solo su GPU, perché i modelli judge hanno bisogno di acceleratori per valutare gli output"
+      ],
+      "correct": 1,
+      "explanation": "Vale CRITIC (Lezione 5): la verifica ancorata ai tool mantiene onesto il judge."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è il pericolo dell'overfitting sulle eval?",
+      "options": [
+        "Gli indici vettoriali si frammentano quando il set di eval cresce oltre un singolo shard",
+        "Il costo di calcolo sale perché ogni esecuzione delle eval riesegue tutti i casi di test precedenti",
+        "La latenza scende troppo, così l'agent risponde prima di leggere il prompt",
+        "Ottimizzare per il set di eval si allontana dall'utilità reale; fai ruotare i casi"
+      ],
+      "correct": 3,
+      "explanation": "La rotazione del set di eval mantiene l'ottimizzazione allineata con la realtà della produzione."
+    },
+    {
+      "stage": "post",
+      "question": "Perché le eval flaky causano problemi?",
+      "options": [
+        "Superano la finestra di contesto perché ogni riesecuzione aggiunge la sua cronologia completa",
+        "Non riescono a raggiungere il database dall'interno della sandbox del runner CI",
+        "Raddoppiano il costo di inferenza, perché ogni caso flaky viene rieseguito finché non passa",
+        "I casi non deterministici danno falsi allarmi; fissa i seed e fai snapshot dello stato"
+      ],
+      "correct": 3,
+      "explanation": "La flakiness rende illeggibili le regressioni; servono determinismo (seed, snapshot dello stato)."
+    }
+  ]
+}

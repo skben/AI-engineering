@@ -10,9 +10,9 @@
  * each function body, and pulls the caption expression. Concatenated string
  * literals are joined; anything dynamic is flagged for manual handling.
  *
- * Output (scripts/zh-caps/):
+ * Output (scripts/fig-caps/):
  *   _caps.json          { key: { file, line, text } }  (+ flagged entries)
- *   _src/<file>.txt     "key\t<json-string>" lines, grouped for translation
+ *   en/<file>.txt       "key\t<json-string>" lines, grouped for translation
  *   _missing.txt        keys whose caption could not be extracted cleanly
  */
 'use strict';
@@ -21,7 +21,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const FIGDIR = path.join(ROOT, 'vendor', 'figures');
-const OUT = path.join(__dirname, 'zh-caps');
+const OUT = path.join(__dirname, 'fig-caps');
 
 // ---------------------------------------------------------------------------
 // Tokeniser: strings, words, punctuation; comments and regex literals skipped.
@@ -395,7 +395,7 @@ function resolveCap(tok, file, fnName, seen) {
 // main
 // ---------------------------------------------------------------------------
 function main() {
-  fs.mkdirSync(path.join(OUT, '_src'), { recursive: true });
+  fs.mkdirSync(path.join(OUT, 'en'), { recursive: true });
 const files = fs.readdirSync(FIGDIR).filter((f) => f.endsWith('.js')).sort();
 const caps = {}; // key → { file, line, text, raw? }
 const missing = [];
@@ -438,7 +438,7 @@ for (const file of files) {
 
   if (perFile.length) {
     const txt = perFile.map((x) => x.key + '\t' + JSON.stringify(x.entry.text !== undefined ? x.entry.text : { RAW: x.entry.raw })).join('\n');
-    fs.writeFileSync(path.join(OUT, '_src', file.replace(/\.js$/, '') + '.txt'), txt + '\n', 'utf8');
+    fs.writeFileSync(path.join(OUT, 'en', file.replace(/\.js$/, '') + '.txt'), txt + '\n', 'utf8');
   }
 }
 

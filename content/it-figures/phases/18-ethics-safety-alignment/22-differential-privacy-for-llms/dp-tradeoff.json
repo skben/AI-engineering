@@ -1,0 +1,23 @@
+{
+  "Differential privacy for LLMs: DP-SGD and its alternatives": "Differential privacy per LLM: DP-SGD e le alternative",
+  "DP-SGD privacy-utility frontier": "frontiera privacy-utilità di DP-SGD",
+  "1 / epsilon (log) -&gt; more private -&gt;": "1 / epsilon (log) -&gt; più privato -&gt;",
+  "utility (accuracy)": "utilità (accuratezza)",
+  "no-adapter DP-SGD": "DP-SGD senza adapter",
+  "LoRA + DP-SGD": "LoRA + DP-SGD",
+  "epsilon ~ 10": "epsilon ~ 10",
+  "epsilon ~ 3": "epsilon ~ 3",
+  "alternatives": "alternative",
+  "PMixED (inference-time)": "PMixED (in inferenza)",
+  "mixture of experts + DP noise": "mixture of experts + rumore DP",
+  "DP synthetic data": "dati sintetici DP",
+  "downstream training on synth": "addestramento a valle su sintetici",
+  "2024-2025 evidence tension": "tensione tra le evidenze 2024-2025",
+  "canary MIA (Duan 2024)": "MIA con canary (Duan 2024)",
+  "limited success": "successo limitato",
+  "extraction (Carlini, Nasr 2025)": "estrazione (Carlini, Nasr 2025)",
+  "substantial memorization": "memorizzazione sostanziale",
+  "Kowalczyk et al. 2025: the two measure different things. canaries measure \"insertion\"; extraction measures \"most-extractable\".": "Kowalczyk et al. 2025: i due misurano cose diverse. i canary misurano l'\"inserimento\"; l'estrazione misura il \"più estraibile\".",
+  "DP Reversal via LLM Feedback: confidence scores can leak re-identification signal even when outputs do not.": "DP Reversal via LLM Feedback: i punteggi di confidenza possono rivelare segnale di re-identificazione anche quando gli output no.",
+  "deployment rule: epsilon + accountant + MIA protocol + extraction test + confidence exposure check.": "regola di deploy: epsilon + accountant + protocollo MIA + test di estrazione + controllo dell'esposizione della confidenza."
+}

@@ -1,0 +1,20 @@
+{
+  "A2A protocol — agent-to-agent discovery, task, artifact": "Protocollo A2A — discovery, task, artifact tra agent",
+  "Client Agent": "Client Agent",
+  "LangGraph? CrewAI? custom?": "LangGraph? CrewAI? custom?",
+  "doesn't matter to A2A": "per A2A non importa",
+  "sends A2A-Version: 1.0": "invia A2A-Version: 1.0",
+  "Remote Agent": "Remote Agent",
+  "code-review-agent": "code-review-agent",
+  "opaque implementation": "implementazione opaca",
+  "GET /.well-known/agent-card.json": "GET /.well-known/agent-card.json",
+  "Agent Card: skills, supportedInterfaces, securityRequirements": "Agent Card: skills, supportedInterfaces, securityRequirements",
+  "POST /message:send {message: {role: ROLE_USER, parts: [...]}}": "POST /message:send {message: {role: ROLE_USER, parts: [...]}}",
+  "200 {task: {id: baf1fc13, status: {state: TASK_STATE_SUBMITTED}}}": "200 {task: {id: baf1fc13, status: {state: TASK_STATE_SUBMITTED}}}",
+  "GET /tasks/baf1fc13 (poll)": "GET /tasks/baf1fc13 (polling)",
+  "TASK_STATE_COMPLETED, artifacts=[{parts: [{data: {...}}]}]": "TASK_STATE_COMPLETED, artifacts=[{parts: [{data: {...}}]}]",
+  "TASK_STATE_SUBMITTED → TASK_STATE_WORKING → TASK_STATE_COMPLETED": "TASK_STATE_SUBMITTED → TASK_STATE_WORKING → TASK_STATE_COMPLETED",
+  "(or TASK_STATE_FAILED / TASK_STATE_CANCELED)": "(o TASK_STATE_FAILED / TASK_STATE_CANCELED)",
+  "A2A (horizontal, agent↔agent) vs MCP (vertical, agent↔tool) — production uses both": "A2A (orizzontale, agent↔agent) vs MCP (verticale, agent↔tool) — in produzione si usano entrambi",
+  "150+ orgs by April 2026 · Google Vertex AI Agent Builder · Microsoft Agent Framework · LangGraph / CrewAI / AutoGen adapters": "150+ organizzazioni ad aprile 2026 · Google Vertex AI Agent Builder · Microsoft Agent Framework · adapter LangGraph / CrewAI / AutoGen"
+}

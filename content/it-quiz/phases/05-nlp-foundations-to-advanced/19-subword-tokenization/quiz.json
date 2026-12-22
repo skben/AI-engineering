@@ -1,0 +1,102 @@
+{
+  "lesson": "19-subword-tokenization",
+  "title": "Subword Tokenization — BPE, WordPiece, Unigram, SentencePiece",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che vantaggio dà la tokenizzazione subword rispetto ai vocabolari a livello di parola?",
+      "options": [
+        "Addestramento più veloce, perché le sequenze di subword sono più corte di quelle di parole",
+        "Modelli più piccoli, perché la tabella di embedding non ha righe per le parole rare",
+        "Embedding migliori, perché ogni pezzo subword riceve lo stesso numero di occorrenze in addestramento",
+        "Le parole rare si dividono in pezzi noti, quindi niente OOV e un vocabolario limitato"
+      ],
+      "correct": 3,
+      "explanation": "I token subword coprono qualsiasi input per scomposizione, eliminando il problema OOV del vocabolario a livello di parola."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché GPT-2 usa BPE a livello di byte invece di BPE a livello di carattere?",
+      "options": [
+        "Lo richiedono i transformer, perché l'attenzione necessita di byte allineati",
+        "Un vocabolario di base di 256 byte copre qualsiasi input UTF-8, quindi niente [UNK]",
+        "I byte sono più piccoli dei caratteri, quindi il vocabolario resta minuscolo",
+        "Il BPE sui byte salta i merge perché ogni byte è già un token"
+      ],
+      "correct": 1,
+      "explanation": "Il BPE a livello di byte parte da 256 byte, così ogni input è codificabile; nulla è OOV."
+    },
+    {
+      "stage": "check",
+      "question": "Come costruisce il suo vocabolario il tokenizer Unigram?",
+      "options": [
+        "Merge greedy delle coppie più frequenti, partendo dai singoli caratteri e crescendo",
+        "Campionamento casuale di pezzi di parola dal corpus fino a raggiungere un limite di dimensione",
+        "Parte da un grande insieme di candidati; elimina i token che danneggiano meno la verosimiglianza",
+        "Pesatura IDF greedy, tenendo i pezzi con i punteggi di documento più alti"
+      ],
+      "correct": 2,
+      "explanation": "Unigram addestra un LM unigramma e rimuove iterativamente i token meno utili fino a raggiungere la dimensione di vocabolario voluta."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa distingue il criterio di merge di WordPiece da quello di BPE?",
+      "options": [
+        "WordPiece parte dai byte come unità di base, mentre BPE usa i caratteri",
+        "WordPiece salta i merge e divide le parole con una ricerca in un dizionario fisso",
+        "WordPiece è non supervisionato mentre BPE richiede esempi di merge etichettati per addestrarsi",
+        "WordPiece fa i merge in base alla verosimiglianza sul corpus; BPE unisce la coppia più frequente"
+      ],
+      "correct": 3,
+      "explanation": "WordPiece sceglie i merge in base alla verosimiglianza; BPE in base alla frequenza grezza."
+    },
+    {
+      "stage": "check",
+      "question": "Quale strumento addestra un tokenizer direttamente su testo Unicode multilingue grezzo?",
+      "options": [
+        "Il tokenizer basato su regole di spaCy per testo multilingue grezzo",
+        "tiktoken, la libreria di tokenizzazione di OpenAI per i modelli GPT",
+        "tokenizers-lite, un wrapper minimale per vocabolari fissi",
+        "SentencePiece, che addestra BPE o Unigram su testo grezzo"
+      ],
+      "correct": 3,
+      "explanation": "SentencePiece addestra BPE/Unigram su testo grezzo senza pre-tokenizzazione; tiktoken si limita a codificare."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la CI di produzione deve verificare l'hash del tokenizer.json distribuito?",
+      "options": [
+        "La deriva del tokenizer cambia gli ID dei token, corrompendo in silenzio gli output del modello",
+        "Per comprimere lo spazio eliminando le voci di vocabolario duplicate",
+        "Riduce la dimensione del vocabolario potando i merge inutilizzati al deploy",
+        "Lo richiede Hugging Face prima che un tokenizer possa essere caricato dall'Hub"
+      ],
+      "correct": 0,
+      "explanation": "Anche piccole modifiche al tokenizer spostano gli ID; un controllo dell'hash intercetta la deriva prima che raggiunga gli utenti."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è un motivo comune per cui una singola emoji occupa molti token?",
+      "options": [
+        "Le emoji sono simboli riservati che si espandono in lunghe stringhe di nomi Unicode",
+        "Un'emoji occupa più byte UTF-8, ciascuno un token a sé senza un merge",
+        "Le emoji sono memorizzate come float, quindi ogni cifra decimale diventa un token",
+        "Le emoji sono caratteri di stop che il tokenizer divide di nuovo in pezzi"
+      ],
+      "correct": 1,
+      "explanation": "Le emoji composite sono codificate in più byte; i tokenizer a livello di byte possono usare più token per glifo."
+    },
+    {
+      "stage": "post",
+      "question": "Quale euristica guida la dimensione del vocabolario per un nuovo transformer monolingue?",
+      "options": [
+        "Far coincidere la dimensione del vocabolario con il numero di parole del corpus di addestramento",
+        "Circa 32k sotto 1B di parametri, di più per modelli più grandi",
+        "Un valore fisso di 8000 per ogni modello",
+        "Sempre 1M"
+      ],
+      "correct": 1,
+      "explanation": "La dimensione del vocabolario scala con il modello e la copertura linguistica; questi sono valori predefiniti approssimativi della community."
+    }
+  ]
+}

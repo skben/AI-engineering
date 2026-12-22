@@ -1,0 +1,78 @@
+{
+  "lesson": "29-model-demo-interfaces",
+  "title": "Model Demo Interfaces — From a Function to a Shareable App",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "La pagina limita già l'area di testo con maxlength. Perché il server controlla di nuovo la lunghezza?",
+      "options": [
+        "I browser ignorano maxlength su un'area di testo a meno che JavaScript sia disattivato",
+        "Qualsiasi client può inviare una richiesta senza passare dalla pagina",
+        "Il browser applica maxlength solo dopo che la chiamata al modello è terminata",
+        "L'attributo maxlength conta i byte, quindi consente troppi caratteri"
+      ],
+      "correct": 1,
+      "explanation": "Un controllo nel browser aiuta solo gli utenti onesti. Uno script o curl può inviare qualsiasi corpo, quindi il server ripete ogni controllo."
+    },
+    {
+      "stage": "check",
+      "question": "Quali sono le tre parti del contratto della demo in questa lezione?",
+      "options": [
+        "Il prompt, i pesi del modello e il server GPU",
+        "L'input, la chiamata al modello e l'output",
+        "Il frontend, il backend e il livello del database",
+        "La pagina di accesso, la pagina di pagamento e la pagina del risultato"
+      ],
+      "correct": 1,
+      "explanation": "Il contratto ha un input, una chiamata al modello e un output. La demo mette un limite a ciascuna parte, e gli errori fanno parte dell'output."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la pagina della demo invia una richiesta POST e legge lo stream con fetch() invece di usare EventSource?",
+      "options": [
+        "EventSource non sa interpretare il formato text/event-stream che il server restituisce",
+        "fetch() riduce il tempo al primo token perché salta gli header della risposta",
+        "Un handler Python http.server può inviare uno stream solo in risposta a una richiesta POST",
+        "EventSource invia solo richieste GET, quindi l'input finirebbe nell'URL"
+      ],
+      "correct": 3,
+      "explanation": "EventSource invia solo GET. Una richiesta GET porta l'input nell'URL, e server e proxy scrivono gli URL nei loro log di accesso."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa scrive la demo nel suo log delle richieste?",
+      "options": [
+        "La riga di richiesta completa con la query string e l'indirizzo IP grezzo del client",
+        "La route, lo status, la latenza, la lunghezza dell'input e un hash con chiave del client",
+        "Lo stack trace di ogni richiesta fallita, con i percorsi dei file e i numeri di riga",
+        "Il testo dell'input e la risposta del modello, così un revisore può rieseguire ogni richiesta"
+      ],
+      "correct": 1,
+      "explanation": "Il log non conserva né il testo dell'input né l'indirizzo del client. L'hash con chiave permette di contare le richieste per client senza memorizzare l'indirizzo."
+    },
+    {
+      "stage": "post",
+      "question": "Il modello fallisce dopo che il server ha inviato lo status 200 e tre eventi di token. Cosa fa la demo?",
+      "options": [
+        "Cambia la riga di status in 500 e invia di nuovo gli header della risposta",
+        "Riesegue il modello in background e invia nuovi token senza avvisare",
+        "Invia un evento di errore nello stream, e la pagina lo mostra",
+        "Chiude la connessione senza alcun messaggio e lascia che il browser vada in timeout più tardi"
+      ],
+      "correct": 2,
+      "explanation": "La riga di status è già stata inviata, quindi il server non può cambiarla. Lo stream porta un evento di errore con un codice, un messaggio e un suggerimento."
+    },
+    {
+      "stage": "post",
+      "question": "Cento client restano ciascuno sotto il limite di frequenza per client. Quale controllo impedisce loro di consumare l'intero budget del modello?",
+      "options": [
+        "Un valore maxlength più piccolo sull'area di testo del modulo HTML nella pagina",
+        "Un token bucket con una capacità maggiore e un riempimento più rapido per ogni client",
+        "Un header Content-Security-Policy che consente un solo script inline con hash",
+        "Un tetto giornaliero di utilizzo che conta le chiamate di tutti i client"
+      ],
+      "correct": 3,
+      "explanation": "Un limite di frequenza controlla ogni client ma non il totale. Il tetto di utilizzo conta ogni chiamata al modello in un giorno e rifiuta le chiamate dopo un numero fisso."
+    }
+  ]
+}

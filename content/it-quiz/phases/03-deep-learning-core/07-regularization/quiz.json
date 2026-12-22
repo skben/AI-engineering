@@ -1,0 +1,37 @@
+[
+  {
+    "question": "Cos'è l'overfitting nelle reti neurali?",
+    "options": ["Il modello è troppo piccolo per apprendere i dati, quindi accuracy di train e di test restano basse a lungo", "Il modello si addestra troppo lentamente perché i gradienti svaniscono prima di raggiungere i primi layer", "Il modello memorizza i dati di addestramento invece dei pattern generali, quindi l'accuracy di train supera di molto quella di test", "La funzione di loss è sbagliata per il compito, quindi l'accuracy di train e di test non migliorano"],
+    "correct": 2,
+    "explanation": "L'overfitting si verifica quando un modello ottiene un'accuracy di addestramento alta ma un'accuracy di test scarsa. Ha memorizzato il rumore dei dati di addestramento invece di apprendere i pattern sottostanti.",
+    "stage": "pre"
+  },
+  {
+    "question": "Come regolarizza una rete neurale il dropout?",
+    "options": ["Rimuove in modo permanente i neuroni con le prestazioni peggiori dopo ogni epoch di addestramento", "Riduce il learning rate ogni volta che la validation loss smette di migliorare", "Azzera casualmente dei neuroni in addestramento, forzando rappresentazioni ridondanti", "Rimuove gli outlier dai dati di addestramento usando una soglia di distanza per batch"],
+    "correct": 2,
+    "explanation": "A ogni forward pass, il dropout imposta a zero gli output dei neuroni con probabilità p. Questo impedisce la co-adattazione (neuroni che dipendono da altri specifici) ed equivale ad addestrare un ensemble di 2^N sottoreti.",
+    "stage": "pre"
+  },
+  {
+    "question": "Perché i transformer usano LayerNorm invece di BatchNorm?",
+    "options": ["BatchNorm causa exploding gradient quando le sequenze superano qualche centinaio di token in un batch", "LayerNorm è stata inventata più di recente, quindi i paper sui transformer l'hanno adottata come opzione più nuova", "LayerNorm è più veloce da calcolare perché evita la radice quadrata per batch che serve a BatchNorm", "LayerNorm normalizza per campione sulle feature, quindi è indipendente dal batch e si adatta a lunghezze variabili"],
+    "correct": 3,
+    "explanation": "BatchNorm dipende dalle statistiche del batch, rumorose con batch piccoli e prive di senso con batch size 1 (frequente durante la generazione). LayerNorm normalizza sulle feature all'interno di ogni campione, indipendentemente dalla dimensione del batch.",
+    "stage": "post"
+  },
+  {
+    "question": "Qual è la differenza chiave tra RMSNorm e LayerNorm?",
+    "options": ["RMSNorm usa le statistiche del batch invece di quelle per campione, quindi richiede batch grandi", "RMSNorm funziona solo sulle CNN, perché si basa su un pooling spaziale per canale", "RMSNorm salta la sottrazione della media, dividendo per la radice del valore quadratico medio per un'accelerazione di ~10%", "RMSNorm aggiunge parametri apprendibili sia per lo shift della media sia per la scala della varianza"],
+    "correct": 2,
+    "explanation": "RMSNorm elimina il passaggio di sottrazione della media di LayerNorm, che contribuisce poco all'accuracy ma aggiunge calcolo. LLaMA, Mistral e la maggior parte degli LLM moderni usano RMSNorm per questo guadagno di efficienza.",
+    "stage": "post"
+  },
+  {
+    "question": "Perché è fondamentale chiamare model.eval() prima di eseguire l'inferenza in PyTorch?",
+    "options": ["Accelera il calcolo fondendo i layer e mettendo in cache ogni attivazione per riutilizzarla dopo", "Abilita il calcolo del gradiente per ogni parametro in modo che gli output dell'inferenza restino stabili", "Disattiva il dropout e fa usare a BatchNorm le statistiche correnti accumulate, dando output deterministici", "Libera memoria GPU eliminando lo stato dell'optimizer e i buffer dei gradienti in cache di ogni layer"],
+    "correct": 2,
+    "explanation": "Senza model.eval(), il dropout azzera casualmente dei neuroni durante l'inferenza (causando variazioni casuali dell'output) e BatchNorm usa le statistiche del batch corrente invece delle medie mobili stabili accumulate durante l'addestramento.",
+    "stage": "post"
+  }
+]

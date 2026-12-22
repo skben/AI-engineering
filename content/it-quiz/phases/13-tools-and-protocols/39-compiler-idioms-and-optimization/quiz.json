@@ -1,0 +1,90 @@
+{
+  "lesson": "39-compiler-idioms-and-optimization",
+  "title": "Compiler Idioms: What Optimization Does to Your Code and How to Read It Back",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Una funzione compilata a -O2 contiene imulq $0x24924925, %rax, %rax; shrq $0x20, %rax; subl %eax, %edi; shrl %edi; addl %edi, %eax; shrl $0x2, %eax. Che cosa calcola?",
+      "options": [
+        "x % 7",
+        "x * 613566757 seguito da un checksum",
+        "x / 613566757",
+        "x / 7 per x unsigned, usando una sequenza di correzione"
+      ],
+      "correct": 3,
+      "explanation": "ceil(2^35 / 7) = 0x124924925 non entra in 32 bit. Il compilatore moltiplica per i 32 bit bassi, poi riaggiunge il dividendo tramite la sequenza sottrazione, shift, somma, shift, che è la forma con somma del metodo di Granlund-Montgomery."
+    },
+    {
+      "stage": "check",
+      "question": "Il riconoscitore legge il magic 0x66666667 e lo shift totale 34 in una divisione con segno. Come dimostra che il divisore è 10 e non 5?",
+      "options": [
+        "Non può: 0x66666667 è ambiguo",
+        "Accetta 10 perché magic_numbers(10, signed) restituisce 0x66666667 con shift 34, mentre 5 richiederebbe shift 33",
+        "Esegue la funzione su un input di esempio e sceglie il divisore che corrisponde all'output",
+        "Cerca la costante in una tabella fissa di magic number noti senza controllare lo shift"
+      ],
+      "correct": 1,
+      "explanation": "Il divisore è una funzione del moltiplicatore e dello shift totale insieme. divisor_from_magic ricalcola lo shift valido più piccolo per ogni candidato e accetta quello le cui costanti corrispondono."
+    },
+    {
+      "stage": "check",
+      "question": "table_switch a -O2 è cmpl $6, %edi; ja; leaq (%rip), %rcx con R_X86_64_PC32 .rodata+0x24; movl (%rcx,%rax,4), %eax; retq. Dove sono i valori dei case e quanti sono?",
+      "options": [
+        "Sette parole a 32 bit a .rodata+0x28: l'addend più 4, lette direttamente dall'oggetto",
+        "Negli operandi immediati della catena di confronti, un valore per ogni istruzione cmpl",
+        "Nelle voci di relocation di .rela.rodata, i cui addend contengono i sette valori dei case",
+        "In cinque blocchi di codice dopo il salto, uno per ogni valore di case elencato dalla tabella"
+      ],
+      "correct": 0,
+      "explanation": "Questo è il lowering a lookup table di LLVM. La tabella contiene valori. I suoi byte sono definitivi nell'oggetto, quindi la tabella non ha bisogno di relocation. Il controllo dei limiti dà 6 + 1 voci."
+    },
+    {
+      "stage": "check",
+      "question": "A -O0 la fixture div10u compila in divl %ecx mentre digest, nello stesso oggetto, divide per 10 con imulq $0x66666667. Quale osservazione spiega la differenza?",
+      "options": [
+        "divl è più veloce a -O0",
+        "Le due funzioni sono state compilate da versioni diverse del compilatore, una delle quali precede FastISel",
+        "FastISel emette la divisione hardware, mentre il blocco switch di digest è passato a SelectionDAG, che emette la moltiplicazione",
+        "digest usa l'aritmetica unsigned, e la divisione unsigned compila nella moltiplicazione magic a -O0 su x86-64"
+      ],
+      "correct": 2,
+      "explanation": "La fixture idioms-x86_64-nofastisel-O0 mostra la moltiplicazione in ogni divisione una volta disattivato il selettore veloce. L'idioma deriva dal selettore di istruzioni. Per ottenerlo non serve nessun passo di ottimizzazione."
+    },
+    {
+      "stage": "post",
+      "question": "Lo switch di digest è una lookup table a -O1 e una jump table a -O2 su x86-64. Che cosa riporta il riconoscitore per la tabella a -O1 che il sorgente non contiene letteralmente?",
+      "options": [
+        "Cinque indirizzi di codice, uno per ogni case contenuto nello switch",
+        "Voci 1, 2, 4, 8, 8 esattamente come scritte nello switch del sorgente, senza alcun fattore",
+        "Un valore di default di -1",
+        "Voci 16, 32, 64, 128, 128: una moltiplicazione successiva per 16 è stata incorporata nella tabella"
+      ],
+      "correct": 3,
+      "explanation": "Il compilatore ha spostato band * 16 nei valori della tabella. Il riconoscitore confronta la tabella con i valori dei case del sorgente a meno di un fattore costante e riporta foldedFactor 16."
+    },
+    {
+      "stage": "post",
+      "question": "sum_n a -O2 contiene andl $0x7ffffff8, cmpl $7 con ja, due accumulatori paddd, addq $0x20 e un secondo ciclo con addl (%rdi,%rdx,4). Qual è la lettura corretta?",
+      "options": [
+        "Due cicli non correlati nel sorgente, dove il primo somma blocchi di 8 int e il secondo conta il resto",
+        "Una memset che azzera il buffer 32 byte per iterazione, poi azzera la coda un int alla volta",
+        "Un solo ciclo del sorgente: un corpo vettorizzato da 8 int per iterazione con due accumulatori a 4 lane, più un ciclo scalare per il resto",
+        "Un ciclo srotolato con 32 copie del corpo, poi una jump table che sceglie il punto di ingresso"
+      ],
+      "correct": 2,
+      "explanation": "La maschera arrotonda per difetto il numero di iterazioni a un multiplo di 8, la guardia salta il corpo vettoriale sotto gli 8 elementi, i due accumulatori sono il fattore di interleave e il ciclo del resto termina gli ultimi 0-7 elementi."
+    },
+    {
+      "stage": "post",
+      "question": "angr 10.0.3 stampa div10u come a0 / 10 e div10s come v1 = a0 * 1717986919; return ((long long)(v1) >> 0x22) + (v1 >> 63);. Ghidra 12.1.4 stampa grade come param_1 / 10 - 6. Che cosa ti dice questo sull'output dei decompilatori?",
+      "options": [
+        "angr sbaglia su div10s, perché un decompilatore corretto ridurrebbe l'idioma a una semplice divisione",
+        "La riduzione degli idiomi è una scelta per singola regola, quindi lo stesso costrutto può apparire ridotto in uno strumento e grezzo in un altro",
+        "La divisione con segno non si può ridurre, perché lo shift e la somma del bit di segno non hanno un equivalente nel sorgente",
+        "Ghidra ha indovinato il divisore per pattern, senza controllare nei byte il moltiplicatore e lo shift"
+      ],
+      "correct": 1,
+      "explanation": "RuleDivOpt di Ghidra converte la forma moltiplicazione e shift in INT_SDIV. angr ha ridotto la forma unsigned e ha lasciato quella con segno come aritmetica. Entrambi gli output sono corretti; solo uno è leggibile, e la derivazione del magic number dimostra quale espressione del sorgente intendano."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Perché benchmark come MMLU sono diventati meno utili per confrontare i modelli di frontiera?",
+    "options": [
+      "MMLU è stato progettato per modelli sotto 1B parametri e non riesce a valutare quelli più grandi",
+      "Verifica argomenti oscuri, per lo più nozioni che nessun utente chiede mai",
+      "I modelli di frontiera hanno saturato MMLU all'86-89%, quindi le differenze di score sono per lo più rumore",
+      "Le sue risposte a scelta multipla vanno corrette a mano, quindi i risultati variano in base al giudice"
+    ],
+    "correct": 2,
+    "explanation": "Quando GPT-4, Claude 3 e Llama 3 ottengono tutti l'86-89% su MMLU, la differenza di 1 punto non è significativa. Il benchmark non distingue più tra i modelli, eppure domina ancora la cultura delle classifiche.",
+    "stage": "pre"
+  },
+  {
+    "question": "Che cos'è la legge di Goodhart nel contesto della valutazione degli LLM?",
+    "options": [
+      "Quando una misura diventa un obiettivo, smette di essere una buona misura della qualità",
+      "Una regola per scegliere la durata del warmup e il decadimento negli schedule del learning rate",
+      "Un teorema che limita quanto le attention head possono comprimere il contesto",
+      "Una scaling law che lega la loss alla dimensione del modello e alla quantità di dati di addestramento"
+    ],
+    "correct": 0,
+    "explanation": "I laboratori ottimizzano per gli score dei benchmark (contaminazione dei dati, prompt specifici per il benchmark). Lo score sale, ma le capacità nel mondo reale non migliorano necessariamente. La tua eval specifica per il tuo compito è l'unica misura affidabile.",
+    "stage": "pre"
+  },
+  {
+    "question": "Che cos'è l'approccio di valutazione LLM-as-judge?",
+    "options": [
+      "Un gruppo di annotatori umani legge e valuta ogni risposta in base a una rubrica",
+      "Chiedere al modello sotto test di valutare le proprie risposte, senza alcuna rubrica",
+      "Un LLM potente valuta le risposte in base a una rubrica, sostituendo la revisione umana su larga scala",
+      "Addestrare un classificatore separato su risposte etichettate per prevedere se superano o no il controllo"
+    ],
+    "correct": 2,
+    "explanation": "LLM-as-judge usa un modello capace per valutare le risposte rispetto a criteri definiti. È più economico e veloce della valutazione umana, ma ha bias (per esempio preferire le risposte prolisse) che vanno calibrati.",
+    "stage": "post"
+  },
+  {
+    "question": "Perché è importante costruire una suite di valutazione personalizzata invece di affidarsi ai benchmark pubblici?",
+    "options": [
+      "I benchmark pubblici sono sempre sbagliati perché i laboratori falsificano i risultati",
+      "Le eval personalizzate sono più rapide da costruire e più economiche dei benchmark pubblici",
+      "I benchmark pubblici sono troppo costosi da eseguire su qualsiasi modello in produzione",
+      "I benchmark pubblici misurano abilità generali: solo un'eval personalizzata copre le tue esigenze"
+    ],
+    "correct": 3,
+    "explanation": "Un modello che ottiene il 90% su MMLU potrebbe fallire nel tuo compito specifico (per esempio estrarre date da documenti legali nel tuo formato). Solo un'eval personalizzata, con i tuoi dati, i tuoi casi limite e i tuoi criteri di successo, misura ciò che conta.",
+    "stage": "post"
+  },
+  {
+    "question": "Che cos'è la data contamination (contaminazione dei dati) nel contesto dei benchmark per LLM?",
+    "options": [
+      "Quando i file di addestramento si corrompono su disco e causano errori di caricamento",
+      "Le domande del benchmark finiscono nei dati di pre-addestramento e gonfiano gli score",
+      "Quando le risposte del benchmark sono etichettate male e viene segnata l'opzione sbagliata",
+      "Quando il modello genera fatti errati che inquinano i suoi stessi output"
+    ],
+    "correct": 1,
+    "explanation": "Se le domande di MMLU sono comparse nel corpus di addestramento, il modello ha memorizzato le risposte invece di ragionarci. Questo gonfia gli score e rende inaffidabili i confronti tra benchmark. È un problema crescente man mano che i corpus di addestramento si espandono.",
+    "stage": "post"
+  }
+]

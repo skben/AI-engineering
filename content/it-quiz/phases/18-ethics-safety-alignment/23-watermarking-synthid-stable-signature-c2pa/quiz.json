@@ -1,0 +1,78 @@
+{
+  "lesson": "23-watermarking-synthid-stable-signature-c2pa",
+  "title": "Watermarking - SynthID, Stable Signature, C2PA",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Come incorpora un segnale il watermarking dei token in stile Kirchenbauer (SynthID-text)?",
+      "options": [
+        "Inserendo in ogni risposta un commento HTML nascosto che contiene un hash firmato",
+        "Cifrando ogni output con una chiave pubblica detenuta dal proprietario del modello per il rilevamento",
+        "Modificando il template del prompt in modo che il modello aggiunga una frase segreta fissa",
+        "Facendo l'hash dei token precedenti in insiemi di vocabolario verdi/rossi, spingendo verso i verdi e rilevando con uno z-score"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il limite principale dei watermark testuali di fronte alla parafrasi?",
+      "options": [
+        "La parafrasi colpisce solo i watermark delle immagini, perché il testo non ha alcun segnale da distruggere",
+        "In realtà sopravvivono alla parafrasi, perché il segnale risiede nel significato del testo",
+        "La parafrasi rafforza il watermark aggiungendo più token verdi al testo",
+        "Riformulare o parafrasare il testo distrugge il segnale statistico dei token verdi"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa fa Stable Signature (Fernandez et al., ICCV 2023)?",
+      "options": [
+        "Aggiunge un watermark visibile nell'angolo di ogni immagine al termine della generazione",
+        "Firma i metadati dell'immagine con una chiave privata e scrive la firma nell'EXIF",
+        "Usa C2PA per firmare l'immagine al caricamento e allegare un manifest al file ospitato",
+        "Fa il fine-tuning del decoder della latent diffusion così che ogni immagine porti un messaggio nascosto fisso"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa dimostra il risultato di maggio 2024 «Stable Signature is Unstable»?",
+      "options": [
+        "Il watermark è dimostrabilmente non falsificabile, perché falsificarlo richiede la chiave segreta del modello",
+        "Il watermark richiede C2PA per funzionare, perché il messaggio risiede nei metadati del file",
+        "Il watermark fallisce solo con la compressione JPEG e sopravvive a tutte le altre modifiche testate",
+        "Il fine-tuning del decoder dopo il rilascio può rimuovere il watermark mantenendo la qualità dell'immagine"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "In che modo i metadati C2PA e il watermarking si completano?",
+      "options": [
+        "C2PA sostituisce del tutto i watermark, perché i manifest firmati sopravvivono a qualsiasi ricodifica",
+        "I metadati possono essere rimossi ma sono ricchi; i watermark sopravvivono alle modifiche ma portano pochi bit",
+        "I watermark sono firmati con le stesse chiavi di C2PA",
+        "Sono intercambiabili, perché ciascuno da solo fornisce l'intera catena di provenienza"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché «nessun segnale SynthID» NON è una prova di autenticità (origine umana)?",
+      "options": [
+        "Perché SynthID è closed source, quindi gli auditor esterni non possono eseguire alcun detector sul testo",
+        "Perché SynthID produce sempre falsi positivi sul testo umano breve o citato",
+        "Perché SynthID marchia solo l'output dei modelli con SynthID abilitato; gli altri modelli non portano alcun marchio",
+        "Perché SynthID funziona solo sugli output di Gemini in inglese e in nessun'altra lingua"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

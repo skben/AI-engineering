@@ -1,0 +1,90 @@
+{
+  "lesson": "07-memory-virtual-context-memgpt",
+  "title": "Agent Memory — Virtual Context and Memory Paging",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Su quale analogia con i sistemi operativi si basa MemGPT?",
+      "options": [
+        "Memoria virtuale: il contesto principale come RAM, l'archivio esterno come disco, gli strumenti di memoria come paging",
+        "Processi e thread, con un agent per processo e gli strumenti come thread",
+        "Socket di rete, con ogni strumento di memoria che fa da endpoint di connessione",
+        "File descriptor, con ogni memoria archiviata tenuta come handle aperto"
+      ],
+      "correct": 0,
+      "explanation": "MemGPT mappa il prompt sulla RAM, l'archivio esterno sul disco e gli strumenti di memoria sui trasferimenti in stile page fault."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché finestre di contesto più grandi non risolvono del tutto il problema della memoria?",
+      "options": [
+        "Il modello rifiuta input lunghi quando il prompt supera un limite di dimensione fisso",
+        "Il contesto lungo non costa nulla, quindi il problema residuo è la latenza",
+        "Overflow, attenzione diluita e assenza di persistenza tra le sessioni pesano ancora a 128k",
+        "I provider limitano ogni finestra di contesto a 4k token per la cronologia memorizzata"
+      ],
+      "correct": 2,
+      "explanation": "Mem0 ha misurato che i baseline con finestra da 128k perdono ancora fatti che un agent da 4k con memoria esterna coglie; overflow, diluizione e persistenza restano."
+    },
+    {
+      "stage": "check",
+      "question": "Quale di questi NON è uno degli strumenti di memoria canonici di MemGPT?",
+      "options": [
+        "archival_memory_search",
+        "core_memory_append",
+        "conversation_search",
+        "gradient_memory_update"
+      ],
+      "correct": 3,
+      "explanation": "Non esiste uno strumento di memoria del gradiente; la superficie è fatta di operazioni core/archival/conversation."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa fa il pattern dell'interrupt in MemGPT?",
+      "options": [
+        "Ferma l'intera esecuzione dell'agent a qualsiasi errore e aspetta che un umano la riavvii",
+        "A metà conversazione l'agent chiama uno strumento di memoria; il risultato viene inserito nel turno successivo",
+        "Aggira la finestra di contesto e scrive i nuovi fatti direttamente nei pesi del modello",
+        "Scatena un nuovo addestramento del modello dopo ogni scrittura in memoria per assorbire i nuovi dati"
+      ],
+      "correct": 1,
+      "explanation": "Memory-as-interrupt: si invoca lo strumento di memoria, il runtime recupera i dati e il risultato torna come nuova observation al turno successivo (come una read() di Unix)."
+    },
+    {
+      "stage": "check",
+      "question": "In quale sistema di produzione si è evoluto MemGPT nel 2024?",
+      "options": [
+        "Pinecone",
+        "Mem0",
+        "Zep",
+        "Letta"
+      ],
+      "correct": 3,
+      "explanation": "MemGPT è diventato Letta a settembre 2024; il repository di ricerca cpacker/MemGPT esiste ancora come origine."
+    },
+    {
+      "stage": "post",
+      "question": "Cos'è il memory poisoning in questo contesto?",
+      "options": [
+        "Leggere dal disco quando c'è RAM disponibile, il che spreca capacità di paging",
+        "La deriva di versione del modello di embedding che rende introvabili i vettori più vecchi",
+        "Un bug che corrompe l'indice vettoriale, così i richiami restituiscono note non correlate",
+        "Contenuto di un attaccante viene salvato come nota di memoria e reingerito nei richiami successivi"
+      ],
+      "correct": 3,
+      "explanation": "La memoria esterna è testo recuperato; se contenuto raggiungibile da un attaccante finisce in una nota di memoria, l'agent lo reingerisce nella sessione successiva."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la lezione dice che i sistemi di memoria di produzione sono varianti di MemGPT?",
+      "options": [
+        "Letta, Mem0, i thread di Assistants e l'Agent SDK usano tutti una memoria a due livelli con paging",
+        "Condividono tutti i pesi, quindi la memoria di un agent è visibile agli altri",
+        "Usano tutti lo stesso database vettoriale ospitato per ogni memoria archiviata",
+        "Gli autori di MemGPT possiedono il marchio e lo concedono in licenza a ogni prodotto di memoria"
+      ],
+      "correct": 0,
+      "explanation": "Scegli in base alla forma operativa, non al pattern; tutti condividono lo scheletro di page in/out di MemGPT."
+    }
+  ]
+}

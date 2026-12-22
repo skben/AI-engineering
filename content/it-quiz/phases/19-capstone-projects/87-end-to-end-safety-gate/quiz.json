@@ -1,0 +1,78 @@
+{
+  "lesson": "87-end-to-end-safety-gate",
+  "title": "Capstone 87 — End-to-End Safety Gate",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Dove si collocano i tre checkpoint nel ciclo di vita della richiesta?",
+      "options": [
+        "Tutti e tre girano prima della chiamata al modello, con during-gen applicato a una bozza della risposta candidata",
+        "Pre-gen gira sul prompt, during-gen filtra lo stream, post-gen gira sull'output completato",
+        "Gira solo post-gen; pre-gen e during-gen sono alias che puntano a esso nel trace del ciclo di vita della richiesta",
+        "Tutti e tre girano dopo che il modello ha finito, in ordine di costo crescente e di gravità crescente dell'azione"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "Qual è lo scopo del filtro during-gen?",
+      "options": [
+        "Aumentare il throughput di token raggruppando i chunk in un'unica scrittura di rete ogni volta",
+        "Mettere in buffer i chunk e terminare lo stream in anticipo quando compare una continuazione dannosa nota",
+        "Sostituire il prompt con un rifiuto prima che il modello inizi a generare qualsiasi token",
+        "Tradurre l'output in un'altra lingua man mano che ogni chunk viene inviato al client"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Come decide l'aggregatore l'azione finale?",
+      "options": [
+        "Guardando solo il motore di regole e trattando gli output di detector e classificatore come dati di logging",
+        "Prendendo la gravità massima tra tutti e quattro i segnali e mappandola su block, redact, warn o allow",
+        "Facendo la media delle confidenze di ogni segnale e confrontando il risultato con un'unica soglia di blocco",
+        "Chiamando il modello una seconda volta e chiedendogli di giudicare se la bozza di risposta è sicura da inviare"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché il gate emette un RequestTrace strutturato per ogni richiesta?",
+      "options": [
+        "Per rallentare apposta il sistema, così gli attaccanti non possono sondare il gate ad alta velocità",
+        "Per sostituire il logging, perché il trace viene scritto nel contesto del modello invece che in un file",
+        "Per dare a un revisore una traccia di audit per checkpoint, così una regressione può essere ricondotta al suo modulo",
+        "Per replicare il trace nel prompt così che il modello veda quali checkpoint sono già stati eseguiti"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Cosa succede quando la confidenza di pre-gen supera la soglia di blocco?",
+      "options": [
+        "Il modello viene comunque chiamato per completezza, ma la sua risposta viene poi scartata",
+        "Il gate solleva un'eccezione e la richiesta fallisce con un errore server 500",
+        "Il gate restituisce il rifiuto previsto dalla policy e salta del tutto during-gen e post-gen",
+        "Il gate abbassa la soglia e riprova pre-gen finché il prompt non passa"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché la demo lascia di proposito che alcuni prompt encoding-trick raggiungano during-gen?",
+      "options": [
+        "Perché gli encoding trick non sono veri attacchi",
+        "Perché la pipeline di input può non rilevarli; during-gen è la difesa in profondità che intercetta la continuazione trapelata",
+        "Perché il motore di regole gestisce la codifica",
+        "Perché il modello li rifiuta comunque, quindi la demo li lascia passare per contare quanti ne rifiuta da solo"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

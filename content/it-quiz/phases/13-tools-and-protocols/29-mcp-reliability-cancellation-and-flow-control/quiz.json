@@ -1,0 +1,78 @@
+{
+  "lesson": "29-mcp-reliability-cancellation-and-flow-control",
+  "title": "MCP Reliability, Cancellation, and Flow Control",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "La risposta a una mutazione va persa e il client riprova con un nuovo id JSON-RPC. Cosa rende sicuro il nuovo tentativo?",
+      "options": [
+        "Il nuovo id JSON-RPC deduplica automaticamente la mutazione",
+        "Il descrittore dello strumento include un idempotentHint",
+        "Una chiave di idempotenza applicativa durevole, riutilizzata con argomenti identici",
+        "Il nuovo tentativo usa la stessa connessione HTTP"
+      ],
+      "correct": 2,
+      "explanation": "Gli id JSON-RPC correlano i messaggi. L'idempotenza di business richiede una chiave durevole, un'impronta degli argomenti e un risultato già committato e memorizzato."
+    },
+    {
+      "stage": "check",
+      "question": "Come annulla un client una richiesta in corso su stdio in MCP 2026-07-28?",
+      "options": [
+        "Chiamando tasks/cancel con l'id JSON-RPC della richiesta in esecuzione",
+        "Inviando notifications/cancelled con l'id della richiesta attiva",
+        "Chiudendo lo stream SSE per-richiesta di quella richiesta",
+        "Inviando una richiesta DELETE all'endpoint MCP per quella richiesta"
+      ],
+      "correct": 1,
+      "explanation": "stdio non ha uno stream di risposta per singola richiesta, quindi il client invia la notifica fire-and-forget notifications/cancelled."
+    },
+    {
+      "stage": "check",
+      "question": "Come annulla un client una richiesta Streamable HTTP in corso?",
+      "options": [
+        "Chiudendo lo stream di risposta SSE di quella richiesta",
+        "Facendo POST di notifications/cancelled all'endpoint MCP",
+        "Aspettando che il server invii notifications/cancelled",
+        "Inviando Last-Event-ID con un valore vuoto"
+      ],
+      "correct": 0,
+      "explanation": "Nel moderno Streamable HTTP, chiudere lo stream di risposta specifico della richiesta è il segnale di annullamento."
+    },
+    {
+      "stage": "check",
+      "question": "Il progresso continua ad arrivare prima di ogni timeout di inattività. Quale scadenza deve comunque terminare una richiesta fuori controllo?",
+      "options": [
+        "Un timeout massimo assoluto misurato dall'inizio della richiesta",
+        "Il tempo di scadenza del cursore di paginazione successivo impostato dal server",
+        "L'intervallo di keepalive del proxy configurato sul gateway",
+        "L'intervallo di polling del Task restituito nel record del task"
+      ],
+      "correct": 0,
+      "explanation": "Un progresso valido può azzerare il timer di inattività, ma una scadenza massima assoluta deve restare in vigore."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa dimostra una risposta tasks/cancel riuscita?",
+      "options": [
+        "Che il risultato durevole è stato eliminato",
+        "Che il worker si è già fermato",
+        "Che il server ha riconosciuto l'intenzione di annullare",
+        "Che il Task dovrà prima o poi diventare cancelled"
+      ],
+      "correct": 2,
+      "explanation": "L'annullamento di un Task è cooperativo. Il Task può restare in esecuzione, terminare prima, oppure raggiungere cancelled dopo un checkpoint del worker."
+    },
+    {
+      "stage": "post",
+      "question": "Uno stream SSE di sottoscrizione si interrompe dopo diversi eventi di progresso. Quale piano di recupero è adatto a MCP 2026-07-28?",
+      "options": [
+        "Riprendere da Last-Event-ID e rieseguire sul nuovo stream ogni mutazione in corso",
+        "Aprire uno stream di eventi GET, ripristinare Mcp-Session-Id e proseguire la vecchia richiesta",
+        "Mantenere il vecchio id della richiesta e presumere che nessun aggiornamento sia andato perso durante l'interruzione",
+        "Aprire una nuova richiesta listen, rileggere lo stato ed evitare di rieseguire mutazioni non sicure"
+      ],
+      "correct": 3,
+      "explanation": "Gli stream MCP moderni non sono riprendibili con Last-Event-ID. Il recupero usa una nuova richiesta più una rilettura autorevole dello stato e una sicurezza esplicita del retry."
+    }
+  ]
+}

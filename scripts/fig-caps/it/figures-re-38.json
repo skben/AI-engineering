@@ -1,0 +1,3 @@
+{
+  "re-38-three-frames": "La linea nera è lo stack pointer all'ingresso. Su x86-64 l'indirizzo di ritorno sta subito sopra. Le celle sopra la linea appartengono al chiamante: argomenti sullo stack e, su Microsoft x64, lo shadow space da 32 byte. Le celle sotto la linea sono il frame del chiamato: registri salvati, il frame record su AArch64, i registri degli argomenti salvati sullo stack (spilled) a -O0, e il riquadro ambra tratteggiato è la red zone System V quando la funzione la usa."
+}

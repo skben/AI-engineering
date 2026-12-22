@@ -1,0 +1,78 @@
+{
+  "lesson": "66-reranker-cross-encoder",
+  "title": "Cross-Encoder Reranker",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è la differenza architetturale tra un bi-encoder e un cross-encoder?",
+      "options": [
+        "Un bi-encoder codifica query e documento in modo indipendente; un cross-encoder li legge concatenati con attenzione completa",
+        "I bi-encoder sono addestrati su coppie etichettate, mentre i cross-encoder si usano così come sono, senza fine-tuning",
+        "I bi-encoder valutano le coppie con la similarità del coseno; i cross-encoder con un semplice prodotto scalare",
+        "I cross-encoder girano solo su GPU, mentre i bi-encoder possono girare anche su CPU e in un browser"
+      ],
+      "correct": 0,
+      "explanation": "È l'attenzione incrociata sulla concatenazione a dare precisione al cross-encoder; il bi-encoder non vede mai query e documento insieme."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché un cross-encoder non può essere usato come retriever primario su un corpus di 10M documenti?",
+      "options": [
+        "Non può codificare testo più lungo di 128 token, quindi la maggior parte dei documenti fallisce prima della valutazione",
+        "Richiede un forward pass per ogni coppia (query, documento), cioè 10M passaggi per query",
+        "Non supporta punteggi negativi, quindi i documenti irrilevanti non possono classificarsi sotto quelli rilevanti",
+        "Richiede il token CLS alla fine della sequenza, che manca nell'indice del corpus"
+      ],
+      "correct": 1,
+      "explanation": "Il throughput crolla su scala di corpus; il cross-encoder gira una volta per coppia invece che una volta per documento in fase di indicizzazione."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il ruolo del parametro N in una pipeline a due stadi retrieve-then-rerank?",
+      "options": [
+        "È la dimensione del vocabolario che il tokenizer del cross-encoder usa per dividere le query",
+        "È la dimensione nascosta del cross-encoder usata per proiettare il token finale in un punteggio",
+        "È il numero di layer del cross-encoder che restano congelati mentre i candidati vengono rivalutati",
+        "È il numero di candidati restituiti dal bi-encoder perché il cross-encoder li rivaluti"
+      ],
+      "correct": 3,
+      "explanation": "N è il pool di rerank; limita la qualità (il cross-encoder non può superare la recall del bi-encoder a N) e la latenza (il cross-encoder esegue N forward pass)."
+    },
+    {
+      "stage": "check",
+      "question": "Perché devi scegliere N strettamente maggiore di K (di solito 3 volte o più)?",
+      "options": [
+        "BM25 lo richiede per il calcolo dell'IDF, che ha bisogno di più candidati di quelli restituiti",
+        "Un N più piccolo riduce la dimensionalità dell'embedding del bi-encoder sotto quanto serve al retrieval",
+        "Il cross-encoder richiede che N sia un multiplo di K, così i suoi batch si dividono in modo uniforme",
+        "Se N è uguale a K il cross-encoder non può riordinare, solo ripesare; il miglioramento del rerank si azzera"
+      ],
+      "correct": 3,
+      "explanation": "Con N = K non c'è nulla da riordinare; l'unico compito del cross-encoder è scegliere i K giusti tra gli N, e per farlo serve N > K."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa fa la testa di mean-pooling del cross-encoder in questa lezione?",
+      "options": [
+        "Fa il pooling sulla distribuzione del vocabolario a ogni posizione e restituisce la verosimiglianza del primo token",
+        "Calcola la softmax sulle posizioni del documento e restituisce il peso di attenzione dello slot CLS",
+        "Fa la media degli output dell'ultimo layer sulle posizioni non di padding e applica una testa lineare per ottenere uno scalare di rilevanza",
+        "Somma gli indici di embedding di ogni token e passa il totale a una singola testa lineare alla fine"
+      ],
+      "correct": 2,
+      "explanation": "Mean-pool sulle posizioni non di padding, poi un singolo layer lineare produce il punteggio di rilevanza; il CLS-pooling è un'alternativa di qualità simile."
+    },
+    {
+      "stage": "post",
+      "question": "Quale modalità di fallimento in produzione aiuta a rilevare il logging del punteggio del cross-encoder al primo posto?",
+      "options": [
+        "Le query fuori dominio: un punteggio del reranker al primo posto sotto una soglia specifica del corpus indica che nulla risponde alla query",
+        "I down di rete: quando il punteggio del reranker al primo posto scende a zero, il servizio di retrieval è probabilmente irraggiungibile",
+        "La deriva del vocabolario nel tokenizer: quando il punteggio del reranker al primo posto cala, le parole nuove vengono spezzate in pezzi",
+        "La corruzione dell'indice del bi-encoder: quando il punteggio del reranker al primo posto è basso, i vettori memorizzati sono danneggiati"
+      ],
+      "correct": 0,
+      "explanation": "Un punteggio costantemente basso al primo posto è il cross-encoder che ti dice che il pool recuperato non contiene la risposta; segnalalo all'LLM come bassa confidenza."
+    }
+  ]
+}

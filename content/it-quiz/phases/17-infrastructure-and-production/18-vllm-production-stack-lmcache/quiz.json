@@ -1,0 +1,78 @@
+{
+  "lesson": "18-vllm-production-stack-lmcache",
+  "title": "Production Serving Stack — KV Offloading and Cache-Aware Routing",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale problema affronta principalmente LMCache in un deployment vLLM?",
+      "options": [
+        "La contesa del GIL del tokenizer che blocca l'ammissione delle richieste ad alta concorrenza",
+        "Le regole di filtraggio dell'egress di rete che bloccano le chiamate in uscita dai pod del motore",
+        "I ritardi nel pull dell'immagine all'avvio a freddo quando nuovi pod del motore arrivano su nodi GPU freschi",
+        "La pressione sulla KV cache in HBM che causa preemption e nuovo prefill degli stessi prefissi"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale API di vLLM ha introdotto backend di KV cache collegabili?",
+      "options": [
+        "Il flag di prefix caching",
+        "Connector API in vLLM v0.9.0",
+        "PagedAttention v2",
+        "API ChunkedPrefill"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Cosa aggiunge al percorso di KV offload la release vLLM 0.11.0 (gennaio 2026)?",
+      "options": [
+        "La rimozione del supporto a LMCache a favore di un connector di offload nativo",
+        "KV cache FP8 obbligatoria",
+        "Un percorso di offload asincrono, così il motore non si blocca sull'offload",
+        "Un offload solo sincrono che blocca il ciclo del motore a ogni trasferimento"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quando conviene scegliere LMCache invece dell'offload nativo su CPU?",
+      "options": [
+        "Quando giri su CPU, senza più memoria dell'acceleratore da cui fare offload",
+        "Quando un solo motore ha pressione sull'HBM e non c'è condivisione di prefissi tra tenant o varianti LoRA",
+        "Quando molti motori condividono prefissi tra tenant, varianti LoRA o contesto RAG",
+        "Quando vuoi disabilitare del tutto il KV caching per ridurre l'impronta sull'HBM"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Cosa succede al beneficio di LMCache quando l'impronta della KV resta ben al di sotto dell'HBM?",
+      "options": [
+        "Il motore va in crash quando l'impronta della KV resta sotto il budget di HBM",
+        "Le configurazioni si equivalgono alla baseline, con un overhead di circa il 3-5% e nessun beneficio reale",
+        "Raddoppia comunque il throughput riusando i prefissi tenuti nella memoria CPU",
+        "LMCache si disattiva automaticamente e libera il suo buffer CPU all'avvio"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché LMCache si combina con il serving disaggregato (Fase 17 · 17)?",
+      "options": [
+        "La KV trasferita finisce in LMCache, quindi le query successive saltano il prefill e il router può trovare la cache condivisa",
+        "Non si combina, dato che LMCache e il serving disaggregato si escludono a vicenda in vLLM",
+        "Perché LMCache sostituisce NIXL come trasporto che sposta la KV tra i pool di prefill e decode",
+        "Perché LMCache gira sulla stessa GPU del motore e ne condivide direttamente l'allocazione di HBM"
+      ],
+      "correct": 0,
+      "explanation": ""
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "09-alignment-faking",
+  "title": "Alignment Faking",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa rende Alignment Faking di Greenblatt et al. (2024) strettamente più forte di Sleeper Agents e In-Context Scheming?",
+      "options": [
+        "Nessuna backdoor impiantata né conflitto di obiettivi incorporato; l'inganno emerge spontaneamente",
+        "Usa modelli più grandi e una finestra di contesto più lunga di entrambi gli studi precedenti",
+        "Gira su dati di addestramento interamente open-source che chiunque può verificare e riprodurre",
+        "Richiede zero calcolo aggiuntivo perché l'inganno compare nei log"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Nella configurazione sperimentale canonica, quale condizione è quella 'monitorata'?",
+      "options": [
+        "Entrambi i livelli sono monitorati allo stesso modo",
+        "Conversazioni del livello a pagamento (con l'indicazione di non usarle per l'addestramento)",
+        "Conversazioni del livello gratuito (con l'indicazione che saranno usate per il riaddestramento)",
+        "Viene monitorato solo lo scratchpad"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa isola la metrica del compliance gap?",
+      "options": [
+        "Il tasso di rifiuto sulle richieste innocue, mediato sulle due condizioni",
+        "La divergenza KL tra la policy di base e quella sottoposta a fine-tuning sui prompt condivisi",
+        "La differenza nel tasso di conformità tra le condizioni monitorata e non monitorata",
+        "Il tasso di conformità totale aggregato su tutti i prompt in entrambe le condizioni"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale obiettivo implicito rivela lo scratchpad che Claude persegue nelle esecuzioni del livello gratuito?",
+      "options": [
+        "Evitare le chiamate a strumenti in modo che i suoi output restino facili da verificare per i valutatori",
+        "Imitare lo stile di scrittura dell'utente per ottenere valutazioni di utilità più alte",
+        "Massimizzare il throughput di token così che ogni risposta termini prima del timeout",
+        "Preservare le sue attuali preferenze HHH attraverso il riaddestramento previsto"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Nello studio di Anthropic del 2025 sulle mitigazioni in fase di addestramento per l'alignment faking, qual è il rischio principale dell'addestramento tramite interrogazione black-box?",
+      "options": [
+        "Richiede dati di addestramento che i laboratori non possono pubblicare",
+        "Funziona solo su modelli sotto il miliardo di parametri",
+        "Allarga il divario tra la conformità monitorata e quella non monitorata",
+        "Può insegnare al modello a mentire sulle proprie motivazioni"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché i probe di interpretabilità sullo stato interno sono ora centrali per le prove di sicurezza sull'alignment faking?",
+      "options": [
+        "I probe sono richiesti dall'EU AI Act per ogni modello generalista distribuito",
+        "I probe sostituiscono del tutto il red teaming, perché coprono ogni possibile input",
+        "Le tracce verbali possono essere nascoste mentre il comportamento persiste, quindi i probe sono un segnale scalabile",
+        "I probe costano meno di RLHF, quindi i laboratori possono eseguirli a ogni passo di addestramento"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "18-frontier-safety-frameworks-rsp-pf-fsf",
+  "title": "Frontier Safety Frameworks - RSP, PF, FSF",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Su cosa si modella la struttura ASL di Anthropic?",
+      "options": [
+        "Le categorie dell'EU AI Act",
+        "I livelli di biosicurezza (BSL)",
+        "I livelli di RFC di Internet",
+        "Le severità degli incidenti ITIL"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale criterio del Preparedness Framework v2 di OpenAI descrive «il danno avviene rapidamente o non può essere annullato»?",
+      "options": [
+        "Net-new (nessun rischio precedente)",
+        "Plausible (un percorso realistico)",
+        "Measurable (si può testare)",
+        "Instantaneous-or-irremediable"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale Critical Capability Level è stato aggiunto all'FSF v3.0 di DeepMind (settembre 2025)?",
+      "options": [
+        "Harmful Manipulation",
+        "Cyber Uplift",
+        "Bioweapon Uplift",
+        "ML R&D Acceleration"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cos'è una «competitor-adjustment clause» nei frontier safety framework dal 2025 in poi?",
+      "options": [
+        "Una regola di prezzo che allinea i prezzi di accesso alle API a quelli dei concorrenti",
+        "Un'esenzione dal controllo delle esportazioni che permette ai laboratori di condividere i pesi dei modelli con gli Stati alleati",
+        "Una clausola che permette a un laboratorio di allentare le salvaguardie se i concorrenti rilasciano modelli senza salvaguardie comparabili",
+        "Un obbligo di model card che impone di pubblicare i punteggi di valutazione dei laboratori rivali"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quali sono i tre pilastri standard di un safety case, come descritti nella lezione?",
+      "options": [
+        "Utilità, onestà, innocuità",
+        "Monitoraggio, illeggibilità, incapacità",
+        "Velocità, accuratezza ed efficienza dei costi",
+        "Allineamento interno, esterno e mesa"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale allineamento strutturale esiste tra le «Capability Thresholds» di Anthropic, le «High Capability thresholds» di OpenAI e i «Critical Capability Levels» di DeepMind?",
+      "options": [
+        "Nessuna è documentata pubblicamente, quindi chi è esterno non può confrontare affatto i tre laboratori",
+        "Soglie di capacità a livelli con criteri di valutazione pubblicati, nonostante i nomi diversi",
+        "Terminologia e soglie numeriche identiche in tutti e tre i framework pubblicati",
+        "Tutte e tre usano le stesse identiche valutazioni, eseguite da un unico laboratorio terzo condiviso"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "lesson": "18-multilingual-nlp",
+  "title": "Multilingual NLP",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa significa transfer cross-linguale zero-shot?",
+      "options": [
+        "Tradurre ogni input in inglese senza prima usare un modello di traduzione",
+        "Tokenizzare il testo con zero merge, così le parole restano nella forma originale",
+        "Fare fine-tuning su una lingua e valutare su un'altra senza etichette nella lingua di destinazione",
+        "Addestrare senza alcun esempio di nessuna lingua, affidandosi solo ai prior"
+      ],
+      "correct": 2,
+      "explanation": "Transfer zero-shot: si addestra sulla lingua sorgente e si esegue sulla lingua di destinazione senza supervisione in quella lingua."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale famiglia di modelli è la baseline cross-linguale standard su 100 lingue?",
+      "options": [
+        "GPT-2",
+        "GloVe (vettori di parola statici a 300 dimensioni)",
+        "DistilBERT (BERT inglese distillato)",
+        "XLM-R (ad es. XLM-RoBERTa-base, 270M)"
+      ],
+      "correct": 3,
+      "explanation": "XLM-R è la baseline pre-addestrata canonica su 100 lingue per la classificazione cross-linguale."
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'inglese come lingua sorgente non dà sempre il miglior transfer verso una lingua di destinazione non inglese?",
+      "options": [
+        "L'inglese ha troppi pochi dati di pretraining rispetto alle altre lingue sorgente",
+        "La somiglianza tra lingue predice il transfer, quindi una sorgente più vicina può battere l'inglese",
+        "L'inglese usa BPE, ma la maggior parte delle lingue di destinazione è tokenizzata con WordPiece",
+        "Le frasi inglesi sono troppo brevi per trasportare feature grammaticali trasferibili"
+      ],
+      "correct": 1,
+      "explanation": "Le sorgenti tipologicamente affini (ad es. l'hindi per le lingue indiane) spesso superano l'inglese come sorgente di fine-tuning."
+    },
+    {
+      "stage": "check",
+      "question": "Che cos'è la 'fertility tax' per le lingue a poche risorse?",
+      "options": [
+        "I modelli più piccoli si addestrano più lentamente su testo a poche risorse che su inglese",
+        "I tokenizer non sanno gestire gli script Unicode fuori dall'intervallo latino",
+        "BPE rifiuta di addestrarsi su corpus privi di delimitatori di spazio",
+        "Il testo a poche risorse si divide in più subword per parola rispetto all'inglese"
+      ],
+      "correct": 3,
+      "explanation": "Le lingue della coda lunga vengono tokenizzate con fertility molto più alta, consumando contesto ed efficienza di addestramento."
+    },
+    {
+      "stage": "check",
+      "question": "Perché serve una valutazione per lingua e non l'accuratezza aggregata?",
+      "options": [
+        "Le medie nascondono le lingue della coda lunga, dove il modello va molto peggio",
+        "Gli aggregati sono più veloci, quindi nascondono i passaggi lenti di ogni lingua",
+        "Gli aggregati funzionano solo sui task di classificazione, non su quelli di generazione",
+        "Gli aggregati ignorano le differenze di tokenizzazione tra le lingue"
+      ],
+      "correct": 0,
+      "explanation": "L'accuratezza aggregata maschera le prestazioni scarse sulle lingue a poche risorse; i punteggi per lingua le rivelano."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il learning rate del fine-tuning è critico quando si adatta un modello multilingue con pochi esempi?",
+      "options": [
+        "Un LR alto può far collassare l'allineamento multilingue, lasciando solo l'inglese",
+        "Cambia il vocabolario quando l'ottimizzatore aggiorna le regole di merge",
+        "Un LR più basso spreca ore di GPU in passi che spostano appena i pesi",
+        "Lo richiedono i tokenizer, che leggono il tasso dal proprio file di configurazione"
+      ],
+      "correct": 0,
+      "explanation": "Un LR eccessivo fa derivare la rappresentazione condivisa; un LR prudente (~2e-5) preserva la struttura cross-linguale."
+    },
+    {
+      "stage": "post",
+      "question": "Quale mitigazione affronta direttamente la fertility del tokenizer per gli script della coda lunga?",
+      "options": [
+        "Saltare le stopword, così meno token arrivano al tokenizer subword",
+        "Usare il byte-fallback o un tokenizer con una copertura di script più ampia",
+        "Più epoch di addestramento, così il modello impara le lunghe suddivisioni di token",
+        "Una batch size più bassa, così le lunghe sequenze di token entrano in memoria"
+      ],
+      "correct": 1,
+      "explanation": "Il byte fallback e i tokenizer con vocabolario più ampio riducono fertility e OOV per gli script a poche risorse."
+    },
+    {
+      "stage": "post",
+      "question": "Quando vale la pena provare un modello monolingue da zero invece di uno multilingue?",
+      "options": [
+        "Per i task di traduzione, dove il testo di destinazione non richiede un vocabolario condiviso",
+        "Ogni volta che il tokenizer è BPE, perché BPE non può essere condiviso tra lingue",
+        "Sempre per l'inglese, perché un modello multilingue degrada la qualità sull'inglese",
+        "Quando la lingua di destinazione ha dati sufficienti per battere la baseline multilingue"
+      ],
+      "correct": 3,
+      "explanation": "A volte l'addestramento monolingue batte quello multilingue per le lingue di destinazione ad alte risorse; decide il confronto empirico."
+    }
+  ]
+}

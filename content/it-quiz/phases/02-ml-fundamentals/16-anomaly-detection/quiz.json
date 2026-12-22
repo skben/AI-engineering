@@ -1,0 +1,67 @@
+[
+  {
+    "id": "anomaly-pre-1",
+    "stage": "pre",
+    "question": "Perché l'anomaly detection viene di solito impostata come problema non supervisionato invece che come classificazione?",
+    "options": [
+      "La classificazione supervisionata è meno accurata dei metodi di clustering",
+      "Le anomalie etichettate sono rarissime e i nuovi tipi di anomalia differiscono da quelli noti",
+      "L'anomaly detection funziona solo su serie temporali con un periodo di campionamento regolare",
+      "L'anomaly detection non richiede dati di addestramento, solo una regola impostata a mano"
+    ],
+    "correct": 1,
+    "explanation": "Le anomalie sono rare (spesso <0.1% dei dati), quindi gli esempi etichettati sono troppo pochi per addestrare un classificatore. Inoltre le anomalie future possono essere di tipi mai visti. Modellare il comportamento 'normale' e segnalare le deviazioni risolve entrambi i problemi."
+  },
+  {
+    "id": "anomaly-pre-2",
+    "stage": "pre",
+    "question": "Una temperatura di 90F è normale in estate ma anomala in inverno. Che tipo di anomalia è?",
+    "options": [
+      "Anomalia puntuale (point anomaly)",
+      "Anomalia contestuale (contextual anomaly)",
+      "Anomalia statistica",
+      "Anomalia collettiva (collective anomaly)"
+    ],
+    "correct": 1,
+    "explanation": "Un'anomalia contestuale è un valore insolito rispetto al suo contesto (tempo, luogo). Lo stesso valore potrebbe essere normale in un altro contesto. Stesso punto dati, interpretazione diversa in base alle condizioni circostanti."
+  },
+  {
+    "id": "anomaly-post-1",
+    "stage": "post",
+    "question": "Il metodo Z-score segnala i punti a più di 3 deviazioni standard dalla media. Quando questo approccio fallisce?",
+    "options": [
+      "Quando le feature vengono prima standardizzate a media zero e varianza unitaria",
+      "Quando esattamente 3 anomalie si trovano dallo stesso lato della media nel dataset",
+      "Quando i dati sono perfettamente distribuiti in modo normale con varianza nota",
+      "Quando i dati sono multimodali o asimmetrici, oppure gli outlier gonfiano media e deviazione standard"
+    ],
+    "correct": 3,
+    "explanation": "Lo Z-score assume una singola distribuzione gaussiana. Fallisce su dati multimodali (più cluster), su distribuzioni asimmetriche e quando gli outlier nei dati di addestramento spostano media e deviazione standard, rendendo più difficile rilevare le vere anomalie."
+  },
+  {
+    "id": "anomaly-post-2",
+    "stage": "post",
+    "question": "In che modo Isolation Forest rileva le anomalie in modo diverso dai metodi basati sulla distanza?",
+    "options": [
+      "Funziona solo su dati testuali, dove segnala i token con i conteggi più bassi",
+      "Usa una rete neurale autoencoder invece di alberi e split casuali",
+      "Gli split casuali isolano le anomalie in meno passi perché sono poche e diverse",
+      "Calcola le distanze da ogni punto a tutti gli altri e segnala i più lontani"
+    ],
+    "correct": 2,
+    "explanation": "Isolation Forest partiziona i dati in modo casuale con split ad albero. Le anomalie, essendo rare e diverse, vengono isolate (in una foglia tutta loro) con meno split. Lunghezza media del percorso breve = più anomalo."
+  },
+  {
+    "id": "anomaly-post-3",
+    "stage": "post",
+    "question": "Costruisci sia un rilevatore di anomalie non supervisionato sia un classificatore di frodi supervisionato. Quando conviene preferire l'approccio non supervisionato?",
+    "options": [
+      "Quando hai milioni di esempi di frode etichettati con pattern stabili",
+      "Quando ti interessa la precision e puoi ignorare la recall",
+      "Quando devi individuare nuovi pattern di frode diversi dagli esempi etichettati del passato",
+      "Sempre -- il non supervisionato è sempre meglio per qualsiasi compito di anomaly detection"
+    ],
+    "correct": 2,
+    "explanation": "I classificatori supervisionati individuano solo i tipi di frode presenti nei dati di addestramento. I rilevatori non supervisionati segnalano qualsiasi deviazione dalla norma, scoprendo schemi di frode nuovi. Il compromesso è un tasso di falsi positivi più alto."
+  }
+]

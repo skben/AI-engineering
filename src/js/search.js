@@ -175,7 +175,7 @@
       var loading = document.createElement('li');
       loading.className = 'search-empty';
       loading.textContent = t.searchLoading
-        || (page.lang === 'zh' ? '正在加载搜索索引…' : 'Loading search index…');
+        || 'Caricamento dell\'indice di ricerca…';
       list.appendChild(loading);
     }
 

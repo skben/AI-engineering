@@ -1,0 +1,78 @@
+{
+  "lesson": "79-pipeline-parallel",
+  "title": "Pipeline Parallel and Bubble Analysis",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cos'è la bubble della pipeline?",
+      "options": [
+        "Un pacchetto di rete che porta le activation tra due stage e attende nel buffer di invio della NIC",
+        "Un bug di NCCL che blocca gli invii punto-punto ogni volta che due stage vicini si scambiano tensori",
+        "Tempo morto all'inizio e alla fine della pipeline, mentre gli stage aspettano il primo o l'ultimo micro-batch",
+        "Una perdita di memoria nei buffer delle activation che cresce a ogni micro-batch che uno stage deve trattenere"
+      ],
+      "correct": 2,
+      "explanation": "Con M micro-batch e N stage, la bubble per stage è (N-1)/(M+N-1). Scegliere M molto maggiore di N la riduce."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché la memoria delle activation di GPipe è proporzionale a M?",
+      "options": [
+        "Limite hardware: l'allocatore della GPU riserva una porzione di activation per micro-batch all'avvio dell'esecuzione",
+        "Limite del compilatore: il compilatore del grafo srotola lo schedule una volta per micro-batch e tiene ogni copia",
+        "Bug dello schedule originale di GPipe, che conserva una copia extra delle activation per micro-batch dopo il backward",
+        "Le activation di tutti gli M micro-batch restano in memoria fino al backward corrispondente; nulla viene liberato prima dello svuotamento"
+      ],
+      "correct": 3,
+      "explanation": "GPipe riempie la pipeline con tutti i forward prima di qualsiasi backward. Ogni micro-batch in volo porta con sé le sue activation finché non parte il suo backward."
+    },
+    {
+      "stage": "check",
+      "question": "In cosa 1F1B migliora GPipe?",
+      "options": [
+        "Throughput maggiore: 1F1B elimina la bubble alternando forward e backward",
+        "Stessa bubble ma memoria delle activation limitata; il backward del micro-batch 0 parte appena il suo forward raggiunge l'ultimo stage",
+        "Modello più piccolo: 1F1B conserva metà dei layer su ogni rank",
+        "Bubble minore, perché 1F1B avvia il backward prima e quindi accorcia la rampa di salita inattiva iniziale"
+      ],
+      "correct": 1,
+      "explanation": "Megatron-LM e PipeDream usano 1F1B per limitare la memoria delle activation alla profondità della pipeline, non al numero di micro-batch."
+    },
+    {
+      "stage": "check",
+      "question": "Perché è più importante avere lo stesso calcolo per stage che lo stesso numero di parametri?",
+      "options": [
+        "Allineamento della memoria: calcolo uguale garantisce che ogni GPU contenga lo stesso numero di byte di pesi",
+        "Estetica: calcolo uguale dà una timeline piatta nel grafico dello schedule, più facile da leggere",
+        "Lo stage più lento governa ogni ciclo, e gli embedding contengono molti parametri ma poco calcolo",
+        "Più facile da programmare, perché una divisione basata sul calcolo non richiede profilazione né un modello di costo dei layer"
+      ],
+      "correct": 2,
+      "explanation": "Megatron-LM espone --num-layers-per-stage come lista per permettere un numero diverso di layer quando il costo per layer varia."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa va storto se ogni stage chiama send prima di recv?",
+      "options": [
+        "Bubble maggiore: ogni stage attende un ciclo in più prima di inviare",
+        "Trasferimenti lenti, perché invii e ricezioni sono serializzati dallo scheduler degli stream NCCL in ogni rank",
+        "Deadlock sul canale; la soluzione standard è alternare i rank pari che inviano per primi e i rank dispari che ricevono per primi",
+        "Perdita di memoria: gli invii senza corrispondenza mantengono vivi i loro buffer di activation"
+      ],
+      "correct": 2,
+      "explanation": "Le coppie send/recv sincrone richiedono che un lato stia ricevendo quando l'altro invia. La lezione schedula i rank in modo esplicito così che lo schema sia visibile."
+    },
+    {
+      "stage": "post",
+      "question": "Pipeline più ZeRO-1 combina quali due vantaggi di memoria?",
+      "options": [
+        "Solo la memoria delle activation, perché entrambe le tecniche liberano le activation di ogni micro-batch prima del backward",
+        "Nessuno; entrambe le tecniche dividono lo stesso stato dell'optimizer, quindi combinarle non fa risparmiare altra memoria",
+        "Sharding dei parametri per stage, dato che ogni rank contiene uno stage, più sharding dell'optimizer in 1/N all'interno dello stage",
+        "Compressione delle activation e quantizzazione dello stato dell'optimizer a int8 su ogni rank di stage"
+      ],
+      "correct": 2,
+      "explanation": "La pipeline divide i layer tra i rank; ZeRO divide lo stato dell'optimizer nel gruppo data-parallel a ogni rank della pipeline. I due vantaggi si sommano."
+    }
+  ]
+}

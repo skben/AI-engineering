@@ -1,0 +1,78 @@
+{
+  "lesson": "57-end-to-end-research-demo",
+  "title": "End-to-End Research Demo",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è il compito della demo in questa lezione?",
+      "options": [
+        "Fare il benchmark dello scheduler contro un run di baseline e riportare lo speedup",
+        "Chiamare un vero modello linguistico su ogni ramo e valutare i paper che scrive",
+        "Sostituire le lezioni precedenti con un nuovo framework unico costruito su una sola classe",
+        "Comporre le primitive delle lezioni precedenti tramite semplici import Python"
+      ],
+      "correct": 3,
+      "explanation": "La demo è un test di composizione. Ogni fase esiste nella propria lezione. La demo le importa e collega il report. Nessun nuovo framework, nessuna nuova astrazione."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché la lezione carica le lezioni precedenti con importlib invece di un normale import di pacchetto?",
+      "options": [
+        "Perché importlib è più veloce di import dato che salta del tutto la cache dei moduli",
+        "Perché ogni lezione è una cartella code/ autonoma, non un pacchetto installato",
+        "Perché asyncio richiede importlib per caricare moduli di coroutine da altre cartelle",
+        "Perché le lezioni condividono lo stesso nome di modulo e andrebbero in collisione se importate"
+      ],
+      "correct": 1,
+      "explanation": "Le lezioni non sono pacchetti installati. Ognuna fornisce un main.py dentro la propria cartella code/. importlib.util.spec_from_file_location le carica per percorso senza inquinare il namespace globale dei moduli."
+    },
+    {
+      "stage": "check",
+      "question": "Come decide il selettore del miglior risultato tra i rami quando più di uno ha fatto scattare un paper?",
+      "options": [
+        "Sceglie il ramo con più esperimenti eseguiti, risolvendo i pareggi con la ricompensa più alta",
+        "Sceglie il primo ramo scattato, risolvendo i pareggi con il timestamp di trigger più antico",
+        "Sceglie a caso per equità, estraendo da un generatore con seed definito dalla config dello scheduler",
+        "Sceglie il ramo con la ricompensa media più alta, risolvendo i pareggi in ordine alfabetico per id del ramo"
+      ],
+      "correct": 3,
+      "explanation": "Vince la media più alta. I pareggi si risolvono sull'id del ramo, così la demo è deterministica. La scelta casuale vanificherebbe il test di determinismo."
+    },
+    {
+      "stage": "check",
+      "question": "Quale errore solleva il selettore quando lo scheduler riporta zero paper trigger?",
+      "options": [
+        "ValueError, che lo scheduler solleva quando non ha risultati da ordinare",
+        "Restituisce None, e il writer produce poi un paper senza sezioni",
+        "PaperValidationError, che il writer solleva per una sezione mancante",
+        "NoTriggerError, che interrompe la demo prima che il writer venga eseguito"
+      ],
+      "correct": 3,
+      "explanation": "NoTriggerError è la modalità di fallimento tipizzata. Restituire None lascerebbe eseguire il writer su un input malformato e farebbe fallire più avanti con un errore meno utile."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la demo viene eseguita due volte con lo stesso seed nel test di determinismo?",
+      "options": [
+        "Per individuare una perdita di memoria confrontando la dimensione residente del processo dopo ogni run",
+        "Per verificare che il ramo scelto, la ricompensa e gli id delle sezioni del paper siano identici tra i run",
+        "Per esercitare asyncio due volte, così sono coperti sia l'avvio a freddo sia quello a caldo dell'event loop",
+        "Per dimostrare che lo scheduler è equo dando a ogni ramo lo stesso numero di dispatch"
+      ],
+      "correct": 1,
+      "explanation": "Il determinismo fa parte del contratto. Due run con lo stesso seed devono produrre gli stessi artefatti. Il test lo fissa."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa contiene il report della demo dopo un'esecuzione riuscita?",
+      "options": [
+        "Solo il file LaTeX finale e la bibliografia BibTeX compilata insieme a esso",
+        "Solo il conteggio degli esperimenti e una stringa di stato, senza dettagli per ramo né dati sul paper",
+        "Un log di prompt e completamenti del modello per ogni chiamata al critic e ogni generazione di prosa",
+        "scheduler_report, best_branch, best_reward, critic_result, paper_manifest e stop_reason"
+      ],
+      "correct": 3,
+      "explanation": "L'output di ogni fase viene conservato. Il report è una composizione degli output a monte, non un riepilogo trasformato. Gli strumenti a valle leggono il manifest; chi fa debug legge la trace dentro scheduler_report."
+    }
+  ]
+}

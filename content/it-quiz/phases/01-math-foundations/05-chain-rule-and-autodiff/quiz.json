@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa afferma la regola della catena nel calcolo differenziale?",
+      "options": [
+        "Le funzioni si possono derivare solo se sono lineari nel loro input",
+        "La derivata di funzioni composte è il prodotto delle loro derivate",
+        "La derivata di una somma è la somma delle singole derivate",
+        "L'integrale di un prodotto è il prodotto dei due integrali"
+      ],
+      "correct": 1,
+      "explanation": "Per y = f(g(x)), la regola della catena dice che dy/dx = f'(g(x)) * g'(x). Moltiplichi le derivate di ogni anello della catena. È la base matematica della backpropagation."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cos'è un grafo computazionale?",
+      "options": [
+        "Un grafo orientato di operazioni i cui archi trasportano valori e gradienti",
+        "Un diagramma che mostra l'architettura di una rete neurale layer per layer",
+        "Un database a grafo usato per conservare e interrogare i dati di addestramento",
+        "Un grafico a linee della loss di addestramento rispetto al numero di passi dell'ottimizzatore"
+      ],
+      "correct": 0,
+      "explanation": "Un grafo computazionale rappresenta la sequenza di operazioni di un calcolo. I dati scorrono in avanti nel grafo, e durante la backpropagation i gradienti scorrono all'indietro."
+    },
+    {
+      "stage": "post",
+      "question": "Perché PyTorch usa l'autodiff in modalità inversa (backpropagation) invece della modalità diretta?",
+      "options": [
+        "La modalità diretta non può derivare funzioni non lineari",
+        "La modalità inversa ottiene tutti i gradienti con un solo passaggio all'indietro; la modalità diretta ne richiede uno per ogni input",
+        "La modalità inversa è numericamente più accurata",
+        "La modalità inversa usa meno memoria, perché non conserva le attivazioni intermedie"
+      ],
+      "correct": 1,
+      "explanation": "Le reti neurali hanno milioni di pesi in input ma producono un'unica loss scalare. La modalità inversa richiede in tutto un solo passaggio all'indietro. La modalità diretta richiederebbe un passaggio per ogni peso, cioè milioni di passaggi: non è praticabile."
+    },
+    {
+      "stage": "post",
+      "question": "Nel motore autograd della classe Value, perché la funzione backward usa '+=' invece di '=' per accumulare i gradienti?",
+      "options": [
+        "Perché un valore usato in più operazioni riceve gradienti da ciascuna, e vanno sommati",
+        "Per fare la media dei gradienti su tutti i campioni del mini-batch prima di ogni aggiornamento",
+        "Per evitare l'overflow numerico tagliando ogni gradiente a un valore massimo fisso",
+        "Perché le closure di Python non possono riassegnare un nome con '=' dopo il forward pass"
+      ],
+      "correct": 0,
+      "explanation": "Quando un valore alimenta più operazioni (per esempio x usato sia in x*y sia in x+z), il suo gradiente totale è la somma di tutti i contributi in arrivo. Usare '=' sovrascriverebbe i contributi precedenti."
+    },
+    {
+      "stage": "post",
+      "question": "Che cos'è il gradient checking e quando conviene usarlo?",
+      "options": [
+        "Monitorare il modulo dei gradienti nei vari layer durante l'addestramento per rilevare i gradienti che svaniscono",
+        "Verificare che ogni parametro abbia ricevuto un gradiente non nullo a ogni passo di addestramento",
+        "Confrontare i gradienti dell'autodiff con stime alle differenze finite per verificare il backward pass",
+        "Verificare che i gradienti restino sotto una soglia fissata per evitare che esplodano"
+      ],
+      "correct": 2,
+      "explanation": "Il gradient checking calcola le derivate numeriche con (f(x+h) - f(x-h)) / 2h e le confronta con i gradienti dell'autodiff. Usalo quando aggiungi nuove operazioni al tuo motore autograd o quando fai il debug di un addestramento che non funziona."
+    }
+  ]
+}

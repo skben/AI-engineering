@@ -1,0 +1,90 @@
+{
+  "lesson": "22-jsonrpc-stdio-transport",
+  "title": "JSON-RPC 2.0 over Newline-Delimited Stdio",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa distingue una notification JSON-RPC da una request sul canale?",
+      "options": [
+        "Le notification omettono il campo id; i server non devono rispondere",
+        "Le notification sono racchiuse in un array mentre le request sono singole",
+        "Le notification usano un namespace dei metodi diverso dalle request",
+        "Le notification riportano un valore diverso nel campo di versione jsonrpc"
+      ],
+      "correct": 0,
+      "explanation": "L'assenza di id è l'unico indicatore. I server non rispondono, perché non c'è nessun id con cui correlare la risposta."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché il JSON delimitato da newline basta per il framing su stdio?",
+      "options": [
+        "Perché UTF-8 non ha il byte di newline, quindi il framing non richiede escaping",
+        "Perché la specifica JSON-RPC lo impone sia per stdio sia per HTTP",
+        "Perché le pipe garantiscono l'atomicità del newline per scritture grandi con buffer",
+        "Perché le stringhe JSON fanno l'escape dei newline, quindi ogni oggetto sta su una riga"
+      ],
+      "correct": 3,
+      "explanation": "json.dumps emette una sola riga per oggetto; i newline letterali dentro le stringhe vengono sottoposti a escape. Questo rende \\n un separatore di record sicuro."
+    },
+    {
+      "stage": "check",
+      "question": "Quale codice di errore restituisce il transport quando il parsing JSON fallisce?",
+      "options": [
+        "-32600",
+        "-32700",
+        "-32603",
+        "-32601"
+      ],
+      "correct": 1,
+      "explanation": "-32700 è Parse error. L'id della risposta è null perché non è stato possibile estrarre alcun id."
+    },
+    {
+      "stage": "check",
+      "question": "Se un handler solleva un semplice ValueError, cosa restituisce il transport?",
+      "options": [
+        "Non restituisce nulla; la connessione cade e il client riprova",
+        "Invalid params (-32602)",
+        "Method not found (-32601)",
+        "Internal error (-32603) con il nome della classe dell'eccezione in data"
+      ],
+      "correct": 3,
+      "explanation": "Le eccezioni non mappate emergono come -32603. data.exception conserva il nome della classe per il client."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa restituisce il server quando un batch contiene solo notification?",
+      "options": [
+        "Niente: non viene scritto alcun byte",
+        "Un null per ogni notification",
+        "Un array vuoto",
+        "Una singola risposta null"
+      ],
+      "correct": 0,
+      "explanation": "Regola della specifica: se ogni voce è una notification, il server resta in silenzio."
+    },
+    {
+      "stage": "post",
+      "question": "Una riga con JSON non valido arriva a metà sessione. Cosa succede alle righe successive?",
+      "options": [
+        "Vengono messe in buffer finché il client non ritenta la riga non valida",
+        "Il transport chiude lo stream e il client deve riconnettersi",
+        "Scrive una risposta -32700 e continua a leggere le righe successive",
+        "Vengono tutte rifiutate con -32600 finché la sessione non viene reimpostata"
+      ],
+      "correct": 2,
+      "explanation": "Il livello di framing non deve avvelenare lo stream. Un errore di parsing produce una sola risposta di errore e il ciclo continua."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il transport non consulta direttamente il registro dei tool?",
+      "options": [
+        "Per mantenere il transport aderente a JSON-RPC; l'handler lo collega al registro",
+        "Perché il registro è async e il transport legge stdio in modo bloccante",
+        "Perché il registro contiene segreti che i log del transport potrebbero far trapelare",
+        "Perché il transport gira in un processo diverso da quello del registro"
+      ],
+      "correct": 0,
+      "explanation": "Il transport parla il protocollo sul canale. Il dispatcher (prossima lezione) è il punto in cui transport, registro e timeout si incontrano."
+    }
+  ]
+}

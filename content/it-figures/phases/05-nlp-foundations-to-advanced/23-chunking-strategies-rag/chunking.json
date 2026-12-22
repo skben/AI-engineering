@@ -1,0 +1,14 @@
+{
+  "six chunking strategies on the same document": "sei strategie di chunking sullo stesso documento",
+  "fixed (size=N)": "fisso (size=N)",
+  "hard split every N chars — breaks mid-sentence": "taglio netto ogni N caratteri — spezza le frasi",
+  "recursive (\\n\\n → \\n → . → ' ')": "ricorsivo (\\n\\n → \\n → . → ' ')",
+  "try separators in order; 2026 default": "prova i separatori in ordine; default 2026",
+  "semantic (embedding similarity)": "semantico (similarità di embedding)",
+  "split where adjacent-sentence similarity drops": "taglia dove cala la similarità tra frasi adiacenti",
+  "parent-document (child for retrieval, parent for context)": "parent-document (figlio per il retrieval, padre per il contesto)",
+  "embed the small boxes, return the large boxes — degrades gracefully": "embed dei riquadri piccoli, restituisci i grandi — degrada con grazia",
+  "late chunking (embed full doc first, then pool)": "late chunking (embed del doc intero, poi pooling)",
+  "token embeddings across full doc": "embedding dei token su tutto il doc",
+  "pool token embeddings into chunk vectors — preserves cross-chunk context": "pooling degli embedding in vettori di chunk — preserva il contesto tra chunk"
+}

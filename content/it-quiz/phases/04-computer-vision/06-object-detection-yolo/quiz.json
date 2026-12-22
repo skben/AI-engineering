@@ -1,0 +1,39 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Un detector YOLO con griglia 13x13, 3 anchor per cella e 20 classi produce un output della testa di forma (N, 13, 13, 3, 25). Perché l'ultima dimensione è 25?",
+      "options": ["È un padding aggiunto per arrivare alla potenza di 2 successiva", "25 è il numero di classi dell'insieme di etichette COCO", "4 coordinate del box + 1 termine di bias + 20 score di classe", "4 coordinate del box + 1 objectness + 20 classi = 5 + C"],
+      "correct": 3,
+      "explanation": "Ogni anchor emette quattro target di regressione del box (tx, ty, tw, th), uno score di objectness e C logit di classe. Per i detector in stile YOLO la dimensione per anchor è sempre 5 + C. Su COCO con 80 classi è 85; su PASCAL VOC con 20 è 25."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché YOLO predice tx, ty attraverso una sigmoide prima di sommare la cella della griglia?",
+      "options": ["La sigmoide è richiesta dalla convoluzione precedente per produrre gli output", "Per evitare che compaiano valori NaN nella loss del box durante l'addestramento", "Per rendere il box predetto più grande in modo che copra più oggetto", "Per mantenere il centro in [0, 1] così che resti dentro la propria cella della griglia"],
+      "correct": 3,
+      "explanation": "sigmoid(tx) è in [0, 1], quindi (sigmoid(tx) + cell_x) * stride colloca il centro da qualche parte dentro la cella alla colonna cell_x. Questo vincolo fa sì che ogni cella sia responsabile solo degli oggetti centrati nella propria area, ipotesi che rende stabile l'addestramento basato su griglia."
+    },
+    {
+      "stage": "post",
+      "question": "Il tuo detector predice 15 box attorno a un singolo oggetto dopo la testa. Applichi NMS con iou_threshold=0.45 e ottieni 1 box. Che cosa ha fatto NMS?",
+      "options": ["Ha fuso i 15 box nella loro unione geometrica e ha tenuto lo score più alto", "Ha scelto un superstite a caso tra i 15 box e ha eliminato tutti gli altri", "Ha fatto la media delle coordinate di tutte le 15 predizioni sovrapposte in un unico box", "Ha tenuto il box con lo score più alto ed eliminato quelli con IoU rispetto ad esso superiore a 0.45"],
+      "correct": 3,
+      "explanation": "NMS è una deduplicazione greedy: ordina per score, tieni il primo, rimuovi tutto ciò che gli è vicino (IoU > soglia), ripeti. Non fonde né fa medie. Per questo i benchmark di latenza del rilevamento includono il tempo di NMS e modelli moderni come RT-DETR lo sostituiscono con un'alternativa appresa."
+    },
+    {
+      "stage": "post",
+      "question": "Il tuo modello ha mAP@0.5 = 0.75 ma mAP@0.5:0.95 = 0.32. Qual è l'interpretazione più accurata?",
+      "options": ["Oggetti giusti ma box imprecisi: va bene a IoU 0.5, fallisce a IoU 0.7+", "La soglia di confidenza in inferenza è troppo alta e nasconde box veri", "Il modello è rotto perché mAP@0.5 deve essere uguale a mAP@0.5:0.95", "Il dataset ha troppe classi perché il modello riesca a separarle"],
+      "correct": 0,
+      "explanation": "mAP@0.5 è indulgente sulla localizzazione; mAP@0.5:0.95 fa la media su soglie severe fino a 0.95. Un grande divario tra i due significa che i box sono più o meno nel posto giusto ma non aderenti. Rimedi tipici: loss del box CIoU/DIoU, feature a risoluzione più alta, insiemi di anchor tarati meglio sul dataset."
+    },
+    {
+      "stage": "post",
+      "question": "I pesi della loss di YOLO lambda_coord=5.0 e lambda_noobj=0.5 rispecchiano all'incirca il paper originale. Che cosa codificano questi rapporti?",
+      "options": ["Le celle vuote dominano, quindi la loro loss viene ridotta; la loss del box viene aumentata per bilanciare i gradienti", "Un compromesso sulla memoria GPU che limita quante celle possono contribuire alla loss in una volta", "Il numero di anchor per cella, quindi i pesi della loss scalano con il numero di anchor per cella della griglia", "Valori arbitrari scelti dagli autori per tentativi e mai giustificati nel paper"],
+      "correct": 0,
+      "explanation": "In una griglia 13x13 ci sono 169 celle, di solito con da uno a cinque oggetti. Le oltre 160 celle vuote contribuiscono tutte alla loss di objectness; senza un lambda_noobj piccolo sommergerebbero il segnale positivo. Al contrario, la loss MSE del box è numericamente piccola rispetto alla cross-entropy, quindi lambda_coord > 1 mantiene i suoi gradienti comparabili. Entrambi i rapporti servono a bilanciare le magnitudini dei gradienti per componente."
+    }
+  ]
+}

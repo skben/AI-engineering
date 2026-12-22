@@ -1,0 +1,78 @@
+{
+  "lesson": "74-leaderboard-aggregation",
+  "title": "Leaderboard Aggregation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché l'aggregatore richiede che ogni score in ingresso sia in [0, 1]?",
+      "options": [
+        "Senza una scala comune, una singola metrica con intervallo 0-100 domina la media per modello",
+        "Numpy lo richiede perché la funzione mean rifiuta valori fuori dall'intervallo unitario",
+        "È l'intervallo dei bin per l'ECE, che l'aggregatore riusa per raggruppare gli score per decile",
+        "Il rendering Markdown si aspetta due decimali per ogni cella"
+      ],
+      "correct": 0,
+      "explanation": "Se il pass-rate è in [0,1] e il BLEU è in [0,100], il secondo schiaccia la media. La normalizzazione spetta al livello delle metriche e qui viene verificata."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale informazione nasconde il mean score che il win-rate invece mette in evidenza?",
+      "options": [
+        "L'intervallo bootstrap, che il win-rate riporta e il mean score omette",
+        "Se il modello è ben calibrato",
+        "Le vittorie per singolo task resistono a outlier e cambi di scala; la media è sensibile a entrambi",
+        "Il numero di task completati, che il win-rate conta e il mean score omette"
+      ],
+      "correct": 2,
+      "explanation": "Il win-rate conta le vittorie task per task. Un modello può avere una media alta grazie a un solo task facile e comunque perdere la maggior parte dei confronti a coppie."
+    },
+    {
+      "stage": "check",
+      "question": "Come stima bootstrap_mean_ci l'intervallo di confidenza?",
+      "options": [
+        "Assumendo una distribuzione normale della media, poi sommando e sottraendo 1.96 errori standard",
+        "Ricampionando con reinserimento gli score dei task, calcolando la media di ogni campione e poi i percentili alpha/2 e 1 - alpha/2",
+        "Calcolando analiticamente la deviazione standard e scalandola per la radice quadrata del numero di task",
+        "Chiamando scipy.stats.bootstrap"
+      ],
+      "correct": 1,
+      "explanation": "Bootstrap percentile non parametrico sugli score per task; nessuna assunzione sulla distribuzione, nessun scipy."
+    },
+    {
+      "stage": "check",
+      "question": "Quando il CI della differenza a coppie riporta `significant`?",
+      "options": [
+        "Quando entrambi i modelli hanno più di trenta task",
+        "Quando il CI non contiene lo zero",
+        "Quando i win-rate sono diversi",
+        "Quando la differenza tra le medie è maggiore di 0.1"
+      ],
+      "correct": 1,
+      "explanation": "Un CI che esclude strettamente lo zero significa che è improbabile che la differenza sia nulla al livello scelto; è la definizione operativa usata dalla lezione."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il bootstrap a coppie è appaiato anziché indipendente?",
+      "options": [
+        "Il bootstrap appaiato tiene conto del fatto che lo stesso task alimenta entrambi i modelli; le differenze si calcolano prima per task",
+        "Il bootstrap appaiato è l'unico supportato da numpy",
+        "Il bootstrap appaiato è più veloce perché servono la metà dei ricampionamenti per ottenere la stessa ampiezza dell'intervallo",
+        "Il bootstrap indipendente è illegale in Python"
+      ],
+      "correct": 0,
+      "explanation": "Il bootstrap appaiato riduce il rumore: si campiona sui task, non sui modelli, quindi a ogni iterazione il confronto avviene sullo stesso insieme di task."
+    },
+    {
+      "stage": "post",
+      "question": "Perché l'aggregatore restituisce le medie per categoria insieme al numero principale?",
+      "options": [
+        "La media complessiva può nascondere debolezze per categoria (bravo in generale, scarso nel codice); le medie per categoria le rivelano",
+        "Le medie per categoria sono più veloci della media complessiva",
+        "Lo richiede JSON Schema, che rifiuta qualsiasi envelope della leaderboard privo di un oggetto categories",
+        "Lo richiede il rendering Markdown, perché la tabella della leaderboard ha bisogno di almeno una colonna per etichetta di categoria"
+      ],
+      "correct": 0,
+      "explanation": "Un modello può vincere in aggregato perché è discreto ovunque oppure perché domina una sola categoria. La scomposizione per categoria permette a chi legge di capire quale dei due casi."
+    }
+  ]
+}

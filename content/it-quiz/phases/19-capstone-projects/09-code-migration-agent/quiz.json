@@ -1,0 +1,90 @@
+{
+  "lesson": "09-code-migration-agent",
+  "title": "Capstone 09 — Code Migration Agent (Repo-Level Language / Runtime Upgrade)",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché la pipeline combina un substrato deterministico con un livello di agent invece di usarne uno solo?",
+      "options": [
+        "Gli agent da soli sono più veloci delle recipe, quindi il livello deterministico è opzionale",
+        "Le recipe gestiscono a basso costo le riscritture meccaniche, lasciando all'agent la coda ambigua",
+        "Il determinismo serve solo per il sistema di build e gli aggiornamenti dei lockfile",
+        "Le recipe deterministiche sono più lente delle chiamate LLM perché richiedono build complete"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "Quale segnale usa la pipeline come ground truth di una migrazione riuscita?",
+      "options": [
+        "L'autovalutazione dell'agent su una rubric dopo ogni passo di migrazione",
+        "L'approvazione del revisore sulla PR dopo la lettura manuale dell'intero diff",
+        "Una dimensione del diff sotto un limite di righe fissato per repository e linguaggio",
+        "CI verde nella sandbox, senza regressioni di coverage oltre una soglia"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quali tetti di budget impone il loop dell'agent per ogni repo?",
+      "options": [
+        "30 minuti di wall-clock, $8 di costo e 20 turni dell'agent",
+        "1 ora di wall-clock e 100 turni",
+        "Tempo e costo illimitati; si interrompe solo sugli errori",
+        "Nessun limite di turni, tetto di $100"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale gate scatta quando la coverage cala di più del 2% circa dopo la migrazione?",
+      "options": [
+        "Il substrato deterministico riesegue le sue recipe con flag più rigorosi",
+        "Il repo viene registrato come fallimento coverage_regression, non come PR pulita",
+        "L'agent fa automaticamente force-push di una correzione sul branch di migrazione",
+        "Il revisore viene scavalcato e la PR fa auto-merge dopo un ritardo"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché la tassonomia dei fallimenti è trattata come deliverable e non come artefatto collaterale?",
+      "options": [
+        "Sostituisce la test suite per i repo che falliscono la run di migrazione Java",
+        "È richiesta dalle regole di branch protection di GitHub sui repo migrati",
+        "Soddisfa una checklist di conformità per il team di audit aziendale",
+        "Raggruppa i repo falliti per classe, così gli autori delle recipe puntano ai fallimenti principali"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale benchmark pubblico prende di mira il capstone per la migrazione da Java 8 a 17?",
+      "options": [
+        "MMLU-Pro",
+        "MigrationBench",
+        "ViDoRe v3",
+        "SWE-bench Pro"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Cosa misura la rubric di integrazione dell'agent a proposito della distribuzione delle correzioni?",
+      "options": [
+        "Il numero di dipendenze fissate nei file di build migrati",
+        "La quota di correzioni provenienti da OpenRewrite rispetto al livello di agent",
+        "Il numero di force-push per repo durante la run di migrazione",
+        "La velocità di tokenizzazione del file sorgente nel prompt dell'LLM dell'agent"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

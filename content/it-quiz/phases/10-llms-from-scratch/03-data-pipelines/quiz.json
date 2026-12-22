@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Perché non puoi semplicemente caricare in memoria tutti i dati di pre-addestramento?",
+    "options": [
+      "La memoria serve solo per i pesi del modello e lo stato dell'optimizer, non per i dati",
+      "I corpus sono di terabyte, ben oltre la RAM disponibile, quindi i dati vanno letti in streaming",
+      "Caricare i dati in memoria è più lento delle letture da disco per testo sequenziale",
+      "Le liste e gli array Python hanno un limite di 2 GB, quindi i file più grandi non si caricano"
+    ],
+    "correct": 1,
+    "explanation": "I dati di pre-addestramento degli LLM sono tipicamente 1-15 TB di testo. Anche con 256GB di RAM non puoi contenere l'intero dataset. Le pipeline in streaming elaborano i dati al volo, caricando solo ciò che serve al batch corrente.",
+    "stage": "pre"
+  },
+  {
+    "question": "Perché la deduplicazione dei dati è importante per il pre-addestramento?",
+    "options": [
+      "Riduce la dimensione del vocabolario perché le parole ripetute vengono unite",
+      "I duplicati fanno memorizzare il testo alla lettera al modello e sprecano calcolo",
+      "Fa risparmiare soprattutto spazio su disco e non ha effetto su ciò che il modello impara",
+      "Accelera la tokenizzazione permettendo al tokenizer di saltare il testo ripetuto"
+    ],
+    "correct": 1,
+    "explanation": "Il contenuto quasi duplicato (boilerplate, duplicati raccolti dal web) porta il modello a memorizzare invece di generalizzare. La deduplicazione riduce lo spreco di calcolo e migliora la qualità del modello garantendo un segnale di addestramento vario.",
+    "stage": "pre"
+  },
+  {
+    "question": "Qual è lo scopo di creare sequenze di addestramento a lunghezza fissa da documenti a lunghezza variabile?",
+    "options": [
+      "Riduce il numero totale di token tagliando ogni documento a un prefisso",
+      "Rende il testo memorizzato più facile da leggere e verificare a mano per gli annotatori",
+      "L'addestramento su GPU richiede forme di tensore uniformi, quindi i documenti vengono impacchettati o riempiti con padding",
+      "Le sequenze a lunghezza fissa sono più accurate perché corrispondono alla lunghezza delle frasi"
+    ],
+    "correct": 2,
+    "explanation": "Le GPU elaborano batch di tensori con forme identiche. I documenti a lunghezza variabile devono essere divisi in sequenze a lunghezza fissa (ad es. 2048 o 4096 token) con maschere di attenzione appropriate ai confini dei documenti.",
+    "stage": "post"
+  },
+  {
+    "question": "Che cosa succede se la pipeline di dati è più lenta della velocità di addestramento della GPU?",
+    "options": [
+      "Niente, perché il caricamento asincrono nasconde il rallentamento alla GPU",
+      "L'addestramento abbassa automaticamente il learning rate per adeguarsi alla velocità dei dati",
+      "Il modello riusa in silenzio il batch precedente finché non ne arriva uno nuovo",
+      "La GPU resta inattiva in attesa dei batch, sprecando costoso tempo di calcolo"
+    ],
+    "correct": 3,
+    "explanation": "Se il dataloader non serve i batch abbastanza in fretta, la GPU si ferma tra uno step e l'altro. Su cluster A100 che costano 30+ dollari/ora, i colli di bottiglia della pipeline sprecano direttamente denaro. Profilare il throughput della pipeline è essenziale.",
+    "stage": "post"
+  },
+  {
+    "question": "Perché il filtraggio della qualità dei dati (rilevamento della lingua, filtraggio dei contenuti) viene applicato prima della tokenizzazione?",
+    "options": [
+      "Riduce il tempo di tokenizzazione, che è il principale collo di bottiglia della pipeline",
+      "I dati di bassa qualità degradano il modello in proporzione alla loro quota nel corpus",
+      "Filtrare dopo la tokenizzazione è impossibile",
+      "I tokenizer vanno in crash su spam e boilerplate"
+    ],
+    "correct": 1,
+    "explanation": "Il modello impara da qualunque dato veda. Se il 10% dei dati di addestramento è spam o contenuto di bassa qualità, il modello dedica il 10% della sua capacità a riprodurre quei pattern. Filtrare presto garantisce che al modello arrivi solo segnale di alta qualità.",
+    "stage": "post"
+  }
+]

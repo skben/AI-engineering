@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cos'è il Language Server Protocol (LSP)?",
+      "options": [
+        "Un protocollo per trasferire file tra editor e host remoti",
+        "Un formato di compressione che riduce i file sorgente per caricarli più in fretta",
+        "Un protocollo di rete per il pair programming remoto in un editor condiviso",
+        "Uno standard che permette agli editor di ricevere completamenti e informazioni sui tipi da un server"
+      ],
+      "correct": 3,
+      "explanation": "LSP è un protocollo standard che permette agli editor di comunicare con i language server. Offre funzioni come autocompletamento, controllo dei tipi e diagnostica degli errori, indipendentemente dall'editor usato."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché la formattazione al salvataggio è utile nei progetti di squadra?",
+      "options": [
+        "Mantiene lo stile del codice coerente per tutti, senza lavoro manuale",
+        "Comprime i file sorgente, così git push e pull sono più veloci",
+        "Riduce la dimensione dei file eliminando spazi e commenti",
+        "Individua i bug di runtime prima ancora che il codice venga eseguito"
+      ],
+      "correct": 0,
+      "explanation": "La formattazione al salvataggio esegue un formatter (come Black o Ruff) ogni volta che salvi. Così tutto il codice segue le stesse convenzioni di stile, chiunque l'abbia scritto."
+    },
+    {
+      "stage": "post",
+      "question": "Quale estensione di VS Code ti permette di modificare codice su una macchina GPU remota come se fosse in locale?",
+      "options": [
+        "Pylance",
+        "Debugpy",
+        "GitLens",
+        "Remote SSH"
+      ],
+      "correct": 3,
+      "explanation": "Remote SSH installa un server VS Code leggero sulla macchina remota e trasmette l'interfaccia al tuo editor locale. Puoi modificare file, usare terminali e fare debug in remoto."
+    },
+    {
+      "stage": "post",
+      "question": "Perché conviene attivare 'notebook.output.scrolling' nelle impostazioni di VS Code per il lavoro di AI?",
+      "options": [
+        "Attiva animazioni di scorrimento fluide nell'editor",
+        "Permette di scorrere tra le celle del notebook con la rotellina del mouse",
+        "Attiva lo scorrimento orizzontale per i dataframe larghi",
+        "Evita che i lunghi log di addestramento invadano il pannello di output"
+      ],
+      "correct": 3,
+      "explanation": "I cicli di addestramento possono stampare migliaia di righe di output. Senza lo scorrimento dell'output, il pannello cresce senza limiti e il notebook diventa inutilizzabile."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa ottieni impostando 'python.analysis.typeCheckingMode' su 'basic' in VS Code?",
+      "options": [
+        "Formatta il codice Python secondo gli standard PEP 8",
+        "Attiva nell'editor le funzionalità del linguaggio di Python 3.12",
+        "Segnala tipi di argomento sbagliati prima che il codice venga eseguito",
+        "Attiva l'evidenziazione della sintassi per i file Python"
+      ],
+      "correct": 2,
+      "explanation": "Il controllo dei tipi di base con Pylance segnala incongruenze di tipo, argomenti di tipo sbagliato e parametri API errati mentre scrivi. Così trovi i bug prima di lanciare uno script di addestramento potenzialmente costoso."
+    }
+  ]
+}

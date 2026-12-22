@@ -1,0 +1,90 @@
+{
+  "lesson": "10-multi-agent-software-team",
+  "title": "Capstone 10 — Multi-Agent Software Engineering Team",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché un harness a singolo agent incontra un tetto sui task grandi anche con un contesto da 200k token?",
+      "options": [
+        "Un solo contesto non riesce a contenere insieme piano, porzioni di codice e output dei test",
+        "I singoli agent non possono fare tool call oltre i 200k token di task",
+        "I modelli non supportano nativamente le operazioni git oltre i diff semplici",
+        "Le sandbox rifiutano di ospitare più di un processo alla volta per repo"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "Di cosa è responsabile il ruolo architect in questa struttura a fabbrica?",
+      "options": [
+        "Eseguire l'intera test suite in una sandbox pulita dopo ogni merge",
+        "Leggere l'issue ed emettere un piano con interfacce esplicite",
+        "Rivedere il diff unito per allucinazioni e deriva di stile",
+        "Forzare il merge dei branch quando i coder non concordano su un file condiviso"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché ogni coder lavora in un proprio git worktree più una sandbox Daytona?",
+      "options": [
+        "L'architect richiede gli ID dei worktree nel suo piano per assegnare ogni sottotask",
+        "Daytona è l'unica sandbox che supporta SSH nei git worktree",
+        "Alberi isolati permettono a N coder di lavorare in parallelo senza sovrascrivere i file",
+        "I worktree si clonano più in fretta dei branch perché saltano la cronologia"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale vincolo si pone al reviewer per mantenerlo onesto?",
+      "options": [
+        "Non può approvare diff che ha scritto o proposto lui stesso",
+        "Può girare solo dopo il via libera del tester",
+        "Deve approvare ogni diff che legge",
+        "Deve essere lo stesso modello dell'architect"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché la rubric pesa l'efficienza in token rispetto a una baseline a singolo agent?",
+      "options": [
+        "Il singolo agent non ha una storia di osservabilità per le trace Langfuse",
+        "Il multi-agent costa sempre meno perché i ruoli usano prompt più corti",
+        "Gli handoff aggiungono token di riepilogo, quindi la fabbrica deve vincere per dollaro",
+        "Il costo in token non c'entra con le prestazioni sui task del benchmark"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale artefatto si produce da ogni issue fallita durante la post-mortem?",
+      "options": [
+        "Un nuovo template di piano dell'architect scritto a partire dalla run dell'issue fallita",
+        "Una specifica aggiornata del protocollo A2A pubblicata nel registry condiviso",
+        "Un istogramma dei fallimenti di handoff che mostra quale confine tra ruoli si è rotto",
+        "Un log dei force-push con ogni branch riscritto dai coder"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale set di valutazione usa il capstone per misurare il pass@1 tra i ruoli?",
+      "options": [
+        "Il set di problemi HumanEval-Java",
+        "Il set di repo MigrationBench",
+        "MT-Bench-v2",
+        "Il sottoinsieme da 50 issue di SWE-bench Pro"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

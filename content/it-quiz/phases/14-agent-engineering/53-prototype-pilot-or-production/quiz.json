@@ -1,0 +1,48 @@
+{
+  "lesson": "53-prototype-pilot-or-production",
+  "title": "Prototype, Pilot, or Production",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa distingue principalmente prototipo, pilot e produzione?",
+      "options": ["Linguaggio di programmazione, framework e runtime della build", "Rifinitura visiva dell'interfaccia, con animazioni e icone", "Dimensione del modello, numero di parametri e lunghezza del contesto dell'agent", "La domanda di apprendimento, l'esposizione reale, le conseguenze e la responsabilità"],
+      "correct": 3,
+      "explanation": "Le fasi sono ambienti diversi per prove e responsabilità."
+    },
+    {
+      "stage": "check",
+      "question": "Quando è appropriata la fase di prototipo?",
+      "options": ["Solo per mockup di UI che nessun utente reale vedrà o userà", "Quando l'incognita si risolve senza utenti o dati reali", "Ogni volta che la produzione è difficile da raggiungere o troppo lenta da modificare", "Dopo il lancio pubblico, quando gli utenti reali hanno trovato i primi bug"],
+      "correct": 1,
+      "explanation": "Un prototipo dovrebbe rispondere alla domanda sul meccanismo con conseguenze minime."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa deve includere un pilot?",
+      "options": ["Nessuna regola di stop, così il pilot prosegue finché il team non se ne dimentica", "Autorità automatica di scrivere in produzione senza un controllo umano", "Pubblico limitato, responsabile, rollback, audit, metriche e criteri di uscita", "Pubblico illimitato, così ogni dipendente è coinvolto dal primo giorno"],
+      "correct": 2,
+      "explanation": "Un pilot espone condizioni realistiche entro limiti espliciti."
+    },
+    {
+      "stage": "check",
+      "question": "Quando una build rilasciata diventa produzione in senso pieno?",
+      "options": ["Quando l'organizzazione accetta affidabilità, rischio e responsabilità continuative", "Quando ha un URL pubblico che qualsiasi utente può aprire in un browser", "Quando il prototipo è abbastanza rifinito da essere mostrato ai clienti", "Al primo commit sul branch principale del repository del prodotto"],
+      "correct": 0,
+      "explanation": "La produzione è una responsabilità continua, non semplicemente uno stato di hosting."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa significa stage drift?",
+      "options": ["Un pilot termina e il responsabile riporta il suo pubblico al vecchio processo", "Un prototipo acquisisce utenti, dati o autorità ma non controlli o responsabilità", "Una metrica cambia significato quando la sua fonte o finestra viene modificata in seguito", "Un branch viene rinominato e gli hook di deploy smettono di scattare per il team"],
+      "correct": 1,
+      "explanation": "Un'esposizione non controllata trasforma uno strumento di apprendimento in un servizio non sicuro."
+    },
+    {
+      "stage": "post",
+      "question": "Perché i confini tra le fasi vanno imposti tecnicamente?",
+      "options": ["Un banner di avviso non può impedire accesso o autorità", "La documentazione è illegale per i sistemi ad alto rischio", "Sostituisce la responsabilità, quindi il responsabile può andarsene", "Migliora il contrasto dei colori nei banner di fase"],
+      "correct": 0,
+      "explanation": "Configurazione, controllo degli accessi e telemetria rendono la fase osservabile e applicabile."
+    }
+  ]
+}

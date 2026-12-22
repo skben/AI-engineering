@@ -1,0 +1,78 @@
+{
+  "lesson": "63-multimodal-eval",
+  "title": "Multimodal Evaluation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché la sola loss di addestramento non basta a misurare la qualità di un modello multimodale?",
+      "options": [
+        "La loss è difficile da calcolare sui batch multimodali",
+        "I valori di loss sono casuali tra i seed, quindi lo stesso modello non può essere classificato con essa tra due esecuzioni",
+        "La loss di addestramento misura l'adattamento ai dati di addestramento; le superfici di eval come retrieval e VQA misurano la generalizzazione su dati esclusi",
+        "La loss è salvata come stringa nel log del trainer, quindi non può essere confrontata tra due esecuzioni diverse"
+      ],
+      "correct": 2,
+      "explanation": "Minimizzare la loss è necessario ma non sufficiente. Le metriche su dati esclusi, su tre superfici di task, misurano ciò che il modello sa davvero fare."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa misura R@5 in una eval di retrieval con 100 campioni?",
+      "options": [
+        "La frazione di query la cui corrispondenza corretta cade tra i primi 5 candidati recuperati su 100",
+        "Un'accuratezza del cinque percento, cioè 5 campioni su 100 recuperati correttamente al primo posto",
+        "Cinque query al secondo, il throughput del retriever su un set di valutazione di 100 campioni",
+        "La quinta didascalia è sempre corretta, quindi R@5 coincide con l'accuratezza dell'elemento al quinto posto"
+      ],
+      "correct": 0,
+      "explanation": "R@K = frazione di query con il bersaglio tra i primi K candidati in classifica. Più alto è meglio."
+    },
+    {
+      "stage": "check",
+      "question": "Perché BLEU-4 usa la media geometrica delle precisioni da 1 a 4 gram invece della media aritmetica?",
+      "options": [
+        "La media geometrica è maggiore di quella aritmetica, quindi i punteggi BLEU risultano più alti e più stabili",
+        "PyTorch supporta solo la media geometrica per fare la media dei valori di precisione sui quattro ordini di n-gram",
+        "L'aritmetica è più lenta perché richiede un passaggio separato su ogni ordine di n-gram per ogni candidato",
+        "La media geometrica è zero se una qualunque precisione degli n-gram è zero, il confronto rigoroso che BLEU vuole; lo smoothing gestisce lo zero"
+      ],
+      "correct": 3,
+      "explanation": "La media geometrica impone che TUTTI gli ordini di n-gram contribuiscano; una precisione sui 4-gram pari a zero azzera il punteggio prima dello smoothing."
+    },
+    {
+      "stage": "check",
+      "question": "Da che cosa protegge la brevity penalty in BLEU-4?",
+      "options": [
+        "Dai memory leak causati da contatori di n-gram che crescono senza limite nelle esecuzioni di valutazione lunghe",
+        "Dalle didascalie lunghe penalizzate con BP < 1 ogni volta che la lunghezza generata supera quella di riferimento",
+        "Dalle didascalie corte che ottengono una precisione alta con pochi token sicuri; BP < 1 quando la lunghezza generata è inferiore a quella di riferimento",
+        "Dagli errori del tokenizer che dividono una parola in più pezzi e gonfiano i conteggi di precisione degli n-gram"
+      ],
+      "correct": 2,
+      "explanation": "Senza BP, una didascalia di una sola parola che coincide con una parola di riferimento otterrebbe 1.0. BP riduce il punteggio delle generazioni troppo corte."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il BLEU con più riferimenti di solito ottiene un punteggio più alto del BLEU con un solo riferimento sulla stessa generazione?",
+      "options": [
+        "Ogni n-gram può corrispondere a uno qualsiasi dei riferimenti, quindi il conteggio clipped è più alto con più riferimenti",
+        "Il riferimento singolo è difettoso perché limita (clip) a uno ogni conteggio di n-gram prima del confronto",
+        "I riferimenti costano memoria extra, che lo scorer converte in un bonus sul punteggio finale",
+        "La matematica è diversa perché il BLEU multi-riferimento fa la media delle precisioni sui riferimenti"
+      ],
+      "correct": 0,
+      "explanation": "Più riferimenti danno all'n-gram più occasioni di trovare una corrispondenza; i conteggi clipped crescono e la precisione sale."
+    },
+    {
+      "stage": "post",
+      "question": "Quale superficie di eval non usa embedding del modello ma solo un confronto a livello di id?",
+      "options": [
+        "Similarità del coseno: gli embedding di predizione e riferimento sono confrontati con un prodotto scalare",
+        "BLEU-4",
+        "VQA exact match: l'id della risposta predetta è confrontato direttamente con l'id di riferimento, senza alcun passaggio di embedding",
+        "Retrieval: gli embedding di query e candidato sono ordinati per similarità e valutati a una soglia di rango"
+      ],
+      "correct": 2,
+      "explanation": "Il VQA exact match è un confronto tra interi dopo che il modello emette il token di risposta; non c'è alcun embedding né calcolo di similarità."
+    }
+  ]
+}

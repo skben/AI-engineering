@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa misura il prodotto scalare di due vettori?",
+      "options": [
+        "Il numero di dimensioni che i vettori hanno in comune",
+        "Quanto i due vettori sono simili o allineati",
+        "La distanza tra i due vettori",
+        "L'angolo tra i vettori in gradi"
+      ],
+      "correct": 1,
+      "explanation": "Il prodotto scalare misura l'allineamento: positivo significa stessa direzione (simili), zero significa perpendicolari (non correlati), negativo significa direzione opposta (dissimili). È la base della ricerca per similarità nell'AI."
+    },
+    {
+      "stage": "pre",
+      "question": "Nell'AI, a che cosa si riferisce il termine 'embedding'?",
+      "options": [
+        "Il processo di compilazione del codice sorgente in istruzioni macchina",
+        "Una tecnica per quantizzare i pesi del modello a una precisione più bassa",
+        "L'annidamento di un modello più piccolo nei layer di un modello più grande",
+        "Un vettore che cattura il significato di una parola, un'immagine o un utente"
+      ],
+      "correct": 3,
+      "explanation": "Un embedding mappa oggetti discreti (parole, immagini, utenti) su vettori continui in uno spazio ad alta dimensionalità, dove gli elementi simili stanno vicini. È il ponte tra i concetti del mondo reale e le operazioni matematiche."
+    },
+    {
+      "stage": "post",
+      "question": "Sono dati tre vettori v1=[1,0,0], v2=[0,1,0], v3=[2,1,0]. Sono linearmente indipendenti?",
+      "options": [
+        "No, perché v3 = 2*v1 + v2, una combinazione lineare degli altri",
+        "Sì, perché nessuna coppia di vettori è formata da multipli scalari l'uno dell'altro",
+        "Sì, perché tre vettori nello spazio 3D generano l'intero spazio",
+        "No, perché v1 e v2 sono ortogonali, e questo rende l'insieme dipendente"
+      ],
+      "correct": 0,
+      "explanation": "v3 = 2*v1 + v2, quindi l'insieme è linearmente dipendente. Tutti e tre i vettori stanno nel piano xy e non possono raggiungere [0,0,1]. Pur essendo 3 vettori in 3D, generano solo un sottospazio 2D."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa ti dice il rango di una matrice nel contesto del machine learning?",
+      "options": [
+        "Il numero di colonne linearmente indipendenti, cioè le sue dimensioni utili",
+        "Il valore assoluto più grande tra le voci, che fissa la scala di ogni output",
+        "Quante moltiplicazioni richiede a runtime un prodotto matrice-vettore",
+        "Il numero di voci diverse da zero, contate su tutte le righe e colonne"
+      ],
+      "correct": 0,
+      "explanation": "Il rango è uguale al numero di colonne linearmente indipendenti. Nel ML, una matrice delle feature di rango non pieno significa feature ridondanti, infinite soluzioni per i pesi e la necessità di regolarizzazione."
+    },
+    {
+      "stage": "post",
+      "question": "Come usa l'algebra lineare LoRA (Low-Rank Adaptation) per fare il fine-tuning efficiente dei grandi modelli linguistici?",
+      "options": [
+        "Apprende gli aggiornamenti dei pesi come prodotto di due piccole matrici a basso rango",
+        "Quantizza ogni peso da float32 a int8 prima del fine-tuning",
+        "Elimina le righe inutilizzate da ogni matrice dei pesi per ridurre le dimensioni del modello",
+        "Congela gli embedding e addestra solo il layer finale di output"
+      ],
+      "correct": 0,
+      "explanation": "LoRA scompone un aggiornamento dei pesi 4096x4096 in due matrici di dimensione 4096x16 e 16x4096 (rango 16). Così riduce i parametri addestrabili da 16M a 131K, assumendo che gli aggiornamenti vivano in un sottospazio a bassa dimensionalità."
+    }
+  ]
+}

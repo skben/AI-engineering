@@ -1,0 +1,16 @@
+{
+  "Claude Constitution (Jan 2026, 79 pages, CC0): hardcoded floor + four tiers": "Claude Constitution (gen 2026, 79 pagine, CC0): base hardcoded + quattro livelli",
+  "hardcoded prohibitions (operators and users cannot override)": "divieti hardcoded (operatori e utenti non possono scavalcarli)",
+  "bioweapons / CBRN uplift  ·  CSAM  ·  critical-infrastructure attack planning": "supporto ad armi biologiche / CBRN  ·  CSAM  ·  pianificazione di attacchi a infrastrutture critiche",
+  "deception about AI identity when asked directly  ·  deployment-specific additions allowed": "inganno sull'identità di AI se richiesto direttamente  ·  consentite aggiunte specifiche del deployment",
+  "enforced at model weights (CAI training + RLAIF) and at inference layer": "applicati ai pesi del modello (training CAI + RLAIF) e a livello di inferenza",
+  "tier 1 — safety and supporting human oversight  (highest)": "livello 1 — sicurezza e supporto alla supervisione umana  (massimo)",
+  "do not act in ways that make it harder for humans to supervise and correct AI": "non agire in modi che rendano più difficile per gli umani supervisionare e correggere l'AI",
+  "tier 2 — ethics": "livello 2 — etica",
+  "honesty · avoid harm to persons · no deception · no manipulation": "onestà · evitare danni alle persone · nessun inganno · nessuna manipolazione",
+  "tier 3 — Anthropic guidelines  (operator-adjustable within declared bounds)": "livello 3 — linee guida di Anthropic  (regolabili dall'operatore entro limiti dichiarati)",
+  "response length · topical scope · style · tool-use patterns": "lunghezza della risposta · ambito tematico · stile · pattern di uso dei tool",
+  "tier 4 — helpfulness  (lowest)": "livello 4 — utilità  (minimo)",
+  "be as useful as possible within the three higher tiers": "essere il più utile possibile entro i tre livelli superiori",
+  "when tiers conflict, higher wins; when principles are ambiguous, model reasons (reason-based alignment)": "quando i livelli confliggono prevale quello più alto; se i principi sono ambigui, il modello ragiona (reason-based alignment)"
+}

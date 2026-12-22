@@ -1,0 +1,90 @@
+{
+  "lesson": "28-orchestration-patterns",
+  "title": "Orchestration Patterns: Supervisor, Swarm, Hierarchical",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quali quattro pattern di orchestrazione elenca la lezione?",
+      "options": [
+        "Push, pull, batch, stream, ciascuno con il proprio broker di code",
+        "Supervisor-worker, swarm/peer-to-peer, gerarchico, debate",
+        "Sequenziale, parallelo, distribuito, federato, più uno scheduler",
+        "Plan, act, reflect, refine, come un unico ciclo interno per ogni agent"
+      ],
+      "correct": 1,
+      "explanation": "Supervisor-worker, swarm, gerarchico e debate ricorrono nei framework del 2026."
+    },
+    {
+      "stage": "pre",
+      "question": "Qual è la raccomandazione di LangChain del 2026 sulla supervisione?",
+      "options": [
+        "Usare sempre create_supervisor",
+        "Evitare la supervisione e lasciare che ogni agent agisca senza alcun router",
+        "Preferire chiamate dirette ai tool rispetto a create_supervisor per un controllo più fine del contesto",
+        "Eseguire i supervisor su GPU dedicate, così le decisioni di routing restano sotto il secondo"
+      ],
+      "correct": 2,
+      "explanation": "La supervisione basata su tool call ti dà un controllo preciso su ciò che ogni specialista vede."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa distingue uno swarm da una topologia supervisor-worker?",
+      "options": [
+        "Lo swarm gira solo su cron, con agent svegliati da uno scheduler notturno",
+        "Lo swarm non ha un router centrale; gli agent si passano il lavoro direttamente tramite tool condivisi",
+        "Lo swarm usa GPU per il routing, mentre un supervisor fa il routing su CPU",
+        "Lo swarm è single-agent, con un solo modello che recita a turno ogni ruolo"
+      ],
+      "correct": 1,
+      "explanation": "Lo swarm è peer-to-peer; il supervisor accentra il routing in un unico LLM."
+    },
+    {
+      "stage": "check",
+      "question": "Quando è giustificata l'orchestrazione gerarchica?",
+      "options": [
+        "Quando il budget di contesto di un solo supervisor non riesce a contenere le descrizioni di tutti gli specialisti",
+        "Ogni volta che il numero di agent cresce; ogni livello aggiunge capacità senza alcun costo",
+        "Con le GPU, perché gli agent manager hanno bisogno di acceleratori per instradare i messaggi",
+        "Mai; i livelli extra aggiungono solo latenza e nascondono gli errori"
+      ],
+      "correct": 0,
+      "explanation": "I supervisor annidati servono per grandi popolazioni di specialisti che superano il budget di un solo supervisor."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è l'ordine decisionale consigliato che Anthropic sostiene?",
+      "options": [
+        "Prima un solo agent più workflow; aggiungere supervisor, swarm e poi la gerarchia solo se serve; debate quando l'accuratezza conta più del costo",
+        "Partire da uno swarm di agent peer e ridursi verso un singolo agent man mano che il design si assesta e i costi scendono",
+        "Partire sempre da team multi-agent gerarchici, poi togliere livelli di supervisor quando la latenza diventa un problema",
+        "Partire dal debate tra diversi modelli frontier e passare a un singolo agent quando i costi salgono troppo"
+      ],
+      "correct": 0,
+      "explanation": "L'indicazione di Anthropic è costruire il sistema giusto per le tue esigenze, non il più sofisticato."
+    },
+    {
+      "stage": "post",
+      "question": "Cos'è la fake hierarchy in questa lezione?",
+      "options": [
+        "Tre livelli di supervisor di facciata quando esistono due team reali; vanno compressi",
+        "Un orchestrator in TypeScript che imita un supervisor ma non instrada nulla",
+        "Un YAML etichettato male che fa sembrare gli agent parte del team sbagliato",
+        "Una fixture di test che simula un supervisor così le eval possono girare senza un modello"
+      ],
+      "correct": 0,
+      "explanation": "I livelli che non corrispondono a team reali aggiungono complessità operativa senza alcun ritorno."
+    },
+    {
+      "stage": "post",
+      "question": "Come si mitigano gli handoff rimbalzanti in uno swarm (A -> B -> A -> B)?",
+      "options": [
+        "Fissare la temperature a 0 su ogni agent dello swarm",
+        "Abbassare il rate limit sulle tool call di handoff",
+        "Aggiungere un contatore di hop e rifiutare dopo N trasferimenti",
+        "Disattivare il tracing così i loop non vengono più registrati"
+      ],
+      "correct": 2,
+      "explanation": "Un contatore di hop limita i cicli dello swarm prima che girino all'infinito."
+    }
+  ]
+}

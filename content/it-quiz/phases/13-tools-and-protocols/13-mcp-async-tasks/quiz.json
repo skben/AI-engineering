@@ -1,0 +1,78 @@
+{
+  "lesson": "13-mcp-async-tasks",
+  "title": "MCP Tasks Extension: Durable Work on a Stateless Core",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Come può un server MCP stateless supportare un lavoro che dura dieci minuti?",
+      "options": [
+        "Tenere aperta una connessione Mcp-Session-Id fino al termine del lavoro",
+        "Salvare l'avanzamento solo nello stato initialize conservato sul client",
+        "Richiedere a ogni client di usare un load balancing sticky verso un solo nodo",
+        "Restituire un handle di task durevole, supportato da storage applicativo"
+      ],
+      "correct": 3,
+      "explanation": "Stateless descrive il modello di richiesta del protocollo. Lo stato applicativo durevole è rappresentato da un id di task esplicito e da uno storage condiviso."
+    },
+    {
+      "stage": "check",
+      "question": "Quando può un server restituire resultType task da tools/call?",
+      "options": [
+        "Dopo che la richiesta dichiara l'estensione e il task è leggibile in modo durevole",
+        "Ogni volta che una sessione precedente ha dichiarato i Tasks, anche se questa richiesta no",
+        "Prima della persistenza, così il client può iniziare subito il polling in modo ottimistico",
+        "Solo quando params._meta.task.required è true e il server ha capacità disponibile"
+      ],
+      "correct": 0,
+      "explanation": "La creazione del task è decisa dal server, ma il supporto della capability nella richiesta corrente e la creazione durevole prima del ritorno sono obbligatori. Se il supporto manca, si restituisce -32021 con data.requiredCapabilities."
+    },
+    {
+      "stage": "check",
+      "question": "Una risposta tasks/get ha resultType complete e status working. Cosa significa?",
+      "options": [
+        "La risposta viola l'estensione e dovrebbe essere rifiutata",
+        "Il job sottostante è terminato e il risultato è allegato",
+        "Il task è stato annullato dal client prima di iniziare",
+        "La RPC di polling è completata ma il job è ancora in esecuzione"
+      ],
+      "correct": 3,
+      "explanation": "resultType descrive la RPC tasks/get. Lo status del task descrive in modo indipendente il job durevole. Quando lo status è completed, il CallToolResult annidato ha il proprio resultType complete e i metadati serverInfo."
+    },
+    {
+      "stage": "check",
+      "question": "Come risponde un client a input_required dopo che un task esiste già?",
+      "options": [
+        "Chiamare tasks/result con un campo answer per l'input in sospeso",
+        "Aprire una nuova sessione initialize e rinviare la richiesta del task",
+        "Riprovare la tools/call originale con lo stesso id e le risposte",
+        "Inviare tasks/update con gli inputResponses per le chiavi del task in sospeso"
+      ],
+      "correct": 3,
+      "explanation": "L'input del task successivo alla creazione emerge da tasks/get e viene soddisfatto tramite tasks/update, non riprovando la chiamata originale."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa garantisce una risposta tasks/cancel riuscita?",
+      "options": [
+        "Il server ha preso atto dell'intenzione di annullare",
+        "Il risultato è stato eliminato",
+        "Lo status finale del task sarà cancelled",
+        "Il worker si è già fermato"
+      ],
+      "correct": 0,
+      "explanation": "L'annullamento è cooperativo e alla fine coerente. Il lavoro può terminare o ignorare l'annullamento dopo la conferma."
+    },
+    {
+      "stage": "post",
+      "question": "Quale insieme di metodi corrisponde all'attuale estensione Tasks ufficiale?",
+      "options": [
+        "tools/task, notifications/task_result e roots/list",
+        "tasks/get, tasks/update e tasks/cancel",
+        "tasks/create, tasks/subscribe e tasks/delete",
+        "tasks/status, tasks/result e tasks/list"
+      ],
+      "correct": 1,
+      "explanation": "L'estensione usa tasks/get, tasks/update e tasks/cancel. Ogni richiesta HTTP imposta Mcp-Name a params.taskId. I vecchi metodi status, result e list servono solo per la migrazione."
+    }
+  ]
+}

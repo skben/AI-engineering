@@ -1,0 +1,90 @@
+{
+  "lesson": "06-tool-use-and-function-calling",
+  "title": "Tool Use and Function Calling",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale segnale usa Toolformer per decidere se mantenere un'annotazione candidata di uno strumento?",
+      "options": [
+        "Se tre annotatori umani concordano che l'annotazione è corretta",
+        "Se l'aggiunta del risultato dello strumento abbassa la loss sul token successivo nel testo vicino",
+        "Se lo strumento emette JSON valido che rispetta lo schema dichiarato",
+        "Se lo strumento restituisce il risultato entro 100 ms dalla chiamata API"
+      ],
+      "correct": 1,
+      "explanation": "Il segnale auto-supervisionato di Toolformer mantiene le annotazioni i cui risultati dello strumento abbassano la loss sul token successivo."
+    },
+    {
+      "stage": "pre",
+      "question": "Qual è la suddivisione di BFCL V4 riportata dalla lezione?",
+      "options": [
+        "100% single-turn",
+        "50% live, 50% sintetico",
+        "33% agentic, 33% planning, 33% reflection, valutato sui nomi esatti degli strumenti",
+        "40% agentic, 30% multi-turn, 10% ciascuno per live, non-live, hallucination"
+      ],
+      "correct": 3,
+      "explanation": "I pesi di BFCL V4 sono 40 agentic / 30 multi-turn / 10 live / 10 non-live / 10 hallucination."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la descrizione di uno strumento è determinante?",
+      "options": [
+        "È ciò che l'utente vede nel prompt di approvazione quando l'agent chiama lo strumento",
+        "Il modello la legge per scegliere uno strumento; quelle scadenti causano la maggior parte degli errori di strumento sbagliato",
+        "È richiesta dalla specifica JSON Schema per ogni definizione di strumento e parametro",
+        "Controlla a quale fascia di fatturazione il provider addebita ogni chiamata allo strumento"
+      ],
+      "correct": 1,
+      "explanation": "Le descrizioni degli strumenti sono il segnale principale del modello per la scelta dello strumento; descrizioni scadenti causano instradamenti sbagliati."
+    },
+    {
+      "stage": "check",
+      "question": "Che ruolo ha tool_use_id nel parallel tool calling?",
+      "options": [
+        "Abilita il prompt caching per chiamate ripetute allo stesso strumento all'interno di una sessione",
+        "Autorizza ogni chiamata rispetto alla chiave API dell'account prima che lo strumento giri",
+        "Comprime il payload JSON prima che venga inviato allo strumento sulla rete",
+        "Collega ogni risultato alla sua chiamata, così i risultati fuori ordine vengono comunque instradati correttamente"
+      ],
+      "correct": 3,
+      "explanation": "tool_use_id è il token di correlazione; scambiarli instrada i risultati verso la chiamata sbagliata."
+    },
+    {
+      "stage": "check",
+      "question": "Quale classe di fallimenti cerca di intercettare la valutazione basata sullo stato di V3?",
+      "options": [
+        "La fuga di token dall'output degli strumenti verso prompt successivi e log condivisi",
+        "La deriva del versionamento degli schemi tra l'SDK client e l'API del server",
+        "L'esecuzione lenta degli strumenti che supera il budget di latenza fissato dall'harness",
+        "Chiamate con corrispondenza AST che sembrano giuste ma lasciano l'API nello stato sbagliato"
+      ],
+      "correct": 3,
+      "explanation": "La valutazione basata sullo stato controlla lo stato risultante dell'API (per esempio il file è stato davvero creato) invece della corrispondenza sintattica delle chiamate."
+    },
+    {
+      "stage": "post",
+      "question": "Quale problema del 2026 la lezione NON elenca tra quelli aperti per il function calling?",
+      "options": [
+        "Concatenazione di strumenti a lungo orizzonte",
+        "Velocità di decodifica a livello di token",
+        "Decisioni dinamiche tra molti strumenti",
+        "Memoria tra i turni"
+      ],
+      "correct": 1,
+      "explanation": "I problemi aperti sono memoria, decisioni dinamiche, catene a lungo orizzonte e rilevamento delle allucinazioni; la velocità di decodifica non è nell'elenco."
+    },
+    {
+      "stage": "post",
+      "question": "Perché in questa lezione uno strumento generico run_shell(cmd) è considerato un campanello d'allarme?",
+      "options": [
+        "Non può essere chiamato in parallelo",
+        "Allarga il perimetro della sandbox; strumenti specifici come git_status() limitano il rischio di lettura/scrittura",
+        "È lento perché ogni chiamata avvia un nuovo processo shell e carica un profilo",
+        "I provider lo rifiutano perché gli strumenti shell non sono ammessi negli schemi degli strumenti"
+      ],
+      "correct": 1,
+      "explanation": "Gli strumenti stretti limitano la superficie della sandbox; uno strumento shell generico concede l'intera superficie dell'host."
+    }
+  ]
+}

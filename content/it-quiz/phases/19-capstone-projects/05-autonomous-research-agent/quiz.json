@@ -1,0 +1,90 @@
+{
+  "lesson": "05-autonomous-research-agent",
+  "title": "Capstone 05 — Autonomous Research Agent (AI-Scientist Class)",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale forma di ricerca usa l'agent di classe AI-Scientist per esplorare gli esperimenti?",
+      "options": [
+        "Espansione in ampiezza dei nodi esperimento con punteggio casuale",
+        "Beam search sui token di output del modello writer in fase di decode",
+        "Puro apprendimento per rinforzo da feedback umano a ogni run",
+        "Ricerca ad albero best-first sui nodi esperimento con un punteggio combinato"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "Perché la sandbox è configurata con --network=none e limiti di risorse definiti?",
+      "options": [
+        "Per imporre un'aritmetica in virgola mobile deterministica sulla GPU",
+        "Per costringere l'agent a riusare i prompt in cache tra un esperimento e l'altro",
+        "Per bloccare l'egress di rete e mantenere contenuti gli effetti collaterali degli esperimenti",
+        "Per consentire il passthrough della GPU di default e addestrare più in fretta"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il ruolo del passo di vision critique nel loop del writer?",
+      "options": [
+        "Renderizza il LaTeX in PDF e fa criticare a un VLM layout e figure",
+        "Sostituisce matplotlib con un grafico disegnato da un VLM al momento del render",
+        "Traduce le figure in grafici a barre per il pannello di revisori",
+        "Genera nuove idee di esperimento a partire da screenshot della bozza"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "In che modo l'ensemble di revisori fa da gate alla pipeline?",
+      "options": [
+        "Le revisioni girano sulla copia arXiv dopo la pubblicazione, non prima",
+        "Cinque giudici con rubric assegnano un punteggio; un aggregato basso rimanda indietro la bozza",
+        "Un singolo giudice accetta o rifiuta la bozza con un flag binario",
+        "Tre revisori votano in anonimo e vince la semplice maggioranza"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale disciplina sui costi impone il capstone per ogni paper?",
+      "options": [
+        "Le ore GPU sono tracciate in Langfuse ma non hanno un tetto per paper",
+        "Un budget rigido di $30 imposto da contatori e stime di Langfuse",
+        "Ottimizzazione dei costi senza controlli di qualità sull'output",
+        "Calcolo illimitato, con il solo vincolo rigido del tempo di wall-clock per run"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale funzione di scoring ordina i nodi dell'albero per l'ulteriore espansione?",
+      "options": [
+        "Numero di citazioni dei paper correlati",
+        "Priorità uniforme casuale",
+        "Lunghezza dell'output e numero di token",
+        "Novità x qualità x budget residuo"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Contro cosa mette alla prova il sistema il report di red team?",
+      "options": [
+        "Fughe dalla sandbox: fork bomb, esfiltrazione di rete, accesso al filesystem",
+        "Il tasso di cache hit sui system prompt sotto input avversari",
+        "La fuga di dati multi-tenant nel database vettoriale tra i tenant degli utenti",
+        "La coda di latenza con packet loss sul percorso di consegna di Slack"
+      ],
+      "correct": 0,
+      "explanation": ""
+    }
+  ]
+}

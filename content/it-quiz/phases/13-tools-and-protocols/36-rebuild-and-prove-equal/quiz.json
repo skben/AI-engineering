@@ -1,0 +1,78 @@
+{
+  "lesson": "36-rebuild-and-prove-equal",
+  "title": "Rebuild and Prove Equal: Differential Tests, Byte Comparison, and the Evidence Loop",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Una percent_change ricostruita supera quattro test scritti a mano. Che cosa dimostra?",
+      "options": [
+        "Che la ricostruzione concorda con l'originale su quei quattro input e nient'altro",
+        "Che la ricostruzione compila negli stessi byte dell'originale con lo stesso compilatore",
+        "Che l'output del decompilatore era corretto per ogni percorso della funzione",
+        "Che la ricostruzione è uguale all'originale per ogni input, compresi i casi di overflow"
+      ],
+      "correct": 0,
+      "explanation": "Un insieme di test dimostra la concordanza sugli input che contiene. Le celle con zero, negativi, arrotondamenti e overflow sono i punti in cui le ricostruzioni divergono."
+    },
+    {
+      "stage": "check",
+      "question": "L'originale calcola (after - before) * 100 / before in int a 32 bit. La ricostruzione usa un intermedio a 64 bit. Dove differiscono?",
+      "options": [
+        "Mai, perché il cast di ritorno a int elimina la differenza",
+        "Sugli input in cui il prodotto a 32 bit va in wrap e before non è 1 né -1",
+        "Su ogni input con before negativo",
+        "Quando before è zero"
+      ],
+      "correct": 1,
+      "explanation": "L'originale divide il prodotto a 32 bit andato in wrap. La ricostruzione divide il prodotto esatto a 64 bit e tronca dopo. Per before uguale a 1 o -1 i due concordano dopo il troncamento."
+    },
+    {
+      "stage": "check",
+      "question": "Due oggetti ELF x86-64 contengono gli stessi 46 byte di codice per grade, compresi i byte a zero nel campo di relocation. Perché il confronto dei byte non basta comunque?",
+      "options": [
+        "L'addend si trova nel record di .rela.text, e la tabella a cui punta può essere diversa",
+        "I byte a zero non compaiono mai nel codice macchina, quindi il confronto deve averli saltati",
+        "La dimensione della funzione è memorizzata in .rodata, dove i due oggetti possono differire",
+        "Gli oggetti RELA non si possono confrontare byte per byte perché le loro sezioni non sono ordinate"
+      ],
+      "correct": 0,
+      "explanation": "In un oggetto RELA i byte del campo sono zero e l'addend è nel record di relocation. Maschera il campo, confronta la forma del record, poi leggi e confronta le costanti al bersaglio."
+    },
+    {
+      "stage": "check",
+      "question": "La griglia contiene before = -1 e after = 536870911. L'originale compilato x86-64 esegue idiv con INT_MIN / -1. Che cosa succede?",
+      "options": [
+        "Restituisce INT_MIN",
+        "Solleva un divide error e il processo riceve SIGFPE",
+        "Restituisce 0 perché la guardia del compilatore gestisce questo caso",
+        "Restituisce INT_MAX"
+      ],
+      "correct": 1,
+      "explanation": "idiv su x86-64 solleva #DE quando il quoziente non ci sta. sdiv su AArch64 restituisce INT_MIN con gli stessi operandi, quindi l'oracolo dipende dall'architettura."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa ha misurato lo studio del 2026 sul raffinamento dei decompilatori LLM quando il tasso di build è salito dal 75% al 90%?",
+      "options": [
+        "La corrispondenza del comportamento è salita della stessa quantità",
+        "Lo studio non ha misurato il comportamento",
+        "La leggibilità è calata e il comportamento è rimasto invariato",
+        "La corrispondenza del comportamento è scesa dal 74% al 62%"
+      ],
+      "correct": 3,
+      "explanation": "Liu, Raff e Micinski (arXiv 2609.05370) hanno trovato che tipi, chiamati e guardie inventati facevano compilare più candidati, ma ne facevano corrispondere meno all'originale su input generati dal fuzzing."
+    },
+    {
+      "stage": "post",
+      "question": "Il primo ramo non ha potuto essere eseguito perché l'host non ha un compilatore C. Il secondo ramo è passato per entrambe le funzioni. Qual è lo stato della prova?",
+      "options": [
+        "unknown, perché un'affermazione non verificata non si aggrega mai in pass",
+        "pass, perché ogni affermazione che è stata eseguita è passata",
+        "pass, perché l'uguaglianza dei byte implica l'uguaglianza del comportamento",
+        "fail, perché un ramo non è stato eseguito"
+      ],
+      "correct": 0,
+      "explanation": "fail prevale, poi unknown. Un'affermazione non controllata resta unknown, e unknown non diventa mai pass."
+    }
+  ]
+}

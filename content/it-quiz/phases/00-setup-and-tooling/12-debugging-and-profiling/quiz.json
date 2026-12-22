@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa rende il debug del codice AI/ML profondamente diverso dal debug di una tipica applicazione web?",
+      "options": [
+        "Il codice di AI richiede sempre una GPU collegata per il debug",
+        "Gli strumenti standard come le istruzioni print non funzionano sul codice di AI",
+        "I bug dell'AI spesso non danno errori e producono risultati sbagliati",
+        "Il codice di AI è scritto in linguaggi che i debugger non supportano"
+      ],
+      "correct": 2,
+      "explanation": "I bug peggiori dell'AI producono output dall'aspetto valido. Un ciclo di addestramento configurato male può girare per ore senza errori mentre il modello non impara nulla di utile. Le app web, invece, vanno in crash con uno stack trace."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa misura un profiler?",
+      "options": [
+        "Quanto tempo e quanta memoria usa ogni parte del codice",
+        "Quanti bug ci sono in ogni modulo della codebase",
+        "Quali righe di codice sono coperte dai test unitari",
+        "Se ogni funzione restituisce l'output corretto"
+      ],
+      "correct": 0,
+      "explanation": "I profiler misurano il consumo di risorse: tempo di esecuzione per funzione, allocazione di memoria e utilizzo della GPU. Ti aiutano a trovare i colli di bottiglia e a ottimizzare le prestazioni."
+    },
+    {
+      "stage": "post",
+      "question": "Il tuo modello raggiunge il 99% di accuratezza sul set di test. Quale bug tipico dell'AI dovresti sospettare per primo?",
+      "options": [
+        "La dimensione del batch è troppo grande per il dataset",
+        "Una fuga di dati (data leakage) tra il set di addestramento e quello di test",
+        "Il learning rate è troppo alto per l'ottimizzatore",
+        "Il modello ha troppi parametri rispetto ai dati"
+      ],
+      "correct": 1,
+      "explanation": "Un'accuratezza sospettosamente alta indica spesso una fuga di dati: sovrapposizione tra dati di addestramento e di test, oppure feature che contengono l'etichetta da predire. Controlla sempre la sovrapposizione tra train e test."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è il risultato più comune quando profili la ripartizione dei tempi di un ciclo di addestramento?",
+      "options": [
+        "L'allocazione della memoria GPU è il collo di bottiglia principale di ogni step",
+        "Il backward pass richiede circa il 90% del tempo di ogni step",
+        "Il caricamento dei dati richiede più tempo di forward e backward messi insieme",
+        "La scrittura di log e checkpoint occupa la maggior parte del tempo"
+      ],
+      "correct": 2,
+      "explanation": "Il caricamento dei dati richiede spesso oltre il 60% del tempo di addestramento quando nel DataLoader num_workers=0. La soluzione è impostare num_workers > 0 per caricare i dati in parallelo al calcolo sulla GPU."
+    },
+    {
+      "stage": "post",
+      "question": "Vedi una loss NaN allo step 500. Quale approccio ti aiuta a trovare la causa principale?",
+      "options": [
+        "Esegui detect_nan sui gradienti e aggiungi breakpoint() dove fallisce",
+        "Riavvii l'addestramento da zero con un seed casuale diverso",
+        "Aumenti la dimensione del batch per smorzare i gradienti rumorosi",
+        "Passi dall'ottimizzatore Adam a SGD per attenuare gli aggiornamenti"
+      ],
+      "correct": 0,
+      "explanation": "Per prima cosa individua DOVE nasce il NaN controllando i gradienti di ogni parametro. Un breakpoint condizionale allo step del NaN ti permette di ispezionare i valori dei tensori in modo interattivo. Cause comuni: learning rate troppo alto, log(0) o divisione per zero."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "featsel-pre-1",
+    "stage": "pre",
+    "question": "Perché aggiungere più feature può in realtà peggiorare le prestazioni di un modello?",
+    "options": [
+      "I modelli hanno un limite rigido al numero di feature in input, fissato dai loro layer",
+      "Più feature migliorano sempre l'accuracy del modello sia sui dati di train sia su quelli di test",
+      "Più feature fanno esaurire la memoria al modello, che interrompe l'addestramento a metà",
+      "Le feature irrilevanti aggiungono rumore, aumentano il rischio di overfitting e diluiscono il segnale utile"
+    ],
+    "correct": 3,
+    "explanation": "Le feature irrilevanti danno al modello occasioni di andare in overfitting sul rumore dei dati di addestramento. Aumentano la dimensionalità, rendendo i dati più sparsi e le distanze meno significative (curse of dimensionality)."
+  },
+  {
+    "id": "featsel-pre-2",
+    "stage": "pre",
+    "question": "Qual è la differenza chiave tra i metodi di selezione delle feature di tipo filter e wrapper?",
+    "options": [
+      "I metodi filter usano un modello per valutare le feature; i metodi wrapper usano statistiche",
+      "I metodi filter sono più accurati dei metodi wrapper su qualsiasi dataset",
+      "I metodi wrapper possono selezionare solo una feature alla volta, quindi nessun sottoinsieme viene valutato",
+      "I filter valutano le feature con statistiche; i wrapper addestrano modelli per valutare sottoinsiemi"
+    ],
+    "correct": 3,
+    "explanation": "I metodi filter (soglia di varianza, mutual information, correlazione) assegnano un punteggio alle feature con misure statistiche. I metodi wrapper (RFE, forward selection) addestrano ripetutamente dei modelli per valutare diversi sottoinsiemi di feature."
+  },
+  {
+    "id": "featsel-post-1",
+    "stage": "post",
+    "question": "La mutual information può rilevare relazioni che la correlazione di Pearson non rileva. Di che tipo?",
+    "options": [
+      "Relazioni che richiedono più di 1000 punti dati per essere rilevate",
+      "Dipendenze non lineari, come quelle quadratiche o periodiche",
+      "Relazioni lineari tra due feature numeriche continue",
+      "Relazioni che esistono solo tra feature categoriche"
+    ],
+    "correct": 1,
+    "explanation": "La correlazione di Pearson misura solo l'associazione lineare. Una relazione quadratica (y = x^2) ha correlazione zero ma mutual information alta. La MI cattura qualsiasi dipendenza statistica tra variabili."
+  },
+  {
+    "id": "featsel-post-2",
+    "stage": "post",
+    "question": "La regolarizzazione L1 (Lasso) esegue la selezione delle feature durante l'addestramento. Come?",
+    "options": [
+      "Rimuove le feature a bassa varianza prima dell'inizio dell'addestramento, poi addestra",
+      "Ordina le feature per correlazione con il target e tiene le prime K",
+      "Porta esattamente a zero i pesi delle feature irrilevanti, eliminandole",
+      "Addestra un modello separato per ogni feature e tiene quelle con il punteggio migliore"
+    ],
+    "correct": 2,
+    "explanation": "La regolarizzazione L1 aggiunge alla loss una penalità |w|. La geometria del vincolo L1 (a forma di rombo) fa sì che alcune soluzioni per i pesi cadano esattamente a zero, producendo modelli sparsi che selezionano automaticamente le feature."
+  },
+  {
+    "id": "featsel-post-3",
+    "stage": "post",
+    "question": "La RFE rimuove la feature meno importante e riaddestra. Perché è meglio che rimuovere tutte le feature a bassa importanza in un colpo solo?",
+    "options": [
+      "Non è meglio -- rimuovere tutto insieme è preferibile perché è più veloce",
+      "Le importanze cambiano man mano che le feature vengono rimosse, quindi iterare tiene conto delle interazioni",
+      "Rimuovere una alla volta è necessario solo per le reti neurali e i modelli profondi",
+      "La RFE usa una metrica di importanza diversa e più robusta rispetto alla rimozione in un solo passo"
+    ],
+    "correct": 1,
+    "explanation": "Le importanze delle feature sono relative. Quando viene rimossa una feature correlata, l'importanza della sua controparte può aumentare. La rimozione iterativa permette al modello di rivalutare le importanze a ogni passo, catturando queste interazioni."
+  }
+]

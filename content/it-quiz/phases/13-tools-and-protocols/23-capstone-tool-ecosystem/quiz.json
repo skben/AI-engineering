@@ -1,0 +1,78 @@
+{
+  "lesson": "23-capstone-tool-ecosystem",
+  "title": "Capstone: Stateless Tool Ecosystem",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa dimostra un'esecuzione riuscita dell'harness stdlib di questa lezione?",
+      "options": [
+        "Che la policy e il flusso di dati in-process si sono comportati come asserito",
+        "Che un vero trasporto MCP ha completato l'inizializzazione",
+        "Che un authorization server OAuth ha emesso un token valido",
+        "Che un collector ha ricevuto ogni span OpenTelemetry"
+      ],
+      "correct": 0,
+      "explanation": "L'harness usa funzioni Python, token statici, fixture e span in memoria. Valida quei confini locali e lascia ai test successivi l'integrazione di protocollo, autorizzazione, esportazione, browser e sandbox."
+    },
+    {
+      "stage": "check",
+      "question": "Quale flusso corrisponde alla revisione MCP 2026-07-28 per scoprire un server e fare polling di un lavoro di lunga durata?",
+      "options": [
+        "server/connect, tools/poll, tasks/status",
+        "server/discover, tools/call, tasks/get",
+        "initialize, tools/call, tasks/result",
+        "GET /mcp, tools/call, tasks/list"
+      ],
+      "correct": 1,
+      "explanation": "La revisione stateless usa `server/discover` obbligatorio. L'estensione opzionale `io.modelcontextprotocol/tasks` restituisce un handle di task e usa `tasks/get`; un task terminale porta il risultato finale. Il vecchio handshake, l'endpoint GET, `tasks/result` e `tasks/list` non fanno parte di questo flusso."
+    },
+    {
+      "stage": "check",
+      "question": "Come chiama A2A v1 l'operazione di invio messaggio nei binding gRPC e JSON-RPC?",
+      "options": [
+        "AgentMessage",
+        "message/create",
+        "tasks/send",
+        "SendMessage"
+      ],
+      "correct": 3,
+      "explanation": "A2A v1 usa `SendMessage` per gRPC e JSON-RPC. Il suo binding HTTP+JSON espone `POST /message:send`."
+    },
+    {
+      "stage": "check",
+      "question": "Quale chiamata dell'SDK MCP Apps permette a una App di richiedere uno strumento sul server da cui proviene?",
+      "options": [
+        "host.callTool(name, args)",
+        "app.callServerTool({ name, arguments })",
+        "app.invoke(name, args)",
+        "server.tools.call(args)"
+      ],
+      "correct": 1,
+      "explanation": "L'istanza App chiama `callServerTool` con un oggetto che contiene `name` e, facoltativamente, `arguments`; l'host fa da proxy per la richiesta `tools/call` sottostante."
+    },
+    {
+      "stage": "post",
+      "question": "Quale autorità ha la Agent Skill del capstone sugli strumenti MCP e sulla sandbox?",
+      "options": [
+        "Aggira l'approvazione una volta che l'utente l'ha invocata esplicitamente",
+        "Concede ogni strumento nominato nel corpo del file SKILL.md",
+        "Concede accesso di rete in sola lettura dentro la sandbox per la documentazione",
+        "Nessuna; gli adapter dell'host e la policy autorizzano comunque ogni capability"
+      ],
+      "correct": 3,
+      "explanation": "Una skill fornisce la procedura. Discovery, invocazione, esposizione degli strumenti, autorizzazione, credenziali e isolamento sono applicati dall'host e dai confini del runtime esterno."
+    },
+    {
+      "stage": "post",
+      "question": "Quale evidenza dimostra meglio che la telemetria ha attraversato il confine di esportazione in produzione?",
+      "options": [
+        "Un'istruzione della skill che dice di emettere span per ogni chiamata a uno strumento",
+        "Un dizionario locale che contiene una chiave traceId e un id di span padre",
+        "Un diagramma della gerarchia di span prevista, dalla design review",
+        "Dati del collector lato ricevente con asserzioni su trace e parent"
+      ],
+      "correct": 3,
+      "explanation": "Un'osservazione lato ricevente dimostra che il percorso di SDK, propagator, exporter, trasporto e collector ha funzionato. Dati locali e diagrammi dimostrano solo costruzione locale o intenzione."
+    }
+  ]
+}

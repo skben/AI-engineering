@@ -1,0 +1,78 @@
+{
+  "lesson": "30-bpe-tokenizer-from-scratch",
+  "title": "BPE Tokenizer From Scratch",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché un tokenizer BPE a livello di byte parte da un alfabeto di 256 simboli?",
+      "options": [
+        "È l'alfabeto più piccolo che supporta la lingua inglese",
+        "Garantisce che qualsiasi input UTF-8 sia rappresentabile prima di qualsiasi merge",
+        "Elimina la necessità di memorizzare una tabella dei merge in fase di inferenza",
+        "Corrisponde alla dimensione del warp GPU sulla maggior parte di acceleratori e CPU"
+      ],
+      "correct": 1,
+      "explanation": "I 256 id di byte grezzi coprono ogni possibile input UTF-8. Non serve mai un token sconosciuto, perché qualsiasi input può essere espresso come sequenza di byte."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa fa ogni passo di addestramento del BPE?",
+      "options": [
+        "Riduce il vocabolario rimuovendo a ogni passo l'id meno comune",
+        "Addestra una piccola rete neurale per assegnare un punteggio ai sottoword candidati a ogni passo",
+        "Divide una parola casuale del corpus e assegna ai pezzi un nuovo id",
+        "Conta le coppie adiacenti nel corpus e fonde la più frequente"
+      ],
+      "correct": 3,
+      "explanation": "Ogni passo trova la coppia adiacente a frequenza più alta nel corpus, la fonde in un nuovo simbolo e registra il merge."
+    },
+    {
+      "stage": "check",
+      "question": "Quando si codifica nuovo testo, in quale ordine vengono applicati i merge?",
+      "options": [
+        "Per posizione nell'input, da sinistra a destra, indipendentemente dal rango di addestramento",
+        "Per il rango ricevuto dal merge durante l'addestramento, prima il rango più basso",
+        "Per i byte della coppia, in ordine alfabetico",
+        "In ordine casuale finché non ne resta nessuno applicabile"
+      ],
+      "correct": 1,
+      "explanation": "L'inferenza applica i merge nell'ordine in cui sono stati appresi. Il merge più antico nella tabella vince quando ne potrebbero valere più d'uno."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il comportamento dell'encoder su una stringa di token speciale quando allow_special è False?",
+      "options": [
+        "Solleva un errore",
+        "Codifica i byte letterali della stringa",
+        "Salta la stringa in silenzio",
+        "Mappa la stringa sul suo id riservato"
+      ],
+      "correct": 1,
+      "explanation": "Con allow_special disattivato, una stringa come <|endoftext|> viene trattata come byte grezzi e passa nel ciclo dei merge come qualsiasi altro input."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il decoder non ha mai bisogno di un id per il token sconosciuto?",
+      "options": [
+        "Ogni token appreso è l'unione di due token noti, fino ai singoli byte",
+        "L'encoder elimina i token sconosciuti prima che inizi la decodifica",
+        "Il decoder restituisce sempre la stringa vuota per gli id sconosciuti",
+        "Il modello rifiuta gli id sconosciuti durante il campionamento in fase di inferenza"
+      ],
+      "correct": 0,
+      "explanation": "Ogni id si risolve in un byte grezzo o in due id già noti. L'espansione ricorsiva termina sempre in byte, che si decodificano in UTF-8."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa succede alla lunghezza codificata di una frase fissa al crescere del vocabolario obiettivo?",
+      "options": [
+        "Tende a ridursi, perché vocabolari più grandi coprono più sottoword",
+        "Oscilla in modo casuale perché i merge del BPE non sono deterministici",
+        "Resta costante perché ogni id codifica un singolo byte di testo",
+        "Aumenta linearmente con la dimensione del vocabolario man mano che gli id si allungano"
+      ],
+      "correct": 0,
+      "explanation": "Vocabolari più grandi apprendono più merge, quindi i sottoword comuni collassano in singoli id e la sequenza codificata si accorcia."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il 3D Gaussian Splatting ha in gran parte sostituito NeRF come default di produzione per la ricostruzione fotorealistica di scene entro il 2026?",
+      "options": [
+        "NeRF è stato ritirato dalla letteratura scientifica perché i suoi risultati non si riproducevano",
+        "3DGS è esplicito: si rasterizza a più di 100 fps, si addestra in pochi minuti e le scene sono modificabili",
+        "Il Gaussian Splatting produce una qualità d'immagine superiore a NeRF in ogni singolo caso",
+        "PyTorch ha smesso di supportare gli operatori NeRF nelle release 2.x, rompendo il vecchio codice"
+      ],
+      "correct": 1,
+      "explanation": "3DGS sostituisce un MLP implicito con milioni di gaussiane 3D esplicite. Il rendering diventa un alpha compositing ordinato che le GPU eseguono a più di 100 fps su hardware consumer. L'addestramento richiede pochi minuti. Ogni gaussiana è modificabile. Nel 2026 Khronos ha ratificato un'estensione glTF per il 3DGS e OpenUSD 26.03 ha rilasciato uno schema nativo, trasformando il 3DGS in un formato di produzione portabile."
+    },
+    {
+      "stage": "pre",
+      "question": "Una gaussiana 3D in una scena porta posizione, rotazione, scala, opacità e quale rappresentazione aggiuntiva per gestire il colore dipendente dalla vista (come i riflessi speculari)?",
+      "options": [
+        "Una seconda texture RGB che viene miscelata in base all'angolo di visione",
+        "Un piccolo MLP per gaussiana che mappa la direzione di vista in un offset RGB",
+        "Coefficienti di armoniche sferiche, valutati rispetto alla direzione di vista",
+        "Una cubemap di light probe memorizzata per gaussiana e campionata in base alla direzione di vista"
+      ],
+      "correct": 2,
+      "explanation": "Le armoniche sferiche sono la base di Fourier sulla sfera. Ogni gaussiana memorizza coefficienti SH appresi che codificano come il suo colore varia con la direzione di vista. In fase di rendering si valutano i coefficienti rispetto al vettore unitario dal pixel al centro della gaussiana, ottenendo riflessi speculari, riflessioni lievi e ombreggiatura dipendente dalla vista senza texture né MLP."
+    },
+    {
+      "stage": "post",
+      "question": "Durante l'addestramento del 3DGS, la densificazione include le operazioni 'clone' e 'split'. Che cosa attiva ciascuna?",
+      "options": [
+        "Un campionamento casuale a ogni epoch, in cui metà delle gaussiane viene clonata e metà divisa",
+        "Gradiente alto con scala piccola attiva il clone; gradiente alto con scala grande attiva lo split",
+        "Niente: le gaussiane sono fisse dopo l'inizializzazione, e l'addestramento aggiorna solo i loro colori",
+        "Il tempo dall'ultimo checkpoint, con clone nei passi pari e split in quelli dispari"
+      ],
+      "correct": 1,
+      "explanation": "La densificazione adattiva permette al 3DGS di crescere da circa 100k gaussiane inizializzate da SfM a 1-5M a convergenza. Il clone duplica le gaussiane piccole sotto-risolte; lo split divide le gaussiane troppo grandi in due più piccole; il prune elimina le gaussiane la cui opacità sigmoide è scesa sotto la soglia. Queste tre operazioni più la discesa del gradiente sui parametri sono l'intera dinamica di addestramento."
+    },
+    {
+      "stage": "post",
+      "question": "L'equazione del colore di un pixel sia in NeRF sia in 3DGS è `C = sum_i alpha_i * T_i * c_i` con `T_i = prod_{j<i}(1 - alpha_j)`. Che cosa dice questa equazione condivisa sui due metodi?",
+      "options": [
+        "NeRF è strettamente migliore, perché il suo MLP implicito integra l'equazione in modo esatto",
+        "Entrambi integrano una sola equazione di rendering; cambiano solo la rappresentazione e il renderer",
+        "Sono matematicamente identici in tutto, compresi rappresentazione e tempo di rendering",
+        "3DGS è strettamente migliore"
+      ],
+      "correct": 1,
+      "explanation": "L'equazione condivisa è il classico rendering volumetrico. NeRF la valuta campionando lungo i raggi e interrogando un MLP. 3DGS la valuta proiettando le gaussiane in 2D e facendo alpha compositing delle primitive ordinate per ogni pixel. Stessa fisica, stessa loss, strutture dati e algoritmi di rendering diversi. Questa identità spiega perché arrivano a PSNR / LPIPS finali simili; il divario pratico è nella velocità e nella modificabilità."
+    },
+    {
+      "stage": "post",
+      "question": "Vuoi distribuire una scena 3DGS tra Unreal Engine, Vision Pro, Blender e un viewer web Three.js nel 2026. Quale formato di export è la scelta più sicura?",
+      "options": [
+        "Un blob binario personalizzato scritto separatamente per ogni viewer, ogni volta con il suo parser",
+        "Strisce PNG che impacchettano gli attributi delle gaussiane 3D in righe di valori di colore dei pixel",
+        "Il solo `.ply` grezzo",
+        "glTF con l'estensione `KHR_gaussian_splatting`, oppure lo schema Gaussian splat di OpenUSD"
+      ],
+      "correct": 3,
+      "explanation": "Fino al 2024 ogni viewer aveva il proprio formato. Khronos ha ratificato KHR_gaussian_splatting per glTF nel febbraio 2026 e OpenUSD 26.03 ha aggiunto uno schema 3DGS nativo ad aprile 2026. Esportare in uno dei due dà portabilità tra engine, viewer e pipeline. `.ply` resta la lingua franca di scambio per la ricerca ma è meno strutturato. Per la produzione cross-tool, glTF + USD è la risposta del 2026."
+    }
+  ]
+}

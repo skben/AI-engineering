@@ -1,0 +1,78 @@
+{
+  "lesson": "33-disassembly-and-control-flow",
+  "title": "Disassembly and Control Flow: From Bytes to a Graph You Can Check",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Un listato di disassemblaggio di llvm-objdump mostra ogni byte di una funzione decodificato in mnemonici reali. Che cosa dimostra?",
+      "options": [
+        "Che la funzione non ha salti indiretti, perché ogni byte è stato decodificato in un opcode valido",
+        "Che ogni istruzione del listato viene eseguita su almeno un percorso della funzione",
+        "Che il control-flow graph è completo, perché nessun byte del listato è rimasto non decodificato",
+        "Solo che una linear sweep ha decodificato ogni byte, cosa che può essere sbagliata dove ci sono dati dentro il codice"
+      ],
+      "correct": 3,
+      "explanation": "Una sweep decodifica i dati come codice e si risincronizza dopo pochi byte, quindi un listato plausibile non prova né i confini delle istruzioni né la raggiungibilità."
+    },
+    {
+      "stage": "check",
+      "question": "I byte 48 8d 0d 00 00 00 00 si decodificano in leaq (%rip), %rcx e .rela.text contiene R_X86_64_PC32 .rodata-0x4 sul campo dello spiazzamento. Dove punta l'operando dopo il linking?",
+      "options": [
+        ".rodata+0x0, perché il campo viene sommato all'indirizzo dell'istruzione successiva",
+        ".rodata-0x4",
+        "All'indirizzo della lea stessa, perché il campo è relativo al suo inizio",
+        ".rodata+0x4"
+      ],
+      "correct": 0,
+      "explanation": "R_X86_64_PC32 memorizza S + A - P. Il campo sono gli ultimi 4 byte dell'istruzione, quindi il bersaglio finale è S + A + 4 = .rodata + 0."
+    },
+    {
+      "stage": "check",
+      "question": "Nella fixture trap i byte della tabella sono 31 c0 90 48 e la successiva istruzione reale è 83 c0 01 (addl $1, %eax). Che cosa stampa una linear sweep al bersaglio del salto 0x14?",
+      "options": [
+        "Un nop a 0x14",
+        "Un errore di opcode non valido a 0x13, perché un singolo byte 48 non può iniziare nessuna istruzione",
+        "addl $0x1, %eax a 0x14",
+        "Niente inizia a 0x14: il 48 a 0x13 è un prefisso REX, quindi a 0x13 viene stampata addq $0x1, %rax"
+      ],
+      "correct": 3,
+      "explanation": "Il byte REX si unisce ai tre byte della vera add, quindi il listato mostra una add a 64 bit un byte in anticipo e nessuna istruzione al bersaglio del salto."
+    },
+    {
+      "stage": "check",
+      "question": "La recursive descent su grade a -O0 si ferma a jmpq *%rax e riporta tre blocchi. Quale evidenza le permette di proseguire verso i quattro blocchi dei case?",
+      "options": [
+        "I byte della tabella in .rodata, che nel file oggetto sono tutti zero, combinati con la dimensione della funzione",
+        "La dimensione della funzione nella tabella dei simboli, confrontata con la dimensione complessiva dei tre blocchi trovati finora",
+        "La relocation della lea che nomina la tabella, il cmp e il ja che limitano l'indice e le cinque voci PC32 in .rela.rodata",
+        "L'ordine dei blocchi nel listato, ritenuto corrispondente all'ordine numerico delle etichette dei case dello switch"
+      ],
+      "correct": 2,
+      "explanation": "In un oggetto rilocabile la tabella contiene dei segnaposto. Le relocation sulle voci della tabella sono l'unica fonte dei bersagli, e il controllo dei limiti fornisce il numero di voci."
+    },
+    {
+      "stage": "post",
+      "question": "Perché l'algoritmo iterativo dei dominatori di Cooper, Harvey e Kennedy elabora i blocchi in reverse postorder?",
+      "options": [
+        "Perché il blocco di ingresso deve essere elaborato per ultimo, dopo ogni blocco che può raggiungere l'uscita",
+        "Perché così la maggior parte dei predecessori ha già un dominatore quando si visita un blocco, e l'algoritmo converge in fretta",
+        "Perché elimina il passo di intersect rendendo unico il dominatore di ogni blocco",
+        "Perché il reverse postorder coincide con l'ordine degli indirizzi in memoria, quindi non serve ordinare"
+      ],
+      "correct": 1,
+      "explanation": "Il reverse postorder visita un blocco dopo i suoi predecessori lungo gli archi in avanti, quindi ogni passata propaga i dominatori lungo questi archi e solo gli archi all'indietro richiedono un'altra passata."
+    },
+    {
+      "stage": "post",
+      "question": "A -O1 clang compila grade in cmpl $4, %ecx; ja; leaq (%rip), %rcx con una relocation verso .rodata; movl (%rcx,%rax,4), %eax; retq. Che cosa deve riportare l'analisi?",
+      "options": [
+        "Una chiamata attraverso la tabella, con la parola caricata usata come indirizzo di funzione",
+        "Una tabella di valori in .rodata+0x14 che contiene 1, 2, 3, 4, 4, senza alcun trasferimento indiretto",
+        "Un salto indiretto non risolto, perché l'indice nella tabella è illimitato",
+        "Una jump table con cinque bersagli di codice che l'analisi deve aggiungere al grafo"
+      ],
+      "correct": 1,
+      "explanation": "Il caricamento è una semplice movl e la funzione ritorna subito dopo. L'ottimizzatore ha sostituito i blocchi dei case con una tabella di valori di ritorno, il che cambia un load e non il flusso di controllo."
+    }
+  ]
+}

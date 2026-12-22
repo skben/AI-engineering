@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Qual è l'intuizione di fondo di LoRA (Low-Rank Adaptation)?",
+    "options": [
+      "La maggior parte dei pesi non conta, quindi si possono eliminare con il pruning prima di iniziare il fine-tuning sul compito",
+      "I modelli piccoli sono migliori di quelli grandi dopo il fine-tuning sui dati del compito",
+      "Gli aggiornamenti dei pesi nel fine-tuning hanno un rango intrinseco basso, quindi due piccole matrici possono approssimarli",
+      "Il fine-tuning ha bisogno solo dell'ultimo layer, quindi i layer precedenti possono essere esclusi dall'addestramento"
+    ],
+    "correct": 2,
+    "explanation": "Aghajanyan et al. hanno mostrato che gli aggiornamenti del fine-tuning occupano un sottospazio a bassa dimensionalità. LoRA lo sfrutta rappresentando l'aggiornamento come W + BA, dove B (d x r) e A (r x d) hanno un rango r piccolo, tipicamente 8-64.",
+    "stage": "pre"
+  },
+  {
+    "question": "Quanta memoria fa risparmiare LoRA rispetto al fine-tuning completo di un modello da 8B?",
+    "options": [
+      "Da ~56GB a ~6GB, addestrando <1% dei parametri con i pesi base congelati",
+      "Fa risparmiare solo spazio su disco, mentre la memoria necessaria all'addestramento resta uguale",
+      "Nessun risparmio, perché i gradienti vengono comunque memorizzati per le intere matrici dei pesi",
+      "Una riduzione del 50%"
+    ],
+    "correct": 0,
+    "explanation": "Il fine-tuning completo richiede gradienti e stati dell'ottimizzatore per tutti gli 8B parametri (~56GB). LoRA congela i pesi base e addestra solo le matrici dell'adapter (~80M parametri con rango 16), per un totale di ~6GB.",
+    "stage": "pre"
+  },
+  {
+    "question": "Che cos'è QLoRA?",
+    "options": [
+      "Un diverso algoritmo di fine-tuning che sostituisce gli aggiornamenti a basso rango con maschere sparse",
+      "LoRA applicato alle attivazioni quantizzate invece che ai pesi, per risparmiare memoria di cache",
+      "LoRA quantizzato: il modello base viene caricato a 4 bit mentre gli adapter si addestrano a 16 bit",
+      "Una versione più veloce di LoRA che salta il backward pass attraverso le matrici dell'adapter"
+    ],
+    "correct": 2,
+    "explanation": "QLoRA (Dettmers et al.) carica il modello base congelato a 4 bit (quantizzazione NF4) mentre addestra gli adapter LoRA in FP16/BF16. Questo permette di fare il fine-tuning di un modello da 7B su una singola GPU consumer con 6GB di VRAM.",
+    "stage": "post"
+  },
+  {
+    "question": "Che cosa controlla il parametro 'rank' (r) in LoRA?",
+    "options": [
+      "Il learning rate usato quando le matrici dell'adapter vengono aggiornate, scalato dal valore alpha",
+      "Il numero di layer del transformer di cui fare il fine-tuning, contati dalla cima della rete verso il basso",
+      "La capacità dell'adapter: un rango più alto riesce ad adattarsi a cambiamenti più complessi al costo di più parametri",
+      "Il numero di epoch di addestramento che l'adapter esegue prima di essere reintegrato nel modello base"
+    ],
+    "correct": 2,
+    "explanation": "Il rango r determina la dimensione delle matrici dell'adapter A (r x d) e B (d x r). Il rango 4 addestra pochissimi parametri (veloce, economico). Il rango 64 addestra più parametri (più espressivo). La maggior parte dei compiti funziona bene con rango 8-32.",
+    "stage": "post"
+  },
+  {
+    "question": "Che cosa succede quando si integrano (merge) i pesi LoRA nel modello base?",
+    "options": [
+      "B*A viene sommato ai pesi base (W_merged = W_base + B*A), quindi l'inferenza non ha alcun overhead",
+      "Il modello diventa più grande, perché le matrici dell'adapter vengono memorizzate accanto ai pesi base",
+      "Il modello deve essere riaddestrato, perché il merge reimposta i pesi base a valori casuali",
+      "Il merge non è possibile, perché l'adapter e i pesi base hanno forme incompatibili"
+    ],
+    "correct": 0,
+    "explanation": "Poiché LoRA aggiunge W_base + B*A, puoi calcolare B*A una sola volta e sommarlo in modo permanente a W_base. Il modello integrato ha la stessa architettura e la stessa velocità di inferenza dell'originale, senza overhead dell'adapter.",
+    "stage": "post"
+  }
+]

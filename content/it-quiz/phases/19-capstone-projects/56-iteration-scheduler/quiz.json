@@ -1,0 +1,78 @@
+{
+  "lesson": "56-iteration-scheduler",
+  "title": "Iteration Scheduler",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché lo scheduler usa lo scoring UCB invece di scegliere sempre il miglior ramo corrente?",
+      "options": [
+        "Perché altrimenti la coda non può essere ordinata quando i rami hanno numeri di run diversi",
+        "Perché asyncio richiede gli score UCB per decidere quale task attendere dopo",
+        "Perché UCB è più veloce da calcolare di una media quando molti rami sono in corso",
+        "Perché le scelte greedy non esplorano mai; UCB bilancia sfruttamento ed esplorazione"
+      ],
+      "correct": 3,
+      "explanation": "Il greedy si blocca sulla prima pista. L'uniforme non sfrutta mai. UCB sceglie il leader riservando capacità ai rami meno esplorati tramite il termine sqrt(ln N / n)."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale score riceve un ramo con zero run completati sotto UCB1?",
+      "options": [
+        "Infinito positivo, così i rami non ancora provati vengono sempre scelti per primi",
+        "La ricompensa media di tutti gli altri rami, così pareggia con il resto",
+        "Zero, così i rami non provati aspettano finché ogni altro ramo non è stato potato",
+        "La costante di esplorazione c, così i rami non provati pareggiano allo stesso score"
+      ],
+      "correct": 0,
+      "explanation": "La lezione assegna +inf per runs=0. Questo garantisce che ogni ramo venga provato almeno una volta prima che qualunque ramo venga rivisitato."
+    },
+    {
+      "stage": "check",
+      "question": "Come fa lo scheduler a tenere occupati più slot?",
+      "options": [
+        "Usa asyncio.create_task per ogni ipotesi e attende FIRST_COMPLETED sull'insieme dei task in corso",
+        "Esegue ogni chiamata al runner in un thread pool executor e fa il join dei thread dopo ogni batch",
+        "Blocca l'event loop con una chiamata sleep e interroga ogni esperimento una volta al secondo",
+        "Usa multiprocessing con un processo worker per slot e una coda di ipotesi condivisa"
+      ],
+      "correct": 0,
+      "explanation": "Ogni ipotesi inviata diventa un task. Il ciclo principale attende FIRST_COMPLETED, così uno slot terminato viene liberato subito e viene inviata un'altra ipotesi."
+    },
+    {
+      "stage": "check",
+      "question": "Quando lo scheduler emette un paper.trigger per un ramo?",
+      "options": [
+        "Ogni volta che su quel ramo arriva un risultato la cui media è sopra la soglia del paper",
+        "Quando viene raggiunta la soglia minima di potatura e il ramo ha completato il numero minimo di run",
+        "Solo alla fine dell'esecuzione, una volta per il ramo con la migliore ricompensa media",
+        "Al primo risultato in cui la media del ramo raggiunge la soglia del paper, e solo una volta per ramo"
+      ],
+      "correct": 3,
+      "explanation": "Il trigger scatta una volta per ramo, la prima volta che la media del ramo supera la soglia. Il flag paper_triggered in BranchStats impedisce le ripetizioni."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa succede a un ramo la cui ricompensa media resta sotto la soglia di potatura dopo il numero minimo di run?",
+      "options": [
+        "Niente; UCB alla fine sceglie un altro ramo quando il suo score scende sotto gli altri",
+        "La soglia della ricompensa viene abbassata automaticamente finché la media del ramo non la supera di nuovo",
+        "Il ramo viene segnato come potato e le sue ipotesi rimanenti escono dalla coda",
+        "Lo scheduler solleva un'eccezione e ferma l'esecuzione prima del dispatch successivo"
+      ],
+      "correct": 2,
+      "explanation": "La potatura rimuove il ramo dalla pianificazione futura. La potatura è separata dal selettore: UCB ordina, la potatura elimina."
+    },
+    {
+      "stage": "post",
+      "question": "Quali due budget fa rispettare lo scheduler come limiti rigidi?",
+      "options": [
+        "Limiti di memoria e CPU imposti a ogni subprocess di esperimento",
+        "paper trigger e numero di potature, come totali su tutti i rami",
+        "slot e profondità della coda, controllati prima di ogni ciclo di dispatch",
+        "max_experiments (run totali) e max_seconds (tempo reale)"
+      ],
+      "correct": 3,
+      "explanation": "Entrambi scattano come motivi di arresto. max_experiments limita il lavoro totale. max_seconds limita il tempo reale. La trace registra quale dei due ha fermato l'esecuzione."
+    }
+  ]
+}

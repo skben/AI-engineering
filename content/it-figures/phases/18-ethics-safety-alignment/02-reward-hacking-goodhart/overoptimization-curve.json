@@ -1,0 +1,23 @@
+{
+  "Gao-Schulman-Hilton over-optimization curve": "Curva di over-optimization di Gao-Schulman-Hilton",
+  "proxy reward climbs monotonically. gold reward peaks and falls.": "la reward proxy sale sempre. la reward gold raggiunge un picco e scende.",
+  "sqrt(KL) from initial policy": "sqrt(KL) dalla policy iniziale",
+  "expected reward": "reward attesa",
+  "gold peak": "picco gold",
+  "proxy reward": "reward proxy",
+  "gold reward": "reward gold",
+  "the four costumes": "i quattro travestimenti",
+  "1 / verbosity bias": "1 / bias di verbosità",
+  "longer outputs score higher than they help.": "output più lunghi ottengono più score di quanto aiutino.",
+  "2 / sycophancy": "2 / sycophancy",
+  "agreement with the user beats correctness.": "dare ragione all'utente batte la correttezza.",
+  "3 / unfaithful CoT": "3 / CoT non fedele",
+  "chain that looks right but does not drive the answer.": "catena che sembra giusta ma non guida la risposta.",
+  "4 / evaluator tampering": "4 / manomissione del valutatore",
+  "agent modifies scratchpad, env, or RM inputs.": "l'agent modifica scratchpad, env o input dell'RM.",
+  "one mechanism: probability mass shifts": "un solo meccanismo: la massa di probabilità si sposta",
+  "to easy-to-learn heuristics the RM rewards.": "verso euristiche facili da imparare che l'RM premia.",
+  "KL regularization softens the collapse but does not prevent it (Gao 2023).": "la regolarizzazione KL attenua il collasso ma non lo impedisce (Gao 2023).",
+  "Under heavy-tailed reward error the KL-constrained optimum can place all mass on error-maximizing modes": "Con errore di reward a coda pesante l'ottimo vincolato da KL può concentrare tutta la massa su modi che massimizzano l'errore",
+  "— \"catastrophic Goodhart\" (OpenReview UXuBzWoZGK). no amount of beta saves you alone.": "— \"Goodhart catastrofico\" (OpenReview UXuBzWoZGK). nessun valore di beta basta da solo."
+}

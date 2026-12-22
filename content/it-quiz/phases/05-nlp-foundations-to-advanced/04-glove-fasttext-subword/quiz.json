@@ -1,0 +1,102 @@
+{
+  "lesson": "04-glove-fasttext-subword",
+  "title": "GloVe, FastText, and Subword Embeddings",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è stato il contributo di GloVe rispetto a Word2Vec?",
+      "options": [
+        "Una rete molto più profonda, con più layer nascosti per ogni parola",
+        "Embedding di n-grammi di subword composti da finestre di caratteri",
+        "La fattorizzazione della matrice di co-occorrenza delle parole con una loss pesata",
+        "Una tokenizzazione a livello di byte con un vocabolario di base di 256 simboli"
+      ],
+      "correct": 2,
+      "explanation": "GloVe fattorizza la matrice di co-occorrenza globale con una loss logaritmica pesata con cura."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale problema risolve FastText che Word2Vec e GloVe non risolvono?",
+      "options": [
+        "Il trasferimento zero-shot dei vettori tra lingue diverse",
+        "La riduzione del costo di addestramento campionando meno coppie di contesto",
+        "La disambiguazione della polisemia usando il contesto della frase",
+        "I vettori per parole mai viste, costruiti a partire dagli n-grammi di caratteri"
+      ],
+      "correct": 3,
+      "explanation": "FastText compone il vettore di una parola a partire dai suoi n-grammi di subword, quindi anche le parole OOV ottengono un vettore sensato."
+    },
+    {
+      "stage": "check",
+      "question": "In GloVe, che ruolo ha la funzione di peso f(x) = (x/x_max)^alpha?",
+      "options": [
+        "Seleziona i campioni negativi dalla distribuzione unigramma",
+        "Normalizza ogni vettore di parola a lunghezza unitaria dopo gli aggiornamenti",
+        "Inizializza i vettori delle parole con un'estrazione gaussiana casuale",
+        "Limita l'influenza sulla loss delle coppie molto frequenti"
+      ],
+      "correct": 3,
+      "explanation": "La pesatura impedisce che co-occorrenze onnipresenti come (the, and) dominino l'addestramento."
+    },
+    {
+      "stage": "check",
+      "question": "Come sceglie lo step di merge del BPE quale coppia unire per prima?",
+      "options": [
+        "Una coppia scelta a caso dal vocabolario",
+        "La coppia adiacente più frequente nel corpus",
+        "La coppia che viene per prima in ordine alfabetico",
+        "La coppia con l'IDF più alto tra i documenti"
+      ],
+      "correct": 1,
+      "explanation": "Il BPE unisce iterativamente la coppia adiacente più frequente."
+    },
+    {
+      "stage": "check",
+      "question": "Perché GPT-2 usa il BPE a livello di byte?",
+      "options": [
+        "Il vocabolario di base di 256 byte copre qualsiasi input, quindi nessun token è sconosciuto",
+        "I byte mantengono maiuscole e minuscole in partizioni separate del vocabolario",
+        "Le sequenze di byte sono più corte di quelle di caratteri, il che velocizza l'addestramento",
+        "Il BPE sui byte salta l'addestramento dei merge perché le coppie di byte sono predefinite"
+      ],
+      "correct": 0,
+      "explanation": "Partire da 256 byte significa che ogni stringa UTF-8 viene tokenizzata; niente è OOV."
+    },
+    {
+      "stage": "post",
+      "question": "Quale tokenizer devi usare quando fai il fine-tuning di un transformer preaddestrato?",
+      "options": [
+        "SentencePiece, perché non richiede un passaggio di pre-tokenizzazione",
+        "Sempre il BPE a livello di byte, perché copre qualsiasi input possibile",
+        "Quello con il vocabolario più grande, per ridurre i token sconosciuti",
+        "Quello fornito con il modello; una discrepanza rompe gli embedding"
+      ],
+      "correct": 3,
+      "explanation": "Una discrepanza tra tokenizer e modello corrompe gli input senza dare errori; abbina sempre il tokenizer fornito al suo modello."
+    },
+    {
+      "stage": "post",
+      "question": "Quando sceglieresti FastText al posto di GloVe per i vettori di parole preaddestrati?",
+      "options": [
+        "Quando ti serve un modello compatto a 50 dimensioni per dispositivi mobili",
+        "Quando la lingua è morfologicamente ricca o ci sono molti errori di battitura",
+        "Quando il corpus di addestramento è molto piccolo e ha poche parole distinte",
+        "Quando la latenza di lookup per richiesta è il vincolo di serving più stretto"
+      ],
+      "correct": 1,
+      "explanation": "La composizione a subword di FastText gestisce flessioni, neologismi ed errori di battitura che GloVe non riesce a gestire."
+    },
+    {
+      "stage": "post",
+      "question": "Quale unità costituisce la base dei vocabolari di WordPiece, BPE e SentencePiece?",
+      "options": [
+        "Parole intere prese da un dizionario fisso della lingua",
+        "Pezzi di subword (caratteri, n-grammi o merge appresi)",
+        "Paragrafi, uniti in modo greedy in base alla frequenza di co-occorrenza",
+        "Frasi intere, segmentate sulla punteggiatura di fine frase"
+      ],
+      "correct": 1,
+      "explanation": "Tutti e tre sono tokenizer a subword; differiscono per come vengono appresi i merge o i pezzi, non per il fatto di essere a subword."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "nb-pre-1",
+    "stage": "pre",
+    "question": "Qual è l'assunzione 'naive' in Naive Bayes?",
+    "options": [
+      "Si assume che la probabilità a priori di ogni classe sia uguale",
+      "Tutte le feature sono condizionatamente indipendenti data la classe",
+      "I dati sono distribuiti normalmente nell'intero dataset",
+      "Il modello non ha parametri da apprendere e si limita a memorizzare i dati"
+    ],
+    "correct": 1,
+    "explanation": "Naive Bayes assume che ogni feature sia indipendente da tutte le altre, condizionatamente alla classe. Matematicamente è falso (ad es. 'machine' e 'learning' compaiono insieme), ma in pratica funziona bene."
+  },
+  {
+    "id": "nb-pre-2",
+    "stage": "pre",
+    "question": "Che cosa previene lo smoothing di Laplace in Naive Bayes?",
+    "options": [
+      "Le probabilità zero per le parole mai viste in una classe",
+      "Lo squilibrio tra classi che distorce le probabilità a priori stimate",
+      "L'addestramento lento quando il numero di feature è molto grande",
+      "L'overfitting quando il training set diventa molto grande"
+    ],
+    "correct": 0,
+    "explanation": "Senza smoothing, una parola mai comparsa nelle email di addestramento 'spam' otterrebbe P(parola|spam) = 0, azzerando l'intero prodotto a prescindere da altre prove forti. Lo smoothing di Laplace aggiunge 1 a ogni conteggio."
+  },
+  {
+    "id": "nb-post-1",
+    "stage": "post",
+    "question": "L'assunzione di indipendenza naive è chiaramente sbagliata per il testo. Perché Naive Bayes classifica comunque bene?",
+    "options": [
+      "Funziona solo quando le feature sono davvero indipendenti, quindi il testo va preprocessato prima",
+      "Le implementazioni moderne sostituiscono di nascosto l'assunzione di indipendenza con un modello congiunto",
+      "Conta solo l'ordinamento delle classi, e gli errori di indipendenza colpiscono tutte le classi allo stesso modo",
+      "Funziona solo con vocabolari molto piccoli, dove l'indipendenza delle parole è davvero vera"
+    ],
+    "correct": 2,
+    "explanation": "NB deve ordinare correttamente le classi, non stimare probabilità esatte. L'assunzione di indipendenza ha bias alto ma varianza bassa, il che lo rende stabile con pochi dati. Le feature correlate contano doppio le prove anche per la classe corretta."
+  },
+  {
+    "id": "nb-post-2",
+    "stage": "post",
+    "question": "Quando conviene usare Multinomial NB invece di Gaussian NB?",
+    "options": [
+      "Multinomial per i conteggi di parole, Gaussian per feature continue a valori reali",
+      "Sono intercambiabili: usa sempre quello che si addestra più in fretta sui tuoi dati",
+      "Multinomial per dati binari, Gaussian per problemi con più classi",
+      "Multinomial per target di regressione, Gaussian per target di classificazione"
+    ],
+    "correct": 0,
+    "explanation": "Multinomial NB modella i conteggi delle feature (frequenze di parole nel testo). Gaussian NB assume che le feature seguano distribuzioni normali, adatte a feature continue come misurazioni o letture di sensori."
+  },
+  {
+    "id": "nb-post-3",
+    "stage": "post",
+    "question": "Un'email contiene 'free' due volte e 'money' una volta. In Multinomial NB con probabilità logaritmiche, come si calcola il punteggio di spam?",
+    "options": [
+      "P(spam) * P(free|spam) * P(money|spam)",
+      "log P(spam) * 2 * log P(free|spam)",
+      "log P(spam) + log P(free|spam) + log P(money|spam)",
+      "log P(spam) + 2 * log P(free|spam) + 1 * log P(money|spam)"
+    ],
+    "correct": 3,
+    "explanation": "Multinomial NB moltiplica le verosimiglianze delle parole elevate al loro conteggio. Nello spazio logaritmico: log P(spam) + 2*log P(free|spam) + 1*log P(money|spam). Il conteggio della parola agisce da esponente."
+  }
+]

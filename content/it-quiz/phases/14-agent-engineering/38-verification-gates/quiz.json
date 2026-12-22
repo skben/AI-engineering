@@ -1,0 +1,90 @@
+{
+  "lesson": "38-verification-gates",
+  "title": "Verification Gates",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A quale singola domanda risponde il verification gate?",
+      "options": [
+        "Questo task è davvero completo? (scope, regole, feedback, diff)",
+        "Il prompt è ottimale? (formulazione, lunghezza, esempi few-shot)",
+        "Il modello è veloce? (latenza, throughput, cold start)",
+        "Il budget di token è sano? (spesa, limiti, margine)"
+      ],
+      "correct": 0,
+      "explanation": "Il gate è una funzione deterministica sugli artefatti del workbench che produce un verdetto pass/fail."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché il gate deve essere deterministico?",
+      "options": [
+        "Gli stessi artefatti devono dare sempre lo stesso verdetto; i giudici LLM appartengono al reviewer, non al gate",
+        "I provider lo richiedono e rifiutano ogni gate il cui verdetto cambia tra due chiamate sullo stesso input",
+        "Il determinismo è gratuito, perché un gate deterministico non costa nulla da eseguire o da mantenere aggiornato",
+        "Fa risparmiare, perché un gate che non fa chiamate al modello non aggiunge costo in token a un'esecuzione o a una review"
+      ],
+      "correct": 0,
+      "explanation": "Mescolare il giudizio del modello nel gate annulla la separazione tra deterministico e qualitativo."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la disciplina di override del gate?",
+      "options": [
+        "Solo un umano può forzare un blocco, con override_reason e overridden_by in un audit log firmato",
+        "Gli override sono vietati, quindi un task bloccato resta bloccato finché i problemi non sono corretti nel codice",
+        "Chiunque nel team può forzare in silenzio impostando un flag, senza che ne resti traccia",
+        "L'override richiede l'approvazione via email di un manager, che l'agent allega al messaggio di commit"
+      ],
+      "correct": 0,
+      "explanation": "Gli override firmati finiscono in outputs/verification/overrides.jsonl; l'agent non può autorizzarsi da solo."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è l'abbinamento Hybrid Norm citato nella lezione?",
+      "options": [
+        "Divisione GPU e CPU, con il gate che gira su CPU e il modello reviewer su un host GPU",
+        "Prompt hot/cold",
+        "Le ricompense verificabili (test, exit code) chiedono 'l'ha risolto?'; le rubriche LLM chiedono 'è leggibile?'",
+        "Cache contro nessuna cache, dove il gate legge artefatti freschi e il reviewer quelli in cache"
+      ],
+      "correct": 2,
+      "explanation": "Indicazioni Anthropic 2026: il gate esegue la prima classe; il reviewer (Lezione 39) esegue la seconda."
+    },
+    {
+      "stage": "check",
+      "question": "Come la defense-in-depth stratifica i gate?",
+      "options": [
+        "Avvisi dell'IDE che il reviewer umano vede leggendo il diff prima del merge",
+        "Hook pre-commit, controllo CI, hook di autorizzazione pre-tool, gate pre-merge; ogni livello è deterministico",
+        "Un unico gate al momento del merge, eseguito dall'agent reviewer quando il diff è definitivo e i test passano",
+        "Un promemoria in chat che dice all'agent di eseguire i propri controlli prima di concludere un task"
+      ],
+      "correct": 1,
+      "explanation": "Più livelli non aggirabili intercettano ciò che un singolo livello lascerebbe passare."
+    },
+    {
+      "stage": "post",
+      "question": "Da cosa protegge un controllo coverage_floor?",
+      "options": [
+        "Regressioni di latenza nel percorso caldo che rallentano il ciclo dell'agent dopo una modifica al codice",
+        "Agent che eliminano i test falliti; il gate fallisce se la coverage scende sotto la soglia",
+        "Cold start del runner che rendono lento il primo comando di una sessione",
+        "Lockfile obsoleti che permettono all'agent di installare versioni di pacchetti che nessuno ha revisionato"
+      ],
+      "correct": 1,
+      "explanation": "Senza una soglia, gli agent possono abbassare in silenzio la coverage per mantenere il verdetto verde."
+    },
+    {
+      "stage": "post",
+      "question": "Quando la modalità --strict dovrebbe promuovere ogni warn a block?",
+      "options": [
+        "Mai, perché promuovere i warn nasconde i problemi che il default quotidiano mette in evidenza",
+        "La domenica, quando il team ha tempo di smaltire ogni problema nel backlog",
+        "Branch di release, PR che bloccano la consegna e triage post-incidente; strict ovunque erode il flusso di lavoro",
+        "Ogni volta che compare un warn, perché un warn che non può bloccare un merge viene ignorato dall'agent e dal team"
+      ],
+      "correct": 2,
+      "explanation": "--strict si attiva per branch; riservalo ai momenti ad alto rischio."
+    }
+  ]
+}

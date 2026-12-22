@@ -1,0 +1,20 @@
+{
+  "DDPM: one net predicts noise, reversal does the rest": "DDPM: una rete predice il rumore, l'inversione fa il resto",
+  "forward q: add noise": "forward q: aggiungi rumore",
+  "x_0": "x_0",
+  "x_1": "x_1",
+  "x_t": "x_t",
+  "x_T": "x_T",
+  "~ N(0, I)": "~ N(0, I)",
+  "q(x_t | x_0) = N(&#8730;(&#945;&#772;_t) &#183; x_0, (1 - &#945;&#772;_t) I)": "q(x_t | x_0) = N(&#8730;(&#945;&#772;_t) &#183; x_0, (1 - &#945;&#772;_t) I)",
+  "closed form: jump to any t in one shot": "forma chiusa: salta a qualsiasi t in un colpo",
+  "reverse p_&#952;: denoise": "inverso p_&#952;: rimuovi il rumore",
+  "x_{T-1}": "x_{T-1}",
+  "x_0 (sample)": "x_0 (campione)",
+  "x_{t-1} = (1/&#8730;&#945;_t) ( x_t - (&#946;_t / &#8730;(1-&#945;&#772;_t)) &#183; &#949;_&#952;(x_t, t) )  +  &#963;_t &#183; z": "x_{t-1} = (1/&#8730;&#945;_t) ( x_t - (&#946;_t / &#8730;(1-&#945;&#772;_t)) &#183; &#949;_&#952;(x_t, t) )  +  &#963;_t &#183; z",
+  "subtract the predicted noise, rescale, re-inject a bit of fresh noise": "sottrai il rumore predetto, riscala, reinietta un po' di rumore fresco",
+  "training loss": "loss di addestramento",
+  "L = E_{x_0, t, &#949;}  ||&#949; - &#949;_&#952;(&#8730;&#945;&#772;_t &#183; x_0 + &#8730;(1-&#945;&#772;_t) &#183; &#949;,  t)||&#178;": "L = E_{x_0, t, &#949;}  ||&#949; - &#949;_&#952;(&#8730;&#945;&#772;_t &#183; x_0 + &#8730;(1-&#945;&#772;_t) &#183; &#949;,  t)||&#178;",
+  "one net, one MSE loss, no minimax, no KL divergence in the training loop": "una rete, una loss MSE, niente minimax, niente divergenza KL nel ciclo di addestramento",
+  "scales unchanged to images, video, audio, 3D Gaussians": "scala invariato a immagini, video, audio, gaussiane 3D"
+}

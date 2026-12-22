@@ -1,0 +1,3 @@
+{
+  "re-44-matches-and-paths": "Le linee blu piene sono corrispondenze esatte dei byte, le linee ambra sono corrispondenze che hanno richiesto di mascherare i campi di rilocazione, le linee tratteggiate sono corrispondenze di mnemonico o di forma del grafo di flusso, le linee punteggiate sono corrispondenze solo per nome di simbolo. I riquadri tratteggiati sono funzioni senza corrispondenza nella vista corrente. Nell'albero, q è score / 10 - 6 e r è il valore restituito; ogni foglia termina nel blocco di ritorno condiviso 0xa1."
+}

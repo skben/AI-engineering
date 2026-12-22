@@ -1,0 +1,3 @@
+{
+  "re-45-scorecard": "Le celle blu sono superate. Le celle ambra sono fallite, e l'evidenza indica la prima cella diversa, il conteggio dei byte, la citazione non risolta o il digest che non corrispondeva. Le celle ambra tratteggiate sono parziali: tutti i tipi coincidono e almeno un nome differisce, con il tasso di errore sui caratteri mostrato. Due candidati superano ogni campo. Un candidato compila negli stessi byte dell'originale e supera ogni input, e fallisce solo perché il suo report cita un helper, un indirizzo e una stringa che non esistono nell'oggetto."
+}

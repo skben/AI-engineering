@@ -166,8 +166,7 @@ function walk(dir) {
     }
   }
 }
-walk('dist/en');
-walk('dist/zh');
+walk('dist/phases');
 console.log('distinct data-figure attrs in pages:', attrValues.size);
 
 const warn = console.warn;

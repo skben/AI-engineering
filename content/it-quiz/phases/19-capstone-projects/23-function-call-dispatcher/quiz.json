@@ -1,0 +1,90 @@
+{
+  "lesson": "23-function-call-dispatcher",
+  "title": "Function Call Dispatcher",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché in caso di timeout un tool non idempotente per impostazione predefinita non viene ritentato?",
+      "options": [
+        "Perché il dispatcher non può misurare le chiamate non idempotenti in caso di timeout",
+        "Perché gli handler non idempotenti sono più veloci e raramente richiedono retry",
+        "Perché le idempotency key sono lente da calcolare per payload grandi",
+        "Perché il tool potrebbe aver già eseguito parte delle operazioni, quindi un retry le duplica"
+      ],
+      "correct": 3,
+      "explanation": "Ritentare un db.write andato in timeout a 4.9s può produrre una seconda scrittura. Il dispatcher rifiuta, a meno che l'handler non dichiari che la chiamata è sicura da ripetere."
+    },
+    {
+      "stage": "pre",
+      "question": "Da cosa protegge il dedupe tramite idempotency key?",
+      "options": [
+        "Dagli errori di validazione dello schema causati da argomenti malformati",
+        "Da un retry che parte mentre la prima chiamata è ancora in corso",
+        "Dai riavvii del processo che cancellano la cache dei risultati in memoria",
+        "Dalle reti lente che allungano ogni chiamata oltre il suo timeout"
+      ],
+      "correct": 1,
+      "explanation": "Senza dedupe, un retry a 5s entra in competizione con l'originale lento ancora in sospeso. La cache fa collassare entrambi in una sola invocazione dell'handler."
+    },
+    {
+      "stage": "check",
+      "question": "Quali tipi di errore sono idonei al retry in questo dispatcher?",
+      "options": [
+        "schema e not_found",
+        "timeout (se idempotente) e transient",
+        "internal e budget_exceeded",
+        "Tutti"
+      ],
+      "correct": 1,
+      "explanation": "Schema e not_found sono deterministici. Internal maschera un bug sconosciuto dell'handler. Budget exceeded è una cessione del turno. Solo il timeout su un tool idempotente e un TransientError esplicito vengono ritentati."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa protegge il semaforo attorno a _run_with_retries?",
+      "options": [
+        "L'handler da sé stesso quando richiama ricorsivamente un altro tool",
+        "Il backend dal numero eccessivo di chiamate lanciate in parallelo da gather()",
+        "Il validatore dalla compilazione concorrente dello schema da parte dei task",
+        "Il contatore dei retry dagli aggiornamenti persi tra task async"
+      ],
+      "correct": 1,
+      "explanation": "Un gather di quaranta chiamate aprirebbe quaranta dispatch concorrenti senza il limite. Il semaforo mette un tetto all'ondata."
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'idempotency key è derivata dal chiamante e non dal dispatcher?",
+      "options": [
+        "Perché la cache non può memorizzare stringhe più lunghe del limite di una chiave",
+        "Perché il registro non avrebbe la chiave al momento del dispatch",
+        "Perché i soli args possono far collidere chiamate semanticamente diverse",
+        "Perché gli hash di Python sono instabili e collidono su stringhe corte"
+      ],
+      "correct": 2,
+      "explanation": "Il chiamante conosce l'id dello step, l'intento del planner, l'utente. I soli args non offrono abbastanza contesto per deduplicare in sicurezza."
+    },
+    {
+      "stage": "post",
+      "question": "Quale codice di errore JSON-RPC corrisponde a un fallimento dello schema nel dispatch?",
+      "options": [
+        "-32602",
+        "-32603",
+        "-32700",
+        "-32601"
+      ],
+      "correct": 0,
+      "explanation": "-32602 Invalid params. Il dispatcher lo restituisce prima che qualsiasi handler venga eseguito."
+    },
+    {
+      "stage": "post",
+      "question": "Dopo aver raggiunto max_attempts con timeout su un tool idempotente, cosa viene restituito?",
+      "options": [
+        "DispatchOk con un risultato vuoto e un avviso di timeout",
+        "DispatchError con kind=timeout e attempts==max_attempts",
+        "Viene sollevata un'eccezione al chiamante di dispatch",
+        "DispatchError con kind=internal"
+      ],
+      "correct": 1,
+      "explanation": "Il dispatcher restituisce un envelope di errore tipizzato. Il kind riflette l'ultima modalità di fallimento, attempts indica quanti tentativi ha fatto."
+    }
+  ]
+}

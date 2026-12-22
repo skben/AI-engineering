@@ -1,0 +1,22 @@
+{
+  "two loops replace the human preference budget": "due cicli sostituiscono il budget di preferenze umane",
+  "Constitutional AI — subjective behavior": "Constitutional AI — comportamento soggettivo",
+  "prompt + initial response": "prompt + risposta iniziale",
+  "model critiques against": "il modello critica secondo",
+  "principle sampled from constitution": "un principio campionato dalla costituzione",
+  "model rewrites response": "il modello riscrive la risposta",
+  "SFT on (prompt, revised)": "SFT su (prompt, rivista)",
+  "DPO on pairwise AI judgments": "DPO su giudizi AI a coppie",
+  "lever is the constitution — editing text,": "la leva è la costituzione — si modifica il testo,",
+  "not re-labeling thousands of pairs": "non si rietichettano migliaia di coppie",
+  "GRPO — verifiable behavior": "GRPO — comportamento verificabile",
+  "prompt (math / code / format)": "prompt (math / codice / formato)",
+  "sample G responses": "campiona G risposte",
+  "(G = 16, 32, 64)": "(G = 16, 32, 64)",
+  "deterministic rule grades each one": "una regola deterministica valuta ogni risposta",
+  "A_i = (r_i - mean) / std  (group-relative)": "A_i = (r_i - mean) / std  (relativo al gruppo)",
+  "clipped surrogate + KL to reference": "surrogato con clip + KL dal riferimento",
+  "no value function, no reward model —": "niente value function né reward model —",
+  "DeepSeek-R1 recipe, ORM only": "ricetta DeepSeek-R1, solo ORM",
+  "CAI for \"tone\". GRPO for \"answer\". Most 2026 pipelines run both.": "CAI per il \"tono\". GRPO per la \"risposta\". Quasi tutte le pipeline 2026 usano entrambi."
+}

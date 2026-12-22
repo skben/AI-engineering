@@ -1,0 +1,90 @@
+{
+  "lesson": "19-benchmarks-swebench-gaia",
+  "title": "Benchmarks: SWE-bench, GAIA, AgentBench",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa verifica il valutatore di SWE-bench su una patch candidata?",
+      "options": [
+        "I test che fallivano ora passano (FAIL_TO_PASS) e quelli che passavano continuano a passare (PASS_TO_PASS)",
+        "La patch supera un giudice LLM separato che confronta il diff con il testo dell'issue",
+        "Il punteggio BLEU rispetto alla correzione di riferimento, con una soglia per ogni repository",
+        "Lunghezza della patch sotto le 200 righe e nessuna modifica fuori dal modulo del test fallito"
+      ],
+      "correct": 0,
+      "explanation": "L'harness controlla le transizioni dei test: i test che rivelano il bug devono passare a verde, mentre i test di regressione devono restare verdi."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché esiste SWE-bench Verified?",
+      "options": [
+        "Un sottoinsieme di 500 task curati da persone, senza issue ambigue né test inaffidabili",
+        "Aggiunge più linguaggi di programmazione rispetto al benchmark Python originale",
+        "Usa un formato di patch diverso che i grader possono applicare con meno errori",
+        "Gira più velocemente perché il container di ogni task è precostruito e in cache su disco"
+      ],
+      "correct": 0,
+      "explanation": "Verified è il sottoinsieme più pulito per riportare risultati credibili."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa ha scoperto SWE-bench+ sulle patch riuscite?",
+      "options": [
+        "Il 32.67% rivelava la soluzione nell'issue e il 31.08% aveva test deboli",
+        "Le patch superavano sempre le 1000 righe, quindi i revisori non potevano leggerle",
+        "Non c'è contaminazione; ogni patch è successiva al cutoff di tutti i modelli",
+        "Tutte le patch erano state memorizzate dai modelli da dati di addestramento pubblici"
+      ],
+      "correct": 0,
+      "explanation": "SWE-bench+ ha segnalato fughe di soluzione e copertura debole su una larga frazione delle patch riuscite."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la filosofia di progettazione di GAIA?",
+      "options": [
+        "Solo domande a turno singolo, con risposta dalla memoria del modello senza tool",
+        "Semplice per gli umani (circa 92%) ma difficile per l'AI (GPT-4 con plugin: circa 15%)",
+        "Puro benchmark di retrieval vettoriale su un corpus fisso di documenti web",
+        "Difficile per gli umani, facile per l'AI, così i modelli battono le persone su quasi ogni domanda"
+      ],
+      "correct": 1,
+      "explanation": "GAIA è volutamente facile per gli umani e difficile per l'AI, e verifica ragionamento, tool e modalità."
+    },
+    {
+      "stage": "check",
+      "question": "Quale NON è una delle categorie di ambiente di AgentBench?",
+      "options": [
+        "Giochi (Alfworld, LTP)",
+        "Web (WebShop, Mind2Web)",
+        "Gradient (RL, IRL)",
+        "Codice (Bash, DB, KG)"
+      ],
+      "correct": 2,
+      "explanation": "AgentBench copre codice, giochi, web e generazione aperta. Non esiste una categoria gradient."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è secondo la lezione il modo sbagliato di riportare i numeri di SWE-bench?",
+      "options": [
+        "Riportare il dettaglio per repo accanto al tasso di risoluzione complessivo",
+        "Riportare un unico numero aggregato senza il contesto di Verified o SWE-bench+",
+        "Riportare il numero di passi e i totali di token per ogni task risolto",
+        "Riportare il tempo reale e il costo per ogni task risolto"
+      ],
+      "correct": 1,
+      "explanation": "La fissazione su un solo numero nasconde contaminazione e costo; riporta sempre Verified e il contesto per distribuzione."
+    },
+    {
+      "stage": "post",
+      "question": "Quale dimensione questi benchmark NON misurano?",
+      "options": [
+        "Le transizioni dei test da falliti a superati nei repo del benchmark",
+        "Il numero di passi per traiettoria, come riportato nei gold path di OSWorld-Human",
+        "Il costo operativo (token, tempo reale), la sicurezza avversariale e il tuo dominio",
+        "I tassi di successo per task sul set di task riservato di ciascun benchmark"
+      ],
+      "correct": 2,
+      "explanation": "I benchmark aggregano; non catturano costo, robustezza avversariale né il tuo dominio."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "lesson": "16-openai-agents-sdk",
+  "title": "OpenAI Agents SDK: Handoffs, Guardrails, Tracing",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quali sono le cinque primitive dell'OpenAI Agents SDK?",
+      "options": [
+        "Plan, Worker, Solver, Evaluator, Reflector",
+        "Tool, Prompt, Model, Memory, Trace",
+        "Agent, Handoff, Guardrail, Session, Tracing",
+        "Node, Edge, Reducer, Checkpointer, Subgraph"
+      ],
+      "correct": 2,
+      "explanation": "L'SDK fornisce queste cinque primitive."
+    },
+    {
+      "stage": "pre",
+      "question": "Come vede un handoff il modello?",
+      "options": [
+        "Come un token speciale nel vocabolario",
+        "Come un messaggio di sistema iniettato a metà esecuzione",
+        "Come un endpoint HTTP personalizzato che il modello chiama",
+        "Come un tool chiamato transfer_to_<agent_name>"
+      ],
+      "correct": 3,
+      "explanation": "Gli handoff sono esposti come tool con il nome nella forma transfer_to_<agent>."
+    },
+    {
+      "stage": "check",
+      "question": "Quali tre tipi di guardrail fornisce l'SDK?",
+      "options": [
+        "Guardrail hard, soft e best-effort",
+        "Guardrail pre, post e inline",
+        "Guardrail di input, di output e di tool",
+        "Guardrail statici, dinamici e federati"
+      ],
+      "correct": 2,
+      "explanation": "Guardrail di input (primo agent), di output (ultimo agent) e di tool (per ogni function tool)."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la differenza tra guardrail paralleli e bloccanti?",
+      "options": [
+        "Il parallelo gira accanto all'LLM principale (bassa latenza, token sprecati se scatta); il bloccante gira prima (nessuno spreco)",
+        "Il bloccante opera sui controlli di output, mentre il parallelo opera sia sui controlli di input sia sulle chiamate ai tool",
+        "Il parallelo costa sempre di più, perché esegue un secondo modello completo a ogni richiesta e a ogni retry",
+        "Il bloccante è asincrono e ritorna subito; il parallelo è sincrono e attende l'LLM"
+      ],
+      "correct": 0,
+      "explanation": "Il parallelo ottimizza la latenza a costo di token sprecati quando scatta; il bloccante risparmia token ma aggiunge latenza."
+    },
+    {
+      "stage": "check",
+      "question": "Come si abilita il tracing nell'SDK?",
+      "options": [
+        "Sulla dashboard ospitata, dopo aver registrato ogni agent",
+        "Disattivato per impostazione predefinita; lo abiliti per ogni agent nella sua configurazione",
+        "Solo tramite un collector OpenTelemetry che gestisci tu",
+        "Attivo per impostazione predefinita; OPENAI_AGENTS_DISABLE_TRACING=1 lo disattiva"
+      ],
+      "correct": 3,
+      "explanation": "Gli span per LLM, tool, handoff e guardrail vengono emessi per impostazione predefinita; una variabile d'ambiente li disattiva."
+    },
+    {
+      "stage": "post",
+      "question": "Cos'è l'handoff drift e come consiglia di mitigarlo la lezione?",
+      "options": [
+        "A passa il controllo a B, B lo restituisce ad A in un ciclo; aggiungi un limite di passaggi",
+        "Le sessioni vanno in overflow e rallentano ogni esecuzione; archivia le vecchie",
+        "Il tracing resta indietro e perde span; riduci il volume degli span",
+        "I guardrail si desincronizzano dall'agent; riaddestra il classificatore"
+      ],
+      "correct": 0,
+      "explanation": "Un contatore di passaggi limita le catene di trasferimento prima che si ripetano all'infinito."
+    },
+    {
+      "stage": "post",
+      "question": "Perché i tool integrati sono una lacuna nei guardrail?",
+      "options": [
+        "Non supportano gli handoff, quindi una chiamata a un tool integrato non può trasferire il controllo",
+        "I guardrail di tool scattano solo sui function tool; i tool integrati richiedono una policy separata",
+        "Non possono essere tracciati, quindi le chiamate ai tool integrati mancano da ogni span dell'esecuzione",
+        "Sono più lenti dei function tool"
+      ],
+      "correct": 1,
+      "explanation": "I guardrail per singolo tool coprono i function tool; i tool integrati richiedono un livello di policy separato."
+    }
+  ]
+}

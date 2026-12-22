@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Nella moltiplicazione di matrici (m x n) @ (n x p), che condizione devono rispettare le dimensioni?",
+      "options": [
+        "Le righe della prima matrice devono essere pari alle colonne della seconda",
+        "Le dimensioni esterne m e p devono coincidere",
+        "Le colonne della prima matrice devono essere pari alle righe della seconda",
+        "Tutte le dimensioni m, n e p devono essere uguali"
+      ],
+      "correct": 2,
+      "explanation": "La moltiplicazione di matrici richiede che il numero di colonne della prima matrice (n) sia uguale al numero di righe della seconda (n). Il risultato ha forma (m x p)."
+    },
+    {
+      "stage": "check",
+      "question": "Come è definita la matrice identità?",
+      "options": [
+        "Una matrice con righe e colonne scambiate rispetto all'originale",
+        "Una matrice quadrata con voci diagonali distinte e voci fuori diagonale non nulle",
+        "Una matrice quadrata con uno sulla diagonale e zero altrove",
+        "Una matrice quadrata piena di uno, in cui ogni riga è identica"
+      ],
+      "correct": 2,
+      "explanation": "La matrice identità I ha uno sulla diagonale e zero ovunque altrove. Moltiplicare qualsiasi matrice per I restituisce la matrice originale invariata, come moltiplicare un numero per 1."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la differenza chiave tra la moltiplicazione elemento per elemento e la moltiplicazione di matrici?",
+      "options": [
+        "La moltiplicazione elemento per elemento si applica ai vettori; quella di matrici alle matrici",
+        "La moltiplicazione elemento per elemento usa le voci corrispondenti; quella di matrici usa prodotti scalari riga-colonna",
+        "La moltiplicazione elemento per elemento richiede dimensioni interne compatibili; quella di matrici forme identiche",
+        "La moltiplicazione elemento per elemento cambia le forme; quella di matrici le conserva sempre"
+      ],
+      "correct": 1,
+      "explanation": "Il prodotto elemento per elemento (di Hadamard) moltiplica gli elementi corrispondenti e richiede forme identiche. La moltiplicazione di matrici calcola prodotti scalari tra righe e colonne con la regola (m,n)@(n,p)=(m,p)."
+    },
+    {
+      "stage": "check",
+      "question": "Nell'espressione 'output = relu(W @ x + b)', che ruolo ha il broadcasting?",
+      "options": [
+        "Distribuisce il calcolo sui dispositivi di calcolo disponibili",
+        "Converte W e x allo stesso tipo di dato numerico",
+        "Applica ReLU separatamente a ogni posizione dell'output",
+        "Espande b lungo le dimensioni di batch compatibili prima della somma"
+      ],
+      "correct": 3,
+      "explanation": "Per un singolo input, W @ x e b devono avere la stessa forma di output. Per un batch orientato per colonne, di forma (features, batch), usa b[:, None]: così il bias ha forma (outputs, 1) e viene esteso su tutte le colonne. Un b monodimensionale segue l'allineamento sulle dimensioni finali e non viene esteso in modo affidabile lungo l'asse del batch."
+    },
+    {
+      "stage": "post",
+      "question": "Quale proprietà deriva da un determinante nullo?",
+      "options": [
+        "La matrice è singolare e non può avere un'inversa",
+        "La matrice conserva le lunghezze mentre ruota l'input",
+        "La matrice è una trasformazione identità senza scalatura",
+        "La matrice contiene uno zero in ogni riga e colonna"
+      ],
+      "correct": 0,
+      "explanation": "Un determinante nullo significa che la trasformazione schiaccia lo spazio di almeno una dimensione (per esempio, mappa il 2D su una retta). La matrice non ha inversa, e i sistemi lineari che la usano non hanno soluzione oppure ne hanno infinite."
+    },
+    {
+      "stage": "post",
+      "question": "Come cambia una matrice l'operazione di trasposizione?",
+      "options": [
+        "Sostituisce con zero ogni voce fuori dalla diagonale",
+        "Scambia le righe e le colonne della matrice",
+        "Garantisce che la matrice abbia un'inversa",
+        "Conserva sia gli angoli sia le lunghezze di ogni vettore"
+      ],
+      "correct": 1,
+      "explanation": "La trasposizione scambia righe e colonne: una voce alla riga i e colonna j si sposta alla riga j e colonna i."
+    }
+  ]
+}

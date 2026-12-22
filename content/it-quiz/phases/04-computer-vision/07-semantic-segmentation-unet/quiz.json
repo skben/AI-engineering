@@ -1,0 +1,39 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché U-Net ha bisogno di skip connection tra encoder e decoder?",
+      "options": ["Perché le convoluzioni trasposte richiedono input aggiuntivi per definire la dimensione dell'output", "Per rispettare le convenzioni di forma di PyTorch quando encoder e decoder hanno profondità diverse", "Il decoder ha bisogno delle mappe ad alta risoluzione dell'encoder per ricostruire bordi nitidi", "Per accelerare l'inferenza permettendo al decoder di saltare le regioni facili dell'immagine"],
+      "correct": 2,
+      "explanation": "Senza skip, il decoder di una U-Net produce predizioni H x W a partire da un bottleneck a risoluzione molto bassa, che non riesce a risolvere bordi netti. Le skip connection innestano le feature ad alta risoluzione e a bassa semantica dell'encoder in quelle a bassa risoluzione e ad alta semantica del decoder, così contesto e dettaglio sono disponibili a ogni stadio di output."
+    },
+    {
+      "stage": "pre",
+      "question": "Un task di segmentazione ha il 99% di pixel di sfondo e l'1% di pixel di tumore. Addestri con la cross-entropy semplice e ottieni il 99% di pixel accuracy. Che cosa è successo?",
+      "options": ["Predice lo sfondo ovunque; la pixel accuracy è dominata dalla classe maggioritaria", "La loss cross-entropy è stata implementata in modo errato e restituisce un punteggio falsamente alto", "Il modello è convergito a una soluzione che segmenta correttamente anche i pixel di tumore", "L'optimizer non è riuscito ad aggiornare i pesi, quindi gli output sono quasi casuali"],
+      "correct": 0,
+      "explanation": "La pixel accuracy su un dataset sbilanciato è una metrica inutile. La rete raccoglie il 99% facile predicendo sempre lo sfondo e produce maschere di tumore vuote. La soluzione: combinare la cross-entropy con la Dice loss (basata sulla sovrapposizione, indipendente dalla scala) e riportare IoU/Dice per ogni classe di primo piano."
+    },
+    {
+      "stage": "post",
+      "question": "Quale tipo di task separa tra loro le singole auto della stessa classe?",
+      "options": ["Entrambi producono lo stesso output", "Segmentazione semantica", "Segmentazione di istanza", "Nessuno dei due: serve invece un modello di rilevamento"],
+      "correct": 2,
+      "explanation": "La segmentazione semantica etichetta ogni pixel con una classe, ma fonde in un unico blob le istanze adiacenti della stessa classe. La segmentazione di istanza mantiene gli ID di istanza, quindi ogni auto, ogni persona, ogni mela è una maschera predetta separata. La segmentazione panottica unifica entrambe: etichette semantiche per lo stuff, ID di istanza per le things."
+    },
+    {
+      "stage": "post",
+      "question": "Sostituisci l'upsample bilineare + conv 3x3 di U-Net con una ConvTranspose2d con kernel_size=2, stride=2 e vedi artefatti a scacchiera nell'output. Perché?",
+      "options": ["I pixel di output ricevono contributi disuguali dagli input, generando una scacchiera periodica", "ConvTranspose2d ha un bug in PyTorch che corrompe i pixel di output alterni con stride 2", "Il learning rate era troppo basso, quindi i pesi di upsampling sono rimasti vicini all'inizializzazione casuale", "Occorre aggiungere la batch norm prima della convoluzione trasposta per eliminare il pattern periodico"],
+      "correct": 0,
+      "explanation": "Gli artefatti a scacchiera nascono dalla sovrapposizione non uniforme del campo ricettivo della convoluzione trasposta sulle diverse posizioni di output. Usare kernel_size = stride * n (ad es. kernel 4, stride 2) o sostituire la convoluzione trasposta con upsample bilineare + conv elimina gli artefatti. Per questo motivo il default moderno è bilineare + conv."
+    },
+    {
+      "stage": "post",
+      "question": "Riporti mIoU = 0.78 su un task di segmentazione a 10 classi. Perché dovresti pubblicare anche l'IoU per classe?",
+      "options": ["La media dell'IoU nasconde i fallimenti per classe; 0.78 potrebbe essere otto classi a 0.9 e due a 0.3", "L'IoU per classe è richiesta dall'API delle metriche di PyTorch prima di poter riportare qualsiasi media", "Serve nell'imaging medico, dove le strutture minuscole sono le più comuni", "L'IoU per classe è sempre più alta dell'mIoU, quindi riportarla fa sembrare migliore il punteggio"],
+      "correct": 0,
+      "explanation": "Una media aggregata comprime la distribuzione dei punteggi per classe, che è esattamente ciò che il lettore deve vedere per decidere se il modello è pronto per la produzione. Due classi deboli in un modello per il resto solido possono rendere il sistema inutilizzabile per lo scopo previsto; un profilo piatto indica che serve un miglioramento uniforme dei dati. Pubblica sempre le metriche per classe insieme alla media."
+    }
+  ]
+}

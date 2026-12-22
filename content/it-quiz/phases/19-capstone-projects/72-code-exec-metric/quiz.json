@@ -1,0 +1,78 @@
+{
+  "lesson": "72-code-exec-metric",
+  "title": "Code Exec Metric",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il runner avvia un sottoprocesso Python nuovo per ogni candidato invece di chiamare exec direttamente?",
+      "options": [
+        "Evita di inquinare i builtin, dato che exec li riscrive in modo permanente per le esecuzioni di test successive",
+        "exec è deprecato nel Python moderno e verrà rimosso nella prossima release minore",
+        "È più veloce di exec perché un interprete nuovo salta il passaggio di compilazione per ogni candidato",
+        "Isola timeout, output eccessivo e import pericolosi dal processo host dell'eval"
+      ],
+      "correct": 3,
+      "explanation": "Un loop infinito o un'allocazione di memoria fuori controllo nel codice del candidato manda in crash solo il sottoprocesso. L'eval host continua a fare progressi."
+    },
+    {
+      "stage": "pre",
+      "question": "Qual è il punteggio per un task con tre asserzioni quando due passano e una fallisce?",
+      "options": [
+        "0.667",
+        "1.0",
+        "0.0",
+        "0.5"
+      ],
+      "correct": 0,
+      "explanation": "Il punteggio è passate diviso totale. Due su tre fa 0.667. L'exit code è assertion_fail."
+    },
+    {
+      "stage": "check",
+      "question": "Quale exit code restituisce il runner quando il codice del candidato non si può analizzare (parse)?",
+      "options": [
+        "syntax_error",
+        "error",
+        "timeout",
+        "assertion_fail"
+      ],
+      "correct": 0,
+      "explanation": "compile() solleva SyntaxError dentro il runner, lo script interno la cattura e scrive exit_code=syntax_error."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il timeout in tempo reale (wall-clock) è il controllo portante e non la denylist degli import?",
+      "options": [
+        "In Python gli import non si possono negare a meno di ricompilare l'interprete con un hook di import personalizzato",
+        "subprocess.run non supporta in nessun modo denylist di moduli per il processo figlio",
+        "La maggior parte dei fallimenti sono loop infiniti, e un avversario determinato può aggirare qualsiasi denylist in-process",
+        "Il wall-clock viene controllato in fase di compilazione, quindi i candidati lenti vengono rifiutati prima di essere eseguiti"
+      ],
+      "correct": 2,
+      "explanation": "Le denylist intercettano il codice pigro, i timeout intercettano i loop infiniti. La denylist è una rete di sicurezza, il timeout è la base minima."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa restituisce pass_at_k(n, c, k) quando n - c < k?",
+      "options": [
+        "Uno, perché il campione deve contenere almeno una soluzione che passa",
+        "c / n, il tasso empirico di successo",
+        "Zero, perché il campione non è definito quando falliscono meno di k soluzioni",
+        "Solleva ValueError, dato che k non può superare il numero di campioni che falliscono"
+      ],
+      "correct": 0,
+      "explanation": "Se i fallimenti sono meno della dimensione del campione, ogni campione di dimensione k include necessariamente almeno un successo, quindi la probabilità è 1."
+    },
+    {
+      "stage": "post",
+      "question": "Come segnala il runner un overflow dell'output, e perché il tetto è 256 KB?",
+      "options": [
+        "Solo tramite stderr, catturato dopo che il figlio termina e troncato; i 256 KB corrispondono al default della pipe del sistema operativo",
+        "Tramite il valore del punteggio, espresso come percentuale con due decimali; 256 KB è il tetto di dimensione del file dei risultati",
+        "Lo stdout viene letto in streaming; quando il totale corrente supera i 256 KB il figlio viene terminato e il task registrato come output overflow",
+        "Tramite la dimensione del sorgente del candidato, limitata perché il codice generato resti abbastanza piccolo da stare nella finestra di prompt da 256 KB"
+      ],
+      "correct": 2,
+      "explanation": "Il tetto protegge l'host. Il codice del candidato che inonda lo stdout viene terminato a metà flusso; il runner normalizza il risultato con exit_code=error e dettaglio \"output overflow\" invece di coniare un nuovo exit code."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "lesson": "39-reviewer-agent",
+  "title": "Reviewer Agent: Separate Builder from Marker",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il builder non può valutare in modo affidabile il proprio lavoro?",
+      "options": [
+        "Superare l'acceptance non basta; problem-fit, scope, assunzioni e handoff richiedono un ruolo diverso",
+        "Il modello rifiuta l'auto-valutazione, perché i provider bloccano i prompt che gli chiedono di dare un punteggio al proprio output",
+        "Perde l'autenticazione al repository dopo ogni commit, quindi non può rileggere ciò che ha scritto",
+        "Esaurisce i token prima di poter rileggere il proprio diff, il set di regole e l'intera cronologia del task"
+      ],
+      "correct": 0,
+      "explanation": "La distanza tra builder e reviewer è dove risiede l'affidabilità; l'acceptance dimostra solo una versione più debole."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale NON è una delle cinque dimensioni della rubrica?",
+      "options": [
+        "Latenza di inferenza",
+        "Problem fit",
+        "Disciplina sullo scope",
+        "Qualità della verifica"
+      ],
+      "correct": 0,
+      "explanation": "Le cinque sono problem fit, disciplina sullo scope, assunzioni, qualità della verifica, prontezza dell'handoff."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa richiede la separazione dei ruoli?",
+      "options": [
+        "Un prompt e input diversi; un solo modello può interpretare entrambi i ruoli se il reviewer non può scrivere il diff",
+        "Un vendor di modelli diverso per il reviewer, perché due ruoli sullo stesso modello condividono tutti i punti ciechi",
+        "Un nuovo account con fatturazione separata per il reviewer",
+        "Hardware fisico diverso per il reviewer"
+      ],
+      "correct": 0,
+      "explanation": "La disciplina sta nell'impostazione e negli input, non nell'identità del modello."
+    },
+    {
+      "stage": "check",
+      "question": "Com'è fatta l'architettura di review di Cloudflare del 2026?",
+      "options": [
+        "Un unico grande reviewer sul modello di fascia più alta che legge l'intero diff e tutte le regole in una volta",
+        "Fino a sette reviewer specializzati in parallelo sotto un coordinatore che deduplica i risultati",
+        "Un singolo passaggio LLM sequenziale che controlla ogni aspetto uno dopo l'altro e unisce i risultati alla fine",
+        "Round-robin tra due reviewer, ciascuno dei quali gestisce una pull request su due in sequenza"
+      ],
+      "correct": 1,
+      "explanation": "Cloudflare ha eseguito 131.246 review in 30 giorni con un'architettura di specialisti più coordinatore."
+    },
+    {
+      "stage": "check",
+      "question": "Quale di questi NON è uno dei quattro bias dei giudici LLM elencati nella lezione?",
+      "options": [
+        "Località vettoriale",
+        "Bias di verbosità (gli output più lunghi ottengono punteggi più alti)",
+        "Auto-preferenza (stessa famiglia di modelli)",
+        "Bias di posizione (incoerenza tra l'ordine A,B e B,A)"
+      ],
+      "correct": 0,
+      "explanation": "I quattro sono posizione, verbosità, auto-preferenza, autorità; la località vettoriale non è tra questi."
+    },
+    {
+      "stage": "post",
+      "question": "Che cos'è un calibration set?",
+      "options": [
+        "Un nuovo corpus di addestramento costruito dai commenti passati del reviewer e dai verdetti finali",
+        "10-20 task chiusi con verdetti noti, rieseguiti a ogni modifica del prompt; sotto l'80% si corregge la rubrica",
+        "Una fixture per A/B test",
+        "Un indice vettoriale di review passate che il reviewer interroga per recuperare risultati simili"
+      ],
+      "correct": 1,
+      "explanation": "I calibration set mantengono onesto il reviewer; se la concordanza si degrada si corregge la rubrica, non i dati."
+    },
+    {
+      "stage": "post",
+      "question": "Dove si integra il report del reviewer con il resto del workbench?",
+      "options": [
+        "Sostituisce la verifica, quindi il gate viene saltato ogni volta che il reviewer approva il diff",
+        "Va solo al manager, che inoltra le parti rilevanti a ciascun ingegnere via email",
+        "Entra nell'handoff packet (Lezione 40); la review umana parte dal report, non da una pagina bianca",
+        "Scavalca il gate, quindi un report positivo può rilasciare un task che ha fallito la verifica"
+      ],
+      "correct": 2,
+      "explanation": "Il report di review alimenta l'handoff, così la sessione successiva e il reviewer umano partono da un verdetto scritto."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "lesson": "06-devops-troubleshooting-agent",
+  "title": "Capstone 06 — DevOps Troubleshooting Agent for Kubernetes",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è la postura di permessi predefinita per la superficie RBAC dell'agent di troubleshooting?",
+      "options": [
+        "Cluster-admin, così può autoripararsi senza attendere un umano",
+        "Sola lettura, con i verbi distruttivi dietro un server separato e un'approvazione",
+        "Equivalente al ruolo del kubeconfig dell'ingegnere on-call",
+        "Namespace-admin solo nel namespace interessato, per correzioni rapide"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "Cos'è il knowledge graph che l'agent percorre durante la root cause analysis?",
+      "options": [
+        "I nodi sono oggetti K8s e telemetria; gli archi codificano proprietà e scheduling",
+        "Nomi di metriche Prometheus organizzati per team proprietario e livello di servizio",
+        "Un elenco piatto dei pod riavviati di recente, ordinato per numero di restart",
+        "Un grafo di commit GitHub e revisioni di PR che toccano ciascun workload"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Come vengono ordinate le ipotesi di causa radice per il brief su Slack?",
+      "options": [
+        "Per nome dell'alert in ordine alfabetico, poi per regione del cluster e namespace",
+        "Per la log-probability grezza del modello sul solo testo di ogni ipotesi",
+        "Per ordine di generazione, con la prima ipotesi in cima",
+        "Per un punteggio di evidenza basato su recenza, specificità e lunghezza del percorso"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'audit log registra sia i comandi presi in considerazione dall'agent sia quelli eseguiti?",
+      "options": [
+        "ArgoCD accetta solo comandi registrati come considerati",
+        "Le difese contro i replay attack richiedono che entrambe le liste siano firmate",
+        "L'API di Slack richiede entrambe le liste per consegnare il messaggio",
+        "I revisori possono individuare i quasi-errori su comandi distruttivi"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale meccanismo impedisce all'agent di fare un rollback unilaterale su un deploy difettoso?",
+      "options": [
+        "I tool distruttivi richiedono un token di approvazione da una card Slack",
+        "PagerDuty mette automaticamente in pausa il deployment quando scatta un alert",
+        "Le regole di branch protection sul branch main del repo GitOps",
+        "Un secondo LLM giudice vota se eseguire il rollback"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Qual è l'obiettivo di time-to-hypothesis p50 misurato dalla rubric?",
+      "options": [
+        "Meno di 1 ora",
+        "Meno di 30 secondi",
+        "Meno di 8 ore, entro la fine del turno on-call successivo",
+        "Meno di 5 minuti dall'alert al brief su Slack"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quanto è grande la suite di incidenti sintetici usata per valutare l'accuratezza della RCA?",
+      "options": [
+        "5 scenari",
+        "20 scenari come OOMKill, DNS flap, HPA thrash, PVC fill",
+        "1 incidente dimostrativo scriptato, riprodotto con seed diversi",
+        "100 alert di produzione campionati a caso dai trimestri passati"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

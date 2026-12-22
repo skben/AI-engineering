@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Quanta VRAM richiede un modello da 70B parametri in FP16, solo per i pesi?",
+    "options": [
+      "70 GB",
+      "140 GB",
+      "35 GB",
+      "280 GB"
+    ],
+    "correct": 1,
+    "explanation": "70 miliardi di parametri * 2 byte per parametro FP16 = 140 miliardi di byte = 140 GB. Supera una singola A100 (80GB), quindi servono almeno due GPU solo per caricare i pesi.",
+    "stage": "pre"
+  },
+  {
+    "question": "Che cos'è la quantizzazione nel contesto degli LLM?",
+    "options": [
+      "Ridurre la precisione dei pesi (per esempio da FP16 a INT4) per risparmiare memoria e tempo",
+      "Comprimere i dati di addestramento con un codec lossy prima di tokenizzarli",
+      "Rimuovere dopo l'addestramento i layer e le attention head che contribuiscono poco",
+      "Ridurre la dimensione del vocabolario unendo i token rari in una sola voce"
+    ],
+    "correct": 0,
+    "explanation": "La quantizzazione mappa i pesi in virgola mobile ad alta precisione su interi a precisione più bassa. La quantizzazione INT4 memorizza ogni peso in 4 bit invece di 16, riducendo la memoria di 4 volte con una perdita di accuratezza minima.",
+    "stage": "pre"
+  },
+  {
+    "question": "Qual è la differenza chiave tra post-training quantization (PTQ) e quantization-aware training (QAT)?",
+    "options": [
+      "QAT non usa i gradienti e si limita ad arrotondare ogni peso dopo l'addestramento",
+      "PTQ richiede un addestramento completo su molti più dati di quelli necessari a QAT",
+      "PTQ quantizza un modello già addestrato; QAT simula la quantizzazione durante l'addestramento",
+      "PTQ è più accurata perché evita di arrotondare i pesi a interi"
+    ],
+    "correct": 2,
+    "explanation": "PTQ è veloce (basta calibrare e quantizzare) ma può perdere accuratezza. QAT include una quantizzazione simulata (fake quantization) durante l'addestramento, permettendo al modello di adattare i pesi per resistere meglio alla perdita di precisione. QAT di solito dà un'accuratezza migliore.",
+    "stage": "post"
+  },
+  {
+    "question": "Che cosa significa quantizzazione 'per-channel' e perché è meglio di quella 'per-tensor'?",
+    "options": [
+      "È un tipo di data parallelism che divide i tensori tra i canali",
+      "Ogni canale di output ha il proprio scale e zero-point, riducendo l'errore",
+      "Esegue la quantizzazione su una GPU separata per ogni canale, in parallelo",
+      "Quantizza un canale di colore alla volta degli input immagine, in sequenza"
+    ],
+    "correct": 1,
+    "explanation": "Per-tensor usa un solo fattore di scala per l'intera matrice dei pesi. Per-channel usa una scala separata per ogni canale di output (riga). Poiché canali diversi hanno intervalli di valori diversi, per-channel li rappresenta con più precisione.",
+    "stage": "post"
+  },
+  {
+    "question": "Perché il 95% dei pesi di Llama 3 70B cade tra -0.1 e +0.1?",
+    "options": [
+      "I pesi non sono ancora convergenti e restano vicini ai valori iniziali",
+      "Il weight decay e la normalizzazione spingono la maggior parte dei pesi verso valori piccoli",
+      "È una caratteristica specifica dell'architettura Llama e dei suoi rotary embedding",
+      "Il modello è addestrato male, quindi la maggior parte dei pesi non ha ricevuto aggiornamenti"
+    ],
+    "correct": 1,
+    "explanation": "La regolarizzazione con weight decay riduce i pesi verso lo zero. La layer normalization mantiene le attivazioni centrate. Insieme producono distribuzioni di pesi concentrate vicino a zero, rendendo efficace la quantizzazione a bassa precisione.",
+    "stage": "post"
+  }
+]

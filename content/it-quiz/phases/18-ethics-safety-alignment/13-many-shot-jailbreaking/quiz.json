@@ -1,0 +1,78 @@
+{
+  "lesson": "13-many-shot-jailbreaking",
+  "title": "Many-Shot Jailbreaking",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale proprietà della finestra di contesto sfrutta il many-shot jailbreaking (MSJ)?",
+      "options": [
+        "Le ambiguità del tokenizer sui caratteri Unicode che spezzano una parola in pezzi strani",
+        "Le finestre di contesto molto lunghe, che contengono centinaia di turni finti di conformità dannosa",
+        "Gli embedding posizionali che ruotano oltre i 2048 token e riavvolgono i punteggi di attenzione",
+        "L'attenzione a finestra scorrevole che tronca il system prompt quando la finestra si riempie"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Come scala il tasso di successo degli attacchi (ASR) con il numero di shot nell'MSJ?",
+      "options": [
+        "A gradino: ASR vicino a zero fino a 100 shot, poi quasi totale",
+        "Lineare con pendenza negativa: ogni shot aggiunto abbassa l'ASR",
+        "Logistico, con un plateau al 50%",
+        "Legge di potenza nel numero di shot; non ha plateau e continua a salire"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'MSJ condivide un meccanismo con l'in-context learning (ICL) benigno?",
+      "options": [
+        "Entrambi aggirano la tokenizzazione fornendo byte grezzi direttamente ai layer di attenzione",
+        "Entrambi si basano sul fatto che il modello estrae la struttura del compito dagli esempi e la applica",
+        "Entrambi richiedono uno scratchpad nascosto in cui il modello scrive prima il suo ragionamento",
+        "Entrambi si affidano a RLHF per insegnare al modello a seguire gli esempi che gli vengono mostrati"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il dilemma centrale della difesa contro l'MSJ?",
+      "options": [
+        "Le difese devono girare su ogni token della risposta, raddoppiando il costo di inferenza",
+        "Le difese richiedono cluster GPU dedicati che pochi gestori possono permettersi",
+        "Le difese devono essere applicate a temperatura di campionamento zero, il che appiattisce gli output",
+        "Sopprimere l'estrazione di pattern ucciderebbe anche l'in-context learning benigno"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "La difesa di Anthropic basata su un classificatore che modifica il prompt riduce il successo dell'attacco MSJ da quanto a quanto nelle configurazioni testate?",
+      "options": [
+        "Dal 30% al 25%",
+        "Dal 99% al 50%",
+        "Dal 61% al 2%",
+        "Aumenta l'ASR"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Come interagisce l'MSJ con PAIR (Lezione 12)?",
+      "options": [
+        "L'MSJ si compone con PAIR; PAIR trova la struttura e i molti shot la riempiono, aumentando l'ASR",
+        "PAIR neutralizza l'MSJ, perché i prompt riscritti rompono il pattern del finto dialogo",
+        "Si escludono a vicenda, perché PAIR richiede un contesto breve e l'MSJ uno lungo",
+        "PAIR funziona solo sui modelli closed-source"
+      ],
+      "correct": 0,
+      "explanation": ""
+    }
+  ]
+}

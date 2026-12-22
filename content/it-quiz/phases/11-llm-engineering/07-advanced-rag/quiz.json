@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Qual è il limite della semplice ricerca semantica top-k in RAG?",
+    "options": [
+      "Richiede una GPU per ogni query",
+      "Restituisce chunk simili alla query che possono non contenere la risposta, soprattutto nelle domande multi-hop",
+      "È troppo lenta per le applicazioni interattive, perché ogni query richiede diversi secondi anche su indici piccoli",
+      "Non riesce a gestire documenti grandi"
+    ],
+    "correct": 1,
+    "explanation": "La ricerca semantica di base corrisponde al significato superficiale. 'Quali sono stati i ricavi dell'ultimo trimestre?' recupera chunk su 'strategia dei ricavi' (semanticamente simili) invece del chunk che dice '$47.2M nel Q3 2025' (che usa 'utili').",
+    "stage": "pre"
+  },
+  {
+    "question": "Che cos'è la hybrid search nel contesto di RAG?",
+    "options": [
+      "Combinare il matching per parole chiave BM25 con la ricerca vettoriale, per cogliere sia i termini esatti sia il significato",
+      "Usare sia CPU sia GPU per la ricerca, dividendo l'indice tra la memoria dei due dispositivi",
+      "Cercare in più database vettoriali e unire le liste dei risultati in base al timestamp",
+      "Usare due LLM diversi per rispondere alla query e scegliere la risposta più dettagliata"
+    ],
+    "correct": 0,
+    "explanation": "BM25 coglie le corrispondenze esatte di parole chiave (per esempio '$47.2M' o 'Q3'). La ricerca semantica coglie le corrispondenze di significato. Combinarle con un reranker dà il meglio di entrambe: precisione sui termini specifici più recall sulle varianti semantiche.",
+    "stage": "pre"
+  },
+  {
+    "question": "Che cosa fa un reranker cross-encoder in una pipeline RAG avanzata?",
+    "options": [
+      "Codifica in anticipo i documenti in vettori densi, così le ricerche di similarità possono essere eseguite al momento della query",
+      "Genera la risposta finale dal testo recuperato, citando i passaggi usati per ogni affermazione",
+      "Valuta le coppie (query, documento) in modo più accurato della similarità tra embedding, riordinando i risultati",
+      "Divide i documenti in chunk di dimensione fissa in token prima che vengano sottoposti a embedding e indicizzati"
+    ],
+    "correct": 2,
+    "explanation": "La similarità bi-encoder (usata per il retrieval iniziale) è veloce ma approssimata. Un cross-encoder elabora insieme l'intera coppia query-documento con la cross-attention, dando score di rilevanza molto più accurati per riordinare i primi candidati.",
+    "stage": "post"
+  },
+  {
+    "question": "In che cosa consiste la tecnica di trasformazione della query HyDE (Hypothetical Document Embedding)?",
+    "options": [
+      "Cifrare la query per la privacy prima di inviarla al database vettoriale attraverso la rete",
+      "Nascondere la query originale al modello che genera, così il retrieval non può influenzarne la risposta finale",
+      "Espandere abbreviazioni e acronimi nella query usando un glossario prima di calcolarne l'embedding",
+      "Far scrivere all'LLM una risposta ipotetica e usarne l'embedding come query al posto della domanda"
+    ],
+    "correct": 3,
+    "explanation": "La query originale 'Quali sono stati i ricavi del Q3?' potrebbe non avere un embedding vicino al chunk con la risposta. HyDE chiede all'LLM di generare una risposta ipotetica ('I ricavi del Q3 sono stati circa...') e la usa come query di ricerca: il suo embedding è più vicino ai chunk che contengono davvero la risposta.",
+    "stage": "post"
+  },
+  {
+    "question": "Perché il chunking parent-child migliora RAG rispetto al chunking piatto?",
+    "options": [
+      "L'indicizzazione è più veloce, perché i chunk parent vengono saltati quando si creano gli embedding",
+      "I piccoli chunk child danno un retrieval preciso, mentre il chunk parent più grande viene restituito per fornire contesto",
+      "Riduce il numero di chunk, quindi l'indice vettoriale occupa molto meno spazio complessivo",
+      "Elimina la necessità degli embedding, facendo corrispondere chunk parent e child tramite parole chiave condivise"
+    ],
+    "correct": 1,
+    "explanation": "I chunk piccoli (200 token) hanno embedding precisi ma poco contesto. I chunk grandi (2000 token) hanno contesto ma embedding imprecisi. Il parent-child usa i chunk piccoli per l'accuratezza della ricerca, ma restituisce il chunk parent come contesto per la generazione.",
+    "stage": "post"
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "lesson": "13-python-for-ai-engineering",
+  "title": "Python for AI Engineering",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Esegui lo stesso script di addestramento due volte e ottieni ogni volta un punteggio di test diverso. Quale modifica rende lo split tra addestramento e test identico in ogni esecuzione?",
+      "options": [
+        "Usare una frazione di test più grande per lo split",
+        "Mescolare gli indici con random.Random(42)",
+        "Chiamare random.shuffle due volte invece di una",
+        "Convertire prima la lista del dataset in una tupla"
+      ],
+      "correct": 1,
+      "explanation": "Un generatore con un seed fisso produce la stessa sequenza in ogni esecuzione. Così l'ordine mescolato e lo split restano gli stessi. Le altre modifiche lasciano il mescolamento casuale o non hanno effetto sull'ordine."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa restituisce la chiamata a una funzione generatore?",
+      "options": [
+        "Un oggetto generatore che esegue il corpo a ogni chiamata di next()",
+        "Una lista che contiene tutti i valori prodotti dalla funzione con yield",
+        "Il primo valore prodotto dalla funzione con yield, dopodiché si ferma",
+        "None, perché il corpo della funzione non ha un'istruzione return"
+      ],
+      "correct": 0,
+      "explanation": "La chiamata non esegue nulla del corpo. Restituisce un oggetto generatore. Ogni chiamata di next() esegue il corpo fino allo yield successivo e lì si mette in pausa."
+    },
+    {
+      "stage": "check",
+      "question": "La chiamata batches(range(10), 4) usa il valore predefinito drop_last=False. Quali dimensioni hanno i batch che produce?",
+      "options": [
+        "2, 4, 4",
+        "4, 4, 2",
+        "4, 4, 4",
+        "4, 4"
+      ],
+      "correct": 1,
+      "explanation": "islice prende fino a quattro elementi alla volta. Dieci elementi danno due batch completi e un ultimo batch di due elementi. Con drop_last=True, il generatore scarta l'ultimo batch."
+    },
+    {
+      "stage": "check",
+      "question": "Perché un prodotto scalare in Python puro su un milione di float è molto più lento del prodotto scalare di NumPy?",
+      "options": [
+        "I float di Python hanno meno precisione dei valori float64 di NumPy",
+        "Il ciclo for crea una copia completa della lista a ogni singolo passaggio",
+        "L'interprete esegue controlli di tipo e crea oggetti per ogni elemento",
+        "La funzione zip() ordina entrambe le liste di input prima di accoppiarne gli elementi"
+      ],
+      "correct": 2,
+      "explanation": "Entrambe le versioni fanno la stessa aritmetica su float a 64 bit. Il ciclo Python esegue circa dieci istruzioni bytecode per ogni elemento e crea un oggetto float per ogni risultato. NumPy esegue un unico ciclo compilato su valori grezzi da 8 byte."
+    },
+    {
+      "stage": "post",
+      "question": "La funzione def add(item, bucket=[]) aggiunge item a bucket e restituisce bucket. Chiami add(1) e poi add(2). Che cosa restituisce la seconda chiamata?",
+      "options": [
+        "[1]",
+        "[2, 1]",
+        "[2]",
+        "[1, 2]"
+      ],
+      "correct": 3,
+      "explanation": "Python valuta la lista predefinita una sola volta, quando esegue l'istruzione def. Entrambe le chiamate aggiungono elementi a quell'unica lista. Usa None come valore predefinito e crea la lista dentro la funzione."
+    },
+    {
+      "stage": "post",
+      "question": "Standardizzi le feature prima di addestrare un modello. Da dove devono venire le medie e le deviazioni standard?",
+      "options": [
+        "Solo dallo split di addestramento",
+        "Solo dallo split di test",
+        "Da ogni mini-batch preso singolarmente",
+        "Dagli split di addestramento e di test insieme"
+      ],
+      "correct": 0,
+      "explanation": "Le statistiche calcolate sullo split di test portano informazioni del test nell'addestramento, e il punteggio di test risulta troppo alto. Calcolale sullo split di addestramento e applica gli stessi valori allo split di test."
+    }
+  ]
+}

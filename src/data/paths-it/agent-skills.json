@@ -1,0 +1,31 @@
+{
+  "id": "agent-skills",
+  "title": "Ingegneria delle Agent Skill",
+  "summary": "Costruisci, instrada, metti in sicurezza, valuta, impacchetta e verifica le Agent Skill in host reali.",
+  "prerequisites": [
+    {
+      "title": "File, Python e riga di comando",
+      "description": "Sai modificare un file di testo, ispezionare una directory ed eseguire un comando Python. Non serve esperienza con framework per agent."
+    },
+    {
+      "title": "Node.js, npx e Python 3 per i laboratori reali",
+      "description": "I checkpoint di installazione e degli script inclusi richiedono comandi node, npx e python3 funzionanti. Il sito web e la documentazione restano un ripiego concettuale quando questi comandi non sono disponibili."
+    },
+    {
+      "title": "Un host compatibile con le skill e un ambito di installazione",
+      "description": "Scegli un host di agent supportato e un ambito di skill scrivibile (progetto o utente) prima dell'installazione. Registra host, ambito e percorso di installazione esatti; non dedurre il rilevamento dal successo dell'installer."
+    },
+    {
+      "title": "L'interfaccia degli strumenti",
+      "description": "Dagli un'occhiata prima se gli schemi degli strumenti e i confini degli effetti collaterali sono nuovi per te."
+    },
+    {
+      "title": "Progettazione degli schemi degli strumenti",
+      "description": "Dagli un'occhiata prima se non hai mai progettato contratti tipizzati per gli strumenti."
+    },
+    {
+      "title": "Tool poisoning e istruzioni non attendibili",
+      "description": "Prima della Lezione 26, spiega perché i metadati di skill e strumenti sono input non attendibile. La Lezione 15 è un ripasso facoltativo fuori da questo percorso di cinque lezioni, se questo controllo preliminare non è ancora confermato."
+    }
+  ]
+}

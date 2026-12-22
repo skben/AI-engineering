@@ -1,0 +1,90 @@
+{
+  "lesson": "20-agent-harness-loop-contract",
+  "title": "Agent Harness Loop Contract",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché modellare il loop dell'harness come macchina a stati esplicita invece che come while loop con flag?",
+      "options": [
+        "È l'unica forma di loop che il modello può chiamare tramite la sua API di tool",
+        "Evita la necessità di test, perché gli stati sono verificati staticamente",
+        "Permette all'harness di rifiutare le transizioni illegali in un unico punto",
+        "È più veloce su CPython perché il dispatch salta le ricerche dei flag"
+      ],
+      "correct": 2,
+      "explanation": "Una macchina a stati mette le regole di legalità in un'unica funzione di transizione. La stessa sequenza di input riproduce lo stesso stato, ed è ciò che rende possibile il replay della sessione."
+    },
+    {
+      "stage": "pre",
+      "question": "Cosa rappresenta un pull point nel loop?",
+      "options": [
+        "Un timer che scatta ogni N secondi per fare polling di nuovo input",
+        "Un punto in cui il loop cede il controllo e attende input dal chiamante",
+        "Un sottoscrittore di hook che modifica il payload prima di ogni chiamata",
+        "Una chiamata al modello che restituisce il nome di un tool e i suoi argomenti"
+      ],
+      "correct": 1,
+      "explanation": "I pull point sono ritorni, non eccezioni. Il chiamante recupera ciò che l'harness ha richiesto e chiama resume()."
+    },
+    {
+      "stage": "check",
+      "question": "Quale stato è l'unico pull point legale per una tool call?",
+      "options": [
+        "PLANNING",
+        "AWAITING_TOOL",
+        "EXECUTING",
+        "REFLECTING"
+      ],
+      "correct": 1,
+      "explanation": "Solo AWAITING_TOOL produce un pull point per un tool. EXECUTING vi transita quando un passo richiede un tool."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa succede quando un hook solleva HookAbort in before_tool_call?",
+      "options": [
+        "L'hook viene deregistrato e la tool call prosegue invariata",
+        "La tool call viene saltata, scatta on_error e segue REFLECTING",
+        "La sessione passa subito a DONE con un codice di errore",
+        "Il budget viene azzerato e il loop riparte dallo stato PLANNING"
+      ],
+      "correct": 1,
+      "explanation": "HookAbort annulla il dispatch del tool in corso, fa scattare on_error con il motivo dell'abort e il loop continua."
+    },
+    {
+      "stage": "check",
+      "question": "Perché hook ed eventi sono tenuti come responsabilità separate?",
+      "options": [
+        "Perché i tipi di evento sono byte mentre i nomi degli hook sono stringhe semplici",
+        "Gli hook possono modificare o interrompere, mentre gli eventi sono solo osservazionali",
+        "Perché lo script di audit vieta i sottoscrittori sul bus degli eventi",
+        "Perché il log degli eventi non può memorizzare dict o payload annidati"
+      ],
+      "correct": 1,
+      "explanation": "Gli hook cambiano il comportamento. Gli eventi lo descrivono. Mescolarli accoppia policy e telemetria, ed è il bug che vogliamo evitare."
+    },
+    {
+      "stage": "post",
+      "question": "Quando il budget di wall-clock viene superato, qual è lo stato successivo?",
+      "options": [
+        "DONE — la sessione viene terminata e il log degli eventi viene svuotato",
+        "IDLE — viene restituito un pull point con il motivo budget_exceeded",
+        "PLANNING — viene redatto un nuovo piano con un tetto di budget ridotto",
+        "EXECUTING — il loop ritenta l'ultima tool call dopo una pausa"
+      ],
+      "correct": 1,
+      "explanation": "L'esaurimento del budget è uno yield. L'harness passa a IDLE, fa scattare on_budget_exceeded e restituisce una PullRequest, così il chiamante può decidere se estendere o chiudere."
+    },
+    {
+      "stage": "post",
+      "question": "Perché questa lezione sostituisce il planner con uno stub invece di chiamare un modello?",
+      "options": [
+        "Perché i modelli sono lenti da chiamare in locale e richiedono una macchina GPU dedicata",
+        "Per mantenere il contratto del loop testabile e deterministico prima di introdurre un modello",
+        "Per risparmiare token mentre i test della lezione girano ripetutamente nella pipeline CI",
+        "Perché i modelli non possono restituire tool call in un formato strutturato stabile"
+      ],
+      "correct": 1,
+      "explanation": "Fissare prima il contratto del loop permette alle lezioni successive di inserire planner, registry e dispatcher reali senza rinegoziare la macchina a stati."
+    }
+  ]
+}

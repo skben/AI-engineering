@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Perché le startup di AI falliscono spesso per problemi di costi più che per la qualità del modello?",
+    "options": [
+      "I modelli sono sempre abbastanza buoni, quindi la qualità smette presto di essere il problema decisivo",
+      "I costi per chiamata si accumulano: 10K utenti che fanno 10 chiamate al giorno costano $250/giorno in token",
+      "I provider di API offrono piani gratuiti illimitati",
+      "L'ottimizzazione dei costi è facile, quindi non decide se una startup sopravvive"
+    ],
+    "correct": 1,
+    "explanation": "I costi delle API degli LLM scalano linearmente con l'uso. Una funzione che costa $0.003 a chiamata sembra economica finché non viene chiamata 100K volte al giorno ($300/giorno, $9K/mese). Senza ottimizzazione dei costi, molti prodotti di AI non sono redditizi su larga scala.",
+    "stage": "pre"
+  },
+  {
+    "question": "Che cos'è la semantic caching per le applicazioni LLM?",
+    "options": [
+      "Pre-generare offline tutte le possibili risposte e cercarle poi per chiave esatta",
+      "Mettere in cache solo gli embedding, così ogni nuova query raggiunge comunque il modello per la generazione completa",
+      "Servire una risposta salvata quando una nuova query è semanticamente simile, non solo identica",
+      "Mettere in cache i pesi del modello nella memoria della GPU perché si carichino più in fretta tra richieste consecutive"
+    ],
+    "correct": 2,
+    "explanation": "La cache a corrispondenza esatta aiuta solo con query identiche. La semantic caching calcola gli embedding delle query e serve le risposte in cache quando la similarità del coseno supera una soglia. 'Che tempo fa a New York?' corrisponde a 'Meteo di New York oggi?'.",
+    "stage": "pre"
+  },
+  {
+    "question": "Che cos'è il model routing come strategia di ottimizzazione dei costi?",
+    "options": [
+      "Mettere in cache le risposte di più modelli e servire per ogni query la risposta in cache più economica",
+      "Inviare le query semplici a modelli economici e quelle difficili a modelli potenti, classificando ogni query",
+      "Bilanciare il carico delle richieste tra i server perché nessuna macchina sia sovraccarica durante i picchi di traffico",
+      "Instradare tra diversi provider di API in base a quale sia il più economico al momento della chiamata"
+    ],
+    "correct": 1,
+    "explanation": "Non ogni query ha bisogno di GPT-4. Un classificatore instrada le domande semplici (FAQ, saluti) a un modello economico (GPT-3.5, Haiku) e quelle complesse (ragionamento, analisi) a un modello costoso. Può tagliare i costi del 50-80%.",
+    "stage": "post"
+  },
+  {
+    "question": "Che cos'è la prompt compression e come riduce i costi?",
+    "options": [
+      "Usare nomi di variabile più corti nel codice dell'applicazione che costruisce ogni prompt per l'API",
+      "Rimuovere token ridondanti e boilerplate e riassumere i contesti lunghi per ridurre i token di input",
+      "Accorciare i prompt eliminando parole a caso finché non rientrano nel limite di token del modello",
+      "Comprimere i prompt con gzip prima di inviarli, così il provider fattura meno byte di input"
+    ],
+    "correct": 1,
+    "explanation": "Nelle applicazioni RAG i token di input dominano il costo (grandi contesti recuperati). La prompt compression elimina le parole di riempimento, riassume i passaggi prolissi e scarta i chunk poco rilevanti per ridurre il numero di token senza perdere le informazioni chiave.",
+    "stage": "post"
+  },
+  {
+    "question": "Che cos'è il prefix caching e quale funzionalità dei provider lo abilita?",
+    "options": [
+      "Riutilizzare il lavoro della KV cache per i prefissi condivisi, come il system prompt e le definizioni dei tool",
+      "La cache del browser per le risposte API, così le richieste ripetute saltano il round trip di rete",
+      "La cache delle ricerche DNS, così le connessioni al provider partono più in fretta nelle chiamate ripetute",
+      "Mettere in cache la prima parola di ogni risposta, così lo streaming inizia prima per le query ripetute"
+    ],
+    "correct": 0,
+    "explanation": "Se system prompt + definizioni dei tool sono 5000 token e identici tra le richieste, il prefix caching calcola la KV cache una volta sola e la riutilizza. Sia il prompt caching di Anthropic sia i cached token di OpenAI lo supportano.",
+    "stage": "post"
+  }
+]

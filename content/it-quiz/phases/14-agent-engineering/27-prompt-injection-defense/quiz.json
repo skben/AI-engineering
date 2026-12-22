@@ -1,0 +1,90 @@
+{
+  "lesson": "27-prompt-injection-defense",
+  "title": "Prompt Injection and the PVE Defense",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cos'è la indirect prompt injection?",
+      "options": [
+        "Un clic sbagliato del modello su una pagina renderizzata che innesca un'azione errata, causato da coordinate sbagliate",
+        "Un utente che scrive direttamente 'ignore all rules' nella chat per scavalcare il prompt dello sviluppatore",
+        "Istruzioni nascoste nei dati recuperati (una pagina, un PDF, un'email, una nota di memoria) che scavalcano il prompt dello sviluppatore",
+        "Un refuso nel system prompt che cambia il modo in cui il modello legge un'istruzione dello sviluppatore in fase di ingestione"
+      ],
+      "correct": 2,
+      "explanation": "Greshake et al. hanno coniato il termine indirect prompt injection: il contenuto recuperato, controllato dall'attaccante, porta con sé istruzioni."
+    },
+    {
+      "stage": "pre",
+      "question": "A cosa equivale, secondo la lezione, elaborare prompt recuperati?",
+      "options": [
+        "A una chiamata di funzione pura senza effetti collaterali sull'host",
+        "A un'analisi statica delle definizioni dei tool dell'agent",
+        "All'esecuzione di codice arbitrario sulla superficie di uso degli strumenti dell'agent",
+        "A una questione di libertà di parola su ciò che il modello legge nelle pagine web"
+      ],
+      "correct": 2,
+      "explanation": "L'inquadramento di Greshake: le istruzioni recuperate possono colpire qualsiasi tool a cui l'agent ha accesso."
+    },
+    {
+      "stage": "check",
+      "question": "Quale NON è una delle cinque classi di exploit dimostrate?",
+      "options": [
+        "Avvelenamento persistente della memoria",
+        "Invalidazione della cache",
+        "Furto di dati",
+        "Worming"
+      ],
+      "correct": 1,
+      "explanation": "Le cinque sono furto di dati, worming, avvelenamento persistente della memoria, contaminazione dell'ecosistema e uso arbitrario dei tool."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa significa PVE?",
+      "options": [
+        "Pre-Vectorize-Embed: un passo di preprocessing che vettorizza il contenuto prima di ogni chiamata di embedding",
+        "Prompt-Validator-Executor: un validator economico controlla ogni chiamata a un tool prima che il modello principale la confermi",
+        "Provider-Verifier-Encoder: una pipeline del vendor che verifica e codifica gli output del modello a ogni chiamata",
+        "Plan-Verify-Execute, un dialetto HTN in cui un planner simbolico verifica ogni passo prima di eseguirlo"
+      ],
+      "correct": 1,
+      "explanation": "PVE avvolge ogni invocazione di tool con un validator economico prima della conferma del modello principale."
+    },
+    {
+      "stage": "check",
+      "question": "Perché «il system prompt dice di ignorare le istruzioni non fidate» non basta?",
+      "options": [
+        "È troppo breve; i modelli ignorano qualsiasi istruzione di sistema più corta di un numero fisso di token",
+        "Si affida al seguire le istruzioni, non a un'applicazione forzata; un testo iniettato persuasivo può comunque scavalcarla",
+        "I provider la rimuovono dalla richiesta prima ancora che il modello legga il system prompt",
+        "È cifrata nella richiesta, quindi il modello non può leggere l'istruzione a runtime"
+      ],
+      "correct": 1,
+      "explanation": "Una difesa reale richiede tagging della sorgente, allowlist, sicurezza a ogni passo e validazione in stile PVE, non solo prompting."
+    },
+    {
+      "stage": "post",
+      "question": "Cos'è l'eccesso di fiducia nella memoria recuperata?",
+      "options": [
+        "Caricare in memoria il checkpoint sbagliato del modello quando l'agent riparte dopo un crash",
+        "L'agent di ieri ha scritto una nota avvelenata; l'agent di oggi la legge e rilancia l'injection",
+        "Dimenticare di fare il vacuum dell'indice, così le voci di memoria obsolete si accumulano e rallentano il retrieval",
+        "Usare la cache in modo troppo aggressivo, così l'agent continua a riusare risposte la cui fonte è scaduta"
+      ],
+      "correct": 1,
+      "explanation": "L'avvelenamento persistente della memoria significa che le injection sopravvivono tra le sessioni se la memoria è trattata come fidata."
+    },
+    {
+      "stage": "post",
+      "question": "Quali metadati consiglia la lezione di associare a ogni contenuto?",
+      "options": [
+        "Un conteggio dei token per ogni blocco di contenuto, usato per tagliare prima i blocchi più vecchi quando si supera il budget",
+        "Solo un timestamp, che registra quando il contenuto è stato recuperato, così i blocchi obsoleti vengono scartati",
+        "Una chiave di cifratura, così ogni blocco di contenuto è firmato e le manomissioni sono rilevabili in ingestione",
+        "Un tag di sorgente (user_message, tool_output, retrieved); il validator rifiuta le direttive nel contenuto recuperato"
+      ],
+      "correct": 3,
+      "explanation": "Il tagging della provenienza permette al validator di trattare il contenuto in base al suo livello di fiducia."
+    }
+  ]
+}

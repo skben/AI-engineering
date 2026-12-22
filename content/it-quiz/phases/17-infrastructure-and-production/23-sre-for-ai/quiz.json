@@ -1,0 +1,78 @@
+{
+  "lesson": "23-sre-for-ai",
+  "title": "SRE for AI — Multi-Agent Incident Response, Runbooks, Predictive Detection",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale struttura multi-agent raccomanda la lezione per l'SRE applicato all'AI?",
+      "options": [
+        "Selezione casuale di uno di tre agent specialisti per incidente, senza fase di sintesi o revisione",
+        "Un supervisor divide l'incidente tra agent per log, metriche e runbook, poi sintetizza per un umano",
+        "Un unico agent monolitico che gestisce ricerca nei log, query sulle metriche, consultazione dei runbook e rimedio in un solo prompt",
+        "Due agent in serie senza supervisor, con il primo che passa il proprio output grezzo al secondo"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale insieme di rimedi automatici la lezione considera sicuro?",
+      "options": [
+        "Modificare le policy IAM per concedere all'agent qualunque accesso extra serva in quel momento a un incidente",
+        "Alterare i database eseguendo correzioni di schema e riparazioni dei dati proposte dall'agent durante il triage",
+        "Riprogettare la topologia dei servizi spostando servizi tra cluster per alleggerire il carico",
+        "Riavviare un pod, annullare uno specifico deploy, scalare un pool entro limiti definiti, abilitare un flag pre-approvato"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Come usa NeuBird Hawkeye la valutazione avversariale per filtrare le cause radice allucinate?",
+      "options": [
+        "Sceglie sempre la risposta del modello con confidenza più alta, poi scarta del tutto l'analisi dell'altro modello",
+        "Esegue due volte lo stesso modello sullo stesso input e tiene la causa radice che entrambe le esecuzioni ripetono",
+        "Due modelli analizzano in modo indipendente; l'accordo indica alta confidenza, il disaccordo viene passato a un umano",
+        "Usa un addestramento in stile GAN, con un modello generatore che impara a ingannare un discriminatore di cause radice"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale problema risolve la memoria operativa nell'SRE applicato all'AI?",
+      "options": [
+        "La perdita di conoscenza tacita con il turnover: runbook e post-mortem stanno in un database vettoriale che gli agent interrogano",
+        "Il filtraggio dell'egress di rete, ricordando quali domini in uscita ogni incidente passato ha dovuto raggiungere",
+        "L'avvio a freddo dei pod di inferenza, tenendo i pesi del modello caldi in memoria tra incidenti distinti",
+        "L'attribuzione del costo dei token, ricordando a quale team fatturare ogni chiamata al modello tra le sessioni"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale risultato del MIT 2025 cita la lezione per la previsione pre-incidente?",
+      "options": [
+        "La previsione resta irrisolta, senza alcun modello che batta un semplice alert a soglia",
+        "100% di previsione con 1 secondo di anticipo",
+        "89% dei guasti previsto con 10-15 minuti di anticipo da log, temperature delle GPU ed errori API",
+        "10% senza alcun anticipo"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale vincolo operativo sottolinea la lezione sul rilevamento predittivo?",
+      "options": [
+        "Le previsioni sostituiscono i runbook, dato che un guasto previsto non ha più bisogno di una procedura scritta",
+        "Le previsioni senza attuazione sono solo dashboard; la domanda è quale azione attivano",
+        "Le previsioni non dovrebbero mai essere collegate ad azioni",
+        "Le previsioni sono accurate, quindi basta che un umano confermi ogni alert prima che faccia scattare la reperibilità"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

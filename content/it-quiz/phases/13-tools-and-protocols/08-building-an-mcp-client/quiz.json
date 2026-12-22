@@ -1,0 +1,78 @@
+{
+  "lesson": "08-building-an-mcp-client",
+  "title": "Building an MCP Client: Discovery, Routing, and Dual-Era Fallback",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa dovrebbe inviare per primo un client stdio dual-era?",
+      "options": [
+        "Mcp-Session-Id",
+        "server/discover",
+        "initialize",
+        "HTTP GET"
+      ],
+      "correct": 1,
+      "explanation": "Il probe di discovery crea un confine netto tra i metadati per richiesta moderni e l'inizializzazione legacy."
+    },
+    {
+      "stage": "check",
+      "question": "Un probe di discovery restituisce -32022 con una versione supportata da entrambe le parti. Cosa dovrebbe fare il client?",
+      "options": [
+        "Ritentare la discovery con la versione supportata",
+        "Inviare initialize e ripiegare sul legacy",
+        "Aprire uno stream HTTP GET verso il server",
+        "Ignorare il server e segnarlo come fallito"
+      ],
+      "correct": 0,
+      "explanation": "-32022 è una prova riconosciuta di era moderna, quindi il client resta moderno e riprova."
+    },
+    {
+      "stage": "check",
+      "question": "Quale condizione è sufficiente per selezionare l'era legacy?",
+      "options": [
+        "Un qualsiasi errore -32601",
+        "Il peer è in allowlist e un probe initialize con limiti restituisce un risultato legacy valido",
+        "Il peer compare in una allowlist legacy, senza bisogno di un probe initialize per confermarlo",
+        "Un timeout della discovery da solo, perché si presume che i server lenti parlino l'era legacy"
+      ],
+      "correct": 1,
+      "explanation": "L'allowlist consente un probe, ma solo un risultato initialize positivo e strutturalmente valido per una revisione legacy configurata dimostra l'era legacy."
+    },
+    {
+      "stage": "check",
+      "question": "Come dovrebbe gestire un client due tool chiamati search?",
+      "options": [
+        "Sovrascriverne uno con l'altro in silenzio",
+        "Fidarsi dell'ordine di avvio per scegliere il vincitore",
+        "Aggiungere un prefisso o rifiutare, secondo una policy dichiarata",
+        "Creare una sessione di protocollo per ogni tool"
+      ],
+      "correct": 2,
+      "explanation": "Un prefisso esplicito o il rifiuto mantengono il routing visibile e deterministico."
+    },
+    {
+      "stage": "post",
+      "question": "Un risultato legacy omette resultType dopo che il client ha negoziato un'era legacy. Come viene interpretato?",
+      "options": [
+        "Come input_required",
+        "Come complete",
+        "Come errore di transport",
+        "Come server/discover"
+      ],
+      "correct": 1,
+      "explanation": "I client trattano un resultType assente nelle versioni precedenti del protocollo come complete."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa deve accadere dopo la perdita di un transport moderno prima che il routing riprenda?",
+      "options": [
+        "Riconnettersi, rifare la discovery e rielencare",
+        "Riprendere con Last-Event-ID",
+        "Rimandare Mcp-Session-Id",
+        "Riusare i vecchi metadati della connessione"
+      ],
+      "correct": 0,
+      "explanation": "Il client ricostruisce la contabilità del peer e ritenta solo le operazioni sicure con nuovi id di richiesta."
+    }
+  ]
+}

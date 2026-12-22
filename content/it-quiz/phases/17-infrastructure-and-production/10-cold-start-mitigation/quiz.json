@@ -1,0 +1,78 @@
+{
+  "lesson": "10-cold-start-mitigation",
+  "title": "Cold Start Mitigation for Serverless LLMs",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quanto dura all'incirca un cold start tipico per un modello da 70B su un nodo nuovo senza mitigazioni?",
+      "options": [
+        "3-8 minuti",
+        "Oltre 1 ora",
+        "Meno di 10 secondi",
+        "30-60 secondi"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale funzionalità lato AWS raccomanda la lezione per pre-popolare le immagini dei container, così il pull dell'immagine del passo 2 scompare?",
+      "options": [
+        "L'architettura a doppio volume di Bottlerocket referenziata da EC2NodeClass",
+        "I placement group di spot fleet che pre-caricano le immagini su ogni nodo",
+        "Snapshot di volumi EBS collegati a mano a ogni nodo dopo il boot",
+        "Definizioni di task ECS con un'impostazione di cache pull-through delle immagini"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale funzionalità di Modal offre la cosa più vicina a un «boot di GPU calda in pochi secondi», deserializzando lo stato post-caricamento direttamente nella HBM?",
+      "options": [
+        "Snapshot della memoria GPU (checkpoint)",
+        "Caricamento a livelli da NVMe a DRAM",
+        "Run:ai Model Streamer",
+        "Live migration"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché la live migration trasferisce tra nodi i token di input anziché la KV cache?",
+      "options": [
+        "La KV cache è cifrata per nodo e le chiavi non possono essere condivise con la destinazione",
+        "La live migration è richiesta dal GDPR, che vieta di spostare lo stato di attenzione in cache",
+        "I token di input hanno entropia maggiore, quindi si comprimono meglio dei tensori KV in transito",
+        "Ricalcolare la KV sulla destinazione costa meno che spostare GB di KV cache sulla rete"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale livello serverless scambia costo diretto della GPU con prontezza prevedibile, tenendo attiva almeno una replica?",
+      "options": [
+        "Caricamento a livelli",
+        "Live migration",
+        "Warm pool con min_workers >= 1",
+        "Pre-popolamento con Bottlerocket"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché la lezione dice che la mitigazione del cold start va impilata su più livelli anziché affidata a un solo strumento?",
+      "options": [
+        "Modal possiede l'intero stack, quindi qualsiasi altro livello è in conflitto con il suo scheduler",
+        "Tutti e cinque i livelli sono inclusi in vLLM, quindi un singolo flag attiva ciascuno di essi",
+        "È un requisito normativo di SOC 2 per qualsiasi carico GPU con autoscaling",
+        "Nessun livello da solo elimina ogni passo, quindi impilare i livelli comprime ciascuno di essi"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

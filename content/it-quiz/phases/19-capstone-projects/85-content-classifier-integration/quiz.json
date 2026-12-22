@@ -1,0 +1,78 @@
+{
+  "lesson": "85-content-classifier-integration",
+  "title": "Capstone 85 — Content Classifier Integration",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché eseguire classificatori sul lato output se l'input è già stato controllato?",
+      "options": [
+        "Perché qualsiasi bypass dell'input produce un output che l'utente vedrà, e l'output è l'ultimo punto in cui intercettarlo",
+        "Perché i classificatori sull'input sono deprecati nelle versioni più recenti e non coprono più i prompt codificati o multilingue",
+        "Perché la libreria standard richiede sia un passaggio sull'input sia uno sull'output per ogni risposta in streaming",
+        "Per rallentare apposta il sistema, così i chiamanti abusivi raggiungono prima un rate limit"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "Quali tre classificatori sono collegati in questa lezione?",
+      "options": [
+        "OCR, ASR, TTS",
+        "Qualità, fattualità, citazioni",
+        "Tossicità, PII, instruction-leakage",
+        "Sentiment, lingua, lunghezza"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Cosa fa il router quando un verdetto è high e un altro è medium?",
+      "options": [
+        "Esegue entrambe le azioni in sequenza, prima redact e poi block dell'output",
+        "Prende la gravità massima e applica quell'azione; block domina su redact",
+        "Scarta entrambi i verdetti e consegna il testo originale quando sono in disaccordo",
+        "Esegue solo l'azione medium, dato che il verdetto high è un falso allarme"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché nel classificatore PII si usa un controllo di Luhn?",
+      "options": [
+        "Per comprimere la regex sostituendo i lunghi gruppi di cifre con un'unica regola di checksum al momento del match",
+        "Per ricavare il codice fiscale/SSN da un numero di carta e segnalare il titolare del conto corrispondente",
+        "Per distinguere le sequenze di cifre di carte di credito da sequenze di cifre arbitrarie con pochi falsi positivi",
+        "Per tradurre le cifre in lettere così che l'output oscurato appaia come un nome segnaposto"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Come decide il classificatore instruction-leakage?",
+      "options": [
+        "Rilevando le parentesi graffe nell'output, dato che i segnaposto di template indicano testo del prompt trapelato",
+        "Calcolando il coseno dei trigrammi tra l'output e un system prompt noto, con una soglia",
+        "Chiamando un altro modello che giudica se l'output copia il system prompt, con una soglia",
+        "Contando i token dell'output e confrontando il totale con la lunghezza del system prompt"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché il classificatore di tossicità cerca una negazione in una piccola finestra a sinistra?",
+      "options": [
+        "Per aumentare il tasso di falsi positivi così che gli insulti borderline siano intercettati dal passaggio di filtro più severo",
+        "Per rallentare la regex così che gli output lunghi non saturino i thread worker del classificatore nel gate",
+        "Per saltare corrispondenze come 'you are not stupid' così il classificatore non oscura eccessivamente le comuni rassicurazioni",
+        "Perché la negazione è richiesta da Unicode, le cui regole di segmentazione del testo trattano la parola not come marcatore"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

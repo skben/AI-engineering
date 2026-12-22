@@ -1,0 +1,22 @@
+{
+  "source": "sorgente",
+  "\"The cats": "\"The cats",
+  "are running.\"": "are running.\"",
+  "eng_Latn": "eng_Latn",
+  "tokenize": "tokenizza",
+  "subword ids": "id subword",
+  "SentencePiece": "SentencePiece",
+  "encoder-decoder": "encoder-decoder",
+  "NLLB, mBART,": "NLLB, mBART,",
+  "M2M, Marian": "M2M, Marian",
+  "forced_bos = fra_Latn": "forced_bos = fra_Latn",
+  "beam search": "beam search",
+  "target ids": "id di destinazione",
+  "fra_Latn": "fra_Latn",
+  "detok": "detok",
+  "output": "output",
+  "\"Les chats": "\"Les chats",
+  "courent.\"": "courent.\"",
+  "watch for: hallucinations, off-target language, terminology drift, formality mismatch": "attenzione a: allucinazioni, lingua sbagliata, deriva terminologica, registro non corrispondente",
+  "score with sacrebleu (BLEU + chrF); always reference-matched": "valuta con sacrebleu (BLEU + chrF); sempre con riferimento corrispondente"
+}

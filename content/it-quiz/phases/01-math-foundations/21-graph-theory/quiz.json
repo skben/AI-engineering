@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa rappresenta A[i][j] = 1 nella matrice di adiacenza?",
+      "options": [
+        "Il nodo i ha grado j",
+        "Il nodo i e il nodo j hanno la stessa etichetta",
+        "Il cammino minimo da i a j ha lunghezza 1",
+        "C'è un arco dal nodo i al nodo j"
+      ],
+      "correct": 3,
+      "explanation": "La matrice di adiacenza è la rappresentazione fondamentale di un grafo. A[i][j] = 1 significa che c'è un arco che collega il nodo i al nodo j. Nei grafi non orientati la matrice è simmetrica (A[i][j] = A[j][i])."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale struttura dati usa la BFS e che cosa trova?",
+      "options": [
+        "Uno stack; trova le componenti connesse",
+        "Una coda; trova i cammini minimi nei grafi non pesati",
+        "Una coda di priorità; trova l'albero ricoprente minimo",
+        "Una hash map; trova i nodi duplicati"
+      ],
+      "correct": 1,
+      "explanation": "La BFS usa una coda (FIFO) per esplorare tutti i vicini a distanza k prima di passare alla distanza k+1. Questo garantisce che la prima volta che un nodo viene scoperto, lo si raggiunge tramite un cammino minimo dalla sorgente."
+    },
+    {
+      "stage": "post",
+      "question": "Quanti autovalori nulli ha il laplaciano L = D - A di un grafo connesso?",
+      "options": [
+        "Nessuno",
+        "Tanti quanti i nodi",
+        "Tanti quanti gli archi",
+        "Esattamente uno"
+      ],
+      "correct": 3,
+      "explanation": "Il numero di autovalori nulli del laplaciano è uguale al numero di componenti connesse. Un grafo connesso ha esattamente una componente connessa, quindi esattamente un autovalore nullo. Un grafo con k pezzi disconnessi ha k autovalori nulli."
+    },
+    {
+      "stage": "post",
+      "question": "Nel message passing di una GNN, che cosa calcola h_v^(k+1) = sigma(W * mean({h_u^(k) : u in neighbors(v)}))?",
+      "options": [
+        "Il punteggio PageRank del nodo v dopo k+1 iterazioni della potenza sulla matrice di adiacenza del grafo",
+        "Il cammino minimo da v a tutti gli altri nodi, trovato rilassando gli archi vicini layer per layer",
+        "Un nuovo vettore per v ottenuto dalla media delle feature dei vicini, da pesi appresi e da una non linearità",
+        "Il grado del nodo v al layer k+1, calcolato come somma delle feature dei suoi vicini"
+      ],
+      "correct": 2,
+      "explanation": "Ogni nodo raccoglie le feature dei vicini (aggregazione con la media), le moltiplica per una matrice di pesi appresa W e applica una funzione di attivazione sigma. Dopo k round, ogni nodo contiene informazioni dal suo vicinato a k passi."
+    },
+    {
+      "stage": "post",
+      "question": "Come usa lo spectral clustering il vettore di Fiedler (l'autovettore del secondo autovalore più piccolo di L)?",
+      "options": [
+        "I nodi con le voci più grandi nel vettore di Fiedler formano un cluster e gli altri ne formano un secondo",
+        "Il vettore di Fiedler viene usato come peso degli archi tra nodi vicini nel grafo",
+        "I nodi con voci di Fiedler positive formano un gruppo e quelli con voci negative l'altro",
+        "Il vettore di Fiedler determina il numero di cluster in base a quante volte cambia segno"
+      ],
+      "correct": 2,
+      "explanation": "Il vettore di Fiedler codifica la funzione non banale più liscia sul grafo. I nodi nello stesso cluster fortemente connesso ricevono valori simili, mentre i nodi separati da un collo di bottiglia ricevono valori di segno opposto. La divisione per segno partiziona il grafo in due cluster."
+    }
+  ]
+}

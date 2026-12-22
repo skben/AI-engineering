@@ -1,0 +1,67 @@
+[
+  {
+    "id": "linreg-pre-1",
+    "stage": "pre",
+    "question": "Cosa controlla il learning rate nella discesa del gradiente?",
+    "options": [
+      "Il numero di feature usate dal modello",
+      "La dimensione di ogni passo di aggiornamento dei parametri",
+      "Il rapporto tra dati di addestramento e dati di test",
+      "Per quante epoch viene addestrato il modello"
+    ],
+    "correct": 1,
+    "explanation": "Il learning rate è uno scalare che controlla di quanto cambiano i pesi a ogni passo della discesa del gradiente. Se è troppo grande si diverge, se è troppo piccolo la convergenza è lenta."
+  },
+  {
+    "id": "linreg-pre-2",
+    "stage": "pre",
+    "question": "Cosa significa R-quadro = 0 per un modello di regressione?",
+    "options": [
+      "Il modello non fa meglio che predire sempre la media",
+      "Il modello si adatta a ogni valore target con residuo nullo",
+      "Il modello non ha ancora finito di convergere durante l'addestramento",
+      "Il modello produce residui negativi per ogni campione"
+    ],
+    "correct": 0,
+    "explanation": "R-quadro = 0 significa che il modello non spiega nessuna parte della varianza del target. Si comporta esattamente come se predicesse ogni volta la media."
+  },
+  {
+    "id": "linreg-post-1",
+    "stage": "post",
+    "question": "Perché lo scaling delle feature è importante per la discesa del gradiente nella regressione lineare multipla?",
+    "options": [
+      "Garantisce che la discesa del gradiente trovi il minimo globale",
+      "Elimina la necessità di scegliere un learning rate o uno schedule",
+      "Riduce il numero di feature che il modello deve adattare",
+      "Rende la superficie del costo più rotonda e la convergenza più rapida"
+    ],
+    "correct": 3,
+    "explanation": "Quando le feature hanno scale molto diverse, la superficie del costo diventa allungata. La discesa del gradiente richiede molti più passi per convergere. Standardizzare le feature rende la superficie più sferica."
+  },
+  {
+    "id": "linreg-post-2",
+    "stage": "post",
+    "question": "L'equazione normale fornisce direttamente i pesi ottimali. Perché preferire invece la discesa del gradiente?",
+    "options": [
+      "La discesa del gradiente richiede meno memoria di quella per memorizzare i dati",
+      "La discesa del gradiente dà sempre una loss più bassa della forma chiusa",
+      "L'equazione normale vale per la regressione logistica, non per quella lineare",
+      "Invertire la matrice costa O(n^3) nelle feature, troppo lento su larga scala"
+    ],
+    "correct": 3,
+    "explanation": "L'equazione normale richiede di invertire X^T * X, che costa O(n^3) nel numero di feature. Con molte feature la discesa del gradiente è più efficiente."
+  },
+  {
+    "id": "linreg-post-3",
+    "stage": "post",
+    "question": "Un modello di regressione polinomiale di grado 10 si adatta perfettamente ai dati di addestramento (R^2 = 1.0) ma ha R^2 = 0.3 sui dati di test. Cosa dovresti fare?",
+    "options": [
+      "Aumentare il grado del polinomio a 20 per un adattamento ancora migliore all'addestramento",
+      "Raccogliere meno dati di addestramento così il modello ha meno da memorizzare",
+      "Abbassare il grado o aggiungere la regolarizzazione Ridge per contenere l'overfitting",
+      "Eliminare il test set e riportare come risultato l'R^2 di addestramento"
+    ],
+    "correct": 2,
+    "explanation": "Un adattamento perfetto in addestramento con uno scarso adattamento sul test è overfitting. La soluzione è ridurre la complessità (grado del polinomio più basso) o aggiungere regolarizzazione per penalizzare i pesi grandi."
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "eval-pre-1",
+    "stage": "pre",
+    "question": "Perché non dovresti mai regolare gli iperparametri in base alle prestazioni sul test set?",
+    "options": [
+      "Regolare sui risultati del test fa trapelare il test set e rende privi di significato i punteggi riportati",
+      "Gli iperparametri non si possono cambiare dopo la fine della prima esecuzione di addestramento",
+      "Il test set ha sempre un insieme di feature diverso da quello di addestramento",
+      "Il test set è troppo piccolo per stime affidabili dopo diverse esecuzioni di tuning"
+    ],
+    "correct": 0,
+    "explanation": "Ogni volta che modifichi il modello in base alle prestazioni sul test, fai trapelare informazione del test nelle tue decisioni di modellazione. Il test set va usato una sola volta, alla fine, per ottenere una stima non distorta."
+  },
+  {
+    "id": "eval-pre-2",
+    "stage": "pre",
+    "question": "Un dataset ha il 95% di campioni negativi e il 5% di positivi. Un modello predice 'negativo' per ogni campione. Qual è la sua accuratezza?",
+    "options": [
+      "0%",
+      "95%",
+      "50%",
+      "5%"
+    ],
+    "correct": 1,
+    "explanation": "Accuratezza = predizioni corrette / totale = 950/1000 = 95%. Questo mostra perché l'accuratezza è fuorviante con dati sbilanciati: un modello inutile sembra ottimo."
+  },
+  {
+    "id": "eval-post-1",
+    "stage": "post",
+    "question": "Nella cross-validation K-fold con K=5, quante volte ogni punto dati viene usato per la validazione?",
+    "options": [
+      "Esattamente una volta",
+      "5 volte",
+      "Dipende dal seed casuale",
+      "Mai: tutti i dati sono usati per l'addestramento"
+    ],
+    "correct": 0,
+    "explanation": "Nella CV K-fold i dati sono divisi in K fold uguali. Ogni fold è usato come validation set esattamente una volta, mentre i restanti K-1 fold servono per l'addestramento."
+  },
+  {
+    "id": "eval-post-2",
+    "stage": "post",
+    "question": "Una learning curve mostra score di addestramento = 0.95 e score di validazione = 0.60, senza miglioramenti con più dati. Cosa dovresti provare?",
+    "options": [
+      "Aumentare il learning rate",
+      "Usare un modello più semplice o aggiungere regolarizzazione per ridurre la varianza (overfitting)",
+      "Rimuovere il validation set per dare al modello più dati di addestramento",
+      "Raccogliere più dati di addestramento"
+    ],
+    "correct": 1,
+    "explanation": "Un ampio divario tra score di addestramento (alto) e di validazione (basso) indica alta varianza (overfitting). La soluzione è un modello più semplice, più regolarizzazione o tecniche come il dropout, non più dati se il divario persiste."
+  },
+  {
+    "id": "eval-post-3",
+    "stage": "post",
+    "question": "AUC-ROC = 0.5 per un classificatore binario. Cosa indica?",
+    "options": [
+      "Il modello separa perfettamente le due classi a ogni soglia",
+      "Il modello ordina i positivi sopra i negativi non meglio di una scelta casuale",
+      "Il modello ha un tasso di falsi positivi del 50% alla soglia predefinita",
+      "Il modello ha precisione e recall uguali alla sua soglia migliore"
+    ],
+    "correct": 1,
+    "explanation": "AUC-ROC = 0.5 significa che il ranking di esempi positivi e negativi del modello non è migliore del caso. AUC = 1.0 sarebbe una separazione perfetta. La metrica non dipende dalla soglia."
+  }
+]

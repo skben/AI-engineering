@@ -1,0 +1,47 @@
+{
+  "id": "forward-deployed-ai-engineer",
+  "title": "Deploy dell'AI presso il cliente",
+  "summary": "Scopri il workflow di un cliente, riduci le ipotesi più rischiose e porta un sistema di AI utile attraverso misurazione e rollout.",
+  "decisionPrompt": "Vuoi scoprire il workflow di un cliente, dimostrare una soluzione mirata e portarla in un rollout misurato?",
+  "responsibilities": [
+    "Osserva il workflow reale e definisci il risultato insieme agli utenti.",
+    "Mappa ipotesi, vincoli, dipendenze e rischi di fallimento.",
+    "Costruisci la più piccola fetta verticale in grado di testare l'affermazione centrale.",
+    "Definisci metriche di successo, controlli di rollout e cicli di feedback."
+  ],
+  "goodFitIf": [
+    "Vuoi lavorare a stretto contatto con gli utenti e in ambienti operativi ambigui.",
+    "Ti piace muoverti tra scoperta, implementazione, valutazione e rollout.",
+    "Sai spiegare i compromessi sia a stakeholder tecnici sia a quelli operativi."
+  ],
+  "portfolio": {
+    "title": "Pilota cliente misurato",
+    "description": "Trasforma un workflow documentato in un pilota mirato, con evidenze esplicite, controlli di rilascio e un piano di feedback."
+  },
+  "stages": [
+    {
+      "id": "common-core",
+      "title": "Nucleo comune",
+      "outcome": "Inquadra risultato per il cliente, workflow, ipotesi e il più piccolo test utile.",
+      "artifact": "Un brief del workflow con risultato, evidenze, ipotesi, rischi e una specifica eseguibile della fetta."
+    },
+    {
+      "id": "role-practice",
+      "title": "Pratica del ruolo",
+      "outcome": "Costruisci e valuta il sistema di AI mirato rispetto a criteri di successo espliciti.",
+      "artifact": "Una fetta verticale funzionante con set di valutazione, baseline e scorecard di successo."
+    },
+    {
+      "id": "proof-project",
+      "title": "Progetto dimostrativo",
+      "outcome": "Scegli la fase di rilascio giusta e porta il pilota attraverso un'esposizione controllata.",
+      "artifact": "Un pilota misurato con gate di rilascio, condizioni di rollback e risultati registrati."
+    },
+    {
+      "id": "interview-readiness-evidence",
+      "title": "Colloquio ed evidenze di prontezza",
+      "outcome": "Mostra come evidenze e feedback degli utenti determinano l'iterazione successiva.",
+      "artifact": "Un caso di studio conciso che collega evidenze degli utenti, risultati del sistema, compromessi e la decisione successiva."
+    }
+  ]
+}

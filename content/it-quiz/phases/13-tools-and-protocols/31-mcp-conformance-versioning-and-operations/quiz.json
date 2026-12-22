@@ -1,0 +1,78 @@
+{
+  "lesson": "31-mcp-conformance-versioning-and-operations",
+  "title": "MCP Conformance Engineering: Versioning, Evidence, and Operations",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché una singola chiamata tools/list riuscita dell'SDK non è un'evidenza di conformance sufficiente?",
+      "options": [
+        "Il valore normalizzato può nascondere campi sul wire, comportamento di versione e risposte non valide",
+        "Gli SDK non possono chiamare direttamente gli strumenti MCP, quindi i loro risultati non contano come evidenza",
+        "Una chiamata riuscita seleziona l'era legacy, quindi il comportamento moderno non viene testato",
+        "La conformance si applica solo ai publisher del Registry, non ai gateway o ai client in questo caso"
+      ],
+      "correct": 0,
+      "explanation": "La conformance deve ispezionare la richiesta e la risposta grezze, l'era di versione selezionata, gli intermediari e la trasformazione dell'SDK."
+    },
+    {
+      "stage": "check",
+      "question": "Una sonda moderna restituisce l'errore JSON-RPC -32021. Cosa dovrebbe fare un client in grado di fare fallback?",
+      "options": [
+        "Inviare subito initialize per l'era legacy, poi riprovare la richiesta",
+        "Trattare il peer come offline e rimuoverlo dall'elenco dei server configurati",
+        "Restare nell'era moderna e correggere o segnalare la dichiarazione di capability mancante",
+        "Ignorare l'errore e riprovare senza capability nei metadati della richiesta"
+      ],
+      "correct": 2,
+      "explanation": "Un errore moderno riconosciuto dimostra un comportamento moderno. È un'evidenza di correzione, non un permesso di fare downgrade."
+    },
+    {
+      "stage": "check",
+      "question": "Come dovrebbe gestire un client moderno un risultato con resultType complete e un campo aggiuntivo sconosciuto?",
+      "options": [
+        "Cambiare resultType in input_required",
+        "Rifiutare ogni risultato che contiene una chiave sconosciuta, perché è richiesto un parsing rigoroso",
+        "Accettare il tipo di risultato noto e conservare o ignorare deliberatamente il campo extra in base al ruolo",
+        "Trattare il campo sconosciuto come un handshake legacy e passare all'era legacy"
+      ],
+      "correct": 2,
+      "explanation": "I campi additivi supportano la compatibilità in avanti. Sono diversi da un discriminatore di ciclo di vita sconosciuto."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la risposta JSON-RPC richiesta a una notifica senza id?",
+      "options": [
+        "Un risultato server/discover",
+        "Nessuna risposta JSON-RPC",
+        "Un risultato complete con contenuto null",
+        "Un errore con id null"
+      ],
+      "correct": 1,
+      "explanation": "Le notifiche sono unidirezionali. Il serializzatore finale del trasporto non deve emettere un successo né un errore JSON-RPC."
+    },
+    {
+      "stage": "post",
+      "question": "Quale evidenza dimostra meglio che un proxy ha preservato un errore di protocollo dell'origine?",
+      "options": [
+        "Evidenze redatte di stato e corpo in ingresso, origine ed egress, con digest",
+        "Uno screenshot della dashboard del gateway scattato mentre veniva restituito l'errore",
+        "La sola classe di eccezione dell'SDK, come intercettata dal codice applicativo del client",
+        "L'uptime del processo proxy, che mostra che è rimasto in esecuzione durante la richiesta"
+      ],
+      "correct": 0,
+      "explanation": "L'evidenza su tre confini rivela l'appiattimento dello stato, la riscrittura del corpo e l'hop esatto in cui il comportamento è cambiato."
+    },
+    {
+      "stage": "post",
+      "question": "Un candidato fallisce i transcript negativi e la versione precedente non ha evidenze di ammissione né di salute. Cosa dovrebbe fare il gate di rilascio?",
+      "options": [
+        "Selezionare la versione più recente del Registry come destinazione di rollback e rilasciarla",
+        "Promuovere perché i golden transcript sono passati, rimandando i fallimenti negativi",
+        "Fare rollback al pacchetto con tag latest, dato che è l'ultimo pubblicato",
+        "Bloccare il rilascio finché non è dimostrata una destinazione di rollback o un candidato corretto"
+      ],
+      "correct": 3,
+      "explanation": "Un rollback senza evidenze esatte di ammissione e salute è un altro rilascio non verificato, quindi l'azione sicura è bloccare."
+    }
+  ]
+}

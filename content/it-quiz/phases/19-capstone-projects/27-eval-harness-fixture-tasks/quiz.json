@@ -1,0 +1,78 @@
+{
+  "lesson": "phase-19/27-eval-harness-fixture-tasks",
+  "title": "Eval Harness with Fixture Tasks",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Prima di leggere la lezione: quale proprietà serve a un buon verificatore di eval per agent più di ogni altra?",
+      "options": [
+        "Determinismo tra le esecuzioni.",
+        "Velocità nell'ordine dei millisecondi.",
+        "Una spiegazione in linguaggio naturale del verdetto.",
+        "Copertura di ogni riga del codice del candidato."
+      ],
+      "correct": 0,
+      "explanation": "Il determinismo è ciò che rende rilevabile una regressione. Un verificatore non deterministico trasforma ogni rosso in un lancio di moneta."
+    },
+    {
+      "stage": "check",
+      "question": "Un candidato ottiene 3 successi su 5 campioni in un singolo task. Quale valore restituisce la formula pass@5 della lezione (arrotondato a due decimali)?",
+      "options": [
+        "0.75",
+        "1.00",
+        "0.99",
+        "0.60"
+      ],
+      "correct": 2,
+      "explanation": "pass@k = 1 - (1 - p)^k = 1 - (1 - 0.6)^5 = 1 - 0.4^5 = 1 - 0.01024 = 0.98976, che arrotondato dà 0.99. Il tasso grezzo per campione (0.6) è il valore indicato dall'opzione (d), ma la formula lo amplifica su k campioni. Lo stimatore non distorto della lezione 72 dà 1.00 per gli stessi conteggi, perché con n = k = 5 qualsiasi successo porta il valore a 1."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la lezione include nel report sia pass@1 sia pass@k?",
+      "options": [
+        "pass@1 è la versione supportata dal registro dei verificatori; pass@k è riservato a verificatori futuri.",
+        "pass@k può nascondere un modello raramente corretto, quindi pass@1 ancora la qualità al primo tentativo.",
+        "pass@1 è il valore che gli utenti vedono nella dashboard; pass@k serve per il debug interno.",
+        "pass@k e pass@1 sono matematicamente identici per k > 1."
+      ],
+      "correct": 1,
+      "explanation": "pass@k fa sembrare forti i modelli che azzeccano la risposta una volta su molti tentativi; pass@1 è il limite inferiore del primo tentativo. Riportare entrambi evita di esagerare i risultati."
+    },
+    {
+      "stage": "check",
+      "question": "L'harness chiama _prepare_scratch prima di ogni campione. Perché è importante per pass@k > 1?",
+      "options": [
+        "È rilevante solo per i verificatori shell che scrivono file su disco.",
+        "Evita race condition sulle directory temporanee condivise tra i worker.",
+        "È solo un'ottimizzazione delle prestazioni che scalda la cache dei file.",
+        "Fa partire ogni campione dalla configurazione con il bug, non dall'ultimo output."
+      ],
+      "correct": 3,
+      "explanation": "Senza uno scratch pulito, il campione N+1 parte dall'output del campione N. L'harness misurerebbe la «pulizia al secondo tentativo» invece del successo al primo tentativo."
+    },
+    {
+      "stage": "post",
+      "question": "Aggiungi un nuovo verificatore 'pytest_passes' che esegue pytest nella directory scratch. Su quale verificatore esistente dovresti basarlo?",
+      "options": [
+        "È impossibile esprimere pytest come verificatore.",
+        "shell_exit_zero, perché pytest segnala il successo con exit code 0.",
+        "file_equals, perché pytest scrive un file dei risultati.",
+        "regex_match, perché l'output di pytest contiene la parola 'passed'."
+      ],
+      "correct": 1,
+      "explanation": "pytest esce con 0 in caso di successo e con un valore diverso da zero in caso di fallimento. shell_exit_zero è la primitiva giusta. Il cablaggio in produzione instrada la chiamata attraverso la sandbox della lezione 26."
+    },
+    {
+      "stage": "post",
+      "question": "Un revisore chiede: «questa regressione è nel modello o nell'harness?». Quale artefatto risponde a questa domanda?",
+      "options": [
+        "Il SampleResult per task e per campione e il messaggio di dettaglio del verificatore",
+        "I file JSON delle fixture che definiscono ogni bug e i relativi unit test",
+        "La trascrizione della chain-of-thought dell'agent per il campione fallito",
+        "Il codice sorgente del registro dei verificatori e la sua recente cronologia git"
+      ],
+      "correct": 0,
+      "explanation": "Latenza per campione, dettaglio del verificatore ed esito pass/fail permettono il triage: stesse fixture ma verdetti diversi, quindi è cambiato il modello; stessi verdetti ma latenza diversa, quindi si è mosso qualcos'altro."
+    }
+  ]
+}

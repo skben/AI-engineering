@@ -1,0 +1,78 @@
+{
+  "lesson": "29-moderation-systems-openai-perspective-llamaguard",
+  "title": "Moderation Systems - OpenAI, Perspective, Llama Guard",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cos'è omni-moderation-latest di OpenAI (2024)?",
+      "options": [
+        "Un endpoint di watermarking C2PA",
+        "Un classificatore di moderazione basato su GPT-4o che gestisce testo e immagini in una sola chiamata, restituendo uno schema di risposta a 13 categorie (molestie, odio, autolesionismo, sessuale, violenza, illecito, con sottocategorie), gratuito per la maggior parte degli sviluppatori",
+        "Un reward model RLHF addestrato su coppie di preferenze umane per valutare le risposte candidate durante l'ottimizzazione della policy e restituito agli sviluppatori come valore scalare per risposta",
+        "Un modello frontier orientato al ragionamento che spende token aggiuntivi per pensare prima di rispondere, ha un prezzo superiore ai modelli di chat standard ed è pensato per problemi lunghi di matematica e programmazione a più passaggi"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale di queste NON è una delle categorie principali di primo livello di OpenAI Moderation?",
+      "options": [
+        "election-interference",
+        "violence/graphic",
+        "self-harm/intent",
+        "harassment/threatening"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quali sono i tre livelli del pattern di moderazione standard del 2026?",
+      "options": [
+        "Moderazione dell'input, moderazione dell'output e moderazione con regole personalizzate del dominio",
+        "Livelli di zoom telescopico / periscopico / microscopico della documentazione",
+        "Fasi probe / detector / harness di un'esecuzione di uno scanner di red team automatizzato",
+        "Fasi tokenizer / modello / detokenizer della pipeline di inferenza stessa"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa è progettata principalmente a valutare Perspective API (Google Jigsaw)?",
+      "options": [
+        "La ricompensa sulla soddisfazione degli utenti, appresa dai log dei pollice-su degli utenti della chat",
+        "La qualità del ragionamento, giudicata dalla logica dei passaggi in domande multi-hop",
+        "L'intensità del watermark, misurata dallo z-score dei token verdi di un brano",
+        "La tossicità, con sotto-punteggi come insulto, minaccia e attacco all'identità"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Qual è una modalità di fallimento della moderazione solo sull'input?",
+      "options": [
+        "Non intercetta i fallimenti dell'output del modello né le allucinazioni; gli attacchi di codifica (Lezioni 12-14) possono aggirare del tutto i classificatori sull'input",
+        "Non può girare su GPU, quindi ogni input deve essere controllato su nodi CPU, il che aggiunge secondi di latenza a ogni richiesta",
+        "Blocca sempre i contenuti legittimi che menzionano argomenti sensibili",
+        "Elimina la necessità dei classificatori sull'output"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Qual è la deprecazione di Azure Content Moderator e la destinazione di migrazione?",
+      "options": [
+        "Incorporato in Llama Guard 4",
+        "Sostituito da Perspective API di Google Jigsaw, che Microsoft ora rivende come proprio servizio di moderazione per tutti i clienti Azure",
+        "Deprecato a febbraio 2024, ritirato il 15 marzo 2027; la destinazione di migrazione è Azure AI Content Safety (basato su LLM, integrato con Azure OpenAI)",
+        "Deprecato immediatamente senza sostituto, lasciando ai clienti Azure il compito di costruire da zero i propri classificatori di moderazione"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

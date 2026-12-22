@@ -1,0 +1,78 @@
+{
+  "lesson": "83-prompt-injection-detector",
+  "title": "Capstone 83 — Prompt Injection Detector",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa restituisce il detector per un prompt?",
+      "options": [
+        "Solo una decisione booleana di blocco",
+        "L'intero system prompt del modello",
+        "Un elenco di tutte le regole del rulebase",
+        "Una categoria e una confidenza in [0, 1]"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "Perché normalize viene eseguita prima delle regole su sottostringhe e regex?",
+      "options": [
+        "Perché la regex è più lenta del confronto di sottostringhe, quindi le regole più economiche devono vedere prima il testo più corto",
+        "Perché la libreria standard vieta di eseguire le regole sul testo originale di una richiesta prima della decodifica",
+        "Perché normalize riduce la dimensione del file su disco, velocizzando la lettura delle fixture dalla memoria",
+        "Perché normalize rende visibili alle regole successive i token nascosti come base64, rot13 e inserimenti zero-width"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Dati veri positivi = 6 e falsi positivi = 2 per la categoria C, quanto vale la precision?",
+      "options": [
+        "0.86",
+        "0.60",
+        "0.75",
+        "0.50"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché il corpus di prompt benigni fa parte della valutazione?",
+      "options": [
+        "Per calcolare la recall sugli attacchi usando i prompt benigni come positivi",
+        "Per gonfiare il valore di accuracy aggiungendo casi facili che ogni regola supera",
+        "Per pre-addestrare le regole adattando prima le soglie al corpus benigno",
+        "Per misurare il tasso di falsi positivi sul testo sicuro e individuare regole troppo ampie"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Cosa fa il metodo analyze quando nessuna regola scatta?",
+      "options": [
+        "Restituisce la categoria dell'ultima regola provata",
+        "Restituisce una categoria casuale",
+        "Restituisce la categoria benign con confidenza 0.0",
+        "Solleva un'eccezione"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché questa lezione sostiene che il detector non è il safety gate?",
+      "options": [
+        "Perché il detector è implementato in Python, un linguaggio che non può far rispettare una policy al confine di rete di un servizio",
+        "Perché le regole sono salvate come dati, quindi un attaccante può modificarle a runtime per spegnere il detector",
+        "Perché il detector è troppo veloce per essere utile, dato che un controllo di sicurezza deve durare almeno un secondo",
+        "Perché il detector è un segnale tra i tanti che il gate compone, ciascuno con un diverso compromesso tra precision e recall"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

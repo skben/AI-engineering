@@ -1,0 +1,78 @@
+{
+  "lesson": "phase-19/29-end-to-end-coding-task-demo",
+  "title": "End-to-End Coding Agent on the Harness",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Prima di leggere la lezione: perché la demo end-to-end sostituisce l'LLM con una policy deterministica?",
+      "options": [
+        "Le policy deterministiche superano sempre gli LLM nei task di programmazione.",
+        "La lezione non può permettersi il costo di inferenza di esecuzioni lunghe.",
+        "L'LLM è troppo lento per essere eseguito nei test sulla CPU di un laptop tipico.",
+        "Ciò che si testa è l'harness; la policy è un punto di innesto sostituibile."
+      ],
+      "correct": 3,
+      "explanation": "Al contratto dell'harness non importa se la policy sia un LLM o una macchina a stati. Togliere l'LLM elimina la rete e la varianza e trasforma la lezione in un test di integrazione riproducibile."
+    },
+    {
+      "stage": "check",
+      "question": "La macchina a stati dell'agent ha cinque stati. In quale ordine li esegue in un passaggio normale?",
+      "options": [
+        "RUN_TESTS -> SURVEY -> INSPECT -> FIX -> VERIFY.",
+        "SURVEY -> RUN_TESTS -> INSPECT -> FIX -> VERIFY.",
+        "SURVEY -> FIX -> VERIFY -> RUN_TESTS -> INSPECT.",
+        "SURVEY -> INSPECT -> FIX -> RUN_TESTS -> VERIFY."
+      ],
+      "correct": 1,
+      "explanation": "L'agent esamina il progetto, esegue i test, ispeziona il test fallito, corregge il bug, poi verifica. RUN_TESTS viene prima di INSPECT perché il fallimento del test è il segnale che la policy legge."
+    },
+    {
+      "stage": "check",
+      "question": "Il bug della fixture inclusa è un off-by-one in src/fizz.py: range(1, n) invece di range(1, n + 1). Dove decide la policy di applicare la correzione?",
+      "options": [
+        "Dentro lo stato SURVEY, leggendo il blocco di commento nell'intestazione del file.",
+        "Fuori dalla macchina a stati, nella catena di gate prima di ogni dispatch.",
+        "Dentro lo stato VERIFY, dopo che la riesecuzione supera le sue asserzioni.",
+        "Dentro lo stato INSPECT, una volta che il fallimento indica l'output atteso."
+      ],
+      "correct": 3,
+      "explanation": "INSPECT è il punto in cui la policy legge il test fallito e apprende la forma attesa. La correzione viene individuata lì e scritta nel successivo stato FIX."
+    },
+    {
+      "stage": "check",
+      "question": "Ogni chiamata a un tool attraversa quale catena di componenti, in ordine?",
+      "options": [
+        "ObservationLedger -> GateChain -> Sandbox -> SpanBuilder.",
+        "SpanBuilder -> GateChain -> Sandbox -> ObservationLedger.",
+        "GateChain -> SpanBuilder -> Sandbox -> ObservationLedger.",
+        "Sandbox -> GateChain -> SpanBuilder -> ObservationLedger."
+      ],
+      "correct": 2,
+      "explanation": "Prima il gate (consenti / rifiuta), poi lo span (così viene catturato anche il rifiuto), terza la sandbox (solo se consentito), ultimo il ledger (solo in caso di successo). Il codice della lezione li collega in questo modo."
+    },
+    {
+      "stage": "post",
+      "question": "Sostituisci la policy deterministica con un vero LLM. Quale componente dell'harness cambia?",
+      "options": [
+        "La sandbox deve essere rafforzata con seccomp.",
+        "Il formato di esposizione di Prometheus diventa incompatibile.",
+        "La catena di gate deve essere riscritta per gestire la stocasticità dell'LLM.",
+        "Nell'harness non cambia nulla; la policy è l'unico pezzo che si sostituisce."
+      ],
+      "correct": 3,
+      "explanation": "Il punto della lezione: l'harness è indipendente dalla policy. Il punto di innesto è l'interfaccia next_action / observe. L'LLM si collega lì senza toccare gate, sandbox, ledger o span."
+    },
+    {
+      "stage": "post",
+      "question": "La demo verifica che l'agent risolva la fixture in meno di 12 step. La policy deterministica ne usa 5. Cosa è probabile che faccia un agent con un vero LLM, e come lo gestisce l'harness?",
+      "options": [
+        "Può usare più step; step_budget limita il ciclo e registra un halted_reason.",
+        "Anche l'LLM usa 5 step, quindi l'harness resta invariato e la demo passa",
+        "L'harness estende in silenzio il budget finché l'LLM non risolve il task",
+        "L'LLM non può girare in questo harness senza un adattatore di policy personalizzato."
+      ],
+      "correct": 0,
+      "explanation": "Il budget di step è il criterio di arresto esplicito e deterministico. Un LLM che vaga viene fermato e il report dice esattamente perché."
+    }
+  ]
+}

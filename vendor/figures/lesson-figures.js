@@ -1238,21 +1238,20 @@
     'rag-chunking': ragChunking
   };
 
-  // Chinese caption swap: zh pages load zh-figure-caps.js, which defines
-  // window.AIFS_FIG_ZH (figure key → 中文描述). After a figure mounts, swap
-  // the long description (.lf-cap / figcaption) for its Chinese version.
-  // en pages never load the map and are left byte-identical.
-  function applyZhCaption(host) {
-    if (!/^zh/.test(document.documentElement.lang || '')) return;
-    var map = window.AIFS_FIG_ZH;
+  // Localized caption swap: translated pages load figure-caps.<lang>.js,
+  // which defines window.AIFS_FIG_CAPS (figure key → translated long
+  // description). After a figure mounts, swap the plain-text .lf-cap /
+  // figcaption for the translation. Without the map nothing changes.
+  function applyLocalizedCaption(host) {
+    var map = window.AIFS_FIG_CAPS;
     if (!map) return;
     var key = (host.dataset.figure || '').trim().split(/\s+/)[0];
-    var zh = map[key];
-    if (typeof zh !== 'string' || !zh) return;
+    var tr = map[key];
+    if (typeof tr !== 'string' || !tr) return;
     var nodes = host.querySelectorAll('.lf-cap, figcaption');
     for (var i = 0; i < nodes.length; i++) {
       if (nodes[i].children.length) continue; // only plain-text captions
-      nodes[i].textContent = zh;
+      nodes[i].textContent = tr;
     }
   }
 
@@ -1280,7 +1279,7 @@
         ensureSvgAccessibility(host);
         if (host.querySelector('svg')) host.classList.add('lf-animated');
         attachSmilController(host);
-        applyZhCaption(host);
+        applyLocalizedCaption(host);
         host.dataset.lfMounted = '1';
         host.removeAttribute('aria-busy');
       } catch (e) {

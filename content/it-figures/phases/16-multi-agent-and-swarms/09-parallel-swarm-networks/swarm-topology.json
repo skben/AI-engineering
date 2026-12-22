@@ -1,0 +1,18 @@
+{
+  "Swarm / parallel / networked architecture — no orchestrator": "Architettura swarm / parallela / a rete — senza orchestrator",
+  "shared queue (durable event bus in production)": "coda condivisa (event bus durevole in produzione)",
+  "T1 (slow) · T2 (fast) · T3 (slow) · T4 (fast) · T5 (fast) · ...": "T1 (lento) · T2 (veloce) · T3 (lento) · T4 (veloce) · T5 (veloce) · ...",
+  "Worker A": "Worker A",
+  "pull task": "preleva task",
+  "process": "elabora",
+  "write result": "scrivi risultato",
+  "Worker B": "Worker B",
+  "Worker C": "Worker C",
+  "Worker D": "Worker D",
+  "results pool": "pool dei risultati",
+  "idempotent, durable, per-task trace IDs": "idempotente, durevole, trace ID per task",
+  "tradeoffs": "compromessi",
+  "✓ variable-duration balancing · ✓ scales to thousands · ✓ fault-tolerant with durable queue": "✓ bilancia durate variabili · ✓ scala a migliaia · ✓ tollera i guasti con coda durevole",
+  "✗ no central trace · ✗ ordered workflows break · ✗ debugging needs per-task IDs": "✗ nessuna trace centrale · ✗ i workflow ordinati si rompono · ✗ il debug richiede ID per task",
+  "failure modes: starvation (aging queue), hot-spotting (worker specialization), back-pressure (bounded queue)": "modi di errore: starvation (coda con aging), hot-spotting (specializzazione dei worker), back-pressure (coda limitata)"
+}

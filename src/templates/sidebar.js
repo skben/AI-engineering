@@ -28,7 +28,7 @@ function render(opts) {
   // Learning map — sits above phase 00 as the entry point for role-based routes.
   var isPaths = opts.currentSpecial === 'paths';
   html += '<div class="nav-group nav-special' + (isPaths ? ' current' : '') + '">\n';
-  html += '<a class="nav-group-head nav-map-link" href="' + base + lang + '/learning-paths/">\n';
+  html += '<a class="nav-group-head nav-map-link" href="' + base + 'learning-paths/">\n';
   html += '<span class="nav-phase-num">' + ICONS.map() + '</span>\n';
   html += '<span class="nav-group-title">' + esc(t.learningMap) + '</span>\n';
   if (opts.pathsCount) html += '<span class="nav-group-count">' + opts.pathsCount + '</span>\n';
@@ -42,7 +42,7 @@ function render(opts) {
     html += '<button type="button" class="nav-group-head" data-phase="' + esc(phase.slug)
       + '" aria-expanded="' + (isCurrent ? 'true' : 'false') + '">\n';
     html += '<span class="nav-phase-num">' + esc(phase.numLabel) + '</span>\n';
-    html += '<span class="nav-group-title"><a href="' + base + lang + '/phases/'
+    html += '<span class="nav-group-title"><a href="' + base + 'phases/'
       + esc(phase.slug) + '/" tabindex="-1">' + esc(phase.title) + '</a></span>\n';
     html += '<span class="nav-group-count">' + count + '</span>\n';
     html += '<span class="nav-chevron">' + ICONS.chevronRight() + '</span>\n';

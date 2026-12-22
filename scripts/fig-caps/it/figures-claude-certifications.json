@@ -1,0 +1,8 @@
+{
+"00-certification-route-map": "La preparazione non è quanto ti sembra familiare il blueprint. È ciò che sai spiegare, fare sotto pressione di tempo e dimostrare con un artefatto.",
+"04-context-cache": "Il prefix caching evita di ricalcolare il prompt ripetuto. Il semantic caching riusa una risposta precedente per una query simile. Il primo è esatto e lato provider; il secondo è approssimato e lato applicazione, quindi la sua soglia è una decisione di sicurezza.",
+"10-tool-loop-budget": "Un loop di tool richiede un budget di chiamate esplicito, condizioni di terminazione e un fallimento tipizzato. Più retry possono aumentare i completamenti, ma anche latenza, costo e rischio di effetti collaterali.",
+"17-session-context-budget": "La memoria di sessione dovrebbe preservare decisioni, vincoli e stato irrisolto, non riprodurre ogni token. La compattazione è un problema di progettazione dell'informazione.",
+"24-rag-ranking": "La qualità del retrieval non è solo similarità nearest-neighbor. Le prove selezionate devono anche coprire le affermazioni che la risposta intende fare.",
+"26-latency-cost-slo": "Le medie nascondono l'architettura. Latenza del modello, comportamento della cache e obiettivo di servizio ammesso vanno misurati come un unico sistema."
+}

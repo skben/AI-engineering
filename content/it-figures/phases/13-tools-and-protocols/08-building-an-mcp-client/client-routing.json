@@ -1,0 +1,23 @@
+{
+  "multi-server client with an explicit protocol-era boundary": "client multi-server con un confine esplicito tra ere del protocollo",
+  "client registry": "registro del client",
+  "server/discover probe -&gt; modern result or recognized modern error -&gt; stay modern": "sonda server/discover -&gt; risultato moderno o errore moderno riconosciuto -&gt; resta moderno",
+  "unrecognized error or timeout -&gt; isolated legacy initialize fallback": "errore non riconosciuto o timeout -&gt; fallback isolato a initialize legacy",
+  "cache era per peer; every modern request still repeats version + capabilities + clientInfo": "metti in cache l'era per peer; ogni richiesta moderna ripete comunque versione + capability + clientInfo",
+  "modern peer: files": "peer moderno: files",
+  "server/discover -&gt; 2026-07-28": "server/discover -&gt; 2026-07-28",
+  "tools: read, search": "tool: read, search",
+  "lists: sorted + cache hints": "liste: ordinate + hint di cache",
+  "calls: fresh params._meta": "chiamate: params._meta nuovo",
+  "legacy peer: archive": "peer legacy: archive",
+  "discover -&gt; unrecognized -32601": "discover -&gt; non riconosciuto -32601",
+  "then initialize + initialized": "poi initialize + initialized",
+  "tools: restore, search": "tool: restore, search",
+  "legacy wire stays legacy": "il filo legacy resta legacy",
+  "modern peer: notes": "peer moderno: notes",
+  "tools: create, search": "tool: create, search",
+  "deterministic merged namespace and route table": "namespace unito e tabella di routing deterministici",
+  "create | read | restore | search | files/search | notes/search": "create | read | restore | search | files/search | notes/search",
+  "canonical name -&gt; peer + local name; silent overwrite is forbidden": "nome canonico -&gt; peer + nome locale; vietato sovrascrivere in silenzio",
+  "A peer record is client bookkeeping, not server-side protocol session state.": "Il record di un peer è contabilità del client, non stato di sessione del protocollo lato server."
+}

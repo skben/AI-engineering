@@ -1,0 +1,39 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Il tuo modello produce logit grezzi di forma (N, C). Scrivi `loss = cross_entropy(softmax(logits), y)`. Che cosa va storto?",
+      "options": ["cross_entropy solleva un ValueError perché softmax ha cambiato la forma del tensore", "Nulla — PyTorch si aspetta probabilità come input di cross_entropy", "cross_entropy applica già softmax per conto suo, quindi softmax viene eseguita due volte e i gradienti diventano deboli", "L'accuratezza cala esattamente di 1/C perché softmax riordina una classe per campione"],
+      "correct": 2,
+      "explanation": "La cross_entropy di PyTorch si aspetta logit grezzi — fonde internamente log_softmax e NLL per stabilità numerica. Applicare prima softmax dà softmax(softmax(x)), che comprime i logit verso l'uniforme e rende i gradienti quasi nulli. La loss di addestramento sembra plausibile per qualche step, poi si blocca. Passa sempre logit grezzi."
+    },
+    {
+      "stage": "pre",
+      "question": "Valuti un classificatore a 10 classi e ottieni il 92% di accuratezza. La classe 0 ha 9,000 esempi; le classi 1-9 se ne dividono 1,000 (circa 111 ciascuna, 10,000 in totale). Che cosa nasconde il numero in evidenza?",
+      "options": ["Predire sempre la classe 0 ottiene già il 90%; precisione e recall per classe lo rivelano", "Nulla — l'accuratezza fa la media sulle classi in modo uguale", "Il modello è sicuramente in overfitting, perché un'accuratezza sopra il 90% su dieci classi indica memorizzazione", "La loss di validazione è calcolata in modo errato"],
+      "correct": 0,
+      "explanation": "Con una ripartizione 9000/1000 (sbilanciamento 90/10 su 10,000 esempi totali), predire sempre la classe di maggioranza dà 9000/10000 = 90% di accuratezza. Un 92% potrebbe nascondere nove classi di minoranza con circa il 20% di accuratezza ciascuna. Precisione, recall, F1 per classe e la matrice di confusione sono le diagnosi che lo fanno emergere, ed è per questo che la sola accuratezza aggregata non giustifica mai il rilascio di un classificatore."
+    },
+    {
+      "stage": "post",
+      "question": "Mixup sostituisce le etichette one-hot con target morbidi interpolati come lambda * y_i + (1-lambda) * y_j. Perché questo aiuta la generalizzazione?",
+      "options": ["Raddoppia la dimensione effettiva del batch", "Forza predizioni regolari tra le classi invece di memorizzare etichette rigide", "Garantisce una loss di addestramento nulla, perché i target morbidi sono più facili da adattare di quelli rigidi", "Permette di addestrare con un learning rate più alto"],
+      "correct": 1,
+      "explanation": "Addestrare su target one-hot rigidi spinge i logit a essere arbitrariamente netti in ogni punto di addestramento, il che danneggia la calibrazione e favorisce l'overfitting. La combinazione convessa di input ed etichette di Mixup costringe il classificatore a comportarsi in modo regolare tra i punti di addestramento, un prior ragionevole per le classi di immagini naturali che migliora in modo costante l'accuratezza sul test senza dati aggiuntivi."
+    },
+    {
+      "stage": "post",
+      "question": "Sostituisci `RandomCrop(32, padding=4, padding_mode='zeros')` con `padding_mode='reflect'` su CIFAR-10. Perché qui reflect è meglio?",
+      "options": ["Lo zero padding aggiunge bordi neri a cui il modello può aggrapparsi; reflect specchia pixel reali", "Il reflect pad è richiesto dalla batch normalization per mantenere valide le statistiche delle attivazioni", "Il reflect pad cambia la dimensione dell'output, il che fa adattare meglio i crop alle immagini di CIFAR-10", "Il reflect pad è più veloce da calcolare, quindi ogni passo di augmentation finisce molto prima"],
+      "correct": 0,
+      "explanation": "I crop con zero padding hanno bordi neri visibili che fanno trapelare nelle feature l'informazione sulla posizione del crop. La rete può imparare a guardare l'angolo e annullare implicitamente l'augmentation. Il reflect pad specchia contenuto reale, quindi ogni crop sembra ancora un'immagine naturale e la rete non può barare sull'augmentation."
+    },
+    {
+      "stage": "post",
+      "question": "Addestri un classificatore e la matrice di confusione mostra che la maggior parte degli errori sono la classe 3 predetta come classe 5 e la classe 5 predetta come classe 3. Qual è il passo successivo di maggiore impatto?",
+      "options": ["Aumentare il batch size a 512 in modo che ogni step di gradiente faccia la media di più campioni", "Passare da SGD ad Adam, perché i learning rate adattivi separano meglio le classi simili", "Rivedere i campioni delle classi 3 e 5 per cercare ambiguità, etichette errate o augmentation mirata mancante", "Aggiungere più dati di addestramento a tutte le classi in egual misura, raccolti dalla stessa fonte"],
+      "correct": 2,
+      "explanation": "Una matrice di confusione concentrata su una sola coppia fuori diagonale significa che la modalità di errore è specifica. L'azione giusta è ispezionare quelle immagini: spesso trovi dati etichettati male, classi quasi duplicate o una semplice invarianza che il modello non ha appreso. Le modifiche generiche (più dati, nuovo optimizer) raramente aiutano quando l'errore è così localizzato."
+    }
+  ]
+}

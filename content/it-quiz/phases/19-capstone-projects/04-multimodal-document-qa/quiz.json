@@ -1,0 +1,90 @@
+{
+  "lesson": "04-multimodal-document-qa",
+  "title": "Capstone 04 — Multimodal Document QA (Vision-First PDF, Tables, Charts)",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché la frontiera del 2026 preferisce la late interaction vision-first all'OCR seguito da testo su PDF finanziari e paper scientifici?",
+      "options": [
+        "L'OCR rovina tabelle ruotate, equazioni dense e immagini di grafici",
+        "I motori OCR non girano su GPU, quindi il throughput delle pagine ha un tetto",
+        "I modelli di visione costano meno per pagina di un motore OCR testuale",
+        "L'OCR è più lento del rendering, che domina il tempo di ingest"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "Cosa significa late interaction nel retrieval in stile ColPali?",
+      "options": [
+        "Ogni token della query prende la massima similarità sui token delle patch, poi si sommano",
+        "Gli embedding vengono calcolati in modo lazy dopo che l'utente clicca un risultato",
+        "Il reranker gira dopo che il candidato finale è già stato scelto",
+        "Gli embedding vengono rimandati al momento dell'eval per risparmiare spazio nell'indice"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Circa quanti vettori di patch produce un embedding ColQwen per pagina, e quale problema di storage ne deriva?",
+      "options": [
+        "Esattamente 128 vettori per pagina, che stanno comodamente in qualsiasi database vettoriale",
+        "Circa 2048 vettori per pagina, che fanno gonfiare lo storage dell'indice",
+        "1 vettore per pagina, quindi lo storage è pari a quello di un indice testuale",
+        "16 vettori per pagina, con un overhead di storage trascurabile per documento"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Cosa fa DocPruner in questa pipeline?",
+      "options": [
+        "Rimuove le pagine PDF duplicate prima dell'ingestione usando hash di pagina",
+        "Ritaglia i bounding box attorno alle regioni di evidenza per il prompt del VLM",
+        "Elimina le patch a basso segnale, riducendo l'indice multi-vettore di circa il 50%",
+        "Riscrive l'embedding della query in vettori più corti a basso rango"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché per alcune pagine si innesta comunque un canale di testo OCR?",
+      "options": [
+        "I VLM non riescono a leggere immagini di pagina renderizzate a 180 DPI o meno",
+        "Il testo OCR è il segnale di retrieval principale su tutto il corpus",
+        "Migliora la qualità del rendering dei PDF a bassa risoluzione",
+        "Le pagine dense di equazioni e ricche di tabelle traggono vantaggio da un fallback testuale"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale benchmark prende di mira questo capstone per la valutazione del retrieval vision-first?",
+      "options": [
+        "ViDoRe v3",
+        "RewardBench-2",
+        "MMLU-Pro",
+        "SWE-bench Pro"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Cosa intende la rubric con evidence-region grounding?",
+      "options": [
+        "La latenza del re-ranker nella coda p99 su tutte le pagine interrogate",
+        "Il numero totale di pagine recuperate per query prima del reranking",
+        "La frazione di box citati che contengono davvero lo span della risposta",
+        "Il rapporto di compressione ottenuto da DocPruner sull'indice delle patch"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

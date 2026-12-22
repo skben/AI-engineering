@@ -1,0 +1,22 @@
+{
+  "dialogue state tracking — slots fill, update, correct across turns": "tracciamento dello stato del dialogo — gli slot si riempiono, aggiornano, correggono nei turni",
+  "turn 1": "turno 1",
+  "\"I want a cheap restaurant in the north.\"": "\"I want a cheap restaurant in the north.\"",
+  "cuisine: —": "cuisine: —",
+  "area: north": "area: north",
+  "price: cheap": "price: cheap",
+  "people: —": "people: —",
+  "turn 2": "turno 2",
+  "\"Italian food please.\"": "\"Italian food please.\"",
+  "cuisine: italian": "cuisine: italian",
+  "turn 3": "turno 3",
+  "\"Actually make it moderate pricing.\"": "\"Actually make it moderate pricing.\"",
+  "price: moderate": "price: moderate",
+  "turn 4": "turno 4",
+  "\"For four people.\"": "\"For four people.\"",
+  "people: 4": "people: 4",
+  "final state (JGA counts if and only if all slots match gold)": "stato finale (JGA conta solo se tutti gli slot coincidono con il gold)",
+  "{cuisine: italian, area: north, price: moderate, people: 4}": "{cuisine: italian, area: north, price: moderate, people: 4}",
+  "→ pass to backend: book_restaurant(cuisine=italian, area=north, price=moderate, people=4)": "→ passa al backend: book_restaurant(cuisine=italian, area=north, price=moderate, people=4)",
+  "invariants — correction overwrites (turn 3); explicit negation clears; untouched slots persist": "invarianti — la correzione sovrascrive (turno 3); la negazione esplicita cancella; gli slot non toccati restano"
+}

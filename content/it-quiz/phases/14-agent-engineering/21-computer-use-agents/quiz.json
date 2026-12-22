@@ -1,0 +1,90 @@
+{
+  "lesson": "21-computer-use-agents",
+  "title": "Computer Use: Claude, OpenAI CUA, Gemini",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale input accetta il computer use di Claude e cosa emette?",
+      "options": [
+        "Screenshot in ingresso (basato sulla visione), comandi di tastiera/mouse in uscita",
+        "Albero di accessibilità in ingresso, comandi di tastiera/mouse in uscita",
+        "XML del DOM in ingresso, JavaScript in uscita",
+        "JSON in ingresso, SQL in uscita"
+      ],
+      "correct": 0,
+      "explanation": "Claude legge i pixel ed emette azioni di tastiera/mouse; non usa alcuna API di accessibilità del sistema operativo."
+    },
+    {
+      "stage": "pre",
+      "question": "Qual è la caratteristica di sicurezza distintiva di Gemini 2.5 Computer Use?",
+      "options": [
+        "Un servizio di sicurezza a ogni passo che valuta ogni azione e rifiuta quelle non sicure",
+        "Modalità di sola lettura per impostazione predefinita, così l'agent non può cliccare pulsanti che inviano moduli",
+        "Regole WAF fisse nel codice che bloccano i domini malevoli noti prima di qualsiasi richiesta",
+        "CAPTCHA obbligatori che l'agent deve risolvere prima di ogni interazione con una pagina"
+      ],
+      "correct": 0,
+      "explanation": "Gemini 2.5 Computer Use include come caratteristica distintiva un classificatore di sicurezza a ogni passo."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa indica la lezione come input non attendibile in tutti e tre i modelli?",
+      "options": [
+        "Le risposte HTTPS recuperate da siti fuori dalla allowlist",
+        "Nulla; tutto ciò che l'agent vede sullo schermo è ugualmente attendibile",
+        "Screenshot, testo del DOM, output dei tool, contenuto dei PDF, qualsiasi cosa recuperata",
+        "Solo il contenuto dei PDF, perché gli altri formati non possono contenere istruzioni"
+      ],
+      "correct": 2,
+      "explanation": "Solo le istruzioni dirette dell'utente contano come autorizzazione; tutto il resto non è attendibile."
+    },
+    {
+      "stage": "check",
+      "question": "Quali numeri di OSWorld / WebArena cita la lezione per OpenAI CUA al lancio?",
+      "options": [
+        "Numeri non riportati al lancio, solo un video dimostrativo",
+        "OSWorld 99%, WebArena 99%",
+        "OSWorld 0%, WebArena 0%",
+        "OSWorld 38.1%, WebArena 58.1%, WebVoyager 87%"
+      ],
+      "correct": 3,
+      "explanation": "Quelli erano i numeri citati al lancio."
+    },
+    {
+      "stage": "check",
+      "question": "Quale pattern di difesa NON è nell'elenco di convergenza del 2026?",
+      "options": [
+        "Allowlist/blocklist delle destinazioni di navigazione",
+        "Classificatore di sicurezza a ogni passo",
+        "Human-in-the-loop per le azioni sensibili",
+        "Cliccare automaticamente sui dialoghi per risparmiare tempo"
+      ],
+      "correct": 3,
+      "explanation": "Cliccare automaticamente sui dialoghi è l'opposto della sicurezza; la lezione consiglia una conferma esplicita."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è l'attacco principale che la lezione evidenzia contro gli agent di computer use?",
+      "options": [
+        "Interruzioni di rete che tagliano la connessione dell'agent a metà di un compito lungo",
+        "Ritardo negli aggiornamenti del sistema operativo, per cui un'immagine desktop obsoleta espone l'agent a exploit noti",
+        "Rendering lento, per cui le pagine si caricano troppo tardi perché il modello legga lo screenshot",
+        "Una pagina o un PDF malevolo che incorpora istruzioni che il modello tratta come intento dell'utente"
+      ],
+      "correct": 3,
+      "explanation": "Considerare screenshot o testo del DOM come autorizzazione è il classico fallimento da indirect prompt injection."
+    },
+    {
+      "stage": "post",
+      "question": "Quando è raccomandata specificamente la conferma human-in-the-loop?",
+      "options": [
+        "Mai; le richieste di conferma rallentano solo l'agent",
+        "Su azioni sensibili come login, acquisto, cancellazione di file",
+        "Quando è il modello stesso a chiedere una conferma",
+        "Sulla navigazione, come lo scorrimento e la lettura delle pagine"
+      ],
+      "correct": 1,
+      "explanation": "Le azioni sensibili (denaro, esposizione di dati, nuovi login) richiedono una conferma umana esplicita."
+    }
+  ]
+}

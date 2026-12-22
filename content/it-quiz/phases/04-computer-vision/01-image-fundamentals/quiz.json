@@ -1,0 +1,39 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Un file su disco viene decodificato in un array NumPy di forma (224, 224, 3) e dtype uint8. Che cosa rappresenta ogni numero?",
+      "options": ["Un valore di luminosità in virgola mobile, pronto per essere dato in pasto a una rete convoluzionale", "Un campione di intensità luminosa in una posizione della griglia, quantizzato su uno di 256 livelli per canale", "Un conteggio di fotoni per rilevatore, normalizzato sull'intera gamma dinamica del sensore", "La probabilità che un pixel abbia quel colore, tra 0 e 1"],
+      "correct": 1,
+      "explanation": "Un'immagine uint8 memorizza interi a 8 bit in [0, 255]. Ogni intero è un campione quantizzato di intensità luminosa in una posizione (riga, colonna, canale). Non è una probabilità e non è un float: devi dividere per 255 e standardizzare prima di darlo a un modello pre-addestrato."
+    },
+    {
+      "stage": "pre",
+      "question": "Carichi un'immagine con Pillow e ottieni un array di forma (480, 640, 3). Lo passi come tensore in batch (1, 480, 640, 3) a un Conv2d di PyTorch con in_channels=3. Che cosa succede?",
+      "options": ["Non si rompe nulla — PyTorch riconosce da solo il layout channels-last", "Un RuntimeError: Conv2d legge 480 come canali ma i suoi pesi ne prevedono 3", "L'accuratezza cala di qualche punto percentuale, ma l'inferenza arriva comunque a termine", "Il primo layer tratta l'altezza come canali e produce mappe prive di significato"],
+      "correct": 1,
+      "explanation": "Il Conv2d di PyTorch controlla rigorosamente il numero di canali rispetto al tensore dei pesi. Un input HWC in batch (1, 480, 640, 3) viene interpretato come NCHW con C=480, che non corrisponde ai 3 canali attesi dai pesi, e PyTorch solleva un RuntimeError prima di qualsiasi calcolo. Il fallimento rumoroso è un pregio: ti costringe a correggere il layout. Devi fare il permute a NCHW (`.permute(0, 3, 1, 2)`) prima di darlo a PyTorch."
+    },
+    {
+      "stage": "post",
+      "question": "Perché i modelli pre-addestrati su ImageNet si aspettano input standardizzati con mean=[0.485, 0.456, 0.406] e std=[0.229, 0.224, 0.225]?",
+      "options": ["Sono richiesti dalla funzione di attivazione ReLU perché le unità non muoiano a zero", "Sono media e deviazione standard per canale di ImageNet, che centrano gli input come in addestramento", "Sono i valori RGB di una scena naturale media, ricavati da foto di esempio", "Rendono ogni immagine in ingresso rigorosamente a media zero e varianza unitaria da sola"],
+      "correct": 1,
+      "explanation": "I numeri sono statistiche del corpus di addestramento di ImageNet calcolate dopo aver diviso i pixel per 255. Usarli allinea la distribuzione del tuo input con quella vista dalla rete durante l'addestramento. Per un modello addestrato su un altro dataset dovresti ricalcolare le statistiche su quel dataset."
+    },
+    {
+      "stage": "post",
+      "question": "Ridimensioni una maschera di segmentazione (ID di classe interi 0..20) da 500x500 a 224x224. Quale metodo di interpolazione è corretto?",
+      "options": ["Bicubica, perché mantiene nitidi i confini delle classi", "Bilineare, perché smussa bene i confini delle classi", "Nearest neighbour (vicino più prossimo), che mantiene ID di classe interi validi", "Lanczos, perché dà la massima qualità di ricampionamento"],
+      "correct": 2,
+      "explanation": "Bilineare, bicubica e lanczos fanno la media dei valori vicini. Su una maschera di ID di classe producono valori non interi come 4.7 tra la classe 4 e la classe 5, che non sono classi reali. Il nearest neighbour sceglie il pixel originale più vicino e lascia intatto lo spazio delle etichette. Questa regola vale anche per qualsiasi canale che codifichi ID o indici."
+    },
+    {
+      "stage": "post",
+      "question": "La conversione da RGB a scala di grigi usa i pesi 0.299 R + 0.587 G + 0.114 B invece di 0.333 R + 0.333 G + 0.333 B. Perché?",
+      "options": ["I fotoni verdi portano più energia di quelli rossi o blu, quindi contano di più", "La visione umana è più sensibile al verde, quindi i pesi corrispondono alla luminanza percepita", "Per annullare la risposta cromatica del pattern di filtri Bayer sui sensori delle fotocamere", "Per compensare gli artefatti di compressione JPEG che differiscono da canale a canale"],
+      "correct": 1,
+      "explanation": "I pesi ITU-R BT.601 0.299/0.587/0.114 derivano dall'efficienza luminosa dell'occhio umano. Una media con pesi uguali farebbe apparire troppo scure le immagini con dominante verde e troppo chiare quelle rosse per un osservatore umano. La maggior parte del codice classico di computer vision per la scala di grigi usa questi pesi; BT.709 (0.2126/0.7152/0.0722) è la variante HDTV moderna per input a luce lineare."
+    }
+  ]
+}

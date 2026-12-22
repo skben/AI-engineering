@@ -1,0 +1,16 @@
+{
+  "PPO clipped surrogate: flat roof, flat floor": "surrogato con clip di PPO: tetto piatto, pavimento piatto",
+  "L^{CLIP}(theta) = E[ min( r A,  clip(r, 1-eps, 1+eps) * A ) ]": "L^{CLIP}(theta) = E[ min( r A,  clip(r, 1-eps, 1+eps) * A ) ]",
+  "r = pi_theta(a|s) / pi_old(a|s)       typical eps = 0.2": "r = pi_theta(a|s) / pi_old(a|s)       eps tipico = 0.2",
+  "advantage A &gt; 0 (good action)": "vantaggio A &gt; 0 (azione buona)",
+  "r": "r",
+  "L": "L",
+  "r = 1+eps": "r = 1+eps",
+  "r = 1": "r = 1",
+  "clip: flat roof": "clip: tetto piatto",
+  "gradient flows": "il gradiente scorre",
+  "advantage A &lt; 0 (bad action)": "vantaggio A &lt; 0 (azione cattiva)",
+  "r = 1-eps": "r = 1-eps",
+  "clip: flat floor": "clip: pavimento piatto",
+  "if the ratio drifts past the clip in the \"useful\" direction, gradient goes to zero — no unbounded updates": "se il rapporto supera il clip nella direzione \"utile\", il gradiente va a zero — niente aggiornamenti illimitati"
+}

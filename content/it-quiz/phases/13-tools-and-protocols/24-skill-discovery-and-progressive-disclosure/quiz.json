@@ -1,0 +1,78 @@
+{
+  "lesson": "24-skill-discovery-and-progressive-disclosure",
+  "title": "Skill Discovery and Progressive Disclosure",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Un host trova lo stesso nome di skill negli scope di progetto e di utente. Cosa decide quale prevale?",
+      "options": [
+        "La policy di precedenza degli scope documentata dall'host",
+        "La directory con il timestamp più recente",
+        "Il corpo di SKILL.md più lungo",
+        "Il primo verbo della descrizione della skill"
+      ],
+      "correct": 0,
+      "explanation": "Il formato portabile delle skill non crea un unico ordine di precedenza universale. Un host deve dichiarare come gli scope si sovrappongono e dovrebbe segnalare le collisioni invece di affidarsi in silenzio all'ordine di iterazione del filesystem."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa va nel primo catalogo di discovery inviato a un modello prima dell'implementazione?",
+      "options": [
+        "Ogni script, asset e riferimento per intero, per ogni skill",
+        "Un record di identità compatto, come name e description",
+        "L'output dell'esecuzione di ogni script incluso durante l'indicizzazione",
+        "Solo la data di modifica e la dimensione del file di ogni skill"
+      ],
+      "correct": 1,
+      "explanation": "La discovery di livello uno dovrebbe portare metadati sufficienti a instradare un compito senza caricare le istruzioni complete. I corpi e le risorse referenziate vengono rivelati dopo, il che protegge il budget di contesto ed evita esecuzioni premature."
+    },
+    {
+      "stage": "check",
+      "question": "Quale sequenza implementa correttamente la progressive disclosure secondo questo contratto?",
+      "options": [
+        "Caricare tutti i corpi, scartarne la maggior parte, poi costruire un catalogo con il resto",
+        "Leggere prima i riferimenti, poi dedurre quale skill li possiede e caricarne il corpo",
+        "Eseguire ogni script, caricare tutti gli asset, poi scoprire i nomi dall'output",
+        "Catalogare i metadati, caricare il SKILL.md scelto, poi leggere i riferimenti necessari"
+      ],
+      "correct": 3,
+      "explanation": "Discovery, attivazione e caricamento delle risorse sono fasi separate. Ogni fase spende più contesto solo dopo che la precedente ha stabilito la rilevanza, così i corpi e i riferimenti delle skill non pertinenti restano fuori dal prompt."
+    },
+    {
+      "stage": "check",
+      "question": "Perché un duplicato con pari precedenza dovrebbe essere segnalato come ambiguo?",
+      "options": [
+        "Perché i nomi duplicati ottengono automaticamente accesso di rete nella sandbox",
+        "Perché scegliere in base all'ordine delle directory rende l'instradamento non deterministico e difficile da verificare",
+        "Perché ogni collisione significa che entrambe le skill hanno YAML non valido e vanno eliminate",
+        "Perché lo scope utente deve sempre prevalere su qualsiasi altro scope nel catalogo"
+      ],
+      "correct": 1,
+      "explanation": "Se due candidati hanno lo stesso nome e lo stesso rango di policy, l'ordine lessicale o di iterazione non è un'autorità significativa. Fallire in modo chiaro obbliga l'host o l'utente a risolvere l'identità invece di produrre un comportamento dipendente dall'ambiente."
+    },
+    {
+      "stage": "post",
+      "question": "Un SKILL.md fa riferimento a `references/archive/schema.md` in un bundle che consente solo riferimenti a un livello. Cosa dovrebbe fare la validazione?",
+      "options": [
+        "Copiare automaticamente il file in una cache globale per un caricamento successivo",
+        "Eseguirlo prima per scoprire se il file è utile",
+        "Rifiutarlo perché è una catena più profonda di quanto permetta il contratto del pacchetto",
+        "Seguirlo perché ogni percorso relativo dentro il bundle è sicuro"
+      ],
+      "correct": 2,
+      "explanation": "Un contratto a un livello consente file diretti o percorsi come `references/schema.md`, non catene annidate in modo ricorsivo. Il limite mantiene i pacchetti ispezionabili e blocca complessità simile al path traversal prima che il contenuto venga caricato."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è la risposta più difendibile quando un catalogo supera il budget di contesto dichiarato?",
+      "options": [
+        "Applicare limiti deterministici, segnalare le voci omesse e permettere di restringere la ricerca",
+        "Ignorare il budget ogni volta che una skill ha una descrizione lunga o molti file",
+        "Rimuovere i nomi delle skill dal catalogo mantenendo i corpi completi delle istruzioni",
+        "Campionare voci a caso a ogni esecuzione e nascondere quali sono state scartate"
+      ],
+      "correct": 0,
+      "explanation": "Il troncamento o l'omissione deterministici rendono il comportamento del catalogo riproducibile e misurabile. Segnalare le omissioni preserva l'osservabilità, mentre uno scope più ristretto o una ricerca possono recuperare i candidati che non sono entrati nel primo catalogo."
+    }
+  ]
+}

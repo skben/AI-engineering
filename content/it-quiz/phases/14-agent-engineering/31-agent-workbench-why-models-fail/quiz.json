@@ -1,0 +1,90 @@
+{
+  "lesson": "31-agent-workbench-why-models-fail",
+  "title": "Agent Workbench Engineering: Why Capable Models Still Fail",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale indica la lezione come causa radice dei fallimenti degli agent su task reali?",
+      "options": [
+        "Dati di addestramento obsoleti che lasciano il modello ignaro delle nuove librerie",
+        "Fallimenti del workbench: mancano le superfici attorno al modello, non è un limite dell'LLM",
+        "Collegamenti di rete lenti tra l'agent e i suoi tool server remoti",
+        "Parametri del modello insufficienti per il ragionamento che i task reali richiedono"
+      ],
+      "correct": 1,
+      "explanation": "Il modello non sbaglia su Python; sbaglia sul lavoro da fare. Mancano le superfici attorno al modello."
+    },
+    {
+      "stage": "pre",
+      "question": "Quali sono le sette superfici del workbench indicate dalla lezione?",
+      "options": [
+        "Read, write, exec, fork, exit, wait, kill, come chiamate di processo dell'OS",
+        "Plan, act, reflect, refine, debate, vote, ship, come fasi del ciclo",
+        "Istruzioni, stato, ambito (scope), feedback, verifica, revisione, handoff",
+        "Train, eval, deploy, monitor, retrain, scale, retire, come fasi di MLOps"
+      ],
+      "correct": 2,
+      "explanation": "Le sette superfici sono istruzioni, stato, ambito, feedback, verifica, revisione, handoff."
+    },
+    {
+      "stage": "check",
+      "question": "Quale NON è una delle otto primitive di sistemi distribuiti a cui la lezione associa le superfici?",
+      "options": [
+        "Worker",
+        "Backpropagation",
+        "Funzione",
+        "Trigger"
+      ],
+      "correct": 1,
+      "explanation": "Le otto primitive sono funzione, worker, trigger, runtime, HTTP/RPC, coda, persistenza di sessione, policy di autorizzazione."
+    },
+    {
+      "stage": "check",
+      "question": "Da quale a quale tasso di successo ha portato la modifica all'harness riportata da Vercel?",
+      "options": [
+        "Dal 50% al 70%, aggiungendo RAG",
+        "Dal 20% al 60%",
+        "Dallo 0% al 100%, cambiando modello",
+        "Dall'80% al 100%, eliminando l'80% dei tool"
+      ],
+      "correct": 3,
+      "explanation": "Eliminare l'80% dei tool ha portato l'agent di Vercel dall'80% al 100% di successo."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa dimostra Terminal Bench 2.0 su modello contro harness?",
+      "options": [
+        "Contano solo le GPU; un hardware più veloce determina il punteggio finale di ogni modello",
+        "Solo i modelli determinano la classifica; il codice dell'harness non può cambiare una posizione",
+        "Un modello è passato da fuori dai primi 30 al quinto posto cambiando l'harness",
+        "Le modifiche all'harness non contano, perché i punteggi seguono la dimensione del modello base"
+      ],
+      "correct": 2,
+      "explanation": "Anatomy of an Agent Harness di LangChain: stesso modello, harness cambiato, salto di oltre 25 posizioni."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa consiglia la lezione di fare quando senti nuovo vocabolario sugli harness?",
+      "options": [
+        "Rifiutarlo in blocco e tenere i termini sull'harness che il tuo team usa già nei suoi documenti",
+        "Aspettare che OpenAI lo standardizzi, poi adottare la forma standard in ogni repo",
+        "Adottare il vocabolario alla lettera, così i tuoi documenti corrispondono ai nomi usati da ogni vendor",
+        "Ritradurlo in primitive (funzione, worker, trigger, coda, policy) prima di adottarlo"
+      ],
+      "correct": 3,
+      "explanation": "Ragiona dalle primitive, non dalle tassonomie dei vendor; il vocabolario cambia ma l'ingegneria no."
+    },
+    {
+      "stage": "post",
+      "question": "Dove si colloca la cronologia della chat rispetto al workbench?",
+      "options": [
+        "La chat è il sistema di riferimento; il repo è un backup",
+        "La chat è volatile; il repo è il sistema di riferimento",
+        "Sono equivalenti, quindi entrambi possono contenere lo stato",
+        "Nessuno dei due conta, perché il modello mantiene lo stato da sé"
+      ],
+      "correct": 1,
+      "explanation": "Il ciclo si chiude sul file di stato, non sulla cronologia della chat."
+    }
+  ]
+}

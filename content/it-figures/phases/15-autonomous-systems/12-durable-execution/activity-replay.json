@@ -1,0 +1,23 @@
+{
+  "Durable execution: replay re-runs workflow, logged activities skip": "Esecuzione durevole: il replay riesegue il workflow, le activity registrate si saltano",
+  "attempt 1 — crash after call_llm": "tentativo 1 — crash dopo call_llm",
+  "fetch_docs": "fetch_docs",
+  "run, log done": "esegui, registra done",
+  "call_llm": "call_llm",
+  "CRASH": "CRASH",
+  "write_report not yet run": "write_report non ancora eseguito",
+  "event log (durable)": "log degli eventi (durevole)",
+  "[fetch_docs started, fetch_docs done (result=X),": "[fetch_docs started, fetch_docs done (result=X),",
+  "call_llm started, call_llm done (result=Y)]": "call_llm started, call_llm done (result=Y)]",
+  "attempt 2 — replay": "tentativo 2 — replay",
+  "replay from log": "replay dal log",
+  "write_report": "write_report",
+  "return report": "restituisci il report",
+  "done": "fatto",
+  "what makes replay work": "cosa fa funzionare il replay",
+  "1. Workflow code is deterministic (no wall clock, no random, no hidden I/O).": "1. Il codice del workflow è deterministico (niente orologio, niente random, niente I/O nascosto).",
+  "2. Every activity is logged with args + result; replay re-reads the log.": "2. Ogni activity è registrata con argomenti + risultato; il replay rilegge il log.",
+  "3. Backend survives the crash (PostgreSQL / Durable Objects; not SQLite for prod).": "3. Il backend sopravvive al crash (PostgreSQL / Durable Objects; non SQLite in prod).",
+  "4. HITL pauses are a workflow signal, not a polling loop.": "4. Le pause HITL sono un segnale del workflow, non un ciclo di polling.",
+  "LLM calls fit the activity shape: non-deterministic, expensive, potentially failing.": "Le chiamate LLM calzano con la forma di activity: non deterministiche, costose, potenzialmente fallibili."
+}

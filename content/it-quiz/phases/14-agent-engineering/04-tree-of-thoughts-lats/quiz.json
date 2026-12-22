@@ -1,0 +1,90 @@
+{
+  "lesson": "04-tree-of-thoughts-lats",
+  "title": "Tree of Thoughts and LATS: Deliberate Search",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché la chain-of-thought fatica su Game of 24?",
+      "options": [
+        "Un percorso lineare non può tornare indietro quando un passo iniziale è sbagliato, quindi gli errori si accumulano",
+        "La CoT richiede uno strumento calcolatrice che GPT-4 non fornisce per impostazione predefinita",
+        "Il modello non sa moltiplicare numeri interi, quindi ogni prodotto che scrive è sbagliato",
+        "Il prompt è troppo corto per contenere i quattro numeri di input e i loro risultati"
+      ],
+      "correct": 0,
+      "explanation": "Senza ramificazione, una sottoespressione iniziale sbagliata avvelena il resto della catena; il paper misura solo il 4 percento per la CoT."
+    },
+    {
+      "stage": "pre",
+      "question": "Cos'è un nodo in una ricerca Tree of Thoughts?",
+      "options": [
+        "Uno strumento registrato nel runtime e chiamato durante la ricerca",
+        "Un aggiornamento dei pesi applicato al modello durante il fine-tuning",
+        "Un singolo token prodotto dal modello a un passo di decodifica",
+        "Un pensiero intermedio coerente, con K possibili espansioni figlie"
+      ],
+      "correct": 3,
+      "explanation": "ToT tratta il ragionamento come un albero in cui ogni nodo è un pensiero intermedio che può espandersi in K figli."
+    },
+    {
+      "stage": "check",
+      "question": "Quale di questi tre NON è uno dei ruoli dell'LLM in LATS?",
+      "options": [
+        "Self-reflector che scrive riflessioni in caso di fallimento",
+        "Optimizer che aggiorna i pesi del modello tra un rollout e l'altro",
+        "Value function che valuta le traiettorie parziali",
+        "Policy che propone le azioni successive"
+      ],
+      "correct": 1,
+      "explanation": "LATS non usa gradienti; i tre ruoli dell'LLM sono policy, value e self-reflector. Non ci sono aggiornamenti dei pesi."
+    },
+    {
+      "stage": "check",
+      "question": "Indica le quattro fasi di MCTS elencate nella lezione.",
+      "options": [
+        "Sample, Score, Sort, Submit",
+        "Plan, Execute, Reflect, Stop",
+        "Select, Expand, Simulate, Backpropagate",
+        "Search, Synthesize, Synthesize-Again, Stop"
+      ],
+      "correct": 2,
+      "explanation": "MCTS procede per ogni iterazione con select, expand, simulate, backpropagate."
+    },
+    {
+      "stage": "check",
+      "question": "In UCT, qual è il ruolo della costante di esplorazione c?",
+      "options": [
+        "Scala la stima di valore Q restituita da ogni valutazione di rollout",
+        "Stabilisce la profondità massima dell'albero che la ricerca può raggiungere",
+        "Controlla il numero di rollout eseguiti da ogni nodo espanso",
+        "Pesa il termine di esplorazione sqrt(ln N / n) rispetto al termine di sfruttamento Q"
+      ],
+      "correct": 3,
+      "explanation": "c bilancia lo sfruttamento (Q) rispetto al termine di esplorazione; va regolata per ogni compito."
+    },
+    {
+      "stage": "post",
+      "question": "Quando la ricerca è attivamente dannosa rispetto a una singola traiettoria?",
+      "options": [
+        "Ogni volta che i token costano poco, perché i campioni extra abbassano allora il punteggio finale",
+        "Quando il compito è la generazione di codice",
+        "Quando il compito ha più risposte valide",
+        "Quando l'evaluator è rumoroso e una sola risposta è giusta, la ricerca favorisce una risposta sbagliata con punteggio alto"
+      ],
+      "correct": 3,
+      "explanation": "Una value function rumorosa più un'unica risposta corretta è esattamente il caso in cui la ricerca va in overfitting sul rumore."
+    },
+    {
+      "stage": "post",
+      "question": "Circa quanto utilizzo di token in più bisogna prevedere per ToT su Game of 24 rispetto alla CoT?",
+      "options": [
+        "Da 100x a 1000x",
+        "Meno della CoT grazie al pruning",
+        "Circa 2x",
+        "Circa 10x"
+      ],
+      "correct": 0,
+      "explanation": "La lezione cita un costo in token di 100-1000x per ToT su Game of 24 rispetto alla CoT."
+    }
+  ]
+}

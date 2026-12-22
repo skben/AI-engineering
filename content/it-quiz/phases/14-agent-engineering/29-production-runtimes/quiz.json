@@ -1,0 +1,90 @@
+{
+  "lesson": "29-production-runtimes",
+  "title": "Production Runtimes: Queue, Event, Cron",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quali sono le sei forme di runtime elencate dalla lezione?",
+      "options": [
+        "Map, filter, reduce, fold, scan e group, come in una pipeline funzionale",
+        "Request-response, streaming, durable, basato su code, event-driven, schedulato",
+        "REST, gRPC, GraphQL, WebSocket, SSE e MQTT, come protocolli di trasporto delle API",
+        "Read, write, exec, fork, exit e wait, come primitive di processo a livello di OS"
+      ],
+      "correct": 1,
+      "explanation": "Sono le sei forme di runtime; scegli una forma prima di scegliere un framework."
+    },
+    {
+      "stage": "pre",
+      "question": "Quando request-response è poco adatto?",
+      "options": [
+        "Sui servizi interni che altri team chiamano su un collegamento di rete privato",
+        "Quando i task durano oltre circa 30 secondi, gli utenti riagganciano mentre i worker si accumulano",
+        "Sulle API REST, perché HTTP non può trasportare il corpo di una risposta da un agent",
+        "Su una classificazione da 1 secondo"
+      ],
+      "correct": 1,
+      "explanation": "L'HTTP sincrono è praticabile solo per task brevi; i task lunghi richiedono le forme queue/durable/event."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la proprietà fondamentale della durable execution?",
+      "options": [
+        "Costo in token più basso, perché le esecuzioni con checkpoint saltano ogni chiamata ripetuta al modello in un retry",
+        "Inferenza più veloce, perché le esecuzioni con checkpoint riusano la cache di attenzione tra i passi",
+        "Supporto vocale nativo, perché i checkpoint conservano lo stream audio di ogni turno",
+        "Lo stato viene salvato con un checkpoint dopo ogni passo, così un fallimento riprende dall'ultimo passo buono"
+      ],
+      "correct": 3,
+      "explanation": "Checkpoint e ripresa sono l'elemento distintivo; LangGraph è il riferimento della lezione."
+    },
+    {
+      "stage": "check",
+      "question": "Quale osservazione di Anthropic giustifica i runtime basati su code per gli agent a lungo orizzonte?",
+      "options": [
+        "I task devono girare in modo sincrono dentro un solo handler di richiesta web",
+        "I task finiscono sempre in 5 secondi, quindi non serve alcuna coda",
+        "L'annuncio del computer use: da decine a centinaia di passi per task",
+        "Cron risolve tutto, quindi una coda di worker non aggiunge nulla"
+      ],
+      "correct": 2,
+      "explanation": "Anthropic ha segnalato come normali da decine a centinaia di passi per task; quel carico richiede code o runtime durable."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa intende la lezione con «l'observability è portante»?",
+      "options": [
+        "I provider la richiedono per la fatturazione, perché l'uso dei token è misurato dallo stream di span che invii",
+        "I log sono piacevoli da leggere, e una vista di trace curata è ciò che rende affidabile un agent",
+        "Il disco si riempie, perché i dati di trace delle esecuzioni lunghe saturano il volume dei log in un giorno",
+        "Senza span OTel GenAI e un backend Langfuse/Phoenix/Opik non puoi fare debug di un errore al passo 40"
+      ],
+      "correct": 3,
+      "explanation": "L'observability non è opzionale per gli agent multi-passo; è la differenza tra fare debug e rieseguire da zero."
+    },
+    {
+      "stage": "post",
+      "question": "Perché i worker di coda devono avere una dead-letter queue (DLQ)?",
+      "options": [
+        "La DLQ rende molto più veloci i job rieseguiti",
+        "Senza DLQ, i job falliti spariscono in silenzio",
+        "La DLQ è cifrata a riposo per impostazione predefinita",
+        "La DLQ è richiesta da AWS per ogni coda"
+      ],
+      "correct": 1,
+      "explanation": "Senza DLQ i job falliti scompaiono; la DLQ è il parcheggio per i job falliti."
+    },
+    {
+      "stage": "post",
+      "question": "Con cosa consiglia la lezione di abbinare gli agent in forma cron?",
+      "options": [
+        "Con la durable execution, così un'esecuzione notturna fallita riprende al tick successivo",
+        "Con WebRTC, così un'esecuzione notturna fallita trasmette audio a un utente",
+        "Con autoscaler di GPU, così un'esecuzione notturna fallita ottiene più calcolo",
+        "Con lo streaming SSE, così un'esecuzione notturna riporta ogni token dal vivo"
+      ],
+      "correct": 0,
+      "explanation": "Cron più durable execution si riprende in modo pulito dalle esecuzioni schedulate fallite."
+    }
+  ]
+}

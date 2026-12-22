@@ -1,0 +1,78 @@
+{
+  "lesson": "21-feature-stores-and-training-serving-skew",
+  "title": "Feature Stores and Training-Serving Skew",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Un team unisce le etichette di churn a una tabella di feature utente solo su user_id. La tabella contiene i valori più recenti di ogni utente. Cosa va storto?",
+      "options": [
+        "Il join scarta ogni utente che ha più di un'etichetta nel set",
+        "Le righe di addestramento ricevono valori di feature successivi al momento dell'etichetta",
+        "Niente, perché i valori più recenti sono i più accurati",
+        "Il modello si addestra più lentamente perché la tabella ha troppe colonne"
+      ],
+      "correct": 1,
+      "explanation": "I valori più recenti vengono da dopo la maggior parte dei momenti delle etichette. Per il churn, mostrano già il periodo di inattività che l'etichetta misura, quindi l'input contiene la risposta."
+    },
+    {
+      "stage": "check",
+      "question": "Un'etichetta è al giorno 20. Esistono righe di feature ai giorni 6, 17 e 24, e il TTL è di 7 giorni. Quale riga usa un point-in-time join?",
+      "options": [
+        "Nessuna riga, quindi si usa il valore di default",
+        "La riga del giorno 6",
+        "La riga del giorno 17",
+        "La riga del giorno 24"
+      ],
+      "correct": 2,
+      "explanation": "Il join tiene le righe fino al giorno 20 incluso, prende la più recente e ne controlla l'età. Il giorno 17 ha 3 giorni, dentro il TTL di 7 giorni."
+    },
+    {
+      "stage": "check",
+      "question": "L'addestramento riempie uno storico acquisti mancante con 365 giorni. Il servizio di serving lo riempie con -1. Che tipo di skew è?",
+      "options": [
+        "Default diversi tra i due percorsi",
+        "Feature obsolete causate da un job di materializzazione fallito",
+        "Concept drift nella relazione tra input ed etichetta",
+        "Viaggio nel tempo causato da un join ingenuo sulla chiave utente"
+      ],
+      "correct": 0,
+      "explanation": "I due percorsi discordano solo quando un valore manca. I nuovi utenti ricevono allora un input che il modello non ha mai visto in addestramento."
+    },
+    {
+      "stage": "check",
+      "question": "Perché un feature registry crea una nuova versione quando cambia una definizione, invece di modificare quella vecchia?",
+      "options": [
+        "Modificare una definizione cancella lo storico del backfill nell'offline store",
+        "I modelli addestrati sulla vecchia definizione hanno ancora bisogno dei vecchi valori",
+        "L'online store può contenere una sola feature per entità alla volta",
+        "Le versioni rendono più veloce il point-in-time join su tabelle grandi"
+      ],
+      "correct": 1,
+      "explanation": "Un modello in produzione si aspetta la feature esattamente com'era durante l'addestramento. Una modifica silenziosa cambia i suoi input senza un riaddestramento."
+    },
+    {
+      "stage": "post",
+      "question": "I valori di serving registrati coincidono esattamente con il join di addestramento, ma i valori calcolati al momento della richiesta differiscono nell'83 percento dei casi. Cosa dimostra?",
+      "options": [
+        "L'online store è rotto, perché i valori freschi sono sempre quelli corretti",
+        "Il point-in-time join fa trapelare il futuro, perché gli snapshot sono più recenti delle richieste",
+        "Il modello è stato addestrato su valori snapshot, quindi un percorso di calcolo fresco aggiungerebbe skew",
+        "Il registry ha due versioni di ogni feature e il serving legge quella sbagliata"
+      ],
+      "correct": 2,
+      "explanation": "La freschezza fa parte della feature. Un percorso più fresco dei dati di addestramento dà al modello input di una distribuzione diversa."
+    },
+    {
+      "stage": "post",
+      "question": "Un backfill eseguito oggi scrive righe per le date dell'anno scorso, usando dati corretti il mese scorso. Come evita il leak un point-in-time join rigoroso?",
+      "options": [
+        "Fa il join solo sulla chiave dell'entità e prende la riga più recente per ogni etichetta",
+        "Richiede anche che il timestamp di creazione sia uguale o precedente al momento dell'etichetta",
+        "Accorcia il TTL in modo che le righe dell'anno scorso scadano prima dell'inizio dell'addestramento",
+        "Esegue di nuovo il backfill usando l'online store come sorgente dei dati"
+      ],
+      "correct": 1,
+      "explanation": "Il timestamp dell'evento dice quando un valore era vero. Il timestamp di creazione dice quando il sistema lo ha conosciuto. Un join rigoroso controlla entrambi."
+    }
+  ]
+}

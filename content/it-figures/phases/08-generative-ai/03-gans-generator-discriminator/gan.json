@@ -1,0 +1,21 @@
+{
+  "adversarial training: two networks, one loss": "addestramento avversario: due reti, una loss",
+  "z ~ N(0, I)": "z ~ N(0, I)",
+  "G(z)": "G(z)",
+  "generator": "generatore",
+  "x&#770; (fake)": "x&#770; (falso)",
+  "x (real)": "x (reale)",
+  "D(x)": "D(x)",
+  "discriminator": "discriminatore",
+  "real? 0-1": "reale? 0-1",
+  "BCE loss": "loss BCE",
+  "real -&gt; 1, fake -&gt; 0": "reale -&gt; 1, falso -&gt; 0",
+  "minimax:  min_G  max_D  E_real[log D(x)]  +  E_fake[log(1 - D(G(z)))]": "minimax:  min_G  max_D  E_real[log D(x)]  +  E_fake[log(1 - D(G(z)))]",
+  "use non-saturating G loss  -log D(G(z))  to avoid vanishing gradients": "usa la loss G non saturante  -log D(G(z))  per evitare gradienti evanescenti",
+  "failure: D wins": "fallimento: vince D",
+  "D(fake) &#8594; 0,  gradient to G vanishes": "D(fake) &#8594; 0,  il gradiente verso G svanisce",
+  "fix: cut D lr, add input noise, WGAN": "rimedio: riduci lr di D, aggiungi rumore, WGAN",
+  "failure: G collapses": "fallimento: G collassa",
+  "G outputs one mode, D can't penalize": "G produce una sola modalità, D non può penalizzare",
+  "fix: minibatch disc, spectral norm, PacGAN": "rimedio: minibatch disc, spectral norm, PacGAN"
+}

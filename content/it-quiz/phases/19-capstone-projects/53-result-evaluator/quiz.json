@@ -1,0 +1,78 @@
+{
+  "lesson": "53-result-evaluator",
+  "title": "Result Evaluator",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché l'evaluator usa un t test appaiato invece di confrontare due singoli numeri?",
+      "options": [
+        "Perché numpy richiede array appaiati della stessa lunghezza prima di calcolare una differenza di medie",
+        "Perché il runner non può emettere un singolo numero, quindi ogni metrica arriva come coppia di array",
+        "Perché appaiare lo stesso seed tra candidato e baseline isola il cambio di configurazione dal rumore di inizializzazione",
+        "Perché i t test sono sempre richiesti da un comitato etico per qualsiasi confronto che coinvolga seed casuali"
+      ],
+      "correct": 2,
+      "explanation": "Appaiare per seed annulla gli effetti dell'inizializzazione casuale. La differenza che resta è attribuibile al cambio di configurazione, che è ciò che il test misura."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché l'evaluator porta un campo direction su ogni metrica?",
+      "options": [
+        "Perché numpy ha bisogno del flag di direzione per calcolare la varianza con la corretta convenzione dei segni",
+        "Perché accuracy e loss vanno in versi opposti, quindi il segno del miglioramento dipende dalla direzione",
+        "Perché il runner lo richiede per ordinare gli esperimenti nella coda in base alla loro metrica migliore",
+        "Perché il parser lo aspetta nella riga JSON, altrimenti il blob delle metriche non viene accettato"
+      ],
+      "correct": 1,
+      "explanation": "Le metriche in cui più alto è meglio migliorano quando salgono; quelle in cui più basso è meglio migliorano quando scendono. Il campo direction dice alla funzione di miglioramento quale convenzione di segno applicare."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa restituisce il percorso del verdetto quando |improvement| è sotto la soglia anche se il p value è significativo?",
+      "options": [
+        "noise",
+        "regressed",
+        "failed",
+        "improved"
+      ],
+      "correct": 0,
+      "explanation": "Un cambiamento statisticamente significativo ma troppo piccolo per agire è comunque rumore dal punto di vista del ciclo. Il controllo sulla soglia viene eseguito prima di quello sulla significatività."
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'evaluator trasforma le metriche in scala logaritmica prima di calcolare il miglioramento?",
+      "options": [
+        "Perché il p value è definito per campioni in scala logaritmica, quindi ogni metrica lineare deve essere convertita",
+        "Perché i log di numpy sono più veloci della sottrazione usata per il miglioramento lineare su array grandi",
+        "Perché il runner emette solo metriche in scala logaritmica, quindi devono prima essere riconvertite in lineari",
+        "Perché la perplexity cresce in modo esponenziale con la loss, quindi lo spazio logaritmico rende confrontabile una soglia del due per cento"
+      ],
+      "correct": 3,
+      "explanation": "La perplexity è exp(loss). Una piccola variazione della loss è una grande variazione della perplexity. Passare al log mantiene i miglioramenti relativi confrontabili con le metriche lineari sotto un'unica soglia."
+    },
+    {
+      "stage": "check",
+      "question": "Quando l'helper del t test appaiato restituisce p_value = None?",
+      "options": [
+        "Quando la varianza delle differenze appaiate è zero",
+        "Quando le medie dei due bracci sono uguali tra loro",
+        "Quando la scala della metrica è logaritmica anziché lineare nella config",
+        "Quando sono disponibili meno di due campioni appaiati"
+      ],
+      "correct": 3,
+      "explanation": "La distribuzione t richiede almeno un grado di libertà. Con n minore di due non c'è una stima della varianza e l'helper restituisce None, così il percorso del verdetto può segnare il run come noise."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa succede se anche un solo risultato candidato ha un'etichetta terminale diversa da ok?",
+      "options": [
+        "L'evaluator restituisce un verdetto failed e registra nella motivazione i terminali errati",
+        "L'evaluator scarta quel seed, appaia i restanti e procede con una nota nella motivazione",
+        "L'evaluator riprova il run una volta con un nuovo seed e sostituisce il nuovo risultato",
+        "L'evaluator ripiega su un test a una coda sui seed appaiati che sono comunque terminati"
+      ],
+      "correct": 0,
+      "explanation": "Un run fallito invalida l'insieme dei candidati. L'evaluator interrompe il percorso del verdetto e restituisce failed elencando i terminali colpevoli, così l'orchestratore non trae conclusioni da un run andato in crash."
+    }
+  ]
+}

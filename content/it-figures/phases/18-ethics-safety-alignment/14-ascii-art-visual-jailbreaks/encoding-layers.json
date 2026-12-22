@@ -1,0 +1,19 @@
+{
+  "Encoding attacks and the defense layers that miss them": "Attacchi di encoding e i livelli di difesa che li mancano",
+  "attack family:": "famiglia di attacco:",
+  "ArtPrompt (ASCII)": "ArtPrompt (ASCII)",
+  "base64 / leet": "base64 / leet",
+  "UTF-8 homoglyph": "omoglifi UTF-8",
+  "UTES (tree/JSON)": "UTES (albero/JSON)",
+  "image modality": "modalità immagine",
+  "keyword filter:": "filtro a parole chiave:",
+  "misses": "manca",
+  "perplexity filter:": "filtro di perplessità:",
+  "partial": "parziale",
+  "paraphrase defense:": "difesa con parafrasi:",
+  "output classifier:": "classificatore di output:",
+  "catches": "intercetta",
+  "multimodal moderator:": "moderatore multimodale:",
+  "input-side defenses (keyword, PPL, paraphrase, retokenization) fail because recognition is visual / structural.": "le difese sull'input (parole chiave, PPL, parafrasi, retokenizzazione) falliscono perché il riconoscimento è visivo / strutturale.",
+  "output-side and multimodal moderators are the reliable layer; every deployment should include at least one.": "i moderatori sull'output e multimodali sono lo strato affidabile; ogni deploy dovrebbe includerne almeno uno."
+}

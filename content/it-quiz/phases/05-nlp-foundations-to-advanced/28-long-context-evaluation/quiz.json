@@ -1,0 +1,102 @@
+{
+  "lesson": "28-long-context-evaluation",
+  "title": "Long-Context Evaluation — NIAH, RULER, LongBench, MRCR",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa misura il benchmark NIAH originale?",
+      "options": [
+        "Se un modello riesce a recuperare un fatto inserito a profondità controllate",
+        "La fertilità del tokenizer misurata su documenti lunghi in molte lingue",
+        "La deriva della similarità coseno tra embedding delle posizioni iniziali e finali del contesto",
+        "Solo il ragionamento multi-hop, concatenato su più fatti inseriti"
+      ],
+      "correct": 0,
+      "explanation": "NIAH = needle in a haystack (ago in un pagliaio): inserisci un fatto, chiedi al modello di recuperarlo e fai variare profondità e lunghezza."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché la finestra di contesto dichiarata spesso è molto diversa dal contesto realmente utilizzabile?",
+      "options": [
+        "Gli embedding vanno in overflow quando l'input supera il limite dichiarato dal fornitore",
+        "I tokenizer troncano in silenzio gli input lunghi prima che il modello li veda",
+        "L'attenzione peggiora con la lunghezza, quindi i massimi della scheda tecnica raramente reggono",
+        "La beam search rallenta al crescere del contesto, riducendo la lunghezza utilizzabile"
+      ],
+      "correct": 2,
+      "explanation": "Il contesto effettivo per il ragionamento di solito è il 25-50% del massimo dichiarato."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa aggiunge RULER rispetto a NIAH?",
+      "options": [
+        "Task di tracciamento multi-hop, aggregazione e QA a molte lunghezze",
+        "Task di traduzione tra documenti lunghi in molte lingue",
+        "Inferenza più veloce grazie all'attenzione sparsa su input lunghi",
+        "Logprob per token in ogni posizione del testo di input lungo"
+      ],
+      "correct": 0,
+      "explanation": "RULER estende NIAH in un benchmark multi-task per contesti lunghi, che smaschera i modelli che saturano NIAH ma falliscono altrove."
+    },
+    {
+      "stage": "check",
+      "question": "Che cos'è l'effetto 'lost in the middle'?",
+      "options": [
+        "I modelli prestano poca attenzione al contenuto al centro degli input lunghi",
+        "I modelli perdono i segni di punteggiatura al centro degli input lunghi",
+        "I modelli dimenticano il primo token quando il contesto diventa lungo",
+        "I modelli riordinano i token che si trovano al centro degli input lunghi"
+      ],
+      "correct": 0,
+      "explanation": "Il contenuto a metà contesto riceve meno attenzione; facendo variare la profondità emerge la curva di accuratezza a U."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la valutazione con solo NIAH va integrata con test multi-hop?",
+      "options": [
+        "NIAH non ha una ground truth, quindi i suoi successi non si possono verificare affatto",
+        "I modelli possono eccellere nel recupero di un singolo ago ma fallire nel tracciamento multi-hop",
+        "Il multi-hop è più veloce da eseguire dei test di recupero di un singolo ago",
+        "NIAH non può girare su finestre di contesto lunghe oltre un tetto fisso di token"
+      ],
+      "correct": 1,
+      "explanation": "Superare il recupero non implica superare il ragionamento; i benchmark multi-hop mostrano il vero limite."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa mette sotto stress NoLiMa?",
+      "options": [
+        "La tokenizzazione di parole rare dentro input lunghi",
+        "Aghi che non condividono token letterali con la query",
+        "La latenza del primo token a lunghezze di contesto elevate",
+        "La qualità dello streaming per risposte generate lunghe"
+      ],
+      "correct": 1,
+      "explanation": "NoLiMa elimina la sovrapposizione lessicale, così il modello deve ragionare invece di confrontare parole chiave."
+    },
+    {
+      "stage": "post",
+      "question": "Quali due numeri dovrebbe riportare la scheda tecnica di un modello a contesto lungo?",
+      "options": [
+        "Memoria GPU e latenza, misurate alla lunghezza massima",
+        "Token al secondo, in media su tutte le lunghezze di contesto",
+        "Solo il massimo dichiarato e la dimensione del vocabolario del tokenizer",
+        "Lunghezza effettiva di recupero e lunghezza effettiva di ragionamento"
+      ],
+      "correct": 3,
+      "explanation": "Distinguere la lunghezza efficace per il recupero da quella per il ragionamento è essenziale per affermazioni credibili nel mondo reale."
+    },
+    {
+      "stage": "post",
+      "question": "Perché misurare il time-to-first-token a lunghezze di contesto elevate?",
+      "options": [
+        "Le pipeline RAG ne hanno bisogno per decidere quanti passaggi recuperare",
+        "La beam search ne dipende per stabilire quanti beam restano attivi a ogni passo",
+        "I prefill da 1M di token richiedono decine di secondi, cosa che l'accuratezza da sola nasconde",
+        "La tokenizzazione è lenta a lunghezze elevate e domina il tempo totale"
+      ],
+      "correct": 2,
+      "explanation": "I prompt lunghi hanno costi di prefill enormi; la latenza va monitorata insieme all'accuratezza."
+    }
+  ]
+}

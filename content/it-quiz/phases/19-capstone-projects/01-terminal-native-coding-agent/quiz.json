@@ -1,0 +1,90 @@
+{
+  "lesson": "01-terminal-native-coding-agent",
+  "title": "Capstone 01 — Terminal-Native Coding Agent",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale forma di ciclo condividono i coding agent da terminale del 2026?",
+      "options": [
+        "Recupera, incorpora, ordina, sintetizza",
+        "Pianifica, agisci, osserva, recupera dagli errori",
+        "Addestra, valuta, distribuisci, monitora",
+        "Codifica, decodifica, campiona, trasmetti in streaming"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "Perché l'harness esegue ogni task dentro una sandbox E2B o Daytona?",
+      "options": [
+        "Per abilitare l'accesso alla GPU per il ciclo dell'agent e velocizzare l'inferenza locale",
+        "Per aggirare i rate limit del fornitore del modello distribuendo le chiamate su IP diversi delle sandbox",
+        "Per isolare l'esecuzione degli strumenti dall'host così da poter scartare il worktree",
+        "Per misurare il throughput di token con cache fredde prima dell'inizio di ogni task"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale hook integrato è il punto naturale per bloccare i comandi shell distruttivi prima che vengano eseguiti?",
+      "options": [
+        "Stop",
+        "PostToolUse",
+        "PreToolUse",
+        "SessionStart"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Il capstone limita ogni risultato di uno strumento a circa 4k token. Quale modalità di fallimento previene soprattutto?",
+      "options": [
+        "L'overfitting del modello sulle tracce di chiamate agli strumenti viste durante il fine-tuning",
+        "La fuga dalla sandbox tramite metacaratteri shell malevoli negli argomenti degli strumenti",
+        "Lo stato del piano obsoleto nelle sessioni riprese dopo un riavvio a metà esecuzione",
+        "L'avvelenamento del contesto e il costo fuori controllo quando uno strumento restituisce un grosso dump"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa fa l'hook PreCompact al raggiungimento dei 150k token?",
+      "options": [
+        "Annulla l'esecuzione e rimborsa la parte inutilizzata del budget dell'utente",
+        "Esegue un force-push del branch corrente su un remote per salvare i progressi",
+        "Riassume i turni più vecchi in un blocco di stato precedente così che il piano rientri ancora nel contesto",
+        "Passa il modello sottostante a un modello draft più piccolo per risparmiare token"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Con quale baseline il capstone confronta il proprio harness su un sottoinsieme di 30 issue di SWE-bench Pro?",
+      "options": [
+        "Aider",
+        "mini-swe-agent",
+        "Live-SWE-agent",
+        "OpenCode"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Rispetto a quale insieme di metriche viene misurato il deliverable?",
+      "options": [
+        "WER, MOS e latenza del primo audio in uscita per turno",
+        "MRR@10 e nDCG@10",
+        "Perplexity, BLEU e ROUGE-L su testo di controllo",
+        "pass@1, turni per task e dollari per task"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

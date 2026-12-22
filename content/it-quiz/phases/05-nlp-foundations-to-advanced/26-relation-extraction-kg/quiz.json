@@ -1,0 +1,102 @@
+{
+  "lesson": "26-relation-extraction-kg",
+  "title": "Relation Extraction & Knowledge Graph Construction",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è l'unità atomica di un knowledge graph?",
+      "options": [
+        "Un token abbinato a un'etichetta di tipo",
+        "Un tag POS associato a ogni token",
+        "Una tripla (soggetto, relazione, oggetto)",
+        "Una frase con un'etichetta di sentiment"
+      ],
+      "correct": 2,
+      "explanation": "I KG memorizzano le informazioni come triple (s, r, o); le triple aggregate formano il grafo."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa significa AEVS nella relation extraction del 2026?",
+      "options": [
+        "Aggregated Entity-Value Schema, un layout a tabella per le triple",
+        "Async Entity Validation Service, una coda per verificare le triple",
+        "Auto-Encoder Vector Search, un passo di retrieval per trovare le triple",
+        "Anchor-Extraction-Verification-Supplement, una pipeline in quattro passi"
+      ],
+      "correct": 3,
+      "explanation": "AEVS è il framework del 2026 per mitigare le allucinazioni nella RE ancorata ai dati."
+    },
+    {
+      "stage": "check",
+      "question": "Perché ogni tripla deve portare la provenienza della fonte (id del documento + span)?",
+      "options": [
+        "La provenienza modifica l'ontologia aggiungendo una proprietà per ogni fonte",
+        "Permette di verificare le triple e di scartare gli span che non corrispondono alla fonte",
+        "Accelera l'estrazione, perché il modello può evitare di rileggere il documento",
+        "La provenienza è richiesta da SPARQL prima che esegua query sulle triple"
+      ],
+      "correct": 1,
+      "explanation": "La provenienza consente l'audit ed è il cuore del rilevamento delle allucinazioni in stile AEVS."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa fa la canonicalizzazione delle relazioni?",
+      "options": [
+        "Aggiunge embedding a ogni frase di relazione così le triple possono essere confrontate",
+        "Rimuove le triple la cui frase di relazione compare una sola volta nel corpus",
+        "Mappa frasi di superficie come 'was born in' su un unico id di proprietà fisso",
+        "Traduce il documento in inglese prima che parta la relation extraction"
+      ],
+      "correct": 2,
+      "explanation": "La canonicalizzazione riduce le parafrasi a id di proprietà canonici del KG."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la relation extraction di solito richiede prima la coreference resolution?",
+      "options": [
+        "La coref fornisce le posizioni dei caratteri per lo span di testo sorgente di ogni tripla",
+        "La coref aggiunge embedding a ogni menzione così le relazioni possono avere uno score rapido",
+        "La coref normalizza le maiuscole così i nomi delle entità coincidono in tutte le frasi",
+        "Un pronome come in 'he founded Apple' deve prima essere risolto in un'entità nominata"
+      ],
+      "correct": 3,
+      "explanation": "Senza coref, la RE attacca le relazioni ai pronomi invece che all'entità nominata sottostante."
+    },
+    {
+      "stage": "post",
+      "question": "Quale scelta sacrifica la recall dell'open IE in cambio dell'interrogabilità del grafo?",
+      "options": [
+        "Il campionamento casuale delle triple prima che vengano unite al grafo",
+        "Grafi solo di embedding in cui le relazioni sono memorizzate unicamente come vettori",
+        "Mappare le relazioni open-IE su un'ontologia chiusa prima dell'unione",
+        "Saltare il NER ed estrarre le relazioni direttamente dalle frasi grezze"
+      ],
+      "correct": 2,
+      "explanation": "Le ontologie chiuse rendono il grafo interrogabile; il passo di canonicalizzazione si ripaga a valle."
+    },
+    {
+      "stage": "post",
+      "question": "Perché molti KG di produzione usano qualificatori temporali (inizio/fine)?",
+      "options": [
+        "Lo richiede RDF, che rifiuta qualsiasi tripla priva di un intervallo di tempo",
+        "Per eliminare le entità NIL scartando ogni tripla che ha una data di fine",
+        "Query SPARQL più veloci, perché gli intervalli di tempo danno a ogni tripla un indice diretto",
+        "Molte relazioni scadono, e i qualificatori impediscono che affermazioni obsolete persistano"
+      ],
+      "correct": 3,
+      "explanation": "Le relazioni limitate nel tempo richiedono qualificatori (es. P580/P582 di Wikidata), altrimenti i fatti diventano obsoleti senza che nessuno se ne accorga."
+    },
+    {
+      "stage": "post",
+      "question": "Che cos'è REBEL?",
+      "options": [
+        "Un tokenizer che divide il testo in span con un'etichetta di relazione",
+        "Un modello di coreference che collega i pronomi alle menzioni di entità correlate",
+        "Un estrattore seq2seq che produce triple con id di proprietà Wikidata",
+        "Un database vettoriale che memorizza le triple come embedding densi per la ricerca"
+      ],
+      "correct": 2,
+      "explanation": "REBEL (Babelscape) è un modello RE seq2seq addestrato su triple Wikidata con supervisione distante."
+    }
+  ]
+}

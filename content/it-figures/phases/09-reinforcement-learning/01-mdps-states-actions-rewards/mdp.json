@@ -1,0 +1,21 @@
+{
+  "the MDP loop: five objects, one recursion": "il ciclo MDP: cinque oggetti, una ricorsione",
+  "state s_t": "stato s_t",
+  "what agent sees": "ciò che l'agent vede",
+  "Markov sufficient": "sufficiente (Markov)",
+  "policy pi(a | s)": "policy pi(a | s)",
+  "chooses action": "sceglie l'azione",
+  "a_t ~ pi(. | s_t)": "a_t ~ pi(. | s_t)",
+  "transition P": "transizione P",
+  "s_{t+1} ~ P(. | s_t, a_t)": "s_{t+1} ~ P(. | s_t, a_t)",
+  "env dynamics": "dinamica dell'ambiente",
+  "reward r_t": "ricompensa r_t",
+  "scalar signal": "segnale scalare",
+  "R(s_t, a_t, s_{t+1})": "R(s_t, a_t, s_{t+1})",
+  "next step: s_{t+1} becomes the new s_t": "passo successivo: s_{t+1} diventa il nuovo s_t",
+  "the Bellman recursion": "la ricorsione di Bellman",
+  "V^pi(s) = sum_a pi(a|s) · sum_{s',r} P(s',r | s,a) · [ r + gamma · V^pi(s') ]": "V^pi(s) = sum_a pi(a|s) · sum_{s',r} P(s',r | s,a) · [ r + gamma · V^pi(s') ]",
+  "Q^pi(s,a) = sum_{s',r} P(s',r | s,a) · [ r + gamma · sum_{a'} pi(a'|s') · Q^pi(s',a') ]": "Q^pi(s,a) = sum_{s',r} P(s',r | s,a) · [ r + gamma · sum_{a'} pi(a'|s') · Q^pi(s',a') ]",
+  "iterate to fixed point (DP) · sample (MC) · bootstrap one step (TD)": "itera fino al punto fisso (DP) · campiona (MC) · bootstrap di un passo (TD)",
+  "state + action + transition + reward + discount — every RL algorithm in this phase": "stato + azione + transizione + ricompensa + sconto — ogni algoritmo RL di questa fase"
+}

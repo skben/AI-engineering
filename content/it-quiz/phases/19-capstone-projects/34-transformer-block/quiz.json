@@ -1,0 +1,78 @@
+{
+  "lesson": "34-transformer-block",
+  "title": "Transformer Block from Scratch",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quali due sottolayer vivono dentro un singolo blocco transformer decoder?",
+      "options": [
+        "Un encoder e un decoder RNN, ciascuno avvolto in una connessione residua",
+        "Lookup dell'embedding e softmax, ciascuno avvolto in una connessione residua",
+        "Attenzione causale multi-head e un MLP position-wise, con residui",
+        "Convoluzione e gate ricorrente, ciascuno avvolto in una skip connection"
+      ],
+      "correct": 2,
+      "explanation": "Ogni blocco di un LLM decoder moderno è attenzione più MLP, ciascuno con il proprio percorso residuo e la propria LayerNorm."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la differenza chiave tra pre-LN e post-LN in profondità?",
+      "options": [
+        "Pre-LN usa una matematica dell'attenzione diversa, con i punteggi calcolati prima della norma",
+        "Pre-LN funziona solo per gli encoder, perché i decoder richiedono la norma dopo i residui",
+        "Pre-LN mantiene il residuo non normalizzato, così i gradienti fluiscono bene in profondità",
+        "Post-LN è più veloce su GPU perché fonde la norma nella somma residua"
+      ],
+      "correct": 2,
+      "explanation": "Pre-LN si addestra in modo stabile senza warmup con i learning rate comuni; post-LN è ciò che pubblicava il paper del 2017 e richiedeva il warmup."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa fa la maschera causale nell'attenzione multi-head?",
+      "options": [
+        "Elimina token casuali da ogni sequenza durante i passi di addestramento",
+        "Imposta a meno infinito il triangolo superiore dei logit",
+        "Normalizza i punteggi di attenzione in modo che ogni riga sommi a uno",
+        "Sceglie la sequenza più lunga del batch e riempie le altre fino a quella lunghezza"
+      ],
+      "correct": 1,
+      "explanation": "Dimenticare la maschera causale addestra un modello che può leggere i token futuri; la maschera è l'unico elemento che impone la causalità."
+    },
+    {
+      "stage": "check",
+      "question": "Perché usare una proiezione QKV fusa invece di tre layer lineari separati?",
+      "options": [
+        "Evita un softmax fondendo insieme le proiezioni di query e key",
+        "Cambia l'espressività del modello mescolando le head nella proiezione",
+        "Elimina del tutto la connessione residua attorno al sottolayer di attenzione",
+        "Un unico lineare 3*d_model sostituisce tre matmul con una sola e corrisponde a GPT-2"
+      ],
+      "correct": 3,
+      "explanation": "Stessa matematica, meno kernel; le implementazioni di riferimento di GPT-2, LLaMA e Mistral includono tutte la proiezione fusa."
+    },
+    {
+      "stage": "post",
+      "question": "Dove NON va messo il dropout in un blocco transformer?",
+      "options": [
+        "Sul percorso identità del residuo, cosa che rompe il flusso del gradiente in profondità",
+        "Dentro l'espansione feed forward, tra i due layer lineari",
+        "Sull'output del softmax dell'attenzione, prima della moltiplicazione con la matrice dei value",
+        "Dopo il secondo lineare dell'MLP, subito prima della somma residua"
+      ],
+      "correct": 0,
+      "explanation": "Il dropout va sull'output dell'attenzione e sull'aggiornamento residuo dell'MLP, mai sul ramo identità del residuo."
+    },
+    {
+      "stage": "post",
+      "question": "Perché registrare la maschera causale come buffer invece di allocarla a ogni chiamata forward?",
+      "options": [
+        "I buffer girano solo su GPU, il che tiene la maschera lontana dalla CPU tra le chiamate",
+        "I buffer sono cifrati, quindi la maschera non può essere manomessa in un checkpoint",
+        "I buffer migliorano l'accuratezza numerica del softmax sulle voci mascherate",
+        "La maschera dipende solo dal contesto massimo, quindi si costruisce una volta e si taglia a ogni chiamata"
+      ],
+      "correct": 3,
+      "explanation": "Si alloca una volta con register_buffer e si taglia a ogni forward; altrimenti la maschera diventa un costo di allocazione a ogni chiamata."
+    }
+  ]
+}

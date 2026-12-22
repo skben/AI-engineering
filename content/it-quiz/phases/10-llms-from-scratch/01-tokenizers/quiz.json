@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Qual è lo scopo principale di un tokenizer in una pipeline LLM?",
+    "options": [
+      "Tradurre il testo da una lingua umana a un'altra",
+      "Comprimere il testo grezzo in file più piccoli per l'archiviazione su disco",
+      "Convertire il testo in una sequenza di interi che il modello legge",
+      "Eliminare stop word e punteggiatura prima dell'addestramento del modello"
+    ],
+    "correct": 2,
+    "explanation": "Gli LLM elaborano numeri, non testo. Il tokenizer converte ogni carattere, parola e simbolo in ID interi di un vocabolario fisso. Questa conversione non è neutra -- determina come il modello 'vede' il linguaggio.",
+    "stage": "pre"
+  },
+  {
+    "question": "Che cosa fa il BPE (Byte Pair Encoding) per costruire il suo vocabolario?",
+    "options": [
+      "Unisce la coppia di token adiacenti più frequente finché non raggiunge la dimensione obiettivo",
+      "Divide il testo in singoli caratteri e li tiene come vocabolario",
+      "Assegna ID a caso a sottostringhe, poi scarta quelle che compaiono raramente",
+      "Cerca intere parole in un dizionario inglese fisso e le numera"
+    ],
+    "correct": 0,
+    "explanation": "Il BPE parte da singoli byte/caratteri e unisce ripetutamente la coppia adiacente più comune. 'th' + 'e' diventa 'the'. Dopo migliaia di merge, le parole comuni diventano singoli token mentre quelle rare vengono divise in pezzi di sottoparola.",
+    "stage": "pre"
+  },
+  {
+    "question": "Perché la dimensione del vocabolario crea un compromesso nella progettazione degli LLM?",
+    "options": [
+      "La dimensione del vocabolario non ha effetto sulla lunghezza delle sequenze né sulle prestazioni del modello",
+      "I vocabolari più piccoli danno sequenze più corte perché ogni token copre più testo",
+      "I vocabolari più grandi funzionano sempre meglio perché le parole restano intere",
+      "Troppo piccolo dà sequenze lunghe; troppo grande spreca parametri su token rari"
+    ],
+    "correct": 3,
+    "explanation": "Un vocabolario piccolo (ad es. a livello di carattere) significa che ogni parola è composta da molti token, aumentando lunghezza delle sequenze e calcolo. Un vocabolario grande spreca parametri su token che compaiono raramente nei dati di addestramento. La maggior parte degli LLM usa 32K-100K token.",
+    "stage": "post"
+  },
+  {
+    "question": "Quale problema risolve il byte-level fallback nella tokenizzazione?",
+    "options": [
+      "Qualsiasi input (emoji, alfabeti rari, binario) si codifica senza token 'sconosciuti'",
+      "Migliora l'accuratezza del modello dando più peso alle parole rare nella loss",
+      "Riduce il vocabolario eliminando tutti i merge di più caratteri",
+      "Accelera la tokenizzazione mettendo in cache ogni parola già vista"
+    ],
+    "correct": 0,
+    "explanation": "Con il byte-level fallback, il tokenizer può ripiegare sui valori di byte grezzi (256 possibili) per qualsiasi carattere non presente nel vocabolario. Questo garantisce una copertura completa -- nessun input è mai 'sconosciuto'.",
+    "stage": "post"
+  },
+  {
+    "question": "Come influisce il tokenizer sulle prestazioni degli LLM nelle lingue diverse dall'inglese?",
+    "options": [
+      "Le lingue poco rappresentate ottengono merge peggiori, con più token per parola",
+      "La tokenizzazione non ha effetto su quanto bene un modello gestisce ciascuna lingua",
+      "I tokenizer funzionano ugualmente bene per tutte le lingue a prescindere dai dati di addestramento",
+      "Il testo non inglese viene sempre diviso in singoli caratteri da ogni tokenizer"
+    ],
+    "correct": 0,
+    "explanation": "I merge del BPE sono appresi dai dati di addestramento. Se il testo giapponese è il 5% del corpus, i caratteri giapponesi ottengono meno merge e richiedono 2-5 volte più token per parola rispetto all'inglese. Questo riduce di fatto la finestra di contesto per il testo non inglese.",
+    "stage": "post"
+  }
+]

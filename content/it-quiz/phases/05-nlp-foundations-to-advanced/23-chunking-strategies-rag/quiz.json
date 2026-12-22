@@ -1,0 +1,102 @@
+{
+  "lesson": "23-chunking-strategies-rag",
+  "title": "Chunking Strategies for RAG",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché la strategia di chunking è importante quanto il modello di embedding in un sistema RAG?",
+      "options": [
+        "Il chunking rimpicciolisce il modello di embedding riducendo la lunghezza del suo input",
+        "I chunk più piccoli addestrano più velocemente il modello di embedding a ogni passo",
+        "Il chunking è richiesto da FAISS perché le sue righe hanno dimensione fissa",
+        "I confini dei chunk decidono se una risposta è recuperabile o no"
+      ],
+      "correct": 3,
+      "explanation": "Lo studio di Vectara del 2025 ha mostrato che la qualità del chunking incide sulla qualità del retrieval quanto o più del modello di embedding."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa prova a fare, in ordine, il RecursiveCharacterTextSplitter di LangChain?",
+      "options": [
+        "Divide sugli spazi, poi unisce i pezzi fino al limite di dimensione",
+        "Divide prima sui paragrafi, poi sugli a capo, sulle frasi e sugli spazi",
+        "Divide sugli ID dei token a intervalli fissi, poi sui confini di parola",
+        "Divide sempre al carattere N, a prescindere dalla struttura del testo"
+      ],
+      "correct": 1,
+      "explanation": "La divisione ricorsiva ripiega in cascata su paragrafo -> a capo -> frase -> spazio per preservare la struttura."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il pattern parent-document migliora la qualità delle risposte?",
+      "options": [
+        "Rimuove gli embedding dai chunk figli per ridurre i costi di storage dell'indice",
+        "I figli recuperano con precisione; il blocco padre mantiene il contesto per chi legge",
+        "Evita la tokenizzazione passando stringhe di caratteri grezze al modello lettore",
+        "Usa meno cicli GPU, perché i padri vengono incorporati una sola volta per ogni query"
+      ],
+      "correct": 1,
+      "explanation": "Si recupera tramite piccoli chunk figli per la precisione, poi si espande al padre per il contesto."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa aggiunge a ogni chunk, prima dell'indicizzazione, il 'contextual retrieval' di Anthropic?",
+      "options": [
+        "Un riassunto generato da un LLM che colloca il chunk nel contesto del documento",
+        "Vettori di rumore casuale aggiunti all'embedding di ogni chunk per la robustezza",
+        "Una sequenza di tag POS generata per ogni frase del testo del chunk",
+        "Un codice lingua, così ogni chunk viene instradato a un modello di embedding adatto"
+      ],
+      "correct": 0,
+      "explanation": "Il contextual retrieval antepone a ogni chunk un riassunto di contestualizzazione scritto da un LLM; guadagno di recall di circa 35-50%."
+    },
+    {
+      "stage": "check",
+      "question": "Quale risultato del 2026 contraddice la saggezza comune sulla sovrapposizione dei chunk?",
+      "options": [
+        "La sovrapposizione dovrebbe essere del 50%",
+        "La sovrapposizione è necessaria per BM25 affinché le statistiche dei termini restino stabili",
+        "La sovrapposizione migliora solo il contextual retrieval, non il retrieval denso semplice",
+        "I benchmark mostrano che la sovrapposizione spesso non dà alcun guadagno e raddoppia il costo dell'indice"
+      ],
+      "correct": 3,
+      "explanation": "Studi più recenti (SPLADE+Mistral su NQ) mostrano che la sovrapposizione dei chunk raramente aiuta e gonfia la dimensione dell'indice."
+    },
+    {
+      "stage": "post",
+      "question": "Quale dimensione di chunk associa alle query fattuali il benchmark NVIDIA del 2026?",
+      "options": [
+        "Circa 256-512 token",
+        "2048-4096 token",
+        "8192 token",
+        "64 token"
+      ],
+      "correct": 0,
+      "explanation": "Le query fattuali traggono vantaggio da chunk più piccoli (256-512 token) che concentrano il segnale della risposta."
+    },
+    {
+      "stage": "post",
+      "question": "Perché una soglia minima di token è importante quando si usa il chunking semantico?",
+      "options": [
+        "Senza soglia, il chunking semantico può produrre frammenti minuscoli e inutili",
+        "Lo richiede BERT, i cui position embedding rifiutano sequenze di input brevi",
+        "Le soglie impediscono la sovrapposizione tra chunk tagliando le frasi condivise",
+        "Le soglie accelerano l'inferenza perché meno chunk arrivano al modello di embedding"
+      ],
+      "correct": 0,
+      "explanation": "I chunker semantici possono segmentare troppo; imporre una dimensione minima evita frammenti a basso segnale."
+    },
+    {
+      "stage": "post",
+      "question": "In che cosa il 'late chunking' si differenzia dal chunking tradizionale?",
+      "options": [
+        "Fa il chunking dopo il retrieval, quindi i passaggi trovati vengono spezzati",
+        "Incorpora prima l'intero documento, poi aggrega i vettori dei token in chunk",
+        "Salta del tutto il chunking e incorpora ogni documento intero come un unico vettore",
+        "Usa BM25 al suo posto"
+      ],
+      "correct": 1,
+      "explanation": "Il late chunking incorpora prima e aggrega dopo, preservando le interazioni contestuali oltre i confini dei chunk."
+    }
+  ]
+}

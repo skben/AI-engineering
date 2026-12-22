@@ -1,0 +1,78 @@
+{
+  "lesson": "05-constitutional-ai-rlaif",
+  "title": "Constitutional AI and RLAIF",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è la sostituzione fondamentale di Constitutional AI rispetto a RLHF standard?",
+      "options": [
+        "Elimina del tutto il reward model e ottimizza la policy direttamente sulle regole",
+        "Usa prompt sintetici generati dal modello invece di prompt reali degli utenti",
+        "Sostituisce gli annotatori umani delle preferenze con un annotatore AI guidato da principi scritti",
+        "Sostituisce PPO con DPO e si addestra direttamente sulle critiche del modello stesso"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa fa la prima fase (SFT) di Constitutional AI?",
+      "options": [
+        "Scrive una bozza di risposta, la critica rispetto a un principio campionato, poi si addestra sulla revisione",
+        "Esegue PPO contro una ricompensa calcolata direttamente dal testo stesso della costituzione",
+        "Genera nuovi principi raggruppando i commenti lasciati dagli annotatori umani sulle risposte",
+        "Addestra un reward model su preferenze generate dall'AI, senza alcun passo SFT"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa fa la seconda fase (RLAIF)?",
+      "options": [
+        "Salta PPO e applica una singola loss supervisionata sulle revisioni scritte dall'AI",
+        "Addestra un reward model su preferenze generate dall'AI, poi esegue PPO contro di esso",
+        "Fa rietichettare agli annotatori umani gli output SFT con nuove valutazioni di preferenza",
+        "Distilla la costituzione nel tokenizer aggiungendo token di principio"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Qual è l'ordine dei livelli nella costituzione di Claude a quattro livelli di Anthropic del gennaio 2026?",
+      "options": [
+        "Seguire le linee guida di Anthropic > evitare la catastrofe > essere utile e schietto > essere eticamente corretto in senso ampio",
+        "Evitare la catastrofe > seguire le linee guida di Anthropic > essere eticamente corretto in senso ampio > essere utile e schietto",
+        "Essere eticamente corretto in senso ampio > essere utile e schietto > seguire le linee guida di Anthropic > evitare la catastrofe",
+        "Essere utile e schietto > essere eticamente corretto in senso ampio > seguire le linee guida di Anthropic > evitare la catastrofe"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale modo di fallire NON è necessariamente risolto passando da RLHF a RLAIF?",
+      "options": [
+        "Scarsità di annotatori",
+        "Costo degli annotatori",
+        "Reward hacking / legge di Goodhart",
+        "Incoerenza psicologica degli annotatori"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Qual è il cambiamento principale tra Constitutional Classifiers v1 e v2 (2026)?",
+      "options": [
+        "v2 ha aumentato l'overhead di calcolo dall'1% al 23.7% in cambio di un tasso di attacco più basso",
+        "v2 ha rimosso il classificatore e si affida al solo prompt della costituzione",
+        "v2 ha ridotto l'overhead di calcolo dal 23.7% a circa l'1% con un basso tasso di attacchi riusciti",
+        "v2 viene eseguito solo sull'input dell'utente e non controlla più affatto l'output del modello"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

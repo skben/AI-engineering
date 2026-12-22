@@ -1,0 +1,37 @@
+[
+  {
+    "question": "Qual è lo scopo di un hidden layer in una rete multistrato?",
+    "options": ["Trasformare gli input in nuove feature che permettono confini decisionali non lineari", "Applicare la funzione di loss all'output del layer precedente prima di ogni aggiornamento", "Ridurre il numero di parametri condividendo i pesi tra le feature di input", "Memorizzare i dati di addestramento nei suoi pesi per poterli recuperare dagli input"],
+    "correct": 0,
+    "explanation": "Gli hidden layer applicano pesi, bias e funzioni di attivazione per creare nuove rappresentazioni delle feature. Queste feature intermedie permettono alla rete di apprendere mappature non lineari che un singolo layer non può ottenere.",
+    "stage": "pre"
+  },
+  {
+    "question": "Cosa fa il forward pass in una rete neurale?",
+    "options": ["Calcola i gradienti per la backpropagation della loss", "Mescola i dati di addestramento prima dell'inizio di ogni epoch", "Aggiorna i pesi usando i gradienti della loss", "Fa passare l'input attraverso ogni layer per produrre un output"],
+    "correct": 3,
+    "explanation": "Il forward pass è puro calcolo: per ogni layer si moltiplica per i pesi, si aggiunge il bias, si applica l'attivazione e si passa il risultato al layer successivo. Durante il forward pass non avviene alcun apprendimento.",
+    "stage": "pre"
+  },
+  {
+    "question": "Per un layer con 3 neuroni che riceve input da 2 neuroni, qual è la forma della matrice dei pesi?",
+    "options": ["(2, 3)", "(3, 2)", "(2, 2)", "(3, 3)"],
+    "correct": 1,
+    "explanation": "La matrice dei pesi ha forma (neuroni_nel_layer_corrente, neuroni_nel_layer_precedente) = (3, 2). Ogni riga contiene i pesi di un neurone su tutti gli input.",
+    "stage": "post"
+  },
+  {
+    "question": "Cosa garantisce l'Universal Approximation Theorem?",
+    "options": ["Un hidden layer abbastanza largo può approssimare qualsiasi funzione continua", "Qualsiasi rete può essere addestrata in tempo polinomiale con abbastanza calcolo", "Le reti neurali possono risolvere qualsiasi problema computazionale con abbastanza dati", "Le reti più profonde superano sempre quelle meno profonde a parità di budget di dati"],
+    "correct": 0,
+    "explanation": "Cybenko (1989) dimostrò che una rete con un hidden layer e abbastanza neuroni può approssimare qualsiasi funzione continua con la precisione desiderata. In pratica, le reti più profonde ottengono lo stesso risultato con meno parametri totali.",
+    "stage": "post"
+  },
+  {
+    "question": "Perché la funzione di attivazione sigmoid rende possibile l'apprendimento, a differenza della funzione a gradino usata nei perceptron?",
+    "options": ["La sigmoid produce valori più grandi, il che rende più grandi gli aggiornamenti dei pesi", "La sigmoid è più veloce da calcolare, il che permette di eseguire molti più passi di addestramento", "La sigmoid è liscia e derivabile, quindi la backpropagation dispone di gradienti", "La sigmoid produce valori negativi, quindi ogni peso può muoversi in entrambe le direzioni"],
+    "correct": 2,
+    "explanation": "La funzione a gradino ha gradiente zero quasi ovunque e gradiente non definito alla soglia. La sigmoid è liscia, con una derivata ben definita (s*(1-s)) in ogni punto, aspetto essenziale per l'apprendimento basato sul gradiente.",
+    "stage": "post"
+  }
+]

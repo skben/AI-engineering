@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa rappresenta il simbolo '~' in un percorso di file Linux?",
+      "options": [
+        "La directory radice del file system",
+        "La directory dei file temporanei",
+        "La directory home dell'utente corrente",
+        "La directory in cui sono installati i programmi di sistema"
+      ],
+      "correct": 2,
+      "explanation": "La tilde (~) è una scorciatoia per la directory home dell'utente corrente, di solito /home/username su Linux. 'cd ~' ti riporta alla home da qualsiasi posizione."
+    },
+    {
+      "stage": "pre",
+      "question": "A cosa serve 'sudo' davanti a un comando?",
+      "options": [
+        "Esegue il comando con i privilegi di root",
+        "Esegue il comando in un ambiente isolato (sandbox)",
+        "Velocizza il comando saltando i controlli",
+        "Registra l'output del comando in un file di sistema"
+      ],
+      "correct": 0,
+      "explanation": "sudo (superuser do) eleva temporaneamente i tuoi privilegi al livello di root per un singolo comando. Serve per le operazioni di sistema, come installare pacchetti con apt."
+    },
+    {
+      "stage": "post",
+      "question": "Ottieni 'Permission denied' quando provi a eseguire uno script di shell. Quale comando risolve il problema?",
+      "options": [
+        "chown root script.sh",
+        "mv script.sh /usr/bin/",
+        "chmod +x script.sh",
+        "sudo rm script.sh"
+      ],
+      "correct": 2,
+      "explanation": "chmod +x aggiunge il permesso di esecuzione al file. Senza il bit di esecuzione, la shell si rifiuta di eseguire lo script anche se ne sei il proprietario."
+    },
+    {
+      "stage": "post",
+      "question": "Su una macchina GPU remota, i dati di addestramento riempiono il disco. Quale comando mostra le directory più grandi che occupano spazio?",
+      "options": [
+        "ls -la /",
+        "cat /proc/meminfo",
+        "df -h --output=source,used / | head -20",
+        "du -h --max-depth=1 / | sort -hr | head -20"
+      ],
+      "correct": 3,
+      "explanation": "du -h mostra l'uso del disco per directory, --max-depth=1 si limita alle directory di primo livello e sort -hr ordina per dimensione decrescente. Così vedi quali directory occupano più spazio."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è una differenza chiave tra le versioni macOS e Linux di 'sed -i'?",
+      "options": [
+        "Il sed di Linux è più veloce di quello di macOS sui file grandi",
+        "Il sed di Linux non supporta le espressioni regolari estese",
+        "Il sed di macOS non può proprio modificare i file sul posto",
+        "Il sed di macOS richiede un suffisso vuoto dopo -i ('sed -i \"\"')"
+      ],
+      "correct": 3,
+      "explanation": "macOS usa il sed BSD, che richiede 'sed -i \"\" pattern file', mentre Linux usa il sed GNU, che accetta 'sed -i pattern file'. È un tranello comune quando sposti script da un sistema all'altro."
+    }
+  ]
+}

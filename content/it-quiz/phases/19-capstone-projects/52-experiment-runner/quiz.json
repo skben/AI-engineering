@@ -1,0 +1,78 @@
+{
+  "lesson": "52-experiment-runner",
+  "title": "Experiment Runner",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il runner avvia un subprocess invece di importare lo script dell'esperimento nello stesso processo?",
+      "options": [
+        "Perché avviare un subprocess è più veloce di un import, dato che l'interprete salta la compilazione del bytecode",
+        "Perché un processo separato dà al runner un modo per terminarlo e isola i crash dall'orchestratore",
+        "Perché Python non permette di importare uno script che chiama sys.exit o argparse a livello di modulo",
+        "Perché il formato delle metriche richiede che ogni esperimento stampi su un proprio stream di stdout"
+      ],
+      "correct": 1,
+      "explanation": "Un processo separato è l'isolamento più semplice che il linguaggio offre. Il padre mantiene un modo per terminarlo e uno spazio di indirizzi indipendente, quindi un esperimento che va in crash non può trascinare con sé l'orchestratore."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché il limite di memoria viene descritto come soft?",
+      "options": [
+        "Perché si applica all'heap, quindi stack e file mappati in memoria non vengono contati",
+        "Perché il poller ha un intervallo diverso da zero, quindi un processo può superare il limite con un picco tra un controllo e l'altro",
+        "Perché il sistema operativo lo scavalca sempre con un proprio limite quando la memoria scarseggia",
+        "Perché numpy ignora il limite e alloca gli array in un segmento di memoria condivisa separato"
+      ],
+      "correct": 1,
+      "explanation": "Il limite è fatto rispettare tramite polling, non con un limite nel kernel. L'intervallo del poller è la risoluzione del limite, e picchi brevi possono superarlo per un attimo prima della osservazione successiva."
+    },
+    {
+      "stage": "check",
+      "question": "Quale etichetta terminale restituisce il runner quando stdout contiene le metriche ma il codice di uscita è diverso da zero?",
+      "options": [
+        "timeout",
+        "crash",
+        "ok",
+        "oom"
+      ],
+      "correct": 1,
+      "explanation": "Il terminale è ok solo quando il codice di uscita è zero e le metriche sono state analizzate. Un codice di uscita diverso da zero è crash anche se alcune metriche sono state catturate prima del fallimento."
+    },
+    {
+      "stage": "check",
+      "question": "Come identifica il runner il blob finale delle metriche dentro stdout?",
+      "options": [
+        "Cerca in stderr una riga json le cui chiavi coprano i metric_keys richiesti e ignora stdout",
+        "Si aspetta esattamente una riga di output e segna il run come fallito se stdout ha qualsiasi altra riga",
+        "Legge l'ultima riga json le cui chiavi coprono i metric_keys richiesti; le precedenti sono intermedie",
+        "Legge la prima riga json le cui chiavi coprono i metric_keys richiesti e scarta il resto"
+      ],
+      "correct": 2,
+      "explanation": "Le metriche finali sono l'ultima riga che è json valido e include ogni chiave richiesta. Le righe precedenti che coprono le chiavi vengono conservate come metriche intermedie per le curve di apprendimento."
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'helper di ablation varia una manopola alla volta invece di un fattoriale completo?",
+      "options": [
+        "Perché una manopola alla volta dà un asse pulito che l'evaluator può tracciare, mentre il fattoriale completo cresce in modo esponenziale",
+        "Perché il seed è legato a una manopola, quindi una griglia fattoriale riutilizzerebbe lo stesso seed per ogni cella",
+        "Perché il runner non può avviare più di un subprocess per sweep, quindi una griglia non può essere eseguita in parallelo",
+        "Perché numpy non supporta il prodotto cartesiano di più di due liste di parametri alla volta"
+      ],
+      "correct": 0,
+      "explanation": "Gli sweep su una sola manopola mantengono il risultato interpretabile. Il costo del fattoriale completo cresce in modo esponenziale con il numero di manopole e la tabella risultante è difficile da leggere."
+    },
+    {
+      "stage": "check",
+      "question": "Quale garanzia dà all'evaluator il passaggio di spec.seed in config['__seed']?",
+      "options": [
+        "Minore consumo di memoria, perché un seed fisso permette al runner di riutilizzare tensori in cache tra i run",
+        "Tempo reale più breve, perché un seed fisso permette al runner di saltare la fase di warmup a ogni nuova esecuzione",
+        "Un test di significatività gratuito, perché lo stesso seed fa sì che il runner riporti un p value per ogni metrica",
+        "Determinismo: una nuova esecuzione con lo stesso seed dà metriche identiche e i cambiamenti reali si distinguono dal rumore"
+      ],
+      "correct": 3,
+      "explanation": "Il seed fissa l'inizializzazione casuale nell'esperimento. Due run con lo stesso seed producono metriche identiche, ed è ciò che permette all'evaluator di distinguere una vera regressione da un'estrazione diversa."
+    }
+  ]
+}

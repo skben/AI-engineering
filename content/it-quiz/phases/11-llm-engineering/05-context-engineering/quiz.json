@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Qual è la differenza tra prompt engineering e context engineering?",
+    "options": [
+      "Il context engineering riguarda la progettazione di database per memorizzare log di conversazione e profili utente",
+      "Un prompt è la query dell'utente; il contesto è tutto ciò che sta nella finestra del modello, dai tool alla cronologia",
+      "Sono la stessa cosa, perché entrambi i termini indicano scrivere una buona query per il modello",
+      "Il prompt engineering è la disciplina più avanzata, perché copre anche la progettazione di tool e retrieval"
+    ],
+    "correct": 1,
+    "explanation": "Il prompt engineering si concentra sulla scrittura dell'istruzione dell'utente. Il context engineering gestisce l'intero input del modello: cosa entra, cosa resta fuori, in quale ordine e come allocare la limitata finestra di contesto.",
+    "stage": "pre"
+  },
+  {
+    "question": "Perché l'ordine nella finestra di contesto conta per le prestazioni degli LLM?",
+    "options": [
+      "L'ordine conta solo per gli input di codice, in cui i token devono seguire l'ordine sintattico del linguaggio",
+      "Gli LLM mostrano un bias di recency e di primacy, prestando più attenzione all'inizio e alla fine della finestra",
+      "L'ordine alfabetico aiuta il modello a cercare più in fretta, perché il suo indice è ordinato così",
+      "Non conta, perché gli LLM elaborano tutti i token nella finestra con la stessa attenzione"
+    ],
+    "correct": 1,
+    "explanation": "Le ricerche mostrano che gli LLM prestano più attenzione all'inizio e alla fine della finestra di contesto (fenomeno 'lost in the middle'). Mettere le informazioni più importanti all'inizio o alla fine del contesto ne migliora l'utilizzo.",
+    "stage": "pre"
+  },
+  {
+    "question": "Un assistente di programmazione usa 22.700 token di una finestra di contesto da 128K. Perché la gestione del budget resta importante?",
+    "options": [
+      "Conta solo il prompt, perché il resto della finestra viene ignorato dai layer di attenzione",
+      "Il conteggio dei token è impreciso, quindi l'uso reale potrebbe essere diverse volte superiore a quello mostrato",
+      "128K dovrebbe bastare per qualsiasi caso d'uso",
+      "Chat lunghe, file grandi e documenti recuperati possono riempire in fretta la finestra e troncare contesto critico"
+    ],
+    "correct": 3,
+    "explanation": "22.700 token sono la base di partenza. Una conversazione di 50 turni aggiunge più di 30K token. Recuperare una grande codebase ne aggiunge più di 50K. I risultati delle chiamate ai tool ne aggiungono altri. Senza una gestione attiva la finestra si riempie e il contesto più vecchio va perso.",
+    "stage": "post"
+  },
+  {
+    "question": "In che cosa consiste la strategia sliding window per la cronologia della conversazione?",
+    "options": [
+      "Tenere gli N turni più recenti e scartare quelli più vecchi, eventualmente dopo averli riassunti",
+      "Espandere dinamicamente la finestra di contesto man mano che la conversazione supera il limite del modello",
+      "Spostare il modello su un altro server con più memoria quando la conversazione diventa troppo lunga",
+      "Elaborare la conversazione in chunk di dimensione fissa e rispondere a ciascun chunk separatamente"
+    ],
+    "correct": 0,
+    "explanation": "La sliding window tiene per intero nel contesto gli K turni di conversazione più recenti. I turni più vecchi vengono scartati o sostituiti da un riassunto. Così l'uso di memoria resta limitato e si conserva il contesto recente più rilevante.",
+    "stage": "post"
+  },
+  {
+    "question": "Come dovrebbe un context assembler allocare i token tra i vari componenti?",
+    "options": [
+      "Massimizzando sempre il contesto di retrieval, riempiendo l'intera finestra di documenti prima che inizi la generazione",
+      "Con un'allocazione uguale per ogni componente, così che ogni parte riceva la stessa quota del budget di token",
+      "Minimizzando i token del system prompt, perché le istruzioni contano meno dei contenuti recuperati per la risposta",
+      "In modo dinamico in base al tipo di query, dando più retrieval alle domande complesse e riservando margine per la generazione"
+    ],
+    "correct": 3,
+    "explanation": "Una semplice domanda fattuale può richiedere 500 token di contesto recuperato. Un'analisi complessa può richiederne 10.000. Un buon context assembler regola l'allocazione in modo dinamico, riservando sempre margine per la risposta del modello.",
+    "stage": "post"
+  }
+]

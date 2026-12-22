@@ -1,0 +1,37 @@
+[
+  {
+    "question": "Quale problema risolve il momentum nella discesa del gradiente?",
+    "options": ["Previene l'overfitting aggiungendo una penalità sulla dimensione dei pesi a ogni aggiornamento", "Elimina la necessità di un learning rate dimensionando ogni passo in base alla norma del gradiente", "Riduce l'uso di memoria conservando solo l'ultimo gradiente e scartando quelli più vecchi", "Smorza le oscillazioni accumulando i gradienti passati, accelerando le direzioni coerenti"],
+    "correct": 3,
+    "explanation": "Nelle valli strette i gradienti oscillano attraverso la valle mentre il progresso lungo di essa è lento. Il momentum accumula i gradienti passati: le direzioni coerenti si amplificano mentre quelle oscillanti si annullano, dando una convergenza più liscia e veloce.",
+    "stage": "pre"
+  },
+  {
+    "question": "Qual è la differenza chiave tra Adam e AdamW?",
+    "options": ["AdamW usa un learning rate più alto", "AdamW funziona solo con i transformer", "AdamW applica il decadimento direttamente ai pesi invece che tramite il gradiente, dando una vera regolarizzazione", "AdamW non usa il momentum, perché sostituisce la stima del primo momento con il weight decay"],
+    "correct": 2,
+    "explanation": "In Adam + L2, il learning rate adattivo scala il termine di regolarizzazione in modo diverso per ogni parametro. AdamW separa il weight decay dall'aggiornamento del gradiente, applicando una contrazione uniforme a prescindere dalle statistiche del gradiente.",
+    "stage": "pre"
+  },
+  {
+    "question": "Perché Adam usa la bias correction nei primi passi di addestramento?",
+    "options": ["Per prevenire l'overfitting riducendo le stime dei momenti durante le prime epoch di addestramento", "Le stime dei momenti partono da zero, quindi i primi valori sono distorti verso il basso; la correzione compensa l'avvio a freddo", "Per limitare i gradienti grandi in modo che i primi passi non superino una norma massima fissa", "Per accelerare la convergenza aumentando la dimensione del passo quando la loss è in stallo su una zona piatta"],
+    "correct": 1,
+    "explanation": "Al passo 1 con beta1=0.9, m_1 = 0.1 * gradiente (10 volte troppo piccolo). Dividere per (1 - 0.9^1) = 0.1 lo riporta al gradiente reale. La correzione diventa trascurabile dopo ~50 passi.",
+    "stage": "post"
+  },
+  {
+    "question": "Quali sono gli iperparametri predefiniti standard di Adam?",
+    "options": ["lr=0.0001, beta1=0.8, beta2=0.9", "lr=0.01, beta1=0.99, beta2=0.99", "lr=0.001, beta1=0.9, beta2=0.999, epsilon=1e-8", "lr=0.1, beta1=0.5, beta2=0.5"],
+    "correct": 2,
+    "explanation": "Il paper originale di Adam (Kingma & Ba, 2014) raccomandava lr=0.001, beta1=0.9, beta2=0.999, epsilon=1e-8. Questi valori predefiniti funzionano bene per la maggior parte dei problemi.",
+    "stage": "post"
+  },
+  {
+    "question": "Quale optimizer è lo standard attuale per addestrare transformer e LLM?",
+    "options": ["SGD con momentum", "RMSProp", "AdamW", "SGD semplice"],
+    "correct": 2,
+    "explanation": "AdamW (Adam con weight decay disaccoppiato) è usato per addestrare BERT, GPT, LLaMA e praticamente tutti i transformer moderni. Combina learning rate adattivi con una corretta regolarizzazione tramite weight decay.",
+    "stage": "post"
+  }
+]

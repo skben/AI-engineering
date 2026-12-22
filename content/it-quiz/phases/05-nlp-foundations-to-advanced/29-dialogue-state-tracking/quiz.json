@@ -1,0 +1,102 @@
+{
+  "lesson": "29-dialogue-state-tracking",
+  "title": "Dialogue State Tracking",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa mantiene il dialogue state tracking attraverso i turni?",
+      "options": [
+        "Solo uno storico in testo libero, tenuto come un'unica stringa di prompt in crescita",
+        "Una trascrizione con POS tagging di ogni enunciato di utente e sistema",
+        "Un embedding dell'intera conversazione, aggiornato a ogni turno",
+        "Un dizionario slot-valore dell'obiettivo dell'utente, aggiornato a ogni turno"
+      ],
+      "correct": 3,
+      "explanation": "Il DST mantiene una mappa strutturata slot-valore su cui il backend può agire."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa misura la Joint Goal Accuracy (JGA)?",
+      "options": [
+        "La frazione di turni in cui ogni slot è esattamente corretto",
+        "La similarità coseno tra i vettori di stato predetto e di riferimento",
+        "La latenza per turno, dall'input dell'utente all'output dello stato",
+        "L'accuratezza media per slot su tutti gli slot e tutti i turni"
+      ],
+      "correct": 0,
+      "explanation": "La JGA è la corrispondenza rigorosa per turno su tutti gli slot; l'accuratezza per slot è più permissiva."
+    },
+    {
+      "stage": "check",
+      "question": "Perché rigenerare l'intero stato dallo storico a ogni turno gestisce in modo naturale le correzioni dell'utente?",
+      "options": [
+        "Usa meno token, perché i turni precedenti sono compressi in valori di slot",
+        "Gira su GPU, quindi le correzioni vengono applicate in parallelo su tutti i turni",
+        "Evita gli embedding, quindi nessun vettore obsoleto può mantenere vivo un vecchio valore di slot",
+        "Il modello rilegge lo storico, quindi correzioni come 'anzi...' non richiedono alcun rollback"
+      ],
+      "correct": 3,
+      "explanation": "La rigenerazione sull'intero storico assorbe le correzioni ricalcolando lo stato finale dall'intera conversazione."
+    },
+    {
+      "stage": "check",
+      "question": "Quale pattern del 2026 dà un dizionario di slot garantito valido in 5 righe di codice?",
+      "options": [
+        "Recupero BM25",
+        "Regex scritte a mano su ogni possibile formulazione dei valori di slot",
+        "LLM + Instructor + schema Pydantic con output validato",
+        "Un classificatore TF-IDF che predice una sola etichetta per valore di slot"
+      ],
+      "correct": 2,
+      "explanation": "Schema Pydantic + Instructor valida automaticamente l'output di stato dell'LLM rispetto all'ontologia degli slot."
+    },
+    {
+      "stage": "check",
+      "question": "Perché versionare lo schema del DST?",
+      "options": [
+        "Nuovi slot invalidano i dati di addestramento precedenti e le valutazioni passate",
+        "Per ridurre il numero di token eliminando dal prompt i nomi di slot inutilizzati",
+        "Lo richiede JSON, che rifiuta gli schemi privi di una chiave di versione",
+        "Per guadagnare velocità, perché gli schemi versionati vengono messi in cache dal modello"
+      ],
+      "correct": 0,
+      "explanation": "Modifiche allo schema non versionate rompono in silenzio l'allineamento dei dati di addestramento e la confrontabilità delle valutazioni."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il DST per domini sensibili alla conformità deve includere un controllo basato su regole accanto all'estrazione con LLM?",
+      "options": [
+        "Gli LLM sono più lenti, quindi le regole completano invece l'estrazione per ogni richiesta",
+        "Le regole evitano gli embedding, che i revisori di conformità non accettano come prova",
+        "Un DST solo-LLM può estrarre male importi o conti; le regole impongono limiti rigidi",
+        "Le regole sono multilingue, e coprono lingue che l'LLM non ha visto in addestramento"
+      ],
+      "correct": 2,
+      "explanation": "I domini di conformità richiedono un'applicazione deterministica; le regole intercettano gli errori di slot introdotti dagli LLM."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è il problema di costo nel rigenerare lo stato a ogni turno tramite LLM?",
+      "options": [
+        "Una deriva degli embedding che cresce man mano che lo storico si allunga a ogni turno",
+        "Più embedding memorizzati per ogni turno dello storico della conversazione",
+        "Rileggere l'intero storico a ogni turno costa O(n^2) token in totale",
+        "Costi del coseno che crescono con il numero di slot tracciati per turno"
+      ],
+      "correct": 2,
+      "explanation": "La rigenerazione sull'intero storico è quadratica nei turni; limita lo storico o usa riassunti progressivi."
+    },
+    {
+      "stage": "post",
+      "question": "Perché servono flussi di conferma espliciti prima di azioni distruttive sul backend?",
+      "options": [
+        "La conferma aumenta la JGA aggiungendo esempi di slot da valutare",
+        "Anche un buon DST sbaglia degli slot, e un passaggio di conferma li intercetta",
+        "Lo richiedono i tokenizer, che non sanno spezzare i nomi delle azioni distruttive",
+        "Latenza: un turno di conferma in più accorcia il tempo di risposta"
+      ],
+      "correct": 1,
+      "explanation": "Le azioni distruttive richiedono la conferma dell'utente perché il DST non è mai privo di errori."
+    }
+  ]
+}

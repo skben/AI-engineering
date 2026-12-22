@@ -1,0 +1,78 @@
+{
+  "lesson": "59-vit-transformer",
+  "title": "Vision Transformer Encoder",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il blocco ViT standard usa il posizionamento pre-LayerNorm invece di post-LayerNorm?",
+      "options": [
+        "Pre-LN è più veloce perché elimina uno dei due LayerNorm per blocco",
+        "Post-LN usa più memoria perché conserva due copie di ogni activation residua",
+        "Pre-LN si addestra in modo stabile in profondità senza warm-up, mentre post-LN diverge oltre circa 6 layer",
+        "Post-LN è brevettato, quindi le implementazioni aperte sono passate a pre-LN"
+      ],
+      "correct": 2,
+      "explanation": "Pre-LN normalizza l'input di ogni sotto-layer, il che mantiene limitate le norme dei gradienti al crescere della profondità."
+    },
+    {
+      "stage": "pre",
+      "question": "Con hidden=768 e heads=12, qual è la dimensione per head e perché conta?",
+      "options": [
+        "12, fissata dal numero di head perché ognuna stia nella memoria condivisa di una piccola GPU",
+        "96, fissata da ResNet-50",
+        "768, perché tutte e dodici le head condividono un'unica proiezione a larghezza piena e la dividono dopo",
+        "64, che fissa la larghezza su cui ogni head presta attenzione, così dodici head possono lavorare in parallelo"
+      ],
+      "correct": 3,
+      "explanation": "head_dim = hidden / heads = 64. Ogni head proietta il token nei propri q/k/v a 64 dimensioni e calcola la propria mappa di attenzione."
+    },
+    {
+      "stage": "check",
+      "question": "L'encoder ViT ha bisogno di una maschera di attenzione causale?",
+      "options": [
+        "No: l'encoder è bidirezionale, quindi ogni token presta attenzione a ogni altro token",
+        "Durante l'addestramento, per impedire a ogni patch di leggere le patch che la seguono",
+        "Sì, come in un decoder GPT, così le patch non possono leggere le patch successive in ordine raster",
+        "Solo per la riga CLS, così non può leggere le patch collocate dopo di essa"
+      ],
+      "correct": 0,
+      "explanation": "Gli encoder per la visione sono bidirezionali. La maschera causale compare più avanti, quando un decoder di testo consuma l'output della cross-attention."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa rappresenta lo stato nascosto finale del token CLS dopo tutti i 12 blocchi?",
+      "options": [
+        "Un vettore di riepilogo appreso dell'intera immagine, che le head proiettano in logit o embedding",
+        "Solo l'ultima patch; l'attenzione sposta il riepilogo dell'immagine in quello slot",
+        "Rumore casuale: il token CLS non riceve gradiente e mantiene i valori iniziali",
+        "Una copia dell'embedding di input, dato che le connessioni residue lo fanno passare invariato"
+      ],
+      "correct": 0,
+      "explanation": "Il token CLS parte vuoto e accumula informazioni da ogni patch tramite la self-attention in tutti i 12 blocchi."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il layer feed-forward è espanso a 4 volte la dimensione nascosta?",
+      "options": [
+        "Dimezza i FLOP perché il layer più largo permette al blocco di usare meno head di attenzione",
+        "PyTorch richiede 4x",
+        "È un punto ottimale empirico fin dal Transformer originale; più piccolo va in underfitting, più grande in overfitting",
+        "Elimina la necessità dell'attenzione perché il layer più largo mescola le informazioni tra i token"
+      ],
+      "correct": 2,
+      "explanation": "Il fattore 4x regge nei transformer sia per il linguaggio sia per la visione dal 2017. La capacità per parametro raggiunge qui il massimo."
+    },
+    {
+      "stage": "post",
+      "question": "Quale estensione della famiglia lascia invariata la matematica del blocco ma antepone token appresi?",
+      "options": [
+        "Maschera causale, che nasconde le patch successive a quelle precedenti",
+        "Rotazione RoPE dei vettori query e key in ogni head",
+        "Register token (DINOv2): pochi vettori appresi dopo CLS che catturano statistiche globali",
+        "Mixture-of-experts, che sostituisce ogni layer feed-forward con un insieme di layer esperti instradati"
+      ],
+      "correct": 2,
+      "explanation": "I register token stabilizzano l'attenzione senza alterare la matematica del blocco; sono slot extra nella sequenza."
+    }
+  ]
+}

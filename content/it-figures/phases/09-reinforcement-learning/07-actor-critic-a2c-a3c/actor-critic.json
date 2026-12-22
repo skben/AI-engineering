@@ -1,0 +1,21 @@
+{
+  "actor-critic: policy + value, trained together": "actor-critic: policy + value, addestrati insieme",
+  "shared state features x = phi(s)": "feature di stato condivise x = phi(s)",
+  "MLP trunk, CNN on pixels, transformer on tokens — same input, two heads": "tronco MLP, CNN sui pixel, transformer sui token — stesso input, due head",
+  "actor  pi_theta(a | s)": "actor  pi_theta(a | s)",
+  "logits = f_theta(x)": "logits = f_theta(x)",
+  "p = softmax(logits)": "p = softmax(logits)",
+  "loss: -A * log pi(a|s)": "loss: -A * log pi(a|s)",
+  "+ c_e * H(pi(.|s))": "+ c_e * H(pi(.|s))",
+  "policy gradient, on-policy": "policy gradient, on-policy",
+  "critic  V_phi(s)": "critic  V_phi(s)",
+  "v_hat = w . x": "v_hat = w . x",
+  "target = G_t  (MC)": "target = G_t  (MC)",
+  "or  r + g V(s')  (TD)": "oppure  r + g V(s')  (TD)",
+  "loss: c_v * (v_hat - target)^2": "loss: c_v * (v_hat - target)^2",
+  "MSE regression to return": "regressione MSE sul return",
+  "advantage estimator A_t": "stimatore del vantaggio A_t",
+  "A_t = delta_t + (g * lam) * A_{t+1}     delta_t = r_{t+1} + g V(s_{t+1}) - V(s_t)": "A_t = delta_t + (g * lam) * A_{t+1}     delta_t = r_{t+1} + g V(s_{t+1}) - V(s_t)",
+  "GAE(lam): lam=0 pure TD, lam=1 pure MC, lam=0.95 the 2026 default": "GAE(lam): lam=0 TD puro, lam=1 MC puro, lam=0.95 default 2026",
+  "subtract V from return, normalize, multiply by grad log pi — lower variance, same gradient": "sottrai V dal return, normalizza, moltiplica per grad log pi — meno varianza, stesso gradiente"
+}

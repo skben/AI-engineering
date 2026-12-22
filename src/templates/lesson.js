@@ -16,13 +16,13 @@ function esc(s) {
  * @param {object} o {lang, base, t, lesson {title, type, languages, minutes,
  *   prerequisites, hook}, phase {title, url}, mdHtml, toc [{id,text,level}],
  *   prev {title, url}|null, next {title,url}|null, quizJson (string|null),
- *   githubUrl, quizNote}
+ *   githubUrl, quizNote, notice (shown above the article when the lesson
+ *   falls back to the English source)}
  */
 function renderMain(o) {
   var t = o.t;
   var base = o.base;
-  var lang = o.lang;
-  var home = base + lang + '/';
+  var home = base;
   var lesson = o.lesson;
 
   var html = '<nav class="breadcrumb" aria-label="Breadcrumb">'
@@ -52,7 +52,9 @@ function renderMain(o) {
   html += '</div>\n';
   html += '</header>\n';
 
-  html += '<article class="content">\n' + o.mdHtml + '\n</article>\n';
+  if (o.notice) html += '<p class="lesson-notice" role="note">' + esc(o.notice) + '</p>\n';
+  html += '<article class="content"' + (o.articleLang ? ' lang="' + esc(o.articleLang) + '"' : '') + '>\n'
+    + o.mdHtml + '\n</article>\n';
 
   if (o.quizJson) {
     html += '<section id="quiz" class="quiz" hidden>\n'

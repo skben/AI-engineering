@@ -1,0 +1,78 @@
+{
+  "lesson": "19-ml-system-design",
+  "title": "ML System Design — From Problem to Deployed Model",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Un team riporta un AUC offline di 0.91 per un modello di churn. Cosa manca prima che qualcuno possa dire che il modello è utile?",
+      "options": [
+        "La decisione che usa ogni score e una baseline con cui confrontarsi",
+        "Un modello gradient-boosted più grande, con più alberi e un learning rate ottimizzato",
+        "Un AUC superiore a 0.95, perché i sistemi di produzione rifiutano score più bassi",
+        "Un server GPU, perché i modelli di churn richiedono acceleratori per servire il traffico"
+      ],
+      "correct": 0,
+      "explanation": "Una metrica offline da sola non dice nulla sul valore. Il design richiede l'azione che ogni score avvia e la baseline più forte che il modello deve battere."
+    },
+    {
+      "stage": "check",
+      "question": "Cos'è una guardrail metric?",
+      "options": [
+        "Una metrica che solo il team di sicurezza può leggere",
+        "La metrica con il valore più alto sul validation set",
+        "La metrica offline che il job di addestramento minimizza a ogni batch",
+        "Una metrica che non deve peggiorare quando il nuovo modello va in produzione"
+      ],
+      "correct": 3,
+      "explanation": "Le guardrail proteggono le parti del sistema che il modello non cerca di migliorare, come costo, latenza e tasso di reclami."
+    },
+    {
+      "stage": "check",
+      "question": "Gli score devono avere al massimo 30 minuti e un'esecuzione completa del batch dura un'ora. Cosa ne consegue?",
+      "options": [
+        "La batch inference funziona comunque se esegui il job il doppio delle volte al giorno",
+        "L'inferenza online non può funzionare, perché è più lenta di una lettura key-value",
+        "La batch inference funziona se aggiungi repliche al key-value store",
+        "La batch inference non può rispettare il limite, quindi il design richiede lo scoring online"
+      ],
+      "correct": 3,
+      "explanation": "Uno score batch è vecchio almeno quanto una esecuzione. Quando il limite di obsolescenza è più breve del job, nessuna pianificazione può rispettarlo."
+    },
+    {
+      "stage": "check",
+      "question": "Un modello di churn ottiene F1 0.56. La baseline di maggioranza ottiene 0.00 e una regola a una feature ottiene 0.46. Qual è il lift?",
+      "options": [
+        "0.51, il guadagno medio rispetto alle due baseline del confronto",
+        "0.10, misurato rispetto alla regola, che è la baseline più forte",
+        "0.56, misurato rispetto alla baseline di maggioranza, che ottiene zero",
+        "0.00, perché il lift è definito solo rispetto al sistema di produzione attuale"
+      ],
+      "correct": 1,
+      "explanation": "Il lift è il divario rispetto alla baseline più forte. Confrontarsi con la baseline più debole fa sembrare buono qualsiasi modello."
+    },
+    {
+      "stage": "post",
+      "question": "Un modello antifrode blocca i pagamenti rischiosi e il team lo riaddestra ogni mese sui pagamenti etichettati. Quale problema crea?",
+      "options": [
+        "I pagamenti bloccati non ricevono mai un'etichetta di frode, quindi i dati di addestramento perdono esempi",
+        "La pianificazione mensile del riaddestramento fa andare il modello in overfitting sull'ultimo mese",
+        "Il blocco dei pagamenti alza la latenza p99 del servizio del modello oltre il suo budget",
+        "I pagamenti etichettati fanno trapelare l'etichetta perché è salvata nella stessa tabella"
+      ],
+      "correct": 0,
+      "explanation": "È un feedback loop. Le decisioni del modello eliminano esiti dai futuri dati di addestramento, quindi conserva un piccolo holdout casuale che il modello non blocca."
+    },
+    {
+      "stage": "post",
+      "question": "Quale fase di rollout permette a un nuovo modello di valutare il traffico reale mentre nessuno usa il suo output?",
+      "options": [
+        "Canary release",
+        "A/B test con holdout",
+        "Shadow deployment",
+        "Rollout completo con rollback"
+      ],
+      "correct": 2,
+      "explanation": "In modalità shadow, il sistema registra le predizioni del nuovo modello e le confronta con quelle del modello attuale. Gli utenti vedono solo le decisioni del modello attuale."
+    }
+  ]
+}

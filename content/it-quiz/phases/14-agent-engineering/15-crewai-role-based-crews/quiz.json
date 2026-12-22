@@ -1,0 +1,90 @@
+{
+  "lesson": "15-crewai-role-based-crews",
+  "title": "Role-Based Agent Teams — Roles, Tasks, Processes",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quali sono le quattro primitive di CrewAI?",
+      "options": [
+        "Tool, Prompt, Model, Memory",
+        "Agent, Task, Crew, Process",
+        "Node, Edge, Reducer, Checkpointer",
+        "Actor, Message, Inbox, Runtime"
+      ],
+      "correct": 1,
+      "explanation": "Agent, Task, Crew e Process sono le quattro primitive."
+    },
+    {
+      "stage": "pre",
+      "question": "Qual è il punto di partenza consigliato per la produzione secondo la documentazione di CrewAI?",
+      "options": [
+        "Process sequenziale",
+        "Flow",
+        "Crew",
+        "Process gerarchico"
+      ],
+      "correct": 1,
+      "explanation": "La documentazione dice di iniziare le app di produzione con i Flow; inserisci le Crew come sottopassi quando l'autonomia ne vale il costo."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la differenza tra una Crew e un Flow?",
+      "options": [
+        "Un Flow non ha agent e non può chiamare un LLM, quindi esegue solo script di shell fissi",
+        "Crew è un prodotto cloud a pagamento, mentre Flow è il pacchetto open source gratuito",
+        "Crew è guidata dall'LLM e autonoma; Flow è guidato dagli eventi, controllato dal codice e deterministico",
+        "Crew gira solo su GPU, mentre Flow gira su normali CPU nello stesso cluster"
+      ],
+      "correct": 2,
+      "explanation": "Crew punta prima di tutto sull'autonomia; Flow punta prima di tutto sul determinismo."
+    },
+    {
+      "stage": "check",
+      "question": "Quale di questi NON è uno dei quattro tipi di memoria forniti da CrewAI?",
+      "options": [
+        "Quantized",
+        "Entity",
+        "Long-term",
+        "Short-term"
+      ],
+      "correct": 0,
+      "explanation": "I quattro sono short-term, long-term, entity e contextual. La memoria quantized non è un concetto di CrewAI."
+    },
+    {
+      "stage": "check",
+      "question": "Cos'è il backstory bloat e come consiglia di gestirlo la lezione?",
+      "options": [
+        "Backstory di 2000 parole che occupano il budget di contesto; tienile concise",
+        "Troppe crew salvate in un'unica cartella di progetto; archivia le vecchie",
+        "Chiamate Bedrock lente da una regione lontana; passa a una regione più vicina",
+        "Troppi tool collegati a ogni agent; elimina quelli inutilizzati"
+      ],
+      "correct": 0,
+      "explanation": "Le backstory danno forma al tono e al giudizio, ma consumano contesto se sono troppo lunghe."
+    },
+    {
+      "stage": "post",
+      "question": "Quando vale la pena scegliere il process Hierarchical invece di Sequential?",
+      "options": [
+        "Quando la crew ha un solo compito e un solo agent che può eseguirlo da solo",
+        "Sempre, perché un agent manager aiuta ogni crew di qualsiasi dimensione",
+        "Quando non hai alcun tool e gli agent rispondono dalla memoria del modello",
+        "Quando 4 o più specialisti hanno bisogno di un agent manager che li smisti"
+      ],
+      "correct": 3,
+      "explanation": "Hierarchical aggiunge un Agent manager; ha senso solo quando più specialisti richiedono un instradamento dinamico."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la lezione sconsiglia di usare una Crew libera in produzione?",
+      "options": [
+        "L'output varia molto e il debugging è penoso senza un wrapper Flow",
+        "Le Crew non sono supportate in produzione e non ricevono correzioni di sicurezza",
+        "Le Crew costano più dei Flow perché ogni agent gira su un modello più grande",
+        "Le Crew non hanno memoria, quindi gli agent non ricordano alcun output di compiti precedenti"
+      ],
+      "correct": 0,
+      "explanation": "L'autonomia della Crew rende dolorosi il replay e l'audit in produzione; avvolgila in un Flow quando la rilasci."
+    }
+  ]
+}

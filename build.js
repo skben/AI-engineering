@@ -1,11 +1,14 @@
 /**
- * build.js — static site generator. Zero npm dependencies; plain Node.
+ * build.js — static site generator for the Italian edition. Zero npm
+ * dependencies; plain Node.
  *
- *   node build.js [--base=/ai-engineer/]
+ *   node build.js [--base=/nome-repo/]
  *
- * Pipeline: strings → scan 542 lessons (en + zh) → assets → render
- * (home/phase/lesson × en/zh) → search + tree JSON → root negotiation
- * page + 404 → report. Source repo is read-only.
+ * Pipeline: strings → scan 542 lessons (English source + Italian overlay)
+ * → assets (SVGs, Italian SVG variants) → render home/phase/paths/lesson
+ * pages → search + tree JSON → figure runtime + Italian captions → 404 →
+ * report. Anything not translated yet falls back to the English source.
+ * The upstream repo (config.SRC_REPO) is read-only.
  */
 'use strict';
 
@@ -20,19 +23,26 @@ const lessonTpl = require('./src/templates/lesson');
 const phaseTpl = require('./src/templates/phase');
 const homeTpl = require('./src/templates/home');
 const pathsTpl = require('./src/templates/paths');
+const fileTpl = require('./src/templates/file');
+const ICONS = require('./src/templates/icons');
 
-const { SRC_REPO, DIST, ZH_CONTENT, ZH_QUIZ, ZH_FIGURES, SITE, CDN, PHASE_ZH } = config;
+const {
+  SRC_REPO, DIST, LANG, IT_CONTENT, IT_QUIZ, IT_FIGURES, IT_FIG_CAPS, IT_PATHS,
+  SITE, CDN, PHASE_IT, STAGE_IT,
+} = config;
+
+if (!fs.existsSync(path.join(SRC_REPO, 'phases'))) {
+  console.error('Upstream curriculum not found at ' + SRC_REPO + '.\n'
+    + 'Run `node scripts/fetch-upstream.mjs` first (or set SRC_REPO=/path/to/ai-engineering-from-scratch).');
+  process.exit(1);
+}
 
 /** Cache-busting version stamped on every static asset URL (layout vurl +
  *  the CDN config below) so browsers re-fetch JS/CSS/JSON after a deploy
  *  instead of serving stale copies that predate a fix. */
 const ASSET_VER = Date.now().toString(36);
 layout.setAssetVer(ASSET_VER);
-CDN.katexCss += '?v=' + ASSET_VER;
-CDN.katexJs += '?v=' + ASSET_VER;
-CDN.mermaid += '?v=' + ASSET_VER;
 
-const LANGS = ['en', 'zh'];
 /* Lesson-source links point at the upstream curriculum repo — the phases/
  * tree lives there, not in this docs-site repo (SITE.github is the author's). */
 const GITHUB_TREE = SITE.source.url + '/tree/main/';
@@ -44,53 +54,25 @@ for (const arg of process.argv.slice(2)) {
   if (m) BASE = m[1].replace(/\/?$/, '/');
 }
 
-/* --------------------------------------------------------------- strings */
-const T_KEYS = [
-  'Skip to content', 'Open navigation', 'Close navigation', 'Toggle theme',
-  'GitHub repository', 'Search', 'Search lessons...', 'No results found',
-  'to navigate', 'to open', 'to close', 'On this page',
-  '← Previous', 'Next →', 'View lesson source', 'Prerequisites',
-  'Quiz', 'Pre-Lesson Check', 'Mid-Lesson Check', 'Post-Lesson Quiz',
-  'Retry this check', 'Score', 'Perfect score!', 'Great work!', 'Keep studying!',
-  'Quiz content is currently available in English only.',
-  'Interactive figure omitted in the static build',
-  'Home', 'Phases', 'Lessons', 'All Phases', 'Start the Course',
-  'Browse all phases', 'Free and open source curriculum',
-  'How this works', 'Interactive Quizzes', 'Code Languages',
-  'Loading lesson...', 'Copied!', 'Phase', 'Page not found',
-  'The page you requested does not exist. Pick a language to continue:',
-  'Back to Home', 'Content from', 'MIT License', 'Coauthored by',
-  'Built as a static bilingual mirror of the open curriculum.',
-  'How to use this site',
-  'Pick a phase below — lessons build on each other within a phase.',
-  'Every lesson explains the concept, builds it from raw math or code, then runs the same operation through the production library.',
-  'Take the quiz at the end of each lesson to check your understanding.',
-  'Learning Paths', 'Diagrams',
-];
-
-function loadStrings() {
-  const zhUi = JSON.parse(fs.readFileSync(path.join(ZH_CONTENT, 'ui.json'), 'utf8')).strings || {};
-  const extras = JSON.parse(
-    fs.readFileSync(path.join(__dirname, 'src', 'data', 'ui-extra.json'), 'utf8'),
-  ).zh || {};
-  const strings = { en: {}, zh: {} };
-  for (const key of T_KEYS) {
-    strings.en[key] = key;
-    strings.zh[key] = zhUi[key] || extras[key] || key;
-    if (strings.zh[key] === key && extras[key]) strings.zh[key] = extras[key];
-  }
-  return strings;
+/* Vendored KaTeX/Mermaid URLs follow --base (config.js builds them from '/'). */
+for (const k of Object.keys(CDN)) {
+  CDN[k] = BASE + CDN[k].slice(config.BASE.length) + '?v=' + ASSET_VER;
 }
 
-function makeLookup(lang) {
-  return function lookup(key) {
-    return strings[lang][key] || strings.en[key] || key;
-  };
+/* --------------------------------------------------------------- strings */
+/** Italian UI strings, keyed by the English text. A key missing from
+ *  src/data/ui-it.json renders in English and is reported by the build. */
+const UI = JSON.parse(fs.readFileSync(path.join(__dirname, 'src', 'data', 'ui-it.json'), 'utf8')).strings || {};
+const missingUi = new Set();
+
+function L(key) {
+  if (Object.prototype.hasOwnProperty.call(UI, key)) return UI[key];
+  missingUi.add(key);
+  return key;
 }
 
 /** The camelCase `t` object all templates consume. */
-function makeT(lang) {
-  const L = makeLookup(lang);
+function makeT() {
   return {
     skipToContent: L('Skip to content'),
     openNavigation: L('Open navigation'),
@@ -104,6 +86,7 @@ function makeT(lang) {
     searchNavigate: L('to navigate'),
     searchOpen: L('to open'),
     searchClose: L('to close'),
+    closeSearch: L('Close search'),
     onThisPage: L('On this page'),
     learningMap: L('Learning Paths'),
     prev: L('← Previous'),
@@ -113,6 +96,7 @@ function makeT(lang) {
     viewSource: L('View lesson source'),
     quizTitle: L('Quiz'),
     quizNoteEn: L('Quiz content is currently available in English only.'),
+    lessonNoteEn: L('This lesson has not been translated yet: the original English text is shown below.'),
     pagerLabel: L('Lesson navigation'),
     phaseLabel: L('Phase'),
     lessons: L('Lessons'),
@@ -121,7 +105,34 @@ function makeT(lang) {
     copied: L('Copied!'),
     footerText: 'AI Engineering',
     footerLicense: L('MIT License'),
-    authoredBy: L('Coauthored by'),
+    contentFrom: L('Content from'),
+    derivedFrom: L('Italian edition based on'),
+    paths: {
+      title: L('AI Engineer Learning Map'),
+      intro: L('Thirteen role-based routes through 542 lessons. Each is an ordered, testable path to a working portfolio — pick the role you are hiring for, or the one you want.'),
+      routes: L('Routes'),
+      lessons: L('lessons'),
+      hours: L('hours'),
+      stages: L('stages'),
+      singleTrack: L('single track'),
+      whatRoleDoes: L('What the role does'),
+      goodFitIf: L('Good fit if'),
+      prerequisites: L('Prerequisites'),
+      portfolio: L('Portfolio proof'),
+      ordered: L('Ordered lessons'),
+    },
+    files: {
+      title: L('Lesson files'),
+      anchor: 'file-della-lezione',
+      intro: L('The code, outputs and tests of this lesson. Open a file to read it, or download it.'),
+      groups: { code: L('Code'), outputs: L('Outputs'), tests: L('Tests') },
+      download: L('Download'),
+      back: L('Back to the lesson'),
+      others: L('Other files in this lesson'),
+      binary: L('Binary file: download it to use it.'),
+      tooLarge: L('File too large to preview: download it.'),
+      englishNote: L('Original file, in English.'),
+    },
   };
 }
 
@@ -219,23 +230,23 @@ function scan() {
     const phase = {
       slug: phaseSlug,
       numLabel,
-      title: { en: slugToTitle(phaseSlug), zh: PHASE_ZH[phaseSlug] || slugToTitle(phaseSlug) },
-      hook: { en: '', zh: '' },
+      title: (PHASE_IT[phaseSlug] && PHASE_IT[phaseSlug][0]) || slugToTitle(phaseSlug),
+      hook: (PHASE_IT[phaseSlug] && PHASE_IT[phaseSlug][1]) || '',
       lessons: [],
     };
 
     for (const lessonSlug of lessonSlugs) {
       const enPath = path.join(phaseDir, lessonSlug, 'docs', 'en.md');
-      const zhPath = path.join(ZH_CONTENT, 'phases', phaseSlug, lessonSlug, 'docs', 'zh.md');
+      const itPath = path.join(IT_CONTENT, 'phases', phaseSlug, lessonSlug, 'docs', 'it.md');
       const quizPath = path.join(phaseDir, lessonSlug, 'quiz.json');
       if (!fs.existsSync(enPath)) {
         warnings.push('missing en.md: ' + phaseSlug + '/' + lessonSlug);
         continue;
       }
       const enMd = fs.readFileSync(enPath, 'utf8');
-      const hasZh = fs.existsSync(zhPath);
-      const zhMd = hasZh ? fs.readFileSync(zhPath, 'utf8') : null;
-      if (!hasZh) warnings.push('missing zh.md: ' + phaseSlug + '/' + lessonSlug);
+      const hasIt = fs.existsSync(itPath);
+      const itMd = hasIt ? fs.readFileSync(itPath, 'utf8') : null;
+      if (!hasIt) warnings.push('missing it.md (English fallback): ' + phaseSlug + '/' + lessonSlug);
 
       let quiz = null;
       if (fs.existsSync(quizPath)) {
@@ -251,20 +262,21 @@ function scan() {
           warnings.push('bad quiz.json: ' + phaseSlug + '/' + lessonSlug);
         }
       }
-      // Chinese quiz translation (content/zh-quiz, same schema); zh pages
-      // fall back to the English quiz + per-lesson note when absent.
-      const quizZh = zhQuizQuestions(phaseSlug, lessonSlug);
+      // Italian quiz (content/it-quiz, same schema); falls back to the
+      // English quiz + a note when absent.
+      const quizIt = itQuizQuestions(phaseSlug, lessonSlug);
+      if (quiz && !quizIt) warnings.push('missing Italian quiz (English fallback): ' + phaseSlug + '/' + lessonSlug);
 
       const record = {
         phaseSlug,
         lessonSlug,
         numLabel: lessonSlug.slice(0, 2),
-        meta: { en: parseMeta(enMd), zh: hasZh ? parseMeta(zhMd) : null },
+        meta: { en: parseMeta(enMd), it: hasIt ? parseMeta(itMd) : null },
         quiz,
-        quizZh,
+        quizIt,
         enMd,
-        zhMd,
-        hasZh,
+        itMd,
+        hasIt,
         githubUrl: GITHUB_TREE + 'phases/' + phaseSlug + '/' + lessonSlug,
       };
       lessons.push(record);
@@ -273,16 +285,18 @@ function scan() {
     phases.push(phase);
   }
 
-  // Phase hooks: first blockquote of phase README.md (en) — zh not available.
+  // Phases without a curated Italian hook use the first blockquote of the
+  // upstream README.md (English).
   for (const phase of phases) {
+    if (phase.hook) continue;
+    if (!PHASE_IT[phase.slug]) warnings.push('missing Italian phase title (config.PHASE_IT): ' + phase.slug);
     const readme = path.join(SRC_REPO, 'phases', phase.slug, 'README.md');
     if (fs.existsSync(readme)) {
       const head = fs.readFileSync(readme, 'utf8').split(/\r?\n/);
       for (const line of head) {
-        if (/^>\s/.test(line)) { phase.hook.en = line.replace(/^>\s?/, '').trim(); break; }
+        if (/^>\s/.test(line)) { phase.hook = line.replace(/^>\s?/, '').trim(); break; }
       }
     }
-    phase.hook.zh = phase.hook.en;
   }
 
   // Global order + prev/next.
@@ -296,12 +310,14 @@ function scan() {
 }
 
 /* --------------------------------------------------------- url helpers */
-const lessonUrl = (lang, phaseSlug, lessonSlug) => BASE + lang + '/phases/' + phaseSlug + '/' + lessonSlug + '/';
-const phaseUrl = (lang, phaseSlug) => BASE + lang + '/phases/' + phaseSlug + '/';
+const lessonUrl = (phaseSlug, lessonSlug) => BASE + 'phases/' + phaseSlug + '/' + lessonSlug + '/';
+const phaseUrl = (phaseSlug) => BASE + 'phases/' + phaseSlug + '/';
 
-/** Lesson title in `lang`, falling back to English when the zh H1 is empty. */
-const titleFor = (record, lang) =>
-  (record.meta[lang] && record.meta[lang].title) || record.meta.en.title;
+/** Italian meta when translated, else the English one. */
+const metaFor = (record) => record.meta.it || record.meta.en;
+
+/** Lesson title, falling back to English when the Italian H1 is empty. */
+const titleFor = (record) => (record.meta.it && record.meta.it.title) || record.meta.en.title;
 
 /* --------------------------------------------------- markdown pipeline */
 function posixJoin(...parts) {
@@ -313,14 +329,14 @@ function posixJoin(...parts) {
 function resolveLessonTarget(href) {
   const cleaned = href.split('#')[0].split('?')[0];
   if (!cleaned || !/\.md$/i.test(cleaned)) return null;
-  if (!/docs\/(en|zh)\.md$/i.test(cleaned)) return null;
+  if (!/docs\/(en|zh|it)\.md$/i.test(cleaned)) return null;
   const norm = path.posix.normalize(cleaned);
-  const m = norm.match(/phases\/(\d{2}-[^/]+)\/(\d{2}-[^/]+)\/docs\/(?:en|zh)\.md$/);
+  const m = norm.match(/phases\/(\d{2}-[^/]+)\/(\d{2}-[^/]+)\/docs\/(?:en|zh|it)\.md$/);
   if (!m) return null;
   return { phaseSlug: m[1], lessonSlug: m[2] };
 }
 
-function preprocess(raw, lang, record) {
+function preprocess(raw, record) {
   const docDir = 'phases/' + record.phaseSlug + '/' + record.lessonSlug + '/docs';
 
   let mdx = raw;
@@ -341,7 +357,7 @@ function preprocess(raw, lang, record) {
     // Lesson-to-lesson docs links → site URL.
     const lessonTarget = resolveLessonTarget(target);
     if (lessonTarget) {
-      return '](' + lessonUrl(lang, lessonTarget.phaseSlug, lessonTarget.lessonSlug) + hash + ')';
+      return '](' + lessonUrl(lessonTarget.phaseSlug, lessonTarget.lessonSlug) + hash + ')';
     }
 
     // Everything else: resolve relative to docs/, then classify.
@@ -354,6 +370,18 @@ function preprocess(raw, lang, record) {
       rel = posixJoin(docDir, rel);
     }
     rel = rel.replace(/^phases\/(\d{2}-[^/]+)\/(\d{2}-[^/]+)\/docs\/\.\.\//, 'phases/$1/$2/');
+
+    // Lesson code/outputs/tests → local viewer page (or the files section).
+    const fileMatch = rel.match(/^phases\/(\d{2}-[^/]+)\/(\d{2}-[^/]+)\/((?:code|outputs|tests)(?:\/.*)?)$/);
+    if (fileMatch) {
+      const [, fp, fl, frel] = fileMatch;
+      const clean = frel.replace(/\/$/, '');
+      const hit = lessonFiles(fp, fl).find((f) => f.rel === clean);
+      if (hit) return '](' + fileViewUrl(fp, fl, hit.rel) + ')';
+      if (lessonFiles(fp, fl).some((f) => f.rel.startsWith(clean + '/'))) {
+        return '](' + lessonUrl(fp, fl) + '#' + FILES_ANCHOR + ')';
+      }
+    }
 
     // Lesson assets → copied static dir.
     const assetMatch = rel.match(/^(phases\/\d{2}-[^/]+\/\d{2}-[^/]+)\/(assets\/.+)$/);
@@ -403,12 +431,11 @@ function plainBody(md) {
   return s.replace(/\s+/g, ' ').trim();
 }
 
-function renderMarkdown(lang, record) {
-  const raw = lang === 'zh' && record.zhMd ? record.zhMd : record.enMd;
-  const L = makeLookup(lang);
-  const mdx = preprocess(raw, lang, record);
+function renderMarkdown(record) {
+  const raw = record.itMd || record.enMd;
+  const mdx = preprocess(raw, record);
   const html = md.parseMd(mdx, {
-    copyLabel: lang === 'zh' ? '复制' : 'Copy',
+    copyLabel: L('Copy'),
     figureNote: L('Interactive figure omitted in the static build'),
   });
   const needsMath = html.indexOf('data-math') >= 0;
@@ -426,17 +453,17 @@ function renderMarkdown(lang, record) {
 }
 
 /* ------------------------------------------------------------- helpers */
-function quizJsonFor(record, lang) {
-  const questions = lang === 'zh' && record.quizZh ? record.quizZh : record.quiz && record.quiz.questions;
+function quizJsonFor(record) {
+  const questions = record.quizIt || (record.quiz && record.quiz.questions);
   if (!questions) return null;
   return JSON.stringify({ questions }).replace(/</g, '\\u003c');
 }
 
-/** Chinese quiz translation for a lesson, or null. Reads
- *  content/zh-quiz/phases/<phase>/<lesson>/quiz.json (same validation as the
- *  upstream file; kept outside content/zh because a re-export wipes it). */
-function zhQuizQuestions(phaseSlug, lessonSlug) {
-  const p = path.join(ZH_QUIZ, 'phases', phaseSlug, lessonSlug, 'quiz.json');
+/** Italian quiz for a lesson, or null. Reads
+ *  content/it-quiz/phases/<phase>/<lesson>/quiz.json (same validation as the
+ *  upstream file). */
+function itQuizQuestions(phaseSlug, lessonSlug) {
+  const p = path.join(IT_QUIZ, 'phases', phaseSlug, lessonSlug, 'quiz.json');
   if (!fs.existsSync(p)) return null;
   try {
     const parsed = JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -454,17 +481,17 @@ function zhQuizQuestions(phaseSlug, lessonSlug) {
  *  during the asset-copy step, consumed by diagramsHtmlFor. */
 const lessonDiagrams = new Map();
 
-/** Lessons whose SVGs have a Chinese variant generated from the
- *  content/zh-figures overlay ('<phase>/<lesson>/<file>'). */
-const zhDiagrams = new Set();
+/** Lesson SVGs that have an Italian variant generated from the
+ *  content/it-figures overlay ('<phase>/<lesson>/<file>'). */
+const itDiagrams = new Set();
 
 /** Site typography as literal stacks for SVGs. SVGs shown via <img> are
  *  isolated documents — they cannot inherit page CSS — so the tokens.css
  *  stacks are inlined here (keep in sync with tokens.css). */
-const SVG_FONT_BODY = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',"
-  + " 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif";
+const SVG_FONT_BODY = "-apple-system, BlinkMacSystemFont, 'Segoe UI',"
+  + " 'Helvetica Neue', Helvetica, Arial, sans-serif";
 const SVG_FONT_CODE = "'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas,"
-  + " 'Liberation Mono', Menlo, Courier, 'PingFang SC', 'Microsoft YaHei'";
+  + " 'Liberation Mono', Menlo, Courier, monospace";
 
 /** Rewrite every font-family in an SVG to the site's stacks — monospace
  *  families map to the code stack, everything else to the body stack. Keeps
@@ -476,12 +503,21 @@ function normalizeSvgFonts(svg) {
     .replace(/font-family\s*:\s*([^;}]+)/g, (m, decl) => 'font-family: ' + pick(decl));
 }
 
+/** Escape a translation for SVG text content. Entities already present
+ *  (the keys are raw SVG text, so they may contain &amp; etc.) are kept. */
+function svgText(s) {
+  return String(s)
+    .replace(/&(?!(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);)/g, '&amp;')
+    .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 /** Translated SVG text for <stem>.svg, or null. Reads
- *  ZH_FIGURES/phases/<phase>/<lesson>/<stem>.json — a flat
- *  { "exact text in the svg": "中文" } map applied to text between tags. */
-function zhFigureSvg(phaseSlug, lessonSlug, file) {
+ *  IT_FIGURES/phases/<phase>/<lesson>/<stem>.json — a flat
+ *  { "exact text in the svg": "testo italiano" } map applied to text
+ *  between tags. Empty values (not translated yet) keep the English. */
+function itFigureSvg(phaseSlug, lessonSlug, file) {
   const stem = file.replace(/\.svg$/i, '');
-  const overlay = path.join(ZH_FIGURES, 'phases', phaseSlug, lessonSlug, stem + '.json');
+  const overlay = path.join(IT_FIGURES, 'phases', phaseSlug, lessonSlug, stem + '.json');
   if (!fs.existsSync(overlay)) return null;
   let dict;
   try {
@@ -496,52 +532,209 @@ function zhFigureSvg(phaseSlug, lessonSlug, file) {
   } catch (e) {
     return null;
   }
-  return svg.replace(/>([^<>]+)</g, (m, raw) => {
+  let changed = false;
+  const out = svg.replace(/>([^<>]+)</g, (m, raw) => {
     const key = raw.trim();
-    if (Object.prototype.hasOwnProperty.call(dict, key)) {
-      return '>' + raw.replace(key, dict[key]) + '<';
+    const val = Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : '';
+    if (typeof val === 'string' && val && val !== key) {
+      changed = true;
+      return '>' + raw.replace(key, () => svgText(val)) + '<';
     }
     return m;
   });
+  return changed ? out : null;
 }
 
 /** Gallery of the lesson's asset SVGs, appended to the article by convention
  *  (no lesson markdown references them; collected in the asset-copy step).
  *  Empty string when the lesson has none. */
-function diagramsHtmlFor(lang, record) {
+function diagramsHtmlFor(record) {
   const files = lessonDiagrams.get(record.phaseSlug + '/' + record.lessonSlug);
   if (!files) return '';
-  const L = makeLookup(lang);
   const dir = BASE + 'static/phases/' + record.phaseSlug + '/' + record.lessonSlug + '/assets/';
-  const count = lang === 'zh'
-    ? '共 ' + files.length + ' 张'
-    : files.length + (files.length === 1 ? ' figure' : ' figures');
+  const count = files.length + ' ' + (files.length === 1 ? L('figure') : L('figures'));
   let html = '<section class="lesson-diagrams">'
     + '<h2 class="lesson-diagrams-head"><span>' + L('Diagrams') + '</span>'
     + '<span class="lesson-diagrams-count">' + count + '</span></h2>'
     + '<div class="lesson-diagrams-body">';
   for (const f of files) {
     const stem = f.replace(/\.svg$/i, '');
-    const zh = lang === 'zh' && zhDiagrams.has(record.phaseSlug + '/' + record.lessonSlug + '/' + f);
-    html += '<figure><img src="' + dir + stem + (zh ? '.zh.svg' : '.svg')
-      + '" alt="' + stem + ' diagram" loading="lazy">'
+    const it = itDiagrams.has(record.phaseSlug + '/' + record.lessonSlug + '/' + f);
+    html += '<figure><img src="' + dir + stem + (it ? '.' + LANG + '.svg' : '.svg')
+      + '" alt="' + L('Diagrams') + ': ' + stem + '" loading="lazy">'
       + '<figcaption>' + stem + '</figcaption></figure>';
   }
   return html + '</div></section>\n';
 }
 
-function sidebarHtmlFor(lang, currentPhaseSlug, currentLessons, currentLessonSlug, currentSpecial) {
-  const L = makeLookup(lang);
+/* ----------------------------------------- lesson files (code/outputs/tests) */
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+const LESSON_FILE_DIRS = ['code', 'outputs', 'tests'];
+const FILES_ANCHOR = 'file-della-lezione';
+const SKIP_LESSON_FILE = /(^|\/)(__pycache__|node_modules|\.venv|\.pytest_cache)(\/|$)|\.pyc$|(^|\/)(\.gitkeep|\.DS_Store)$/;
+const PREVIEW_MAX = 400 * 1024;
+const CODE_LANG = {
+  py: 'python', ts: 'typescript', tsx: 'typescript', js: 'javascript', mjs: 'javascript', cjs: 'javascript',
+  rs: 'rust', jl: 'julia', go: 'go', c: 'c', h: 'c', cpp: 'cpp', s: 'asm', sh: 'bash', java: 'java',
+  json: 'json', jsonl: 'json', yml: 'yaml', yaml: 'yaml', toml: 'toml', html: 'html', css: 'css',
+  sql: 'sql', cs: 'csharp', csproj: 'xml', plist: 'xml', xml: 'xml', lldb: 'lldb', txt: '',
+};
+const lessonFilesCache = new Map();
+
+/** Files of a lesson's code/, outputs/ and tests/ folders, sorted:
+ *  [{dir, rel, abs, size}] with rel like 'code/main.py'. */
+function lessonFiles(phaseSlug, lessonSlug) {
+  const key = phaseSlug + '/' + lessonSlug;
+  if (lessonFilesCache.has(key)) return lessonFilesCache.get(key);
+  const root = path.join(SRC_REPO, 'phases', phaseSlug, lessonSlug);
+  const out = [];
+  const walk = (abs, rel) => {
+    for (const e of fs.readdirSync(abs, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const r = rel + '/' + e.name;
+      if (SKIP_LESSON_FILE.test(r)) continue;
+      if (e.isDirectory()) walk(path.join(abs, e.name), r);
+      else if (e.isFile()) out.push({ rel: r, abs: path.join(abs, e.name), size: fs.statSync(path.join(abs, e.name)).size });
+    }
+  };
+  for (const dir of LESSON_FILE_DIRS) {
+    const abs = path.join(root, dir);
+    if (!fs.existsSync(abs) || !fs.statSync(abs).isDirectory()) continue;
+    const before = out.length;
+    walk(abs, dir);
+    for (let i = before; i < out.length; i++) out[i].dir = dir;
+  }
+  lessonFilesCache.set(key, out);
+  return out;
+}
+
+function fileViewUrl(phaseSlug, lessonSlug, rel) {
+  return lessonUrl(phaseSlug, lessonSlug) + 'file/' + rel + '.html';
+}
+function fileRawUrl(phaseSlug, lessonSlug, rel) {
+  return BASE + 'static/phases/' + phaseSlug + '/' + lessonSlug + '/' + rel;
+}
+function formatSize(n) {
+  if (n < 1024) return n + ' B';
+  if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0).replace('.', ',') + ' KB';
+  return (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
+}
+function isTextBuffer(buf) {
+  const n = Math.min(buf.length, 8000);
+  for (let i = 0; i < n; i++) if (buf[i] === 0) return false;
+  return true;
+}
+
+/** "File della lezione" section appended to the article. */
+function lessonFilesHtmlFor(record) {
+  const files = lessonFiles(record.phaseSlug, record.lessonSlug);
+  if (!files.length) return '';
+  let html = '<section class="lesson-files">'
+    + '<h2 id="' + FILES_ANCHOR + '">' + escapeHtml(T.files.title) + '</h2>'
+    + '<p>' + escapeHtml(T.files.intro) + '</p>';
+  for (const dir of LESSON_FILE_DIRS) {
+    const group = files.filter((f) => f.dir === dir);
+    if (!group.length) continue;
+    html += '<h3 class="lesson-files-group">' + escapeHtml(T.files.groups[dir]) + ' <code>' + dir + '/</code></h3><ul class="file-list">';
+    for (const f of group) {
+      html += '<li><a class="file-name" href="' + fileViewUrl(record.phaseSlug, record.lessonSlug, f.rel) + '">'
+        + (dir === 'outputs' ? ICONS.fileText(14) : ICONS.code(14)) + '<code>'
+        + escapeHtml(f.rel.slice(dir.length + 1)) + '</code></a>'
+        + '<span class="file-size">' + formatSize(f.size) + '</span>'
+        + '<a class="file-dl" href="' + fileRawUrl(record.phaseSlug, record.lessonSlug, f.rel) + '" download>'
+        + escapeHtml(T.files.download) + '</a></li>';
+    }
+    html += '</ul>';
+  }
+  return html + '</section>\n';
+}
+
+/** Turn inline `code/x.py` / `outputs/y.md` mentions in prose into links. */
+function linkFileMentions(html, record) {
+  const files = lessonFiles(record.phaseSlug, record.lessonSlug);
+  if (!files.length) return html;
+  const byRel = new Map(files.map((f) => [f.rel, f]));
+  return html.split(/(<pre[\s\S]*?<\/pre>|<a\b[\s\S]*?<\/a>)/).map((part, i) => {
+    if (i % 2) return part;
+    return part.replace(/<code>((?:\.\/)?(?:code|outputs|tests)\/[^<\s]*)<\/code>/g, (m, p) => {
+      const rel = p.replace(/^\.\//, '').replace(/\/$/, '');
+      const icon = rel.startsWith('outputs') ? ICONS.fileText(14) : ICONS.code(14);
+      if (byRel.has(rel)) {
+        return '<a class="file-ref" href="' + fileViewUrl(record.phaseSlug, record.lessonSlug, rel) + '">'
+          + icon + m + '<span class="file-ref-open">' + escapeHtml(L('Open')) + ' →</span></a>';
+      }
+      if (files.some((f) => f.rel.startsWith(rel + '/'))) {
+        return '<a class="file-ref" href="#' + FILES_ANCHOR + '">' + icon + m + '</a>';
+      }
+      return m;
+    });
+  }).join('');
+}
+
+/** Copy a lesson's files to static/ and write one viewer page per file. */
+function writeLessonFilePages(record, phase, title) {
+  const files = lessonFiles(record.phaseSlug, record.lessonSlug);
+  let n = 0;
+  for (const f of files) {
+    const dest = path.join(DIST, 'static', 'phases', record.phaseSlug, record.lessonSlug, f.rel);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(f.abs, dest);
+
+    const ext = (f.rel.match(/\.([^./]+)$/) || [])[1] || '';
+    let bodyHtml; let note = ''; let articleLang = '';
+    let needsMath = false; let needsMermaid = false;
+    const buf = fs.readFileSync(f.abs);
+    if (!isTextBuffer(buf)) {
+      bodyHtml = '<p>' + escapeHtml(T.files.binary) + '</p>';
+    } else if (f.size > PREVIEW_MAX) {
+      bodyHtml = '<p>' + escapeHtml(T.files.tooLarge) + '</p>';
+    } else if (ext.toLowerCase() === 'md') {
+      bodyHtml = md.parseMd(buf.toString('utf8'), { copyLabel: L('Copy'), figureNote: L('Interactive figure omitted in the static build') });
+      needsMath = bodyHtml.indexOf('data-math') >= 0;
+      needsMermaid = bodyHtml.indexOf('mermaid-source') >= 0;
+      note = T.files.englishNote;
+      articleLang = 'en';
+    } else {
+      const lang = ext.toLowerCase() in CODE_LANG ? CODE_LANG[ext.toLowerCase()] : ext.toLowerCase();
+      bodyHtml = md.renderCodeBlock(buf.toString('utf8').replace(/\n$/, ''), lang, L('Copy'));
+    }
+
+    writePage(path.join('phases', record.phaseSlug, record.lessonSlug, 'file', f.rel + '.html'), {
+      title: f.rel + ' — ' + title + ' — ' + SITE.name,
+      description: title + ': ' + f.rel,
+      urlPath: fileViewUrl(record.phaseSlug, record.lessonSlug, f.rel),
+      sidebarHtml: sidebarHtmlFor(record.phaseSlug, null, record.lessonSlug),
+      mainHtml: fileTpl.renderMain({
+        base: BASE,
+        t: T,
+        phase: { title: phase.title, url: phaseUrl(record.phaseSlug) },
+        lesson: { title, url: lessonUrl(record.phaseSlug, record.lessonSlug) },
+        file: { rel: f.rel, size: formatSize(f.size), rawUrl: fileRawUrl(record.phaseSlug, record.lessonSlug, f.rel) },
+        bodyHtml,
+        note,
+        articleLang,
+        files: files.map((s) => ({ rel: s.rel, url: fileViewUrl(record.phaseSlug, record.lessonSlug, s.rel), current: s === f })),
+      }),
+      needsMath,
+      needsMermaid,
+    });
+    n++;
+  }
+  return n;
+}
+
+function sidebarHtmlFor(currentPhaseSlug, currentLessons, currentLessonSlug, currentSpecial) {
   const phases = phasesScan.phases.map((phase) => ({
     slug: phase.slug,
     numLabel: phase.numLabel,
-    title: phase.title[lang],
+    title: phase.title,
     count: phase.lessons.length,
   }));
   const current = phasesScan.phases.find((p) => p.slug === currentPhaseSlug);
   return sidebarTpl.render({
     phases,
-    lang,
+    lang: LANG,
     base: BASE,
     currentPhaseSlug,
     currentSpecial: currentSpecial || null,
@@ -549,8 +742,8 @@ function sidebarHtmlFor(lang, currentPhaseSlug, currentLessons, currentLessonSlu
     currentLessons: current
       ? current.lessons.map((l) => ({
           n: l.numLabel,
-          t: titleFor(l, lang),
-          u: lessonUrl(lang, l.phaseSlug, l.lessonSlug),
+          t: titleFor(l),
+          u: lessonUrl(l.phaseSlug, l.lessonSlug),
           current: l.lessonSlug === currentLessonSlug,
         }))
       : [],
@@ -580,7 +773,6 @@ function copyDir(src, dest) {
 }
 
 /* ---------------------------------------------------------------- data */
-let strings = null;
 let phasesScan = null;
 const figureKeys = new Set();
 
@@ -632,54 +824,45 @@ function loadLearningPaths(lessons) {
   return routes;
 }
 
-const STAGE_TITLES_ZH = {
-  'common-core': '公共核心',
-  'role-practice': '角色实战',
-  'proof-project': '实战作品',
-  'interview-readiness-evidence': '面试与就绪证据',
-};
-
-/** Localized view model of every route (zh overlay when lang is zh). */
-function localizedPaths(lang) {
-  const zhDir = path.join(__dirname, 'src', 'data', 'paths-zh');
+/** View model of every route, with the Italian overlay from
+ *  src/data/paths-it/<id>.json applied field by field (English fallback). */
+function localizedPaths() {
   return learningPaths.map(({ m, flat, stages }) => {
-    let zh = null;
-    if (lang === 'zh') {
-      try { zh = JSON.parse(fs.readFileSync(path.join(zhDir, m.id + '.json'), 'utf8')); } catch (_) { zh = null; }
-    }
-    const zhStage = (id) => (zh && Array.isArray(zh.stages) ? zh.stages.find((s) => s && s.id === id) : null);
-    const pick = (enVal, zhVal) => (lang === 'zh' && zhVal ? zhVal : enVal);
+    let it = null;
+    try { it = JSON.parse(fs.readFileSync(path.join(IT_PATHS, m.id + '.json'), 'utf8')); } catch (_) { it = null; }
+    const itStage = (id) => (it && Array.isArray(it.stages) ? it.stages.find((s) => s && s.id === id) : null);
+    const pick = (enVal, itVal) => (itVal ? itVal : enVal);
     const row = (r) => ({
       n: r.rec.numLabel,
-      title: titleFor(r.rec, lang),
-      url: lessonUrl(lang, r.rec.phaseSlug, r.rec.lessonSlug),
+      title: titleFor(r.rec),
+      url: lessonUrl(r.rec.phaseSlug, r.rec.lessonSlug),
       minutes: r.minutes,
     });
     return {
       id: m.id,
-      title: pick(m.title, zh && zh.title),
-      titleEn: lang === 'zh' ? m.title : '',
-      summary: pick(m.summary, zh && zh.summary),
-      decisionPrompt: pick(m.decisionPrompt, zh && zh.decisionPrompt),
+      title: pick(m.title, it && it.title),
+      titleEn: it && it.title ? m.title : '',
+      summary: pick(m.summary, it && it.summary),
+      decisionPrompt: pick(m.decisionPrompt, it && it.decisionPrompt),
       minutes: m.estimatedMinutes || 0,
       lessonCount: flat.length,
       prerequisites: (m.prerequisites || []).map((p, i) => ({
-        title: pick(p.title, zh && zh.prerequisites && zh.prerequisites[i] && zh.prerequisites[i].title),
-        description: pick(p.description, zh && zh.prerequisites && zh.prerequisites[i] && zh.prerequisites[i].description),
+        title: pick(p.title, it && it.prerequisites && it.prerequisites[i] && it.prerequisites[i].title),
+        description: pick(p.description, it && it.prerequisites && it.prerequisites[i] && it.prerequisites[i].description),
       })),
-      responsibilities: (m.responsibilities || []).map((s, i) => pick(s, zh && zh.responsibilities && zh.responsibilities[i])),
-      goodFitIf: (m.goodFitIf || []).map((s, i) => pick(s, zh && zh.goodFitIf && zh.goodFitIf[i])),
+      responsibilities: (m.responsibilities || []).map((s, i) => pick(s, it && it.responsibilities && it.responsibilities[i])),
+      goodFitIf: (m.goodFitIf || []).map((s, i) => pick(s, it && it.goodFitIf && it.goodFitIf[i])),
       portfolio: m.portfolioProof
         ? {
-            title: pick(m.portfolioProof.title, zh && zh.portfolio && zh.portfolio.title),
-            description: pick(m.portfolioProof.description, zh && zh.portfolio && zh.portfolio.description),
+            title: pick(m.portfolioProof.title, it && it.portfolio && it.portfolio.title),
+            description: pick(m.portfolioProof.description, it && it.portfolio && it.portfolio.description),
           }
         : null,
       stages: stages.map((st) => {
-        const zs = zhStage(st.id);
+        const zs = itStage(st.id);
         return {
           id: st.id,
-          title: lang === 'zh' ? (STAGE_TITLES_ZH[st.id] || st.titleEn) : st.titleEn,
+          title: (zs && zs.title) || STAGE_IT[st.id] || st.titleEn,
           outcome: pick(st.outcome, zs && zs.outcome),
           artifact: pick(st.artifact, zs && zs.artifact),
           lessons: st.recs.map(row),
@@ -690,18 +873,37 @@ function localizedPaths(lang) {
   });
 }
 
+/** Write one page through the shared layout. */
+function writePage(file, o) {
+  write(file, layout.render(Object.assign({
+    lang: LANG,
+    base: BASE,
+    t: T,
+    site: SITE,
+    cdn: CDN,
+    tocHtml: '',
+    pageData: clientData(),
+    needsMath: false,
+    needsMermaid: false,
+  }, o)));
+}
+
 /* ---------------------------------------------------------------- main */
+let T = null;
+
 function main() {
   const t0 = Date.now();
-  strings = loadStrings();
+  T = makeT();
   phasesScan = scan();
 
   const { phases, lessons, warnings } = phasesScan;
   const quizCount = lessons.filter((l) => l.quiz).length;
   learningPaths = loadLearningPaths(lessons);
+  const itCount = lessons.filter((l) => l.hasIt).length;
+  const itQuizCount = lessons.filter((l) => l.quizIt).length;
   console.log(
     'Scanned ' + phases.length + ' phases, ' + lessons.length + ' lessons ('
-      + quizCount + ' with quiz, ' + lessons.filter((l) => l.hasZh).length + ' zh)',
+      + itCount + ' tradotte, ' + quizCount + ' with quiz, ' + itQuizCount + ' quiz tradotti)',
   );
 
   // 1. clean dist
@@ -716,7 +918,6 @@ function main() {
   write('assets/site/site.css', css);
   for (const f of ['theme.js', 'app.js', 'search.js', 'quiz.js', 'enhance.js']) {
     fs.copyFileSync(path.join(__dirname, 'src', 'js', f), path.join(DIST, 'assets', 'site', f));
-    fs.mkdirSync(path.join(DIST, 'assets', 'site'), { recursive: true });
   }
   fs.copyFileSync(
     path.join(__dirname, 'src', 'assets', 'favicon.svg'),
@@ -731,10 +932,10 @@ function main() {
     copyDir(path.join(__dirname, 'vendor', 'mermaid'), path.join(DIST, 'assets', 'mermaid'));
   }
 
-  // 3. lesson images (shared across languages). Upstream keeps assets/*.svg
-  // unreferenced by any lesson markdown (its own lesson.html never embeds them
-  // either), so SVGs are additionally surfaced by convention: collect them
-  // here, and the lesson renderer appends a gallery to the article.
+  // 3. lesson images. Upstream keeps assets/*.svg unreferenced by any lesson
+  // markdown (its own lesson.html never embeds them either), so SVGs are
+  // additionally surfaced by convention: collect them here, and the lesson
+  // renderer appends a gallery to the article.
   const phasesRoot = path.join(SRC_REPO, 'phases');
   let assetDirs = 0;
   for (const phase of phases) {
@@ -745,42 +946,48 @@ function main() {
       assetDirs++;
       const svgs = fs.readdirSync(assetsDir).filter((f) => f.toLowerCase().endsWith('.svg')).sort();
       if (svgs.length) lessonDiagrams.set(phase.slug + '/' + lesson.lessonSlug, svgs);
-      // SVGs are rewritten onto the site typography; Chinese variants from the
-      // zh-figures overlay are written next to the English copy.
+      // SVGs are rewritten onto the site typography; Italian variants from the
+      // it-figures overlay are written next to the English copy.
       for (const f of svgs) {
         const svgPath = path.join(assetsDir, f);
         const rel = 'static/phases/' + phase.slug + '/' + lesson.lessonSlug + '/assets/';
-        const zhSvg = zhFigureSvg(phase.slug, lesson.lessonSlug, f);
-        if (zhSvg) {
-          write(rel + f.replace(/\.svg$/i, '.zh.svg'), normalizeSvgFonts(zhSvg));
-          zhDiagrams.add(phase.slug + '/' + lesson.lessonSlug + '/' + f);
+        const itSvg = itFigureSvg(phase.slug, lesson.lessonSlug, f);
+        if (itSvg) {
+          write(rel + f.replace(/\.svg$/i, '.' + LANG + '.svg'), normalizeSvgFonts(itSvg));
+          itDiagrams.add(phase.slug + '/' + lesson.lessonSlug + '/' + f);
         }
         write(rel + f, normalizeSvgFonts(fs.readFileSync(svgPath, 'utf8')));
       }
     }
   }
 
+  // 3b. Italian captions for interactive figures (see writeFigureCaps).
+  const figureCaps = writeFigureCaps();
+
   // 4. render pages
   let pages = 0;
-  for (const lang of LANGS) {
-    const t = makeT(lang);
-    const L = makeLookup(lang);
+  let filePages = 0;
 
-    // home
-    const startLesson = lessons[0];
-    const homeMain = homeTpl.renderMain({
-      lang,
+  // home (site root)
+  const startLesson = lessons[0];
+  writePage('index.html', {
+    title: SITE.name + ' — ' + SITE.description,
+    description: SITE.description,
+    urlPath: BASE,
+    sidebarHtml: sidebarHtmlFor(null, null, null),
+    mainHtml: homeTpl.renderMain({
+      lang: LANG,
       base: BASE,
-      t,
+      t: T,
       site: SITE,
       hero: {
         kicker: L('Free and open source curriculum'),
-        title: lang === 'zh' ? SITE.nameZh : SITE.name,
-        sub: lang === 'zh' ? SITE.descriptionZh : SITE.description,
+        title: SITE.name,
+        sub: SITE.description,
         ctaStart: L('Start the Course'),
         ctaBrowse: L('Browse all phases'),
-        startUrl: lessonUrl(lang, startLesson.phaseSlug, startLesson.lessonSlug),
-        browseUrl: BASE + lang + '/#phases',
+        startUrl: lessonUrl(startLesson.phaseSlug, startLesson.lessonSlug),
+        browseUrl: BASE + '#phases',
       },
       stats: [
         { num: String(phases.length), label: L('Phases') },
@@ -790,9 +997,9 @@ function main() {
       ],
       phases: phases.map((phase) => ({
         numLabel: phase.numLabel,
-        title: phase.title[lang],
+        title: phase.title,
         count: phase.lessons.length,
-        url: phaseUrl(lang, phase.slug),
+        url: phaseUrl(phase.slug),
       })),
       how: {
         title: L('How this works'),
@@ -802,202 +1009,142 @@ function main() {
           L('Take the quiz at the end of each lesson to check your understanding.'),
         ],
       },
-    });
-    write(path.join(lang, 'index.html'), layout.render({
-      lang,
-      base: BASE,
-      t,
-      site: SITE,
-      cdn: CDN,
-      title: (lang === 'zh' ? SITE.nameZh : SITE.name) + ' — ' + (lang === 'zh' ? SITE.descriptionZh : SITE.description),
-      description: lang === 'zh' ? SITE.descriptionZh : SITE.description,
-      urlPath: BASE + lang + '/',
-      urlEn: BASE + 'en/',
-      urlZh: BASE + 'zh/',
-      sidebarHtml: sidebarHtmlFor(lang, null, null, null),
-      mainHtml: homeMain,
-      tocHtml: '',
-      pageData: clientData(lang),
-      needsMath: false,
-      needsMermaid: false,
-    }));
-    pages++;
+    }),
+  });
+  pages++;
 
-    // phase landings
-    for (const phase of phases) {
-      const phaseMain = phaseTpl.renderMain({
-        lang,
+  // phase landings
+  for (const phase of phases) {
+    writePage(path.join('phases', phase.slug, 'index.html'), {
+      title: phase.title + ' — ' + SITE.name,
+      description: phase.hook || SITE.description,
+      urlPath: phaseUrl(phase.slug),
+      sidebarHtml: sidebarHtmlFor(phase.slug, phase.lessons, null),
+      mainHtml: phaseTpl.renderMain({
+        lang: LANG,
         base: BASE,
-        t,
+        t: T,
         phase: {
           numLabel: phase.numLabel,
-          title: phase.title[lang],
-          hook: phase.hook[lang],
-          url: phaseUrl(lang, phase.slug),
+          title: phase.title,
+          hook: phase.hook,
+          url: phaseUrl(phase.slug),
         },
         lessons: phase.lessons.map((l) => ({
           n: l.numLabel,
-          title: titleFor(l, lang),
-          url: lessonUrl(lang, l.phaseSlug, l.lessonSlug),
+          title: titleFor(l),
+          url: lessonUrl(l.phaseSlug, l.lessonSlug),
           type: l.meta.en.type,
           minutes: l.meta.en.minutes,
           hasQuiz: !!l.quiz,
         })),
-      });
-      write(
-        path.join(lang, 'phases', phase.slug, 'index.html'),
-        layout.render({
-          lang,
-          base: BASE,
-          t,
-          site: SITE,
-          cdn: CDN,
-          title: phase.title[lang] + ' — ' + (lang === 'zh' ? SITE.nameZh : SITE.name),
-          description: phase.hook[lang] || (lang === 'zh' ? SITE.descriptionZh : SITE.description),
-          urlPath: phaseUrl(lang, phase.slug),
-          urlEn: phaseUrl('en', phase.slug),
-          urlZh: phaseUrl('zh', phase.slug),
-          sidebarHtml: sidebarHtmlFor(lang, phase.slug, phase.lessons, null),
-          mainHtml: phaseMain,
-          tocHtml: '',
-          pageData: clientData(lang),
-          needsMath: false,
-          needsMermaid: false,
-        }),
-      );
-      pages++;
-    }
-
-    // learning paths (the AI-engineer learning map, above phase 00 in the nav)
-    const pathsView = localizedPaths(lang);
-    const pathsTitle = lang === 'zh' ? 'AI 工程师学习地图' : 'AI Engineer Learning Map';
-    const pathsDesc = lang === 'zh'
-      ? '13 条面向在职 AI 工程师的角色路线，按岗位选择课程顺序，直达实战作品。'
-      : 'Thirteen role-based routes through the curriculum — pick a role, follow the ordered lessons, build the portfolio.';
-    write(
-      path.join(lang, 'learning-paths', 'index.html'),
-      layout.render({
-        lang,
-        base: BASE,
-        t,
-        site: SITE,
-        cdn: CDN,
-        title: pathsTitle + ' — ' + (lang === 'zh' ? SITE.nameZh : SITE.name),
-        description: pathsDesc,
-        urlPath: BASE + lang + '/learning-paths/',
-        urlEn: BASE + 'en/learning-paths/',
-        urlZh: BASE + 'zh/learning-paths/',
-        sidebarHtml: sidebarHtmlFor(lang, null, null, null, 'paths'),
-        mainHtml: pathsTpl.renderMain({ lang, t, paths: pathsView }),
-        tocHtml: '',
-        pageData: clientData(lang),
-        needsMath: false,
-        needsMermaid: false,
       }),
-    );
+    });
     pages++;
-
-    // lessons
-    for (const record of lessons) {
-      const meta = record.meta[lang] || record.meta.en;
-      const title = titleFor(record, lang);
-      const rendered = renderMarkdown(lang, record);
-      const url = lessonUrl(lang, record.phaseSlug, record.lessonSlug);
-      const t2 = makeT(lang);
-
-      const tocHtml = lessonTpl.renderToc(rendered.toc);
-      const mainHtml = lessonTpl.renderMain({
-        lang,
-        base: BASE,
-        t: t2,
-        lesson: {
-          title,
-          type: meta.type,
-          languages: meta.languages,
-          minutes: meta.minutes,
-          prerequisites: meta.prerequisites,
-          hook: meta.hook,
-        },
-        phase: {
-          title: phasesScan.phases.find((p) => p.slug === record.phaseSlug).title[lang],
-          url: phaseUrl(lang, record.phaseSlug),
-        },
-        mdHtml: rendered.body + diagramsHtmlFor(lang, record),
-        toc: rendered.toc,
-        prev: record.prev
-          ? { title: titleFor(record.prev, lang), url: lessonUrl(lang, record.prev.phaseSlug, record.prev.lessonSlug) }
-          : null,
-        next: record.next
-          ? { title: titleFor(record.next, lang), url: lessonUrl(lang, record.next.phaseSlug, record.next.lessonSlug) }
-          : null,
-        quizJson: quizJsonFor(record, lang),
-        githubUrl: record.githubUrl,
-        quizNote: lang === 'zh' && record.quiz && !record.quizZh ? t2.quizNoteEn : '',
-      });
-
-      write(
-        path.join(lang, 'phases', record.phaseSlug, record.lessonSlug, 'index.html'),
-        layout.render({
-          lang,
-          base: BASE,
-          t: t2,
-          site: SITE,
-          cdn: CDN,
-          title: title + ' — ' + (lang === 'zh' ? SITE.nameZh : SITE.name),
-          description: meta.hook || (lang === 'zh' ? SITE.descriptionZh : SITE.description),
-          urlPath: url,
-          urlEn: lessonUrl('en', record.phaseSlug, record.lessonSlug),
-          urlZh: lessonUrl('zh', record.phaseSlug, record.lessonSlug),
-          sidebarHtml: sidebarHtmlFor(lang, record.phaseSlug, null, record.lessonSlug),
-          mainHtml,
-          tocHtml,
-          pageData: clientData(lang),
-          needsMath: rendered.needsMath,
-          needsMermaid: rendered.needsMermaid,
-          needsFigures: rendered.needsFigures,
-        }),
-      );
-      pages++;
-    }
   }
 
-  // 5. search + tree JSON per language
-  for (const lang of LANGS) {
-    const search = [];
-    for (const phase of phases) {
-      search.push({
-        u: phaseUrl(lang, phase.slug),
-        t: phase.title[lang],
-        s: phase.hook[lang] || '',
-        k: '',
-        p: lang === 'zh' ? '阶段' : 'Phase',
-        y: '',
-      });
-    }
-    for (const record of lessons) {
-      const meta = record.meta[lang] || record.meta.en;
-      search.push({
-        u: lessonUrl(lang, record.phaseSlug, record.lessonSlug),
-        t: titleFor(record, lang),
-        s: (meta.hook || '').slice(0, 140),
-        k: meta.keywords,
-        p: phasesScan.phases.find((p) => p.slug === record.phaseSlug).title[lang],
-        y: meta.type,
-        b: plainBody(lang === 'zh' ? record.zhMd || record.enMd : record.enMd).slice(0, 20000),
-      });
-    }
-    write(path.join('assets', 'search', lang + '.json'), JSON.stringify(search));
+  // learning paths (the AI-engineer learning map, above phase 00 in the nav)
+  writePage(path.join('learning-paths', 'index.html'), {
+    title: T.paths.title + ' — ' + SITE.name,
+    description: L('Thirteen role-based routes through the curriculum — pick a role, follow the ordered lessons, build the portfolio.'),
+    urlPath: BASE + 'learning-paths/',
+    sidebarHtml: sidebarHtmlFor(null, null, null, 'paths'),
+    mainHtml: pathsTpl.renderMain({ lang: LANG, t: T, paths: localizedPaths() }),
+  });
+  pages++;
 
-    const tree = {};
-    for (const phase of phases) {
-      tree[phase.slug] = phase.lessons.map((l) => ({
-        n: l.numLabel,
-        t: l.meta[lang] ? l.meta[lang].title : l.meta.en.title,
-        u: lessonUrl(lang, l.phaseSlug, l.lessonSlug),
-      }));
-    }
-    write(path.join('assets', 'tree', lang + '.json'), JSON.stringify(tree));
+  // lessons
+  for (const record of lessons) {
+    const meta = metaFor(record);
+    const title = titleFor(record);
+    const rendered = renderMarkdown(record);
+    const phase = phases.find((p) => p.slug === record.phaseSlug);
+
+    const mainHtml = lessonTpl.renderMain({
+      lang: LANG,
+      base: BASE,
+      t: T,
+      lesson: {
+        title,
+        type: meta.type,
+        languages: meta.languages,
+        minutes: meta.minutes,
+        prerequisites: meta.prerequisites,
+        hook: meta.hook,
+      },
+      phase: { title: phase.title, url: phaseUrl(record.phaseSlug) },
+      mdHtml: linkFileMentions(rendered.body, record) + diagramsHtmlFor(record) + lessonFilesHtmlFor(record),
+      toc: lessonFiles(record.phaseSlug, record.lessonSlug).length
+        ? rendered.toc.concat([{ id: FILES_ANCHOR, text: T.files.title, level: 2 }])
+        : rendered.toc,
+      prev: record.prev
+        ? { title: titleFor(record.prev), url: lessonUrl(record.prev.phaseSlug, record.prev.lessonSlug) }
+        : null,
+      next: record.next
+        ? { title: titleFor(record.next), url: lessonUrl(record.next.phaseSlug, record.next.lessonSlug) }
+        : null,
+      quizJson: quizJsonFor(record),
+      githubUrl: record.githubUrl,
+      quizNote: record.quiz && !record.quizIt ? T.quizNoteEn : '',
+      notice: record.hasIt ? '' : T.lessonNoteEn,
+      articleLang: record.hasIt ? '' : 'en',
+    });
+
+    writePage(path.join('phases', record.phaseSlug, record.lessonSlug, 'index.html'), {
+      title: title + ' — ' + SITE.name,
+      description: meta.hook || SITE.description,
+      urlPath: lessonUrl(record.phaseSlug, record.lessonSlug),
+      sidebarHtml: sidebarHtmlFor(record.phaseSlug, null, record.lessonSlug),
+      mainHtml,
+      tocHtml: lessonTpl.renderToc(lessonFiles(record.phaseSlug, record.lessonSlug).length
+        ? rendered.toc.concat([{ id: FILES_ANCHOR, text: T.files.title, level: 2 }])
+        : rendered.toc),
+      needsMath: rendered.needsMath,
+      needsMermaid: rendered.needsMermaid,
+      needsFigures: rendered.needsFigures,
+      figureCaps: rendered.needsFigures && figureCaps,
+    });
+    pages++;
+    filePages += writeLessonFilePages(record, phase, title);
   }
+  console.log('Lesson files: ' + filePages + ' viewer pages (code/, outputs/, tests/)');
+
+  // 5. search + tree JSON
+  const search = [];
+  for (const phase of phases) {
+    search.push({
+      u: phaseUrl(phase.slug),
+      t: phase.title,
+      s: phase.hook || '',
+      k: '',
+      p: L('Phase'),
+      y: '',
+    });
+  }
+  for (const record of lessons) {
+    const meta = metaFor(record);
+    search.push({
+      u: lessonUrl(record.phaseSlug, record.lessonSlug),
+      t: titleFor(record),
+      s: (meta.hook || '').slice(0, 140),
+      // English title kept searchable: readers often know the English term.
+      k: meta.keywords + (record.hasIt ? ' ' + record.meta.en.title : ''),
+      p: phases.find((p) => p.slug === record.phaseSlug).title,
+      y: meta.type,
+      b: plainBody(record.itMd || record.enMd).slice(0, 20000),
+    });
+  }
+  write(path.join('assets', 'search', LANG + '.json'), JSON.stringify(search));
+
+  const tree = {};
+  for (const phase of phases) {
+    tree[phase.slug] = phase.lessons.map((l) => ({
+      n: l.numLabel,
+      t: titleFor(l),
+      u: lessonUrl(l.phaseSlug, l.lessonSlug),
+    }));
+  }
+  write(path.join('assets', 'tree', LANG + '.json'), JSON.stringify(tree));
 
   // 6. figure runtime: providers + lazy-load manifest (absolute URLs so the
   //    runtime's relative injection works from any page depth)
@@ -1006,13 +1153,6 @@ function main() {
     fs.mkdirSync(path.join(DIST, 'assets', 'figures'), { recursive: true });
     const runtimeSrc = fs.readFileSync(path.join(figDir, 'lesson-figures.js'), 'utf8');
     fs.copyFileSync(path.join(figDir, 'lesson-figures.js'), path.join(DIST, 'assets', 'figures', 'lesson-figures.js'));
-    // Chinese caption map (not a provider: deliberately outside the figures-*
-    // glob so it never enters the lazy-load manifest; layout includes it on
-    // zh pages only)
-    const zhCapsSrc = path.join(figDir, 'zh-figure-caps.js');
-    if (fs.existsSync(zhCapsSrc)) {
-      fs.copyFileSync(zhCapsSrc, path.join(DIST, 'assets', 'figures', 'zh-figure-caps.js'));
-    }
     const providerFiles = fs.readdirSync(figDir).filter((f) => /^figures-.*\.js$/.test(f)).sort();
     const providerSources = providerFiles.map((f) => ({
       file: f,
@@ -1053,13 +1193,14 @@ function main() {
       + Object.keys(providersByFigure).length + ' resolved');
   }
 
-  // 7. root negotiation page + 404
-  write('index.html', negotiationHtml());
+  // 7. 404 (the home page is the site root)
   write('404.html', notFoundHtml());
 
-  // 7. report
+  // 8. report
   const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
-  console.log('Rendered ' + pages + ' pages, ' + assetDirs + ' lesson asset dirs');
+  console.log('Rendered ' + pages + ' pages, ' + assetDirs + ' lesson asset dirs, '
+    + itDiagrams.size + ' Italian SVG variants');
+  if (missingUi.size) console.log('UI strings without Italian text (src/data/ui-it.json): ' + [...missingUi].join(' | '));
   if (warnings.length) {
     console.log('Warnings (' + warnings.length + '):');
     warnings.slice(0, 10).forEach((w) => console.log('  - ' + w));
@@ -1068,18 +1209,39 @@ function main() {
   console.log('Build complete in ' + elapsed + 's → ' + DIST);
 }
 
+/** Merge scripts/fig-caps/it/*.json into assets/figures/figure-caps.it.js
+ *  (window.AIFS_FIG_CAPS: figure key → Italian long caption), which
+ *  lesson-figures.js swaps in after a figure mounts. Returns whether any
+ *  caption was written. */
+function writeFigureCaps() {
+  if (!fs.existsSync(IT_FIG_CAPS)) return false;
+  const caps = {};
+  for (const f of fs.readdirSync(IT_FIG_CAPS).filter((x) => x.endsWith('.json')).sort()) {
+    try {
+      const d = JSON.parse(fs.readFileSync(path.join(IT_FIG_CAPS, f), 'utf8'));
+      for (const [k, v] of Object.entries(d)) if (typeof v === 'string' && v) caps[k] = v;
+    } catch (e) {
+      console.log('Figure captions skipped (bad JSON): ' + f);
+    }
+  }
+  if (!Object.keys(caps).length) return false;
+  write(path.join('assets', 'figures', 'figure-caps.' + LANG + '.js'),
+    '// Auto-generated by build.js from scripts/fig-caps/' + LANG + '/*.json\n'
+    + 'window.AIFS_FIG_CAPS=' + JSON.stringify(caps).replace(/</g, '\\u003c') + ';\n');
+  return true;
+}
+
 /** Client-side string subset for app/search/quiz/enhance. */
-function clientData(lang) {
-  const t = makeT(lang);
-  const L = makeLookup(lang);
+function clientData() {
   return {
     t: {
-      copied: t.copied,
-      loading: t.loading,
-      searchEmpty: t.searchEmpty,
-      searchNavigate: t.searchNavigate,
-      searchOpen: t.searchOpen,
-      searchClose: t.searchClose,
+      copied: T.copied,
+      loading: T.loading,
+      searchEmpty: T.searchEmpty,
+      searchLoading: L('Loading search index…'),
+      searchNavigate: T.searchNavigate,
+      searchOpen: T.searchOpen,
+      searchClose: T.searchClose,
       quiz: {
         stages: {
           pre: L('Pre-Lesson Check'),
@@ -1096,52 +1258,26 @@ function clientData(lang) {
   };
 }
 
-const SHARED_CSS_LINK = '<link rel="stylesheet" href="';
-
-function baseHtml(lang, title) {
+function notFoundHtml() {
   const boot = '(function(){try{var s=localStorage.getItem("ae-theme");'
     + 'var d=s?s==="dark":!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);'
     + 'if(d)document.documentElement.setAttribute("data-ds-dark-theme","");'
     + 'document.documentElement.style.colorScheme=d?"dark":"light";}catch(e){}})();';
-  return '<!DOCTYPE html>\n<html lang="' + (lang || 'en') + '">\n<head>\n'
+  return '<!DOCTYPE html>\n<html lang="' + LANG + '">\n<head>\n'
     + '<meta charset="utf-8">\n'
     + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-    + '<title>' + title + '</title>\n'
+    + '<title>404 — ' + SITE.name + '</title>\n'
     + '<link rel="icon" type="image/svg+xml" href="' + BASE + 'assets/site/favicon.svg">\n'
     + '<script>' + boot + '</scr' + 'ipt>\n'
-    + SHARED_CSS_LINK + BASE + 'assets/site/site.css">\n'
+    + '<link rel="stylesheet" href="' + BASE + 'assets/site/site.css">\n'
     + '<script defer src="' + BASE + 'assets/site/theme.js"></scr' + 'ipt>\n'
-    + '</head>\n<body>\n';
-}
-
-function negotiationHtml() {
-  return baseHtml('en', SITE.name + ' · ' + SITE.nameZh)
-    + '<div class="center-page"><div class="center-box">'
-    + '<span class="brand-mark" style="margin:0 auto 18px;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:#151517;color:#f9fafb">'
-    + '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M2 3h20"/><path d="M4 7h16"/><path d="M6 11h12"/><path d="M9 15h6"/><path d="M11 19h2"/></svg></span>'
-    + '<h1 style="font-size:30px;font-weight:700;margin:0 0 10px">AI Engineering from Scratch</h1>'
-    + '<p style="color:var(--ds-label-secondary);margin:0 0 28px">' + SITE.description + '</p>'
-    + '<div class="lang-choice">'
-    + '<a class="btn btn-primary" id="go-en" href="' + BASE + 'en/">English</a>'
-    + '<a class="btn" id="go-zh" href="' + BASE + 'zh/">中文</a>'
-    + '</div>'
-    + '<noscript><p style="margin-top:16px;color:var(--ds-label-tertiary)">Pick a language above. / 请选择语言。</p></noscript>'
-    + '<script>(function(){var l=(navigator.language||"en").toLowerCase();'
-    + 'var pref=null;try{pref=localStorage.getItem("ae-lang")}catch(e){}'
-    + 'var target=(pref||l).indexOf("zh")===0?"go-zh":"go-en";'
-    + 'location.replace(document.getElementById(target).href);})();</scr' + 'ipt>'
-    + '</div></div>\n</body>\n</html>\n';
-}
-
-function notFoundHtml() {
-  return baseHtml('en', '404 — ' + SITE.name)
+    + '</head>\n<body>\n'
     + '<div class="center-page"><div class="center-box">'
     + '<div class="code-404">404</div>'
-    + '<h1>Page not found</h1>'
-    + '<p>页面不存在 · The page you requested does not exist. Pick a language to continue:</p>'
+    + '<h1>' + L('Page not found') + '</h1>'
+    + '<p>' + L('The page you requested does not exist.') + '</p>'
     + '<div class="lang-choice">'
-    + '<a class="btn btn-primary" href="' + BASE + 'en/">English</a>'
-    + '<a class="btn" href="' + BASE + 'zh/">中文</a>'
+    + '<a class="btn btn-primary" href="' + BASE + '">' + L('Back to Home') + '</a>'
     + '</div>'
     + '</div></div>\n</body>\n</html>\n';
 }

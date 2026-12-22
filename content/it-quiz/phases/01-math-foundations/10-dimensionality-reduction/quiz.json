@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cos'è la 'maledizione della dimensionalità'?",
+      "options": [
+        "Al crescere delle dimensioni, le distanze perdono significato e servono esponenzialmente più dati",
+        "Le reti neurali non possono elaborare input con più di 100 feature alla volta",
+        "I dati ad alta dimensionalità contengono sempre più rumore di quelli a bassa dimensionalità",
+        "I dati ad alta dimensionalità richiedono troppo tempo per essere scaricati e letti durante l'addestramento"
+      ],
+      "correct": 0,
+      "explanation": "In alta dimensionalità tutte le distanze a coppie tendono a valori simili, i punti si spargono verso gli angoli e mantenere la densità dei campioni richiede esponenzialmente più dati. La riduzione della dimensionalità contrasta questi effetti."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa trova la PCA?",
+      "options": [
+        "Gruppi di punti simili nello spazio originale",
+        "Il numero ottimale di feature da tenere per un classificatore",
+        "Le direzioni ortogonali di massima varianza nei dati",
+        "Le feature originali più correlate con le etichette"
+      ],
+      "correct": 2,
+      "explanation": "La PCA calcola gli autovettori della matrice di covarianza: direzioni ortogonali ordinate in base a quanta varianza dei dati catturano. La prima componente principale punta lungo la direzione di massima dispersione."
+    },
+    {
+      "stage": "post",
+      "question": "Dopo aver applicato la PCA ai dati MNIST a 784 dimensioni con k=50 componenti, scopri che viene catturato il 95% della varianza. Che cosa ti dice questo?",
+      "options": [
+        "Il 95% delle immagini appartiene alla stessa classe, quindi il dataset è sbilanciato",
+        "I dati stanno vicino a un sottospazio di ~50 dimensioni; il resto è per lo più rumore o ridondanza",
+        "Il modello addestrato su queste 50 componenti raggiungerà il 95% di accuratezza di test su MNIST",
+        "Contano solo 50 pixel specifici, e gli altri 734 si possono scartare così come sono"
+      ],
+      "correct": 1,
+      "explanation": "Il 95% di varianza spiegata con 50 componenti significa che la struttura essenziale dei dati a 784 dimensioni è catturata da sole 50 direzioni. Il resto porta solo il 5% della variazione, per lo più rumore."
+    },
+    {
+      "stage": "post",
+      "question": "Perché NON dovresti usare t-SNE come preprocessing prima di addestrare un classificatore?",
+      "options": [
+        "t-SNE è pensato per la visualizzazione: distorce le distanze globali e cambia da un'esecuzione all'altra",
+        "t-SNE richiede che le etichette delle classi siano fornite in anticipo",
+        "t-SNE è troppo lento per i dataset grandi, perché ogni iterazione ha costo cubico",
+        "t-SNE riduce i dati a esattamente 2 dimensioni"
+      ],
+      "correct": 0,
+      "explanation": "t-SNE conserva i vicinati locali ma distorce la struttura globale. Le distanze tra cluster non hanno significato, ed esecuzioni diverse producono disposizioni diverse. Usa la PCA per il preprocessing e t-SNE/UMAP solo per la visualizzazione."
+    },
+    {
+      "stage": "post",
+      "question": "Quando sceglieresti la kernel PCA invece della PCA standard?",
+      "options": [
+        "Quando ti serve il calcolo più veloce possibile, perché i kernel evitano la matrice di covarianza",
+        "Quando vuoi componenti principali che corrispondano direttamente a feature di input con un nome",
+        "Quando hai più campioni che feature, quindi la matrice di covarianza ha rango pieno",
+        "Quando i dati stanno su una varietà non lineare che la PCA non riesce a separare, come cerchi concentrici"
+      ],
+      "correct": 3,
+      "explanation": "La PCA standard trova sottospazi lineari. Se i dati hanno una struttura non lineare (per esempio due anelli concentrici), la PCA li proietta entrambi sulla stessa retta. La kernel PCA mappa i dati in uno spazio a più dimensioni in cui la struttura diventa lineare."
+    }
+  ]
+}

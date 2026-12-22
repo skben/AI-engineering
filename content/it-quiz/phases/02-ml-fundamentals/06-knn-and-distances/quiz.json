@@ -1,0 +1,67 @@
+[
+  {
+    "id": "knn-pre-1",
+    "stage": "pre",
+    "question": "KNN è detto 'lazy learner' (apprendista pigro). Cosa significa?",
+    "options": [
+      "Non fa alcun calcolo in addestramento e rimanda tutto alla predizione",
+      "Usa una funzione di loss semplificata per ridurre il costo di ogni aggiornamento",
+      "È pigro perché funziona solo su dataset che stanno in memoria",
+      "Si addestra lentamente perché usa un learning rate molto piccolo"
+    ],
+    "correct": 0,
+    "explanation": "Lazy learning significa che KNN memorizza i dati di addestramento e non fa nulla durante l''addestramento'. Tutto il calcolo (distanze, votazione) avviene quando viene richiesta una predizione."
+  },
+  {
+    "id": "knn-pre-2",
+    "stage": "pre",
+    "question": "Perché lo scaling delle feature è fondamentale per KNN?",
+    "options": [
+      "KNN adatta i pesi con la discesa del gradiente, che richiede input normalizzati",
+      "Le feature con un intervallo ampio dominano la distanza, e lo scaling le equilibra",
+      "KNN non gestisce valori di feature negativi a meno che non vengano riscalati",
+      "Lo scaling delle feature riduce il numero di vicini K necessari per l'accuratezza"
+    ],
+    "correct": 1,
+    "explanation": "KNN si basa sulle distanze. Una feature che va da 0 a 1000 domina una feature che va da 0 a 1 nel calcolo delle distanze. Lo scaling porta tutte le feature su intervalli confrontabili."
+  },
+  {
+    "id": "knn-post-1",
+    "stage": "post",
+    "question": "In 100 dimensioni con punti casuali uniformi, cosa succede al rapporto tra distanza massima e distanza minima?",
+    "options": [
+      "Aumenta drasticamente, rendendo i vicini più distinti",
+      "Si avvicina a 1, rendendo ogni punto quasi equidistante",
+      "Resta più o meno uguale a quello in 2 dimensioni per dati uniformi",
+      "Diventa negativo a causa di un overflow numerico nelle somme"
+    ],
+    "correct": 1,
+    "explanation": "Questa è la maledizione della dimensionalità. In alta dimensione le distanze convergono: max_dist / min_dist si avvicina a 1. Quando tutti i punti sono equidistanti, 'il più vicino' perde significato."
+  },
+  {
+    "id": "knn-post-2",
+    "stage": "post",
+    "question": "Quale metrica di distanza è più adatta per confrontare documenti di testo rappresentati come vettori TF-IDF?",
+    "options": [
+      "Distanza di Chebyshev",
+      "Distanza coseno",
+      "Distanza L2 (euclidea)",
+      "Distanza L1 (Manhattan)"
+    ],
+    "correct": 1,
+    "explanation": "La distanza coseno misura l'angolo tra i vettori, ignorandone la lunghezza. Nel testo la lunghezza del documento (modulo) è rumore: è la direzione a catturare il significato. Il coseno batte con costanza L1/L2 sul testo."
+  },
+  {
+    "id": "knn-post-3",
+    "stage": "post",
+    "question": "Cosa succede al confine decisionale di KNN quando K cresce da 1 a N (la dimensione dell'intero dataset)?",
+    "options": [
+      "Il confine diventa più frastagliato e segue ogni punto di addestramento",
+      "Il confine resta lo stesso perché l'insieme dei vicini è identico",
+      "Il confine diventa circolare attorno al centroide della classe di maggioranza",
+      "Il confine si ammorbidisce e finisce per predire la classe di maggioranza"
+    ],
+    "correct": 3,
+    "explanation": "Con K=1 i confini sono frastagliati e seguono ogni punto (overfitting). Al crescere di K i confini si ammorbidiscono. Con K=N ogni query considera tutti i punti e predice sempre la classe di maggioranza (bias massimo)."
+  }
+]

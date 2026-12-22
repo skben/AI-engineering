@@ -1,0 +1,3 @@
+{
+  "re-33-sweep-vs-descent": "Le celle blu sono byte che il metodo ha decodificato come istruzioni. Le celle ambra sono byte di padding dopo l'ultimo retq che un metodo ha decodificato come codice. Le celle grigie sono byte che nessuno ha rivendicato. Un riquadro pieno è un basic block trovato dal metodo, un riquadro tratteggiato è un blocco che non ha trovato. Le frecce sono gli archi che il metodo conosce, le frecce tratteggiate provengono dalla jump table in .rodata."
+}

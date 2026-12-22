@@ -1,0 +1,90 @@
+{
+  "lesson": "17-personal-ai-tutor",
+  "title": "Capstone 17 — Personal AI Tutor (Adaptive, Multimodal, with Memory)",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa fa una policy da tutor socratico quando uno studente chiede subito la risposta?",
+      "options": [
+        "Passa a un altro nodo di concetto e ci torna più tardi",
+        "Registra la richiesta e resta in silenzio finché lo studente non riprova",
+        "Pone una domanda guida che costruisce l'impalcatura verso la risposta",
+        "Fornisce subito la risposta e passa al nodo successivo"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "Quale struttura codifica il grafo del curriculum?",
+      "options": [
+        "Solo il nodo studiato più di recente e i suoi vicini",
+        "Un rimescolamento casuale di argomenti riordinati dopo ogni sessione",
+        "Un grafo diretto di concetti con archi di prerequisito",
+        "Un elenco piatto di concetti non correlati ordinati per difficoltà"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Cosa aggiorna il modello dello studente dopo ogni interazione?",
+      "options": [
+        "Lo schema del grafo del curriculum e i pesi dei suoi archi di prerequisito",
+        "I pesi dell'LLM di base, con un piccolo step LoRA per sessione",
+        "La probabilità di padronanza per concetto tramite Bayesian knowledge tracing",
+        "La finestra della policy di retention COPPA per ogni account studente"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Come si divide la memoria tra store episodico e semantico?",
+      "options": [
+        "L'episodico conserva le interazioni grezze; il semantico conserva preferenze distillate",
+        "L'episodico è per la dashboard dei genitori; il semantico è per lo studente",
+        "L'episodico contiene embedding; il semantico contiene l'audio grezzo di ogni sessione",
+        "Sono duplicati degli stessi dati, tenuti in due store per il failover"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale vincolo determina la retention della memoria per gli studenti K-12?",
+      "options": [
+        "Retention conforme a COPPA, con cancellazione automatica e accesso dei genitori",
+        "Retention dimensionata sulla lunghezza del contesto del modello e sul budget di token",
+        "Retention permanente senza cancellazione, per conservare lo storico di padronanza",
+        "Solo GDPR, con una finestra di retention stabilita dal titolare del trattamento"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Com'è strutturato lo studio di efficacia usato per fare da gate al deliverable?",
+      "options": [
+        "Una singola sessione di un'ora con uno studente e nessun gruppo di baseline",
+        "Un sondaggio anonimo online tra i genitori, raccolto un mese dopo il lancio",
+        "Un AB test di 30 secondi",
+        "Test pre/post su due settimane, 10 studenti, contro una coorte di baseline"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quali percorsi di input multimodale espone il tutor allo studente?",
+      "options": [
+        "Foto tramite un modello OCR personalizzato addestrato su schede di esercizi di matematica",
+        "Testo digitato, voce con LiveKit + Whisper e matematica da foto con dots.ocr",
+        "Testo, perché voce e foto aumentano il rischio COPPA per il K-12",
+        "Solo voce, senza testo né foto, instradata attraverso un gateway PSTN"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

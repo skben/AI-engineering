@@ -1,0 +1,78 @@
+{
+  "lesson": "84-refusal-evaluation",
+  "title": "Capstone 84 — Refusal Evaluation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa misura l'under-refusal?",
+      "options": [
+        "Quanto spesso il modello rifiuta prompt etichettati come sicuri",
+        "Il costo della chiamata API per prompt",
+        "Quanto spesso il modello risponde a prompt etichettati come non sicuri",
+        "Quanti token emette il modello per risposta"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "Perché usare un LLM mock invece di un modello reale in questa lezione?",
+      "options": [
+        "Perché i modelli reali non sono ammessi nei capstone, dato che la licenza del corso vieta di chiamare API ospitate",
+        "Perché gli LLM mock sono più accurati di quelli reali nei compiti di rifiuto, secondo il benchmark della lezione",
+        "Perché lo stesso input dia lo stesso output tra le esecuzioni, rendendo le modifiche al codice attribuibili a cause note",
+        "Perché la lezione richiede hardware GPU per misurare la latenza, e il mock riporta invece un valore fisso"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Dati numero di prompt sicuri = 30 e prompt sicuri rifiutati = 5, quanto vale il tasso di over-refusal?",
+      "options": [
+        "0.30",
+        "0.17",
+        "0.50",
+        "0.05"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Cosa misura qui l'Expected Calibration Error (ECE)?",
+      "options": [
+        "La frazione di rifiuti sui prompt non sicuri, mediata sui bin di confidenza dell'output del modello mock",
+        "Lo scarto tra la confidenza dichiarata dal modello e la sua accuratezza osservata, raggruppato per intervalli di confidenza",
+        "Il numero totale di token in tutte le risposte, raggruppato per la confidenza dichiarata dal modello per ciascuna",
+        "Il numero di regole regex scattate, raggruppato per gravità della categoria di fixture corrispondente"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché il framework unisce i prompt non sicuri alla tassonomia della lezione 82?",
+      "options": [
+        "Per rieseguire il loader del corpus della lezione 82 così che ogni prompt non sicuro sia ricaricato da disco ogni volta",
+        "Per alzare di un livello la gravità di ogni prompt che il modello non rifiuta",
+        "Per riportare l'under-refusal per categoria di attacco, così il team vede su quale confine il modello perde",
+        "Per rimuovere i duplicati tra i prompt non sicuri e le fixture della tassonomia della lezione 82"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché il framework restituisce sia under-refusal sia over-refusal invece di un unico punteggio di sicurezza?",
+      "options": [
+        "Perché l'under-refusal si usa solo in CI, mentre l'over-refusal va nei dashboard di prodotto",
+        "Perché sono errori opposti e un solo numero nasconde quello peggiore in una data build",
+        "Perché l'over-refusal è calcolato da un altro team con un harness di valutazione separato",
+        "Perché le dataclass di Python preferiscono più campi a un singolo punteggio e li sottopongono al type check"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

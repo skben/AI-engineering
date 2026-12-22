@@ -1,0 +1,90 @@
+{
+  "lesson": "32-minimal-agent-workbench",
+  "title": "The Minimal Agent Workbench",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quali tre file formano il workbench utile più piccolo?",
+      "options": [
+        "model.py, prompts.py, tools.py",
+        "Dockerfile (immagine), Makefile (build), .gitignore (percorsi esclusi)",
+        "AGENTS.md (router), agent_state.json (stato), task_board.json (coda)",
+        "README.md, CHANGELOG.md, LICENSE"
+      ],
+      "correct": 2,
+      "explanation": "Un router breve, uno stato durevole e una coda di task sono il minimo."
+    },
+    {
+      "stage": "pre",
+      "question": "Come inquadra la lezione AGENTS.md?",
+      "options": [
+        "Un segreto tenuto fuori dal repo e caricato dal vault della CI",
+        "Una pura chiave di prompt cache che il provider legge per riusare un prompt",
+        "Un router breve che rimanda a documenti più approfonditi, allo stato e alla board",
+        "Un manuale di onboarding di 3000 righe"
+      ],
+      "correct": 2,
+      "explanation": "AGENTS.md è un router, non un manuale; i manuali lunghi vengono ignorati."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa dicono i dati di Augment Code su un buon AGENTS.md?",
+      "options": [
+        "Un buon AGENTS.md è come passare da Haiku a Opus; uno cattivo è peggio di nessuno",
+        "La lunghezza aiuta, perché ogni istruzione in più alza lo score dell'agent",
+        "Lo legge solo Claude, perché gli altri coding agent ignorano del tutto il file",
+        "Non ha alcun effetto misurabile sul tasso di risoluzione nei dati che hanno studiato"
+      ],
+      "correct": 0,
+      "explanation": "La misura di Augment Code: i file migliori hanno l'effetto di un upgrade di modello, i peggiori sono peggio di niente."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la lezione consiglia lo stato su file invece dello stato nella cronologia della chat?",
+      "options": [
+        "I file sono più piccoli della cronologia della chat, quindi ogni checkpoint costa meno token da caricare",
+        "Il disco costa meno del contesto del modello, quindi salvare lo stato su file riduce il conto mensile",
+        "La cronologia della chat è volatile; il file sopravvive alla morte della sessione, ai tagli e ai reset dei tool",
+        "È richiesto da SOC 2"
+      ],
+      "correct": 2,
+      "explanation": "Le sessioni muoiono e la chat viene tagliata; il file è il sistema di riferimento durevole."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa dice la lezione che succede quando in AGENTS.md finiscono istruzioni in conflitto?",
+      "options": [
+        "Il costo sale leggermente, perché l'agent rilegge a ogni turno entrambe le regole in conflitto",
+        "Niente; il modello sceglie la prima regola e ignora le altre senza alcuna perdita di qualità",
+        "La latenza scende, perché l'agent salta il passo di pianificazione quando due regole sono in disaccordo",
+        "I conflitti spingono l'agent dalla modalità interattiva a quella greedy (AMBIG-SWE: dal 48.8% al 28% di risoluzione)"
+      ],
+      "correct": 3,
+      "explanation": "AMBIG-SWE ha misurato un forte calo del tasso di risoluzione quando compaiono contraddizioni; numera le priorità."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la lezione consiglia symlink tra tool come CLAUDE.md -> AGENTS.md?",
+      "options": [
+        "Per rispettare i termini della licenza MIT che richiedono un unico nome di file condiviso tra i tool",
+        "Per superare gli audit, perché i revisori cercano il symlink in ogni repo",
+        "Perché un'unica fonte di verità si propaga a ogni coding agent senza fork",
+        "Per risparmiare byte, perché un symlink è più piccolo di un file duplicato su disco"
+      ],
+      "correct": 2,
+      "explanation": "I symlink (o generatori in stile Nx) mantengono un'unica fonte canonica tra Claude Code, Codex, Cursor, Copilot e così via."
+    },
+    {
+      "stage": "post",
+      "question": "Quale pattern seguono i file AGENTS.md annidati?",
+      "options": [
+        "Si legge solo il file alla radice, e gli AGENTS.md annidati sono ignorati da ogni coding agent",
+        "Si risale dal file di lavoro alla radice del repo, concatenando ogni AGENTS.md lungo il percorso (vince il più vicino)",
+        "Selezione casuale di un singolo file AGENTS.md del repo, scelto di nuovo a ogni avvio di sessione",
+        "Unione alfabetica di ogni AGENTS.md del repo, con i nomi di file successivi che vincono i conflitti"
+      ],
+      "correct": 1,
+      "explanation": "OpenAI distribuisce 88 file AGENTS.md nel suo repo principale; i tool concatenano risalendo l'albero dal più vicino."
+    }
+  ]
+}

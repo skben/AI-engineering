@@ -1,0 +1,23 @@
+{
+  "POS tags (Universal Dependencies)": "Tag POS (Universal Dependencies)",
+  "The": "The",
+  "DET": "DET",
+  "cats": "cats",
+  "NOUN": "NOUN",
+  "were": "were",
+  "AUX": "AUX",
+  "running": "running",
+  "VERB": "VERB",
+  "at": "at",
+  "ADP": "ADP",
+  "3pm": "3pm",
+  "PUNCT": "PUNCT",
+  "Dependency parse": "Parsing a dipendenze",
+  "det": "det",
+  "nsubj": "nsubj",
+  "aux": "aux",
+  "prep": "prep",
+  "pobj": "pobj",
+  "ROOT = running": "ROOT = running",
+  "every word has one head. arrows go head → dependent.": "ogni parola ha una testa. le frecce vanno testa → dipendente."
+}

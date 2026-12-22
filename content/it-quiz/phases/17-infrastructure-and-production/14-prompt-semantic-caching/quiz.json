@@ -1,0 +1,78 @@
+{
+  "lesson": "14-prompt-semantic-caching",
+  "title": "Prompt Caching and Semantic Caching Economics",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è la differenza tra la semantic cache L1 e la prompt/prefix cache L2?",
+      "options": [
+        "L2 memorizza gli embedding dei prompt passati, mentre L1 memorizza la KV di attenzione per i prefissi ripetuti",
+        "L1 è lato provider e L2 è lato client",
+        "L1 e L2 sono lo stesso meccanismo con nomi diversi, ed entrambe evitano la chiamata all'LLM",
+        "L1 evita l'LLM quando c'è un hit per similarità degli embedding; L2 riusa la KV di attenzione per i prefissi ripetuti"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale meccanismo di Anthropic segna i blocchi come memorizzabili in cache per la prompt cache L2?",
+      "options": [
+        "L'attributo esplicito cache_control sui blocchi della richiesta",
+        "Suffissi nel nome nelle definizioni degli strumenti, come _cached",
+        "Una soglia implicita di lunghezza del prompt impostata dal livello dell'account",
+        "Un endpoint /caches separato"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "In che modo l'anti-pattern della parallelizzazione fa lievitare la fattura?",
+      "options": [
+        "La parallelizzazione attiva un addebito guardrail per richiesta quando la concorrenza supera dieci chiamate",
+        "Le richieste con lo stesso prefisso arrivano prima che la prima scrittura in cache sia completata, quindi ognuna paga il sovrapprezzo di scrittura",
+        "Tutte le richieste parallele condividono automaticamente una sola voce di cache, ma quella voce addebita lo storage per ogni chiamante",
+        "Le richieste parallele escludono il batching, quindi il provider fattura ciascuna alla tariffa di listino sincrona piena"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cos'è l'anti-pattern del contenuto dinamico nei prefissi memorizzabili in cache?",
+      "options": [
+        "Mettere nel prefisso cacheable contenuto specifico della richiesta, come timestamp o ID di richiesta, azzerando l'hit rate",
+        "Usare un system prompt troppo corto",
+        "Usare sempre lo streaming delle risposte, il che spinge il provider a saltare le scritture in cache a ogni richiesta",
+        "Mettere nel prefisso schemi di strumenti stabili, che il provider si rifiuta di tenere in cache a lungo"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "In che modo batch e input in cache si sommano durante la notte per ridurre i costi?",
+      "options": [
+        "Il batch è incompatibile con la cache perché i worker non condividono un archivio dei prefissi tra i job",
+        "La cache disabilita l'idoneità al batch, quindi un prompt in cache viene rifiutato dall'endpoint batch",
+        "Il batch fa risparmiare solo sul costo di output, e i token di input vengono comunque fatturati alla tariffa di listino piena",
+        "Il batch dà il 50% di sconto, l'input in cache aggiunge circa 10x, quindi le pipeline notturne costano circa il 10% di quelle sincrone senza cache"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Cosa dice la lezione sulle affermazioni di \"95% di accuratezza\" della semantic cache?",
+      "options": [
+        "Il 95% è l'hit rate predefinito che OpenAI riporta in produzione per i prompt oltre i 1024 token",
+        "Il 95% è la correttezza del match, non l'hit rate; in produzione gli hit rate vanno da circa il 10% (chat aperta) a circa il 70% (FAQ)",
+        "Il 95% è un hit rate di riferimento documentato dai vendor",
+        "Il 95% significa che dopo il riscaldamento dell'indice in produzione devi aspettarti il 95% di hit in cache"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

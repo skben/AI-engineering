@@ -1,0 +1,78 @@
+{
+  "lesson": "24-chaos-engineering-llm",
+  "title": "Chaos Engineering for LLM Production",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quali cinque prerequisiti richiede la lezione prima di eseguire chaos in produzione?",
+      "options": [
+        "Canale Slack, pacchetto di sticker, mascotte, hashtag, post di annuncio sul blog",
+        "Solo un database vettoriale, con runbook e storico degli incidenti incorporati al suo interno",
+        "SLI/SLO, osservabilità, rollback automatizzato, runbook strutturati, reperibilità (on-call)",
+        "Tre modelli frontier, ciascuno di un provider diverso, per i controlli incrociati"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quali quattro piani ha l'architettura del chaos, più il ciclo di feedback?",
+      "options": [
+        "Frontend, backend, mobile, web, con feedback nel release train",
+        "Ingest, transform, store, serve, con feedback nella pianificazione della pipeline",
+        "Train, eval, deploy, archive, con feedback nel dataset di addestramento",
+        "Controllo, target, sicurezza, osservabilità, con feedback negli aggiustamenti degli SLO"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Cosa fa il guardrail dell'alert sul burn rate durante gli esperimenti di chaos?",
+      "options": [
+        "Mette in pausa l'esperimento quando il consumo giornaliero dell'error budget supera di circa 2x quello atteso",
+        "Promuove automaticamente l'esperimento in produzione quando il burn rate resta basso",
+        "Disabilita l'osservabilità per i servizi target durante l'esecuzione dell'esperimento",
+        "Accelera l'esperimento aumentando l'intensità del guasto ogni pochi minuti"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale tra questi è un esperimento di chaos specifico per gli LLM elencato nella lezione?",
+      "options": [
+        "Riduzione casuale della velocità delle ventole sui server GPU del pool target",
+        "Riavviare l'intero datacenter durante la finestra di traffico di picco",
+        "Una tempesta di eviction della KV che forza la saturazione del budget di blocchi di vLLM",
+        "Scartare tutte le risposte DNS per i nomi dei servizi interni del cluster"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale cadenza raccomanda la lezione per gli esercizi di chaos?",
+      "options": [
+        "Annuale, come un grande esercizio di produzione condotto dal team di piattaforma",
+        "Interruzioni quotidiane dell'intera produzione, ciascuna con la caduta di una regione per testare il failover senza alcun preavviso",
+        "Mai in produzione, dato che gli incidenti reali forniscono già abbastanza dati sui guasti da cui imparare",
+        "Un piccolo canary settimanale, una game day mensile con postmortem, un audit trimestrale di resilienza tra team"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale modalità di guasto specifica degli LLM fa emergere l'esperimento del prompt malformato?",
+      "options": [
+        "Blocchi del tokenizer che inchiodano un worker su input come unicode annidato o enormi codepoint UTF-8",
+        "Eventi di undervolt della GPU che fanno ridurre i clock alla scheda sotto carico di decode prolungato",
+        "Perdita di pacchetti di rete tra il gateway e il motore che causa richieste in streaming ritentate",
+        "Contesa sull'I/O del disco"
+      ],
+      "correct": 0,
+      "explanation": ""
+    }
+  ]
+}

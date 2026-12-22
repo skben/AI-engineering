@@ -1,0 +1,78 @@
+{
+  "lesson": "43-frame-the-task-before-code",
+  "title": "Frame the Task Before Code",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale dovrebbe essere la prima unità di lavoro affidabile di un coding agent?",
+      "options": [
+        "Un task frame supportato da evidenze del repository",
+        "Una chiamata al modello con un prompt lungo",
+        "Una modifica al primo file che l'agent apre",
+        "Una pull request aperta il prima possibile"
+      ],
+      "correct": 0,
+      "explanation": "Il task frame stabilisce fatti, confini, incognite e prove prima dell'implementazione."
+    },
+    {
+      "stage": "check",
+      "question": "Quale di queste affermazioni è un fatto del repository?",
+      "options": [
+        "Il test si aspetta 409 in tests/test_accounts.py:44",
+        "L'API probabilmente usa 409 per le risposte duplicate",
+        "409 sembra convenzionale",
+        "L'API dovrebbe usare 409 per le risposte duplicate"
+      ],
+      "correct": 0,
+      "explanation": "Un fatto porta con sé una prova concreta che si può ispezionare."
+    },
+    {
+      "stage": "check",
+      "question": "Perché indicare i percorsi vietati?",
+      "options": [
+        "Per scegliere un modello più economico per il task",
+        "Per definire lo spazio negativo della modifica",
+        "Per rendere il prompt più lungo per il modello",
+        "Per evitare di eseguire test su codice non correlato"
+      ],
+      "correct": 1,
+      "explanation": "I soli percorsi consentiti non dicono quali lavori adiacenti e allettanti devono restare intatti."
+    },
+    {
+      "stage": "check",
+      "question": "Quando un'incognita umana dovrebbe mettere in pausa l'agent?",
+      "options": [
+        "Ogni volta che un file del repository non è familiare all'agent",
+        "Prima di ogni comando, così un umano può approvarli tutti",
+        "Solo dopo il deploy, quando gli utenti segnalano un problema in produzione",
+        "Quando cambia comportamento, rischio, autorità o un costo irreversibile"
+      ],
+      "correct": 3,
+      "explanation": "Le scelte ad alto impatto richiedono un checkpoint esplicito prima di restare sepolte nel codice."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa rende solida l'evidenza di accettazione?",
+      "options": [
+        "È scritta a memoria dopo che il codice è finito",
+        "Usa molti strumenti per verificare due volte la stessa affermazione",
+        "Indica il comando esatto e l'affermazione che dimostra",
+        "Dice che i test passano, senza nominare un comando"
+      ],
+      "correct": 2,
+      "explanation": "Una prova specifica permette a un'altra sessione di riprodurre la chiusura del task."
+    },
+    {
+      "stage": "post",
+      "question": "Quando la ricognizione è sufficiente?",
+      "options": [
+        "Quando la finestra di contesto è piena di contenuti di file e risultati di ricerca",
+        "Quando ogni decisione ha un'evidenza, un'autorità delegata o un'incognita dichiarata",
+        "Dopo che una ricerca restituisce un risultato che sembra rilevante per il task in corso",
+        "Dopo aver letto ogni file del repository, compreso il codice generato"
+      ],
+      "correct": 1,
+      "explanation": "La ricognizione si ferma quando le decisioni sono fondate o visibilmente irrisolte."
+    }
+  ]
+}

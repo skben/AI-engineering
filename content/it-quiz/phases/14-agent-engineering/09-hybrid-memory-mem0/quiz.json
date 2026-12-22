@@ -1,0 +1,90 @@
+{
+  "lesson": "09-hybrid-memory-mem0",
+  "title": "Hybrid Memory: Vector + Graph + KV",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale classe di query gestisce meglio uno store KV?",
+      "options": [
+        "Raggiungibilità tra clienti che condividono la stessa entità di fatturazione",
+        "Lookup diretto di un fatto tramite chiave (user, type, entity)",
+        "Query temporali valide in un dato momento",
+        "Similarità semantica su conversazioni lunghe"
+      ],
+      "correct": 1,
+      "explanation": "KV è O(1) su chiavi esatte; il vettoriale serve per la similarità, il grafo per le relazioni."
+    },
+    {
+      "stage": "pre",
+      "question": "Quali sono i tre store in cui Mem0 scrive in parallelo a ogni add()?",
+      "options": [
+        "Postgres, Redis, ClickHouse",
+        "Cache, coda, log",
+        "Embedding, attenzione, FFN",
+        "Vettoriale, KV, grafo"
+      ],
+      "correct": 3,
+      "explanation": "Mem0 distribuisce ogni scrittura sugli store vettoriale, KV e a grafo."
+    },
+    {
+      "stage": "check",
+      "question": "Quali tre dimensioni alimentano il punteggio di fusione di Mem0?",
+      "options": [
+        "Confidenza, perplexity, BLEU",
+        "Precision, recall, F1",
+        "Rilevanza, importanza, recenza",
+        "Latenza, throughput, costo"
+      ],
+      "correct": 2,
+      "explanation": "Il punteggio è una somma pesata di rilevanza, importanza e recenza; i pesi si regolano per prodotto."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa fa Mem0g quando un nuovo fatto contraddice un arco esistente?",
+      "options": [
+        "Solleva un'eccezione e rifiuta il nuovo fatto finché una persona non risolve il conflitto",
+        "Riscrive lo user_id",
+        "Segna il vecchio arco come non valido ma lo conserva, così le query temporali possono ancora attraversarlo",
+        "Elimina l'arco esistente e scrive al suo posto il nuovo fatto come un unico aggiornamento"
+      ],
+      "correct": 2,
+      "explanation": "L'invalidazione morbida preserva la cronologia per le query temporali (valide in un dato momento)."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la lezione consiglia di regolare i pesi di fusione per ogni prodotto?",
+      "options": [
+        "Lo richiede la licenza Apache 2.0",
+        "Le librerie vettoriali rifiutano pesi di fusione uguali perché il punteggio combinato è pari per tutti i candidati",
+        "La recenza conta di più per gli agent di chat, l'importanza per gli agent di compliance, la rilevanza per gli agent di retrieval",
+        "I provider lo richiedono e rifiutano le richieste di fusione con pesi non regolati per il prodotto"
+      ],
+      "correct": 2,
+      "explanation": "Prodotti diversi vogliono un bias diverso su rilevanza, importanza e recenza; un solo set di pesi non va bene per tutti."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è la tassonomia degli scope usata da Mem0?",
+      "options": [
+        "User, session, agent",
+        "Locale, regionale, globale",
+        "Pubblico, privato, segreto",
+        "Lettura, scrittura, admin"
+      ],
+      "correct": 0,
+      "explanation": "Gli scope sono user (tra sessioni), session (un singolo thread), agent (stato per istanza)."
+    },
+    {
+      "stage": "post",
+      "question": "Cos'è l'embedding drift in questo pattern e come consiglia di mitigarlo la lezione?",
+      "options": [
+        "I vettori vengono cifrati nello storage e non corrispondono più alle query; ruota le chiavi di cifratura",
+        "La qualità del retrieval peggiora al crescere del corpus; ricalcola periodicamente gli embedding dei record più usati",
+        "Gli embedding vanno in overflow sullo storage intero dell'indice; passa il dtype memorizzato a float64",
+        "L'API di embedding cambia URL e le vecchie chiamate falliscono; fissa un dominio stabile nella configurazione"
+      ],
+      "correct": 1,
+      "explanation": "Ricalcolare periodicamente gli embedding dei record più usati mantiene stabile la qualità del retrieval al crescere del corpus."
+    }
+  ]
+}

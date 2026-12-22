@@ -1,0 +1,78 @@
+{
+  "lesson": "46-gradient-accumulation",
+  "title": "Gradient Accumulation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è l'identità del batch effettivo che la gradient accumulation esprime?",
+      "options": [
+        "effective_batch = micro_batch / accum_steps",
+        "effective_batch = solo world_size",
+        "effective_batch = micro_batch + accum_steps",
+        "effective_batch = micro_batch * accum_steps"
+      ],
+      "correct": 3,
+      "explanation": "Il micro batch è ciò che entra in memoria; gli accum_steps indicano quanti passaggi forward + backward accumulano gradienti nello stesso buffer prima di un singolo step dell'optimizer."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché la loss va divisa per accum_steps prima del backward su ogni micro batch?",
+      "options": [
+        "Mantiene stabili le statistiche mobili di BatchNorm riducendo il contributo di ogni micro batch",
+        "I gradienti si sommano in param.grad, quindi senza la divisione lo step è N volte troppo aggressivo",
+        "È necessario solo per la precisione mista, dove GradScaler moltiplica ogni gradiente",
+        "Impedisce alla loss di andare in overflow nell'intervallo float16 dentro la softmax sui batch grandi"
+      ],
+      "correct": 1,
+      "explanation": "Il buffer di accumulazione è una somma. Scalare per 1/N ogni micro batch riporta quella somma sulla stessa scala che produrrebbe un singolo backward sull'intero batch."
+    },
+    {
+      "stage": "check",
+      "question": "Quando viene eseguito lo step dell'optimizer dentro il loop di accumulazione?",
+      "options": [
+        "Mai nel loop; viene eseguito una volta alla fine di ogni epoch",
+        "Due volte per finestra, una a metà e una alla fine",
+        "Dopo ogni micro batch, con il learning rate diviso per N",
+        "Solo dopo l'ultimo micro batch della finestra di accumulazione"
+      ],
+      "correct": 3,
+      "explanation": "Fare lo step a metà accumulazione contamina ogni parametro da cui dipende il resto della run. Lo step dell'optimizer scatta una volta per batch effettivo."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa avvolge il contesto no_sync in una vera run multi-GPU?",
+      "options": [
+        "Il data loader, così ogni rank legge il proprio shard senza attendere gli altri rank",
+        "I micro batch non finali, così l'all-reduce scatta una sola volta dopo l'ultimo backward",
+        "Lo step dell'optimizer, così l'aggiornamento dei parametri non viene trasmesso finché tutti i rank non finiscono",
+        "Il forward pass, così le attivazioni non vengono raccolte tra i rank a ogni micro batch"
+      ],
+      "correct": 1,
+      "explanation": "no_sync di DDP salta la collettiva dei gradienti. Avvolgere tutti i micro batch tranne l'ultimo trasforma N collettive per step effettivo in una sola."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa verifica la funzione equivalence_check in main.py?",
+      "options": [
+        "Che la curva di loss a chunk converga più in fretta di una run a batch intero con lo stesso numero di step",
+        "Che un backward a batch intero e un backward a chunk con loss / N diano gli stessi gradienti e gli stessi parametri dopo lo step",
+        "Che ogni buffer dei gradienti sia esattamente zero dopo zero_grad all'inizio di ogni finestra di accumulazione",
+        "Che il throughput in campioni al secondo resti costante al crescere di accum_steps, entro una piccola tolleranza"
+      ],
+      "correct": 1,
+      "explanation": "Il limite dell'asserzione è una differenza massima assoluta sotto 1e-4. Senza lo scaling della loss la differenza esplode; con lo scaling resta al livello del rumore in virgola mobile."
+    },
+    {
+      "stage": "post",
+      "question": "Leggendo la curva throughput rispetto al batch effettivo, che cosa resta all'incirca costante e che cosa scala?",
+      "options": [
+        "I campioni al secondo saturano vicino al limite dell'hardware mentre il tempo di wall clock per step dell'optimizer scala con accum_steps",
+        "Sia i campioni al secondo sia il tempo di wall clock per step dell'optimizer scalano linearmente insieme ad accum_steps",
+        "I campioni al secondo continuano a crescere con accum perché ogni step dell'optimizer fa meno lavoro per campione",
+        "I campioni al secondo calano nettamente con un batch effettivo più grande perché ogni micro batch ripete il forward pass"
+      ],
+      "correct": 0,
+      "explanation": "Ogni micro batch costa lo stesso forward + backward. L'accumulazione compra un livellamento statistico per step dell'optimizer, non throughput grezzo; la curva è un utile confronto con la realtà rispetto al folklore."
+    }
+  ]
+}

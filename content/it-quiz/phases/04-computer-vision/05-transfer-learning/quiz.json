@@ -1,0 +1,39 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Hai 500 immagini etichettate per un nuovo task vicino alla distribuzione di ImageNet. Quale regime ha più senso?",
+      "options": ["Fare il fine-tuning di ogni layer con lo stesso LR elevato", "Ignorare i pesi pre-addestrati; i dataset piccoli funzionano meglio con modelli piccoli", "Congelare un backbone pre-addestrato su ImageNet e addestrare solo una nuova testa lineare", "Addestrare una ResNet-50 da zero"],
+      "correct": 2,
+      "explanation": "Con 500 immagini non hai abbastanza segnale per addestrare da zero una rete profonda né per fare in sicurezza il fine-tuning di tutti i layer end-to-end senza distruggere le feature pre-addestrate. Congelare il backbone e addestrare solo una nuova testa (linear probe) usa direttamente le feature pre-addestrate ed è la ricetta standard per dataset piccoli e di dominio vicino."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché i primi layer convoluzionali di una rete pre-addestrata su ImageNet si trasferiscono bene alle immagini mediche, anche se ImageNet non contiene radiografie?",
+      "options": ["ImageNet contiene in segreto un sottoinsieme nascosto di scansioni mediche e radiografie etichettate", "Il transfer funziona solo quando dominio di origine e di destinazione condividono lo stesso insieme di etichette", "PyTorch reinizializza automaticamente i primi layer quando i canali di input differiscono", "I primi layer codificano primitive generiche come bordi e contrasto che la maggior parte dei domini visivi condivide"],
+      "correct": 3,
+      "explanation": "Filtri simili a Gabor e semplici rilevatori di texture sono le feature che i primi layer di una CNN apprendono su qualsiasi corpus di immagini naturali. Riflettono le statistiche di luce, ombra e bordi valide per fotografia, imaging medico, microscopia e dati satellitari. I layer finali si specializzano progressivamente, ed è per questo che il fine-tuning si concentra sugli ultimi blocchi."
+    },
+    {
+      "stage": "post",
+      "question": "Nel fine-tuning end-to-end con learning rate discriminativi, perché i primi layer dovrebbero avere un LR più piccolo rispetto agli ultimi?",
+      "options": ["Un LR più piccolo nei primi layer accelera l'addestramento perché si muovono meno pesi", "I primi layer contengono feature generali da preservare; un LR piccolo lì limita l'oblio", "I primi layer hanno meno parametri, quindi hanno bisogno di un passo più piccolo per restare stabili", "PyTorch richiede un LR per layer per la correttezza ogni volta che i pesi sono pre-addestrati"],
+      "correct": 1,
+      "explanation": "I primi layer codificano già le giuste primitive visive; vuoi aggiornamenti minuscoli perché quelle feature si conservino. Gli ultimi layer devono spostarsi verso il nuovo task. Un solo learning rate per tutto il modello impone un compromesso che danneggia entrambe le estremità. I LR discriminativi lasciano che ogni stadio si muova al proprio ritmo, ed è il punto ottimale empirico per il fine-tuning."
+    },
+    {
+      "stage": "post",
+      "question": "Fai il fine-tuning di una ResNet su un dataset medico a 10 classi di 800 immagini in scala di grigi (replicate su 3 canali). L'accuratezza è del 10% (il caso per 10 classi). Qual è la causa più probabile?",
+      "options": ["ResNet non sa gestire input in scala di grigi, nemmeno quando il canale è replicato tre volte", "Le statistiche running di BatchNorm vengono da foto RGB di ImageNet e non corrispondono alle immagini mediche in scala di grigi", "800 immagini sono semplicemente troppo poche perché qualsiasi transfer learning funzioni su 10 classi", "Hai usato la funzione di loss sbagliata per un problema a 10 classi, come la binary cross-entropy"],
+      "correct": 1,
+      "explanation": "BatchNorm conserva running_mean e running_var di ImageNet. Su un dataset piccolo e con distribuzione diversa, quei buffer non si adattano abbastanza in fretta durante un fine-tuning breve, e BN normalizza le attivazioni con le statistiche sbagliate. Rimedi: congelare le statistiche di BN, passare a GroupNorm o pre-addestrare le statistiche di BN con un passaggio di warmup solo-BN sul dataset di destinazione."
+    },
+    {
+      "stage": "post",
+      "question": "Confronti due run: (a) linear probe su backbone ImageNet congelato, 82% di accuratezza; (b) fine-tuning end-to-end, 78% di accuratezza. Che cosa dovresti concludere?",
+      "options": ["Il fine-tuning non è utile su questo dataset", "Un fine-tuning sotto il linear probe è quasi sempre un bug di addestramento; fai una diagnosi prima di concludere", "Il dataset è troppo grande per il fine-tuning", "I pesi pre-addestrati qui sono sbagliati, quindi il backbone va addestrato da zero"],
+      "correct": 1,
+      "explanation": "Il fine-tuning dovrebbe sempre battere o eguagliare il linear probe, dato che il linear probe è un caso particolare di fine-tuning con LR del backbone = 0. Se il fine-tuning è peggiore, la pipeline sta distruggendo attivamente le feature pre-addestrate. La soluzione è abbassare il LR del backbone, applicare LR discriminativi o congelare BN — non abbandonare il fine-tuning."
+    }
+  ]
+}

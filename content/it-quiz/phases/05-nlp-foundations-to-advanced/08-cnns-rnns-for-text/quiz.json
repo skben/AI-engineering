@@ -1,0 +1,102 @@
+{
+  "lesson": "08-cnns-rnns-for-text",
+  "title": "CNNs and RNNs for Text",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa sta imparando in pratica un filtro convoluzionale 1D di larghezza 3 sugli embedding delle parole?",
+      "options": [
+        "Un rilevatore di bigrammi (n-grammi) apprendibile",
+        "Un rilevatore di trigrammi (n-grammi) apprendibile",
+        "Una tabella di position embedding appresa",
+        "Un conteggio grezzo di unigrammi per ogni parola"
+      ],
+      "correct": 1,
+      "explanation": "Un filtro di larghezza 3 copre tre token consecutivi e agisce da rilevatore di trigrammi apprendibile."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché un LSTM usa uno stato di cella con interazioni perlopiù additive?",
+      "options": [
+        "Dà una softmax più veloce riusando lo stato di cella come logit",
+        "Per evitare l'inversione di matrice necessaria nella regola di aggiornamento di ogni gate",
+        "Gli aggiornamenti additivi impediscono ai gradienti di svanire su sequenze lunghe",
+        "Risparmia memoria scartando gli stati nascosti precedenti durante il passaggio"
+      ],
+      "correct": 2,
+      "explanation": "La corsia preferenziale dello stato di cella mantiene stabili i gradienti su centinaia di passi, risolvendo il problema del vanishing gradient."
+    },
+    {
+      "stage": "check",
+      "question": "Perché TextCNN usa il global max-pooling dopo il layer convoluzionale?",
+      "options": [
+        "Per ridurre la dimensione del vocabolario raggruppando le parole rare in un unico embedding",
+        "Dà un vettore di dimensione fissa e invariante alla posizione dal picco di ogni filtro",
+        "Per abilitare la backpropagation attraverso la convoluzione, che non ha gradiente",
+        "Per rimuovere dal modello i pesi del layer di embedding dopo la convoluzione"
+      ],
+      "correct": 1,
+      "explanation": "Il global max-pool produce un vettore di feature di dimensione fissa indipendentemente dalla lunghezza dell'input, con invarianza alla posizione."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il vantaggio principale di una RNN bidirezionale rispetto a una RNN unidirezionale per il sequence labeling?",
+      "options": [
+        "Memoria più economica, perché entrambe le direzioni condividono uno stato nascosto",
+        "Evita il layer di embedding leggendo direttamente i caratteri grezzi",
+        "La rappresentazione di ogni token vede sia il contesto a sinistra sia quello a destra",
+        "Addestramento più rapido, perché servono la metà delle epoch per convergere"
+      ],
+      "correct": 2,
+      "explanation": "Le reti bidirezionali concatenano gli stati nascosti forward + backward, così le etichette possono usare il contesto completo."
+    },
+    {
+      "stage": "check",
+      "question": "Perché il max-pooling sugli output di un LSTM spesso batte l'uso del solo ultimo stato nascosto per la classificazione?",
+      "options": [
+        "L'ultimo stato viene azzerato a ogni inizio di nuova frase",
+        "Il max-pool rimuove gli effetti delle maiuscole dagli output",
+        "L'ultimo stato è dominato dalla fine della sequenza",
+        "Il max-pool è differenziabile mentre l'ultimo stato no"
+      ],
+      "correct": 2,
+      "explanation": "Il max-pool aggrega il segnale più forte tra le posizioni; l'ultimo stato può perdere evidenze precedenti."
+    },
+    {
+      "stage": "post",
+      "question": "Quale limite degli encoder-decoder LSTM/RNN ha motivato l'attenzione?",
+      "options": [
+        "Richiedono tokenizer subword che falliscono sulle frasi di input lunghe",
+        "Il decoder vede un solo stato dell'encoder di dimensione fissa, perdendo il dettaglio di input lunghi",
+        "Non possono fare l'embedding di token più lunghi di un numero fisso di caratteri",
+        "Non possono usare embedding preaddestrati nella metà decoder del modello"
+      ],
+      "correct": 1,
+      "explanation": "Il riassunto a dimensione fissa e l'addestramento seriale erano due difetti che l'attenzione ha eliminato."
+    },
+    {
+      "stage": "post",
+      "question": "Quando un TextCNN o un BiLSTM batte ancora un transformer nel 2026?",
+      "options": [
+        "Ogni volta che il dataset è multilingue, perché i filtri condividono i pesi",
+        "Su input di immagini, dove i filtri convoluzionali sono la scelta standard",
+        "Quando i requisiti di latenza sono estremamente laschi e il calcolo costa poco",
+        "Uso on-device, input in streaming token per token o baseline con pochi dati"
+      ],
+      "correct": 3,
+      "explanation": "Le architetture piccole vincono ancora su inferenza edge, input in streaming e baseline rapide."
+    },
+    {
+      "stage": "post",
+      "question": "Cos'è il problema del vanishing gradient nelle RNN semplici?",
+      "options": [
+        "Gli input diventano zero dopo che il layer di embedding li normalizza",
+        "Pesi ricorrenti inferiori a 1 riducono i gradienti verso i passi iniziali",
+        "La loss diventa negativa quando le predizioni superano le etichette",
+        "La matrice di embedding diventa singolare dopo molti aggiornamenti grandi"
+      ],
+      "correct": 1,
+      "explanation": "I gradienti dati da lunghi prodotti svaniscono (o esplodono) senza gating; è per questo che esistono LSTM e GRU."
+    }
+  ]
+}

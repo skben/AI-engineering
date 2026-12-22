@@ -1,0 +1,78 @@
+{
+  "lesson": "07-building-an-mcp-server",
+  "title": "Building an MCP Server: Stateless Python and TypeScript",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Da dove legge le capability del client un server MCP moderno?",
+      "options": [
+        "Da Mcp-Session-Id",
+        "Dalla prima chiamata initialize",
+        "Da ogni richiesta corrente",
+        "Dall'ambiente del processo"
+      ],
+      "correct": 2,
+      "explanation": "MCP 2026-07-28 porta le capability del client nel params._meta di ogni richiesta."
+    },
+    {
+      "stage": "check",
+      "question": "Quale metodo deve implementare un server moderno?",
+      "options": [
+        "initialize",
+        "server/discover",
+        "resources/subscribe",
+        "shutdown"
+      ],
+      "correct": 1,
+      "explanation": "server/discover è obbligatorio nei server moderni, anche se i client possono chiamare prima un altro metodo."
+    },
+    {
+      "stage": "check",
+      "question": "Quali campi sono obbligatori in un risultato riuscito di tools/list?",
+      "options": [
+        "protocolVersion, serverInfo e tools",
+        "resultType, ttlMs, cacheScope, tools",
+        "initialized, sessionId e tools",
+        "sessionId, capabilities e tools"
+      ],
+      "correct": 1,
+      "explanation": "I risultati delle liste moderne sono tipizzati e memorizzabili in cache."
+    },
+    {
+      "stage": "check",
+      "question": "Perché un server dovrebbe ordinare i tool in modo deterministico?",
+      "options": [
+        "Per stabilizzare le cache e il contesto del modello",
+        "Per creare una sessione per le chiamate successive",
+        "Per negoziare la versione del protocollo",
+        "Per sostituire il controllo di autorizzazione"
+      ],
+      "correct": 0,
+      "explanation": "Un ordinamento stabile fa sì che registri equivalenti producano risposte equivalenti."
+    },
+    {
+      "stage": "post",
+      "question": "Una chiamata valida a un tool viene eseguita, ma l'operazione di dominio fallisce. Quale forma è adatta?",
+      "options": [
+        "notifications/initialized",
+        "HTTP DELETE per terminare la sessione",
+        "Un risultato completo con isError true",
+        "Una nuova richiesta dal server al client"
+      ],
+      "correct": 2,
+      "explanation": "I fallimenti a livello di tool restano visibili al modello tramite content e isError."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa dovrebbe terminare la vita del transport di un server stdio?",
+      "options": [
+        "EOF su stdin",
+        "Una richiesta GET",
+        "Una RPC di shutdown obbligatoria",
+        "La scadenza di Mcp-Session-Id"
+      ],
+      "correct": 0,
+      "explanation": "EOF è il segnale di chiusura portabile per stdio. Non chiude una sessione di protocollo moderna."
+    }
+  ]
+}

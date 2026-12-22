@@ -1,0 +1,21 @@
+{
+  "text / image -&gt; 3D in 2026": "testo / immagine -&gt; 3D nel 2026",
+  "prompt or image": "prompt o immagine",
+  "text, 1 photo, or 3-16 photos": "testo, 1 foto o 3-16 foto",
+  "multi-view diffusion": "diffusione multi-vista",
+  "SV3D, CAT3D, MVDream, Zero123": "SV3D, CAT3D, MVDream, Zero123",
+  "8 consistent views": "8 viste coerenti",
+  "3D fit": "fitting 3D",
+  "Gaussian splat or mesh extract": "splat gaussiano o estrazione mesh",
+  "3D Gaussian Splatting (Kerbl 2023)": "3D Gaussian Splatting (Kerbl 2023)",
+  "~1M Gaussians per scene, differentiable render, 100 fps": "~1M gaussiane per scena, rendering differenziabile, 100 fps",
+  "direct text/image to mesh": "da testo/immagine direttamente a mesh",
+  "Meshy 4, Rodin Gen-1.5, Hunyuan3D 2.0": "Meshy 4, Rodin Gen-1.5, Hunyuan3D 2.0",
+  "output: PBR mesh (albedo, roughness,": "output: mesh PBR (albedo, roughness,",
+  "metallic, normal)": "metallic, normal)",
+  "&#8594; direct import into Unity, Unreal, Blender": "&#8594; import diretto in Unity, Unreal, Blender",
+  "30s - 60s per asset on hosted endpoints": "30-60 s per asset su endpoint ospitati",
+  "2022 &#8594; 2026 time per asset": "tempo per asset 2022 &#8594; 2026",
+  "DreamFusion 2022: 1 hour; LRM 2023: 5s; TripoSR 2024: 1s; Meshy 4 2025: 30s with PBR": "DreamFusion 2022: 1 ora; LRM 2023: 5 s; TripoSR 2024: 1 s; Meshy 4 2025: 30 s con PBR",
+  "NeRF &#8594; 3D-GS &#8594; direct generative mesh: quality up, time down 100x": "NeRF &#8594; 3D-GS &#8594; mesh generativa diretta: qualità su, tempo giù 100x"
+}

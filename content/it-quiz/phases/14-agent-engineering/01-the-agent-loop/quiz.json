@@ -1,0 +1,90 @@
+{
+  "lesson": "01-the-agent-loop",
+  "title": "The Agent Loop: Observe, Think, Act",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché un LLM da solo si comporta come un autocompletamento e non come un agent?",
+      "options": [
+        "Non può osservare il mondo esterno né agire su ciò che vi trova",
+        "La sua finestra di contesto è troppo piccola per contenere una singola domanda dell'utente",
+        "Emette un solo token alla volta e non può vedere il proprio output precedente",
+        "Si rifiuta di rispondere a qualsiasi domanda finché non gli viene fornito un system prompt"
+      ],
+      "correct": 0,
+      "explanation": "Un LLM senza loop e senza strumenti può solo produrre testo a partire dai suoi pesi; non può osservare lo stato né agire su di esso."
+    },
+    {
+      "stage": "pre",
+      "question": "Quali tre etichette compaiono nella traccia ReAct canonica di Yao et al. 2022?",
+      "options": [
+        "Prompt, Response, Reward",
+        "Plan, Execute, Reflect",
+        "Thought, Action, Observation",
+        "System, User, Assistant"
+      ],
+      "correct": 2,
+      "explanation": "ReAct intercala righe Thought, Action e Observation in un unico flusso."
+    },
+    {
+      "stage": "check",
+      "question": "Quale voce NON è uno dei cinque ingredienti che la lezione elenca per un agent loop?",
+      "options": [
+        "Tool registry",
+        "Message buffer",
+        "Observation formatter",
+        "Gradient optimizer"
+      ],
+      "correct": 3,
+      "explanation": "I cinque ingredienti sono message buffer, tool registry, stop condition, turn budget e observation formatter. Gli optimizer del gradiente appartengono all'addestramento, non al loop di inferenza."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il ruolo di un turn budget nel loop?",
+      "options": [
+        "Controlla quanti strumenti espone il registry",
+        "Limita la frequenza delle richieste al provider dell'LLM",
+        "Pone un limite rigido alle iterazioni del loop per evitare agent fuori controllo",
+        "Limita il numero di token per risposta"
+      ],
+      "correct": 2,
+      "explanation": "Il turn budget è un tetto alle iterazioni del loop; gli agent del 2026 eseguono comunemente 40-400 passi e hanno bisogno di un tetto adatto al compito."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa è cambiato nel passaggio al reasoning nativo del 2025-2026 rispetto ai token Thought basati sul prompt?",
+      "options": [
+        "I token Thought ora scorrono su un canale di reasoning separato, passato da un turno all'altro",
+        "I modelli hanno smesso di usare le tool call e si affidano al testo di chain-of-thought in un'unica lunga risposta",
+        "Le observation vengono tolte dal prompt e sostituite da un riassunto progressivo",
+        "Il flusso di controllo del loop è stato sostituito da un DAG fisso pianificato prima di qualsiasi tool call"
+      ],
+      "correct": 0,
+      "explanation": "Il contenuto del reasoning passa su un canale dedicato (spesso cifrato tra i provider), ma il flusso di controllo observe-think-act resta invariato."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la lezione dice che gli output degli strumenti sono input non attendibili?",
+      "options": [
+        "I runtime degli strumenti sono lenti e inaffidabili, quindi il loro output può arrivare in ritardo, troncato o alterato",
+        "Il contenuto recuperato può nascondere istruzioni, quindi solo l'input diretto dell'utente conta come permesso",
+        "I risultati degli strumenti sono sempre più grandi della finestra di contesto del modello e vengono scartati dal prompt",
+        "Il provider elimina per impostazione predefinita i byte dell'output degli strumenti, quindi il modello non vede nulla del contenuto reale"
+      ],
+      "correct": 1,
+      "explanation": "La documentazione OpenAI CUA afferma esplicitamente che solo le istruzioni dirette dell'utente contano come permesso; gli output degli strumenti possono contenere istruzioni ostili e vanno trattati come non attendibili."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la lezione sostiene che ogni framework del 2026 esegue ancora ReAct sotto il cofano?",
+      "options": [
+        "Perché LangGraph obbliga ogni altro framework a ereditare dal suo runtime a grafo e dalle sue classi di nodo",
+        "Perché i provider di modelli richiedono le parole chiave Thought, Action e Observation in ogni system prompt",
+        "Perché Yao et al. detengono un brevetto sul loop e impongono a ogni vendor di framework di acquistarne la licenza",
+        "Perché il flusso di controllo observe-think-act non cambia mai; i framework aggiungono checkpointing, actor e tracing"
+      ],
+      "correct": 3,
+      "explanation": "Le differenze tra Claude Agent SDK, OpenAI Agents SDK, LangGraph, AutoGen, CrewAI, Agno e Mastra riguardano ciò che avvolge il loop, non il loop stesso."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "21-fairness-criteria-group-individual-counterfactual",
+  "title": "Fairness Criteria - Group, Individual, Counterfactual",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale opzione corrisponde meglio alla definizione di demographic parity per i gruppi A=a e A=a'?",
+      "options": [
+        "Uguale valore predittivo tra i gruppi",
+        "Uguali tassi di veri positivi e di falsi positivi tra i gruppi",
+        "Uguali tassi di accettazione: P(Y=1 | A=a) = P(Y=1 | A=a')",
+        "Uguale costante di Lipschitz tra i gruppi"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa afferma il risultato di impossibilità di Chouldechova / Kleinberg-Mullainathan-Raghavan del 2017?",
+      "options": [
+        "Con base rate diversi, demographic parity, equalized odds e conditional use accuracy equality non possono valere tutte insieme",
+        "L'equità individuale implica l'equità controfattuale per qualsiasi DAG causale e qualsiasi scelta di metrica di similarità",
+        "L'equità controfattuale implica la demographic parity ogni volta che il grafo causale è specificato completamente",
+        "L'equità di gruppo è sempre raggiungibile ripesando i dati di addestramento finché i tassi coincidono"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Dwork et al. 2012 definiscono l'equità individuale tramite:",
+      "options": [
+        "Un DAG causale con un intervento sull'attributo sensibile e un mondo controfattuale",
+        "Uguale accuratezza tra i gruppi protetti, verificata su un campione di audit di controllo per ciascun gruppo",
+        "Una condizione di Lipschitz rispetto a una metrica specifica del compito, così che persone simili siano trattate in modo simile",
+        "La demographic parity calcolata a livello individuale, un solo tasso di decisione per persona"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "L'equità controfattuale (Kusner et al. 2017) richiede:",
+      "options": [
+        "Costanti di Lipschitz uguali per tutti i gruppi, imposte sul gradiente della funzione di decisione",
+        "Solo statistiche a livello di gruppo, come i tassi di positivi e di errore per gruppo",
+        "Nessuna assunzione causale, solo le correlazioni osservate tra attributi ed esiti",
+        "Un DAG causale; la decisione non cambia sotto un attributo sensibile controfattuale"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché i controfattuali backtracking (arXiv:2401.13935) sono importanti per la conformità legale?",
+      "options": [
+        "Sostituiscono le metriche di bias basate su embedding con test causali che i regolatori ora richiedono",
+        "Eliminano la necessità di qualsiasi modello causale stimando gli effetti dagli esiti grezzi",
+        "Dimostrano che il teorema di impossibilità è sbagliato mostrando che tutti i criteri di equità possono coesistere",
+        "Evitano di intervenire su un attributo protetto, chiedendosi invece quali feature reali producono l'esito"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa sostiene la riconciliazione filosofica degli ICLR Blogposts 2024?",
+      "options": [
+        "Con un grafo causale esplicito, alcune misure di equità di gruppo implicano l'equità controfattuale",
+        "L'equità di gruppo e quella controfattuale sono scollegate, perché una è statistica e l'altra causale",
+        "Solo l'equità individuale è giustificabile, perché le metriche di gruppo non possono essere verificate dai tribunali",
+        "I teoremi di impossibilità si risolvono ripesando i dati di addestramento per gruppo"
+      ],
+      "correct": 0,
+      "explanation": ""
+    }
+  ]
+}

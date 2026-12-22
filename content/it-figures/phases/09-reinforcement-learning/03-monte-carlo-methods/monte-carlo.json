@@ -1,0 +1,18 @@
+{
+  "MC: rollout, compute returns, average": "MC: rollout, calcola i return, media",
+  "episode i": "episodio i",
+  "s_0 --a_0--&gt; s_1 --a_1--&gt; s_2 --a_2--&gt; ... --a_{T-1}--&gt; s_T  (terminal)": "s_0 --a_0--&gt; s_1 --a_1--&gt; s_2 --a_2--&gt; ... --a_{T-1}--&gt; s_T  (terminale)",
+  "rewards:   r_1      r_2       r_3                  r_T": "ricompense:   r_1      r_2       r_3                  r_T",
+  "backward pass: compute returns": "passata all'indietro: calcola i return",
+  "G_t = r_{t+1} + gamma * G_{t+1}    (one pass, O(T))": "G_t = r_{t+1} + gamma * G_{t+1}    (una passata, O(T))",
+  "the return G_t is the sampled realization of the expected return V^pi(s_t)": "il return G_t è la realizzazione campionata del return atteso V^pi(s_t)",
+  "first-visit MC": "MC first-visit",
+  "for t where s_t first visited:": "per t dove s_t è visitato per la prima volta:",
+  "N(s_t) += 1": "N(s_t) += 1",
+  "V(s_t) += (G_t - V(s_t)) / N(s_t)": "V(s_t) += (G_t - V(s_t)) / N(s_t)",
+  "unbiased, iid samples": "senza bias, campioni iid",
+  "every-visit MC": "MC every-visit",
+  "for every t in trajectory:": "per ogni t nella traiettoria:",
+  "lower variance, slightly biased": "varianza minore, lieve bias",
+  "no model, no bootstrap — just sample trajectories and average the returns": "nessun modello, nessun bootstrap — campiona traiettorie e fai la media dei return"
+}

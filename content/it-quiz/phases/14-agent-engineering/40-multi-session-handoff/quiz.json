@@ -1,0 +1,90 @@
+{
+  "lesson": "40-multi-session-handoff",
+  "title": "Multi-Session Handoff",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale campo è portante in un handoff packet?",
+      "options": [
+        "next_action (senza, è un report di stato)",
+        "verdict_pointer",
+        "summary (un riepilogo di un paragrafo della sessione)",
+        "commands_run"
+      ],
+      "correct": 0,
+      "explanation": "Un handoff con tutto tranne next_action è un report di stato; il prossimo passo concreto è ciò che rende produttiva la sessione successiva."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché gli handoff vengono generati e non scritti a mano?",
+      "options": [
+        "Gli handoff scritti a mano vengono saltati nei giorni difficili; un generatore legge gli artefatti ed emette il packet",
+        "Lo richiede Apache 2.0",
+        "I generatori sono più veloci degli agent nello scrivere prosa, quindi uno script scrive il packet in pochi secondi",
+        "I generatori cifrano meglio, perché il packet viene firmato dal generatore prima di essere salvato"
+      ],
+      "correct": 0,
+      "explanation": "L'automazione colma il divario tra intenzione e coerenza."
+    },
+    {
+      "stage": "check",
+      "question": "In quali due forme viene consegnato il packet?",
+      "options": [
+        "Email e Slack, inviati dal generatore al responsabile del prossimo agent a fine sessione",
+        "PDF e PNG, prodotti dal generatore perché una persona possa leggere il packet su telefono o tablet",
+        "YAML e TOML, scritti dal generatore perché i loader di configurazione di due linguaggi possano leggerli",
+        "handoff.md (leggibile da umani) e handoff.json (leggibile da macchine); entrambi derivano dagli stessi artefatti"
+      ],
+      "correct": 3,
+      "explanation": "Markdown per gli umani, JSON per l'agent successivo; entrambi escono dallo stesso generatore."
+    },
+    {
+      "stage": "check",
+      "question": "Come distingue la lezione la compaction dall'handoff?",
+      "options": [
+        "Sono la stessa cosa, perché entrambi riducono il contesto e mantengono la stessa sessione fino alla fine",
+        "La compaction è a pagamento, l'handoff è gratuito",
+        "L'handoff richiede capacità GPU, perché la sessione successiva deve caricare una nuova copia del modello",
+        "La compaction prolunga una sessione; l'handoff ne chiude una in modo pulito e avvia la successiva in un contesto nuovo"
+      ],
+      "correct": 3,
+      "explanation": "Impostazione della Issue 20372 di Hermes: scrivi un handoff compatto prima che la compressione sul posto degradi la qualità, poi riprendi in una sessione nuova."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa raccomanda la lezione su quando chiudere una sessione?",
+      "options": [
+        "Al 100% del budget di contesto, scrivendo poi il packet di fretta a memoria",
+        "Dopo un merge, una volta che il diff finale è accettato dall'agent reviewer",
+        "Prima del 50-75% del budget di contesto, quando è economico scriverlo e non è ancora inquinato",
+        "Solo a mezzanotte, quando un job pianificato chiude tutte le sessioni aperte insieme"
+      ],
+      "correct": 2,
+      "explanation": "Chiudere presto mantiene puliti gli input del generatore."
+    },
+    {
+      "stage": "post",
+      "question": "A cosa raccomanda la lezione di ridurre il log di feedback nel packet?",
+      "options": [
+        "Le ultime K voci più ogni exit diverso da zero, così i fallimenti sopravvivono in un packet piccolo",
+        "N voci casuali, campionate con un seed fisso perché il packet sia stabile tra le esecuzioni",
+        "Le prime K voci, perché le prime voci spiegano come è iniziato il task",
+        "Solo la voce più recente, perché i record più vecchi sono già nella cronologia di git"
+      ],
+      "correct": 0,
+      "explanation": "Riduzione asimmetrica: i fallimenti devono sopravvivere; le banalità in coda costano poco da conservare."
+    },
+    {
+      "stage": "post",
+      "question": "Quali metadati fanno funzionare il coordinamento tra sessioni multi-agent?",
+      "options": [
+        "branch, last_known_good_commit, status (active | superseded | archived); un solo handoff attivo per branch",
+        "Un canale Slack condiviso in cui ogni agent pubblica una breve riga di stato dopo ogni task completato",
+        "Una coda centrale che assegna ogni branch a un solo agent e ne traccia l'avanzamento per task",
+        "Cifratura top secret di ogni file di handoff, con una chiave separata per ogni responsabile di branch"
+      ],
+      "correct": 0,
+      "explanation": "Gli handoff obsoleti sono il principale fallimento multi-agent; status + branch + LKG mantengono piccolo l'insieme degli attivi."
+    }
+  ]
+}

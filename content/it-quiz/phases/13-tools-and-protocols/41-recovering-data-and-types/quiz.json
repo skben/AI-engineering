@@ -1,0 +1,102 @@
+{
+  "lesson": "41-recovering-data-and-types",
+  "title": "Recovering Data and Types: Structs, Arrays, C++ Objects, and DWARF",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Un listato mostra addl 0x4(%rax), %ecx dove %rax contiene il primo parametro. Che cosa dimostra questa istruzione sul tipo del parametro?",
+      "options": [
+        "Che punta a un oggetto con un campo di 4 byte all'offset 4, senza nome e senza dimensione della struct",
+        "Che il parametro è un int, perché l'istruzione addl legge quattro byte dal suo indirizzo",
+        "Che punta a una struct il cui campo all'offset 4 è un intero di 4 byte chiamato balance",
+        "Che l'oggetto è lungo 8 byte, perché il campo all'offset 4 sono gli ultimi quattro byte"
+      ],
+      "correct": 0,
+      "explanation": "Lo spiazzamento dà l'offset e il suffisso l dà la larghezza. I nomi, la dimensione della struct e gli altri membri non sono in questi byte."
+    },
+    {
+      "stage": "check",
+      "question": "Applica le regole System V a struct account { char kind; int balance; short code; double rate; const char *label; }. Quali sono gli offset dei membri e la dimensione?",
+      "options": [
+        "0, 8, 16, 24, 32 e dimensione 40, con tutti i membri allineati a 8",
+        "0, 1, 5, 7, 15 e dimensione 23, con i membri impacchettati",
+        "0, 4, 8, 12, 16 e dimensione 24, perché ogni membro è allineato a 4",
+        "0, 4, 8, 16, 24 e dimensione 32, con ogni membro al più basso offset possibile"
+      ],
+      "correct": 3,
+      "explanation": "int richiede 4 quindi va a 4, double richiede 8 quindi va a 16, il puntatore segue a 24, e 32 è già un multiplo di 8. Nove byte sono padding."
+    },
+    {
+      "stage": "check",
+      "question": "A -O2 un ciclo legge valori di 4 byte agli offset 4, 36, 68, 100, 132, 164, 196 e 228 da un puntatore e a ogni passata avanza il puntatore di 256. Che cosa deve riportare la passata di analisi?",
+      "options": [
+        "Otto campi da 4 byte in una struct di almeno 232 byte, senza array",
+        "Uno stride di 4, il massimo comun divisore degli offset, e un solo campo",
+        "Un campo da 4 byte all'offset 4 con stride 32; il ciclo è stato srotolato 8 volte",
+        "Uno stride di 256 e un campo all'offset 4, senza srotolamento nel ciclo"
+      ],
+      "correct": 2,
+      "explanation": "Accessi della stessa larghezza distanziati di d byte, con un passo del ciclo pari a k volte d e k offset distinti, sono k copie di un unico accesso a un elemento. Riducendoli si ottiene un solo campo e stride 32."
+    },
+    {
+      "stage": "check",
+      "question": "Nell'oggetto rilocabile compilato con -g, ogni voce di .debug_str_offsets è zero nel file. Come trova un lettore la stringa per DW_AT_name con forma DW_FORM_strx1?",
+      "options": [
+        "Legge la stringa da .debug_line_str all'offset in byte contenuto nell'attributo stesso",
+        "Applica le relocation, poi legge la voce str_offsets_base + 4 * indice, un offset dentro .debug_str",
+        "Legge l'indice come offset diretto in byte dentro .debug_str, senza alcuna ricerca in tabella nel mezzo",
+        "Cerca in .debug_str il nome del membro e prende la prima stringa che corrisponde"
+      ],
+      "correct": 1,
+      "explanation": "In un oggetto rilocabile la tabella degli offset delle stringhe contiene dei segnaposto. Gli addend delle relocation portano gli offset reali, e str_offsets_base, che vale 8, salta l'intestazione della tabella."
+    },
+    {
+      "stage": "check",
+      "question": "describe contiene movq (%rdi), %rax seguita da callq *0x10(%rax). Quale funzione virtuale raggiunge questa chiamata su un Rect?",
+      "options": [
+        "Il distruttore, perché lo slot 0 è la prima voce e 0x10 viene letto come la variante deleting",
+        "Non si può sapere senza eseguire il programma, dato che la vtable viene scelta a runtime",
+        "Rect::area(), perché 0x10 diviso per 8 è lo slot 2, che le relocation della vtable assegnano ad area",
+        "Rect::name(), perché 0x10 è la seconda voce dopo il puntatore typeinfo nella vtable"
+      ],
+      "correct": 2,
+      "explanation": "Il vptr contiene l'address point, 16 byte oltre il simbolo, dopo offset-to-top e il puntatore typeinfo. Gli slot 0 e 1 sono i due distruttori, lo slot 2 è area, lo slot 3 è name."
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa codifica il nome mangled Itanium _ZNK4Rect4areaEv?",
+      "options": [
+        "Rect::area() const: nome annidato, K per const, nomi con prefisso di lunghezza, v per nessun parametro",
+        "Una vtable per Rect con area come primo slot virtuale, nominata dal prefisso annidato",
+        "Rect::area(void*)",
+        "area(Rect) con un parametro, dove K segna l'argomento Rect come valore const"
+      ],
+      "correct": 0,
+      "explanation": "Sezione 5.1 dell'Itanium C++ ABI: i nomi speciali _ZTV, _ZTI e _ZTS sono vtable, typeinfo e nome del typeinfo; una funzione semplice codifica il suo nome annidato e poi i tipi dei parametri."
+    },
+    {
+      "stage": "post",
+      "question": "Ghidra senza DWARF ha stampato *(int *)(param_1 + 4) per bump. Quale singola modifica gli fa stampare a->balance?",
+      "options": [
+        "Rieseguire l'analisi automatica con l'instruction finder aggressivo attivato",
+        "Un tipo struct con un membro int all'offset 4, applicato al parametro",
+        "Passare il decompilatore a una calling convention diversa per bump",
+        "Rinominare param_1 in a"
+      ],
+      "correct": 1,
+      "explanation": "Le istruzioni sono identiche nei due oggetti. L'output del decompilatore cambia quando è disponibile un tipo di dato per il parametro, che provenga da DWARF o dall'analista."
+    },
+    {
+      "stage": "post",
+      "question": "La passata recupera cinque campi e dimensione 32 per struct account da tre build. Quale di questi elementi continua a non riuscire a recuperare dalle istruzioni?",
+      "options": [
+        "La larghezza di ogni campo, che le istruzioni di load e store non mostrano",
+        "Lo stride degli elementi dell'array, che lo scaling dell'indice nasconde completamente",
+        "I nomi dei membri, il qualificatore const e il tipo puntato all'offset 24",
+        "Quale campo contiene un valore in virgola mobile, nonostante i movimenti dei registri SSE"
+      ],
+      "correct": 2,
+      "explanation": "Le larghezze vengono dai mnemonici, lo stride dai cicli e il float dalle istruzioni scalari SSE. I nomi e i qualificatori esistono solo nel sorgente e in DWARF, e del tipo puntato si sa soltanto che gli elementi distano 1 byte."
+    }
+  ]
+}

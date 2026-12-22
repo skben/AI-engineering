@@ -1,0 +1,90 @@
+{
+  "lesson": "23-otel-genai-conventions",
+  "title": "OpenTelemetry GenAI Semantic Conventions",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale nome di span rappresenta l'esecuzione di un agent nelle convenzioni GenAI?",
+      "options": [
+        "invoke_agent (opzionalmente con il suffisso gen_ai.agent.name)",
+        "agent.start",
+        "agent_loop",
+        "run_chain"
+      ],
+      "correct": 0,
+      "explanation": "invoke_agent è il nome canonico; l'attributo con il nome dell'agent compare nel nome dello span quando è impostato."
+    },
+    {
+      "stage": "pre",
+      "question": "Quali tre categorie di span definisce il GenAI SIG?",
+      "options": [
+        "Frontend, backend, db",
+        "Read, write, exec",
+        "Latenza, errore, throughput",
+        "Model/client, agent, tool"
+      ],
+      "correct": 3,
+      "explanation": "Le categorie sono model/client (chiamate LLM), agent (creazione/invocazione) e tool (per ogni invocazione)."
+    },
+    {
+      "stage": "check",
+      "question": "Quando uno span invoke_agent usa il kind CLIENT e quando INTERNAL?",
+      "options": [
+        "CLIENT per le richieste HTTPS e INTERNAL per ogni altro trasporto, comprese le chiamate gRPC e le pipe stdio",
+        "CLIENT per i servizi di agent remoti come Bedrock Agents; INTERNAL per i framework in-process come CrewAI",
+        "Sempre CLIENT, perché ogni invocazione conta come una chiamata attraverso il confine di qualche servizio",
+        "INTERNAL, perché lo span viene creato dentro il processo del chiamante e quindi resta locale a quel processo"
+      ],
+      "correct": 1,
+      "explanation": "Le chiamate a un agent remoto sono CLIENT; le esecuzioni di agent in-process sono INTERNAL."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la regola predefinita per la cattura del contenuto (input e output)?",
+      "options": [
+        "Catturare tutto per impostazione predefinita; si disattiva con un flag di configurazione",
+        "Le instrumentation NON DEVONO catturare per impostazione predefinita; la cattura è opt-in",
+        "Catturare in caso di errori e scartare input e output negli altri casi",
+        "Catturare solo l'output, mai l'input, e tenerlo nello span"
+      ],
+      "correct": 1,
+      "explanation": "La cattura del contenuto disattivata di default protegge PII e segreti; l'opt-in è esplicito."
+    },
+    {
+      "stage": "check",
+      "question": "Quale attributo identifica il corpus o lo store consultato in un recupero (retrieval)?",
+      "options": [
+        "gen_ai.data_source.id",
+        "gen_ai.provider.name",
+        "gen_ai.agent.name",
+        "gen_ai.request.model"
+      ],
+      "correct": 0,
+      "explanation": "gen_ai.data_source.id etichetta il corpus o lo store RAG interrogato dal retrieval."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa consiglia la lezione per conservare il contenuto dei prompt in produzione?",
+      "options": [
+        "Conservare il contenuto all'esterno (S3, log store) e tenere sullo span solo gli ID di riferimento",
+        "Catturare i prompt completi in chiaro su ogni span, così il replay è possibile",
+        "Cifrare i prompt negli attributi dello span con una chiave custodita dal servizio collector",
+        "Non conservare mai alcun contenuto; tenere su ogni span solo latenza e conteggio dei token"
+      ],
+      "correct": 0,
+      "explanation": "Lo storage esterno con ID puntatore evita che i PII finiscano in trace leggibili dal team ops."
+    },
+    {
+      "stage": "post",
+      "question": "Come si attiva l'anteprima sperimentale stabile delle convenzioni GenAI?",
+      "options": [
+        "Pagando una licenza al comitato direttivo di OpenTelemetry",
+        "Modificando la configurazione del collector OTel per abilitare la pipeline gen_ai",
+        "Impostando OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental",
+        "Ricompilando l'SDK dai sorgenti con il build tag gen_ai abilitato"
+      ],
+      "correct": 2,
+      "explanation": "La variabile d'ambiente fissa le convenzioni sperimentali, così gli attributi non vengono rinominati in silenzio."
+    }
+  ]
+}

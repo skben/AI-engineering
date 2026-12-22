@@ -1,0 +1,47 @@
+{
+  "id": "ai-evaluation-reliability-engineer",
+  "title": "Valutazione e affidabilità dell'AI",
+  "summary": "Misura il comportamento di modelli e agent, fai emergere le modalità di fallimento, strumenta il runtime e costruisci controlli di rilascio e di incidente basati sulle evidenze.",
+  "decisionPrompt": "Vuoi trasformare l'incertezza di modelli e sistemi in evidenze di valutazione, osservabilità, rilascio e recupero?",
+  "responsibilities": [
+    "Progetta valutazioni di modelli, LLM e agent attorno a rischi di fallimento reali.",
+    "Strumenta il comportamento dell'inferenza e la salute del sistema con telemetria utile.",
+    "Testa carico, esperimenti, canary e condizioni di rollback prima del rilascio.",
+    "Usa incidenti e chaos test per migliorare i controlli di affidabilità."
+  ],
+  "goodFitIf": [
+    "Preferisci evidenze misurabili ad affermazioni sicure di completamento.",
+    "Ti piace trovare casi limite, regressioni e percorsi di fallimento del sistema.",
+    "Vuoi che valutazione e operatività condividano le stesse evidenze di rilascio."
+  ],
+  "portfolio": {
+    "title": "Gate di regressione e affidabilità",
+    "description": "Costruisci un gate di evidenze che collega valutazione del comportamento, telemetria del runtime, carico, rollout e decisioni di recupero."
+  },
+  "stages": [
+    {
+      "id": "common-core",
+      "title": "Nucleo comune",
+      "outcome": "Definisci comportamento, livelli di valutazione, modalità di fallimento e semantica delle trace.",
+      "artifact": "Un piano di valutazione a livelli con tassonomia dei fallimenti, schema delle trace e soglie di regressione."
+    },
+    {
+      "id": "role-practice",
+      "title": "Pratica del ruolo",
+      "outcome": "Misura salute dell'inferenza, comportamento in produzione, esperimenti e limiti di capacità.",
+      "artifact": "Un report di osservabilità e carico che collega le metriche del servizio al comportamento e agli esiti per gli utenti."
+    },
+    {
+      "id": "proof-project",
+      "title": "Progetto dimostrativo",
+      "outcome": "Dimostra il comportamento di rilascio e di recupero sotto fallimento controllato.",
+      "artifact": "Un gate di regressione e affidabilità con soglie canary, evidenze di rollback e un risultato di chaos test."
+    },
+    {
+      "id": "interview-readiness-evidence",
+      "title": "Colloquio ed evidenze di prontezza",
+      "outcome": "Mostra come obiettivi, incidenti e azioni correttive formano un sistema operativo per l'affidabilità.",
+      "artifact": "Un caso di studio sull'affidabilità con SLO, evidenze dei fallimenti, decisioni di risposta e azioni correttive verificate."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "lesson": "43-bytecode-and-managed-formats",
+  "title": "Beyond Native Code: Python, JVM, .NET, and WebAssembly Bytecode",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Un decompilatore stampa \"Unsupported opcode\" su un file .pyc i cui primi quattro byte sono 2b 0e 0d 0a. Cosa dice l'header?",
+      "options": [
+        "Il file è stato compilato con livello di ottimizzazione 2 e lo strumento non può leggere le docstring rimosse",
+        "Il file è basato su hash e l'hash non corrispondeva al sorgente, quindi lo strumento l'ha rifiutato",
+        "Il file è corrotto, perché un pyc deve iniziare con i byte della parola cpython, non con un numero",
+        "La magic word è 3627, il numero che CPython 3.14 scrive, e lo strumento non ha una tabella di opcode per essa"
+      ],
+      "correct": 3,
+      "explanation": "I primi due byte sono la magic word little-endian 0x0e2b = 3627, il valore nel file header di CPython 3.14. Seguono CR LF, così una lettura in modalità testo rompe la magic. Niente qui riguarda corruzione o hash."
+    },
+    {
+      "stage": "check",
+      "question": "Perché main.py riesce a leggere nomi, costanti e line table di un pyc 3.11 mentre gira sotto 3.14, ma non riesce a elencarne le istruzioni?",
+      "options": [
+        "Perché 3.14 ha rimosso il modulo dis, quindi per i file pyc resta disponibile solo il modulo marshal",
+        "Perché il formato di marshal è stabile, mentre i numeri degli opcode cambiano tra le versioni e dis conosce solo la propria tabella",
+        "Perché i file 3.11 sono cifrati dopo l'header e restano leggibili solo le tabelle dei nomi e delle righe",
+        "Perché i nomi stanno in un file .pyi separato a cui l'header del pyc punta tramite percorso"
+      ],
+      "correct": 1,
+      "explanation": "L'unmarshaller legge i type code e l'ordine dei campi del code object da marshal.c. I byte delle istruzioni sono opachi senza la tabella degli opcode della versione che li ha scritti, ed è per questo che python3.11 -m dis è stato catturato nelle fixture."
+    },
+    {
+      "stage": "check",
+      "question": "In Ledger-g.class i byte al pc 4 sono aa 00 00 00 00 00 00 2c 00 00 00 06 00 00 00 0a seguiti da cinque valori da 4 byte. Cosa sono i tre byte a zero dopo aa?",
+      "options": [
+        "Tre istruzioni nop che javac ha inserito perché l'istruzione successiva parta allineata",
+        "I byte alti del default offset, memorizzato come valore con segno a 4 byte dopo l'opcode",
+        "Padding perché le parole default, low e high inizino a un multiplo di 4, come richiede JVMS 6.5",
+        "L'indice nel constant pool dello switch, esteso a tre byte dal prefisso wide"
+      ],
+      "correct": 2,
+      "explanation": "L'opcode sta al pc 4, quindi il prossimo pc allineato a 4 è 8. Il default offset 0x2c = 44 è relativo all'indirizzo dell'opcode e dà il target 48. Poi low 6 e high 10 annunciano cinque voci."
+    },
+    {
+      "stage": "check",
+      "question": "javac -g:none riduce Ledger.class da 1832 byte (javac -g) a 1404 byte. Quali byte sono spariti?",
+      "options": [
+        "I corpi dei metodi, che javac ha ricompilato in una forma più compatta",
+        "Gli attributi LineNumberTable, LocalVariableTable e SourceFile; gli array Code restano identici",
+        "La StackMapTable, che usano solo i debugger, insieme all'attributo BootstrapMethods",
+        "Il constant pool, ricostruito dalla JVM al caricamento"
+      ],
+      "correct": 1,
+      "explanation": "Il test della lezione confronta l'array Code di grade nelle tre build e trova gli stessi 50 byte. Spariscono solo gli attributi di debug e le voci Utf8 a cui fanno riferimento. La StackMapTable resta perché serve al verifier."
+    },
+    {
+      "stage": "check",
+      "question": "ledger.wasm non ha una name section, eppure wasm-objdump stampa <grade> sulla funzione. Da dove viene il nome e quale nome manca ancora?",
+      "options": [
+        "Dall'header della Code section, che apre ogni corpo con il suo nome; mancano le variabili locali",
+        "Dalla Type section, che memorizza un nome per tipo di funzione; mancano i nomi delle variabili locali",
+        "Dalla Export section, che mappa grade all'indice di funzione 2; mancano i nomi delle variabili locali",
+        "Dal segmento Data all'offset 1024, dove è memorizzato il nome; mancano i nomi delle variabili locali"
+      ],
+      "correct": 2,
+      "explanation": "Gli export portano stringhe solo per le funzioni esportate. Le variabili locali non hanno nomi da nessuna parte nel modulo semplice. La build names fa crescere il file da 290 a 425 byte e aggiunge i nomi di funzioni e variabili locali come custom section."
+    },
+    {
+      "stage": "post",
+      "question": "La riga MethodDef di Grade ha un signature blob 00 01 08 08 e l'header del corpo indica il local signature token 0x11000001 con blob 07 01 08. Quale informazione su Grade manca ancora nell'assembly?",
+      "options": [
+        "Il nome della variabile locale; ECMA-335 memorizza i tipi delle locali ma lascia i nomi al file PDB",
+        "Il nome del parametro, che la riga MethodDef non registra",
+        "Il tipo di ritorno: il signature blob memorizza solo i tipi dei parametri",
+        "Il tipo del parametro, perché il signature blob memorizza solo il tipo di ritorno"
+      ],
+      "correct": 0,
+      "explanation": "Il blob dice static int32(int32), la riga della tabella Param dice score e la StandAloneSig dice una locale int32. Nessuna tabella contiene il nome di una locale. La fixture è stata costruita con DebugType none, quindi non c'è un PDB."
+    },
+    {
+      "stage": "post",
+      "question": "In quale dei cinque contenitori un decompilatore deve ricostruire lo switch a partire dai salti, invece di leggerlo come una singola istruzione o un singolo blocco?",
+      "options": [
+        "L'assembly .NET, dove switch è un opcode prefisso espanso in salti",
+        "Il pyc di CPython, dove grade è fatto di quattro coppie COMPARE_OP e POP_JUMP_IF_FALSE, e l'oggetto nativo",
+        "La classe JVM, dove tableswitch è una jump table ricostruita dai salti",
+        "Il modulo WebAssembly, perché br_table non ha struttura e salta in base alla profondità grezza dei blocchi"
+      ],
+      "correct": 1,
+      "explanation": "tableswitch, br_table e lo switch CIL portano ciascuno i target dei case in una sola istruzione, e Wasm annida i case in blocchi. CPython e x86-64 memorizzano solo salti, ed è per questo che i loro decompilatori dipendono dall'analisi del control flow e si rompono quando cambia la forma dei salti."
+    }
+  ]
+}

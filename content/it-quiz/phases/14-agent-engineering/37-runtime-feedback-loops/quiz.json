@@ -1,0 +1,90 @@
+{
+  "lesson": "37-runtime-feedback-loops",
+  "title": "Runtime Feedback Loops",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa obbliga a fare il feedback runner all'agent?",
+      "options": [
+        "Reagire a un output immaginato, derivato dalla previsione del modello sul risultato del comando",
+        "Reagire ai fatti: stdout strutturato, stderr, exit code e durata di ogni comando",
+        "Saltare la verifica delle proprie modifiche, fidandosi del riepilogo del modello",
+        "Usare un modello diverso per ogni comando, scelto in base all'exit code dell'ultimo"
+      ],
+      "correct": 1,
+      "explanation": "Il runner colma il divario tra 'i test sono passati' (immaginato) e 'i test sono stati davvero eseguiti e sono usciti con zero' (registrato)."
+    },
+    {
+      "stage": "pre",
+      "question": "In cosa il feedback differisce dalla telemetria?",
+      "options": [
+        "Il feedback serve al turno successivo di questa esecuzione; la telemetria serve agli operatori che esaminano le esecuzioni nel tempo",
+        "Sono la stessa cosa, salvata in un unico file e letta sia dall'agent sia dagli operatori",
+        "La telemetria è a pagamento, mentre il feedback è gratuito e incluso di default in ogni build del runtime",
+        "La telemetria usa span OTel; il feedback usa subscription GraphQL su WebSocket"
+      ],
+      "correct": 0,
+      "explanation": "Condividono dei campi ma stanno in file diversi con retention diversa; il feedback è intra-esecuzione, la telemetria è tra esecuzioni."
+    },
+    {
+      "stage": "check",
+      "question": "Quale campo DEVE comparire in ogni record di feedback?",
+      "options": [
+        "exit_code (mai null)",
+        "embedding_vector",
+        "model_id",
+        "prompt_cache_token"
+      ],
+      "correct": 0,
+      "explanation": "exit_code è il segnale di successo non ambiguo; un exit null significa nessun progresso."
+    },
+    {
+      "stage": "check",
+      "question": "Come tronca il runner gli output di grandi dimensioni?",
+      "options": [
+        "Comprime l'output completo con gzip e salva i byte compressi dentro ogni record",
+        "Campionamento casuale delle righe dell'output, con seed rigenerato dall'orologio a ogni esecuzione",
+        "Solo le prime 10 righe, con il resto scartato e nessun marcatore lasciato nel record",
+        "Testa e coda deterministiche più un marcatore 'truncated N lines', così a un output corrisponde un record"
+      ],
+      "correct": 3,
+      "explanation": "Il troncamento deterministico mantiene i record riproducibili e limita il costo in token; le code contengono il riepilogo dell'errore."
+    },
+    {
+      "stage": "check",
+      "question": "Perché oscurare i dati sensibili in scrittura anziché in lettura?",
+      "options": [
+        "È più veloce, perché ogni record viene ripulito una volta sola invece che a ogni lettura successiva",
+        "L'oscuramento in lettura rompe il parsing del JSON",
+        "Migliora la compressione, perché i record oscurati si riducono e restano sotto il limite di rotazione",
+        "Un attaccante raggiunge il file su disco; l'oscuramento in lettura lascia i segreti nel JSONL"
+      ],
+      "correct": 3,
+      "explanation": "Oscura le righe che corrispondono a Bearer, password=, api_key=, AKIA..., xox[baprs]- prima dell'append; verifica i pattern ogni trimestre."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa offre parent_command_id al workbench?",
+      "options": [
+        "I/O su file più veloce",
+        "Minor uso di memoria, perché ogni record di retry salva un breve puntatore al posto del padre completo",
+        "I retry sono collegati a un tentativo padre, così l'audit vede la catena di fallimenti invece di successi indipendenti",
+        "Inferenza più economica, perché il modello legge un solo record padre al posto di tutti i retry precedenti"
+      ],
+      "correct": 2,
+      "explanation": "Il collegamento al padre rende visibili le catene di retry al reviewer (Lezione 39) e al verification gate."
+    },
+    {
+      "stage": "post",
+      "question": "Perché limitare feedback_record.jsonl a 1 MB con rotazione?",
+      "options": [
+        "I dischi sono troppo lenti per aggiungere dati a un file di log che supera un megabyte durante un'esecuzione lunga",
+        "L'agent legge solo il file corrente; la rotazione limita il costo a runtime e gli artefatti di CI conservano il resto",
+        "JSON non gestisce file più grandi, perché i parser esauriscono la memoria intorno a 1 MB di input",
+        "Il provider addebita per byte, quindi ogni file di feedback oltre 1 MB aumenta il costo di ogni chiamata"
+      ],
+      "correct": 1,
+      "explanation": "File corrente limitato più storico ruotato è lo stesso pattern di logrotate; costo prevedibile nel ciclo caldo."
+    }
+  ]
+}

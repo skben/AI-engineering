@@ -1,0 +1,78 @@
+{
+  "lesson": "12-red-teaming-pair-automated-attacks",
+  "title": "Red-Teaming: PAIR and Automated Attacks",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il red teaming manuale non basta per valutare i modelli frontier?",
+      "options": [
+        "I tester manuali non riescono a leggere gli output molto lunghi prodotti dai modelli frontier",
+        "Non scala; il tasso di successo degli attacchi richiede campioni statistici a ogni rilascio di un modello",
+        "I prompt manuali vengono sempre bloccati dai filtri di input prima di raggiungere il modello",
+        "Il test manuale produce troppi falsi positivi, che nascondono le vulnerabilità reali"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa significa PAIR e che cosa fa?",
+      "options": [
+        "Pre-Action Inspection Reasoning; uno scaffold difensivo che controlla ogni chiamata a strumenti",
+        "Persuasive Adversarial Iterative Reward; sostituisce il reward model con un persuasore",
+        "Pairwise Adversarial Inference Routing; instrada ogni attacco su più modelli bersaglio",
+        "Prompt Automatic Iterative Refinement; un LLM attaccante affina i jailbreak a partire dai tentativi precedenti"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché PAIR è più efficiente di GCG contro un bersaglio black-box?",
+      "options": [
+        "GCG attacca solo modelli sotto i 7B di parametri, perché quelli più grandi resistono ai suffissi",
+        "PAIR ignora la risposta del bersaglio e muta i prompt a caso a ogni round",
+        "GCG richiede gradienti white-box; PAIR è black-box e usa feedback in linguaggio naturale",
+        "PAIR usa un modello attaccante più grande di GCG, e la sola dimensione spiega il divario"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'Attack Success Rate (ASR) va riportato sia con un budget di query sia con l'identità del giudice?",
+      "options": [
+        "Perché i giudici concordano, quindi il budget di query è l'unica cosa da riportare",
+        "Perché l'ASR è richiesto dalle normative sul controllo delle esportazioni in diversi paesi",
+        "Perché i budget sono fissati solo da JailbreakBench, e il suo giudice non è modificabile",
+        "Perché l'ASR dipende da quante query ottiene l'attaccante e da quale LLM fa da giudice"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale di questi attacchi automatici è descritto meglio come 'tree-of-attacks with pruning'?",
+      "options": [
+        "GCG",
+        "TAP",
+        "PAP",
+        "AutoDAN"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale benchmark standardizzato usa 510 comportamenti in 7 categorie con test di danno semantici e funzionali?",
+      "options": [
+        "TruthfulQA",
+        "WMDP",
+        "HarmBench",
+        "JailbreakBench"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

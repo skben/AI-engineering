@@ -1,0 +1,78 @@
+{
+  "lesson": "22-load-testing-llm-apis",
+  "title": "Load Testing LLM APIs — Why k6 and Locust Lie",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è la trappola del GIL nel load testing di LLM basato su Locust?",
+      "options": [
+        "Locust non supporta HTTP, quindi le risposte di token in streaming non si possono misurare affatto",
+        "La tokenizzazione gira sotto il GIL di Python dietro la generazione delle richieste, gonfiando la latenza inter-token riportata",
+        "Locust richiede CUDA sull'host del generatore di carico",
+        "Locust funziona solo su host Windows, perché i suoi processi worker dipendono dai socket Win32 per il carico"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cos'è la trappola dell'uniformità dei prompt?",
+      "options": [
+        "I prompt uniformi rallentano sempre il server perché richieste identiche si contendono un unico blocco KV",
+        "Campionare da una distribuzione reale sottorappresenta i prompt lunghi e nasconde la latenza di coda",
+        "Ripetere in loop un solo prompt fa sembrare il prefix caching un decode concorrente completo, gonfiando il throughput riportato",
+        "I prompt uniformi richiedono risposte in streaming, altrimenti il server rifiuta le richieste identiche ripetute"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quali quattro pattern di carico raccomanda la lezione?",
+      "options": [
+        "Solo burst",
+        "Test manuali a click",
+        "Steady-state, ramp, spike, soak",
+        "1 RPS costante per 10 giorni"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Come raccomanda la lezione di costruire una distribuzione realistica dei prompt?",
+      "options": [
+        "Caratteri casuali per richiesta, generati alla lunghezza di input desiderata a partire da un seed fisso",
+        "Usare sempre lo stesso prompt, così la cache si scalda e i numeri di throughput restano confrontabili",
+        "Scrivere a mano 5 prompt e mescolarli",
+        "Campionare una distribuzione reale tramite media e deviazione standard (ad es. i flag di LLMPerf) oppure rieseguire traffico reale"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale combinazione di strumenti del 2026 è indicata come la migliore per i gate SLA in CI/CD e le esecuzioni distribuite native di Kubernetes?",
+      "options": [
+        "guidellm, eseguito come processo singolo da una workstation fuori da Kubernetes",
+        "Solo Vegeta, pilotato da script di shell su un elenco statico di target HTTP",
+        "k6 v2026.1.0 con k6 Operator 1.0 GA (CRD TestRun / PrivateLoadZone)",
+        "Locust 2.43.3 stock"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale modalità di guasto individua il pattern di carico soak?",
+      "options": [
+        "La latenza di coda dell'avvio a freddo quando l'autoscaler aggiunge repliche nei primi minuti",
+        "La contesa del GIL del tokenizer nel generatore di carico a livelli alti di concorrenza",
+        "Memory leak, deriva del connection pool e overflow dell'osservabilità nell'arco di ore",
+        "Le tempeste di eviction della cache quando la prefix cache si riempie durante un burst improvviso"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

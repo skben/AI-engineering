@@ -1,0 +1,78 @@
+{
+  "lesson": "08-inference-metrics-goodput",
+  "title": "Inference Metrics — TTFT, TPOT, ITL, Goodput, P99",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quali componenti dominano la TTFT (time to first token)?",
+      "options": [
+        "L'I/O su disco per ricaricare i pesi del modello a ogni richiesta",
+        "Tempo di coda, tempo di richiesta di rete e tempo di prefill",
+        "L'overhead del GIL del tokenizer e la detokenizzazione dell'output",
+        "Il solo tempo di forward del decode per l'ultimo token di output"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale metrica la lezione definisce quella che conta davvero per il prodotto?",
+      "options": [
+        "Goodput: la frazione di richieste che rispettano contemporaneamente ogni SLO",
+        "Throughput aggregato in token al secondo su tutte le repliche",
+        "ITL media calcolata su tutte le richieste dell'esecuzione del benchmark",
+        "Duty cycle della GPU mediato su tutte le repliche del pool"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché la media è la statistica sbagliata da riportare per la latenza degli LLM?",
+      "options": [
+        "La latenza è asimmetrica a destra, quindi la media nasconde gli outlier P99 che gli utenti incontrano",
+        "La media non può essere calcolata sulle risposte in streaming con output a chunk",
+        "La media non è supportata da GenAI-Perf né da LLMPerf nei loro report",
+        "La media è definita per le fasi di prefill ma non per i passi di decode"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché GenAI-Perf e LLMPerf danno valori diversi di TPOT per la stessa esecuzione?",
+      "options": [
+        "Campionano richieste diverse dal dataset, quindi le medie per token divergono da un'esecuzione all'altra",
+        "GenAI-Perf gira solo su Blackwell, quindi riporta kernel diversi da LLMPerf",
+        "LLMPerf riporta microsecondi mentre GenAI-Perf riporta millisecondi, quindi i valori differiscono",
+        "GenAI-Perf esclude la TTFT dalla ITL; LLMPerf la include, quindi la scelta dello strumento cambia il numero"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Per le richieste con output lungo (>500 token), quale metrica domina la latenza end-to-end?",
+      "options": [
+        "Il tempo di risposta di rete",
+        "TPOT moltiplicata per la lunghezza dell'output",
+        "TTFT",
+        "Il tempo di cold start"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale insieme descrive meglio l'SLO ragionevole per i consumatori che la lezione indica per un modello chat da 70B nel 2026?",
+      "options": [
+        "TTFT P50 800 ms, TPOT P50 25 ms, E2E P50 3 s, senza percentili oltre P50",
+        "TTFT P99 800 ms, TPOT P99 25 ms, E2E P99 3 s per output <300 token, goodput >= 99%",
+        "TTFT P99 8s, TPOT P99 200ms, goodput 50%",
+        "TTFT media 10 ms, TPOT media 1 ms"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

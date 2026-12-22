@@ -1,0 +1,3 @@
+{
+  "re-42-run-timeline": "I cerchi sono breakpoint all'ingresso di una funzione, i rombi sono breakpoint sul successore di un branch, il quadrato è il watchpoint hardware su a->balance. Un segno di spunta è un'affermazione confermata a quello stop, una croce è una confutazione, un punto interrogativo è un'affermazione che l'esecuzione completata non ha mai osservato. La build -O2 arriva all'uscita senza alcuno stop, quindi i suoi unici verdetti vengono dalla colonna di uscita."
+}

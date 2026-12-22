@@ -1,0 +1,23 @@
+{
+  "id": "model-context-protocol",
+  "title": "Model Context Protocol (MCP)",
+  "summary": "Costruisci, metti in sicurezza, verifica e gestisci sistemi MCP stateless, dalle envelope JSON-RPC fino ai gate di rilascio di conformità.",
+  "prerequisites": [
+    {
+      "title": "Basi di Python e della riga di comando",
+      "description": "Sai ispezionare JSON, modificare un file ed eseguire un comando Python. Non serve esperienza pregressa con MCP o framework per agent."
+    },
+    {
+      "title": "Python 3 per evidenze eseguibili sul wire",
+      "description": "Le implementazioni deterministiche e i test usano Python 3. Un runner TypeScript è facoltativo per la seconda implementazione della Lezione 07."
+    },
+    {
+      "title": "L'interfaccia degli strumenti",
+      "description": "Dai un'occhiata a questa lezione se le chiamate tipizzate agli strumenti e i confini degli effetti collaterali sono nuovi per te."
+    },
+    {
+      "title": "Progettazione degli schemi degli strumenti",
+      "description": "Dai un'occhiata a questa lezione se non hai mai progettato o validato input di strumenti con JSON Schema."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "Three scaling policies, same capability, three classifications": "Tre policy di scaling, stessa capacità, tre classificazioni",
+  "OpenAI PF v2 (Apr 2025)": "OpenAI PF v2 (apr 2025)",
+  "Anthropic RSP v3.0 (Feb 2026)": "Anthropic RSP v3.0 (feb 2026)",
+  "DeepMind FSF v3 (Sept 2025 + Apr 2026)": "DeepMind FSF v3 (set 2025 + apr 2026)",
+  "long-range autonomy": "autonomia a lungo raggio",
+  "OpenAI: Research (not triggering) · Anthropic: named; affirmative case at threshold · DeepMind: folded into ML R&amp;D / Cyber": "OpenAI: Research (non scatta) · Anthropic: nominata; affirmative case alla soglia · DeepMind: assorbita in ML R&amp;D / Cyber",
+  "undermining safeguards": "undermining safeguards",
+  "OpenAI: Research · Anthropic: hardcoded prohibition (refusal) · DeepMind: deceptive-alignment monitoring": "OpenAI: Research · Anthropic: divieto hardcoded (rifiuto) · DeepMind: monitoraggio del deceptive alignment",
+  "R&amp;D automation": "automazione R&amp;D",
+  "OpenAI: Tracked · Anthropic: AI R&amp;D-4 threshold (affirmative case) · DeepMind: ML R&amp;D autonomy level 1 (TCL, Apr 2026)": "OpenAI: Tracked · Anthropic: soglia AI R&amp;D-4 (affirmative case) · DeepMind: ML R&amp;D autonomy level 1 (TCL, apr 2026)",
+  "sandbagging": "sandbagging",
+  "OpenAI: Research · Anthropic: addressed via eval-context gap · DeepMind: deceptive-alignment monitoring (instrumental reasoning)": "OpenAI: Research · Anthropic: trattato via divario del contesto di eval · DeepMind: monitoraggio del deceptive alignment (instrumental reasoning)",
+  "cyber uplift": "cyber uplift",
+  "OpenAI: Tracked · Anthropic: ASL-3 trigger (security + deployment) · DeepMind: Cyber CCL": "OpenAI: Tracked · Anthropic: trigger ASL-3 (sicurezza + deployment) · DeepMind: Cyber CCL",
+  "convergence + divergence": "convergenza + divergenza",
+  "converge: internal SAG, deceptive-alignment as a named risk class, standing artifacts": "convergono: SAG interno, deceptive alignment come classe di rischio nominata, artefatti permanenti",
+  "diverge: Tracked vs Research split only in PF v2; DeepMind folds autonomy; Anthropic removed pause clause": "divergono: separazione Tracked vs Research solo in PF v2; DeepMind assorbe l'autonomia; Anthropic ha rimosso la clausola di pausa",
+  "measurement dependency: all three frameworks work only if the capability measurement is not gameable": "dipendenza dalla misura: tutti e tre i framework funzionano solo se la misura della capacità non è manipolabile"
+}

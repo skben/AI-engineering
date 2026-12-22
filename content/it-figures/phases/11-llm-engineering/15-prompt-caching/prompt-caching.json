@@ -1,0 +1,16 @@
+{
+  "prompt caching: one write, many reads": "prompt caching: una scrittura, molte letture",
+  "Request 1": "Richiesta 1",
+  "[system + tools + few-shot]  15,000 tok  (CACHE WRITE)": "[system + tool + few-shot]  15,000 tok  (SCRITTURA CACHE)",
+  "[user msg] 400 tok": "[msg utente] 400 tok",
+  "bill: 15,000 * 1.25x + 400 * 1x": "costo: 15,000 * 1.25x + 400 * 1x",
+  "Request 2": "Richiesta 2",
+  "[same prefix]  15,000 tok  (CACHE READ)": "[stesso prefisso]  15,000 tok  (LETTURA CACHE)",
+  "bill: 15,000 * 0.1x + 400 * 1x": "costo: 15,000 * 0.1x + 400 * 1x",
+  "Request N": "Richiesta N",
+  "Anti-pattern: timestamp at the top": "Anti-pattern: timestamp in cima",
+  "[rest of prefix]  still 15,000 tok": "[resto del prefisso]  sempre 15,000 tok",
+  "[user msg]": "[msg utente]",
+  "every request MISSES: no shared prefix": "ogni richiesta va in MISS: nessun prefisso condiviso",
+  "break-even: Anthropic pays back after the 2nd read; 1h TTL costs 2x write but reuses 12x longer.": "pareggio: con Anthropic si ripaga dopo la 2ª lettura; TTL 1h costa 2x in scrittura ma dura 12x di più."
+}

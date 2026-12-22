@@ -1,0 +1,37 @@
+[
+  {
+    "question": "Quale operazione matematica esegue un perceptron sui suoi input prima di applicare la funzione di attivazione?",
+    "options": ["Somma pesata più bias", "Decomposizione agli autovalori", "Inversione di matrice", "Trasformata di Fourier"],
+    "correct": 0,
+    "explanation": "Un perceptron calcola il prodotto scalare tra input e pesi, aggiunge un termine di bias e poi passa il risultato a una funzione a gradino. Questa somma pesata più bias è il calcolo centrale.",
+    "stage": "pre"
+  },
+  {
+    "question": "Cosa significa 'linearmente separabile' per un problema di classificazione?",
+    "options": ["Una sola retta o un solo iperpiano può separare perfettamente le classi", "I dati possono essere ordinati lungo un asse di una feature senza pareggi", "Feature ed etichetta hanno una relazione lineare tra i campioni", "I dati hanno solo due dimensioni, quindi si possono disegnare su un piano"],
+    "correct": 0,
+    "explanation": "Un dataset è linearmente separabile quando si può tracciare un singolo iperpiano che divide perfettamente lo spazio degli input nelle classi corrette. AND e OR sono linearmente separabili; XOR no.",
+    "stage": "pre"
+  },
+  {
+    "question": "Perché un singolo perceptron non riesce ad apprendere la funzione XOR?",
+    "options": ["La funzione a gradino impedisce il flusso del gradiente, quindi i pesi non possono essere aggiornati", "XOR ha troppi input perché una sola unità li pesi in un'unica somma", "Il learning rate è troppo basso perché i pesi convergano in tempo", "XOR non è linearmente separabile, quindi nessuna retta singola divide le sue classi"],
+    "correct": 3,
+    "explanation": "XOR mette [0,1] e [1,0] da una parte e [0,0] e [1,1] dall'altra. Nessuna retta singola può separare questi gruppi, quindi un singolo perceptron, che può tracciare un solo confine lineare, non può risolvere XOR.",
+    "stage": "post"
+  },
+  {
+    "question": "Nella regola di apprendimento del perceptron, cosa succede quando la predizione coincide con il target?",
+    "options": ["Non cambia nulla: errore zero dà un aggiornamento zero", "Il learning rate viene dimezzato per la epoch successiva", "I pesi vengono azzerati per il campione successivo", "I pesi vengono raddoppiati per consolidare l'output corretto"],
+    "correct": 0,
+    "explanation": "La regola di aggiornamento è w_i = w_i + lr * error * x_i. Quando la predizione è uguale al target, error = 0, quindi tutti gli aggiornamenti dei pesi sono zero. Il perceptron si corregge solo quando sbaglia.",
+    "stage": "post"
+  },
+  {
+    "question": "Come si risolve XOR usando più perceptron?",
+    "options": ["Aggiungendo più input a un singolo perceptron", "Rimuovendo il termine di bias", "Usando un learning rate più grande su un singolo perceptron", "Combinando perceptron OR, NAND e AND in due layer"],
+    "correct": 3,
+    "explanation": "XOR = (x1 OR x2) AND NOT(x1 AND x2). Un hidden layer con un neurone OR e un neurone NAND alimenta un neurone AND di output, creando un confine decisionale non lineare da componenti lineari.",
+    "stage": "post"
+  }
+]

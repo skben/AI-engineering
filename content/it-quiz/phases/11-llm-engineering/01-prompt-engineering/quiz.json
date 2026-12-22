@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Qual è l'errore più comune quando si scrivono prompt per gli LLM?",
+    "options": [
+      "Chiamare l'endpoint API sbagliato, così le richieste raggiungono una versione più vecchia del modello",
+      "Scrivere istruzioni vaghe che lasciano il modello a indovinare formato e ambito",
+      "Non includere abbastanza esempi svolti per mostrare al modello lo stile atteso",
+      "Usare troppi token, così il prompt supera la finestra di contesto del modello"
+    ],
+    "correct": 1,
+    "explanation": "Gli LLM seguono le istruzioni alla lettera. 'Scrivimi un'email di marketing' non dà al modello alcun vincolo. Specificare tono, pubblico, lunghezza, formato e vincoli produce risultati molto migliori.",
+    "stage": "pre"
+  },
+  {
+    "question": "Quali sono i quattro componenti fondamentali di un prompt efficace?",
+    "options": [
+      "I ruoli dei messaggi system, user, assistant e function",
+      "Query, documento, risposta e score di rilevanza",
+      "Ruolo, contesto, vincoli e formato di output",
+      "Input, output, modello e impostazioni di temperatura"
+    ],
+    "correct": 2,
+    "explanation": "I prompt efficaci specificano: chi deve essere il modello (ruolo), che cosa deve sapere (contesto), che cosa deve e non deve fare (vincoli) e come strutturare la risposta (formato di output).",
+    "stage": "pre"
+  },
+  {
+    "question": "Perché conviene includere nei prompt le istruzioni sul formato di output?",
+    "options": [
+      "Previene le allucinazioni limitando i fatti che il modello può affermare",
+      "Senza di esse il modello sceglie una propria struttura, che varia ed è difficile da analizzare",
+      "Rende il prompt più corto perché il modello ha bisogno di meno altre istruzioni",
+      "Riduce i costi dell'API perché l'output formattato è fatturato a una tariffa per token più bassa"
+    ],
+    "correct": 1,
+    "explanation": "Gli LLM non sono deterministici. Senza istruzioni esplicite sul formato, una chiamata può restituire elenchi puntati, la successiva prosa, quella dopo ancora markdown. Specificare il formato garantisce output coerenti e analizzabili.",
+    "stage": "post"
+  },
+  {
+    "question": "A che cosa serve un system prompt?",
+    "options": [
+      "A impostare regole, ruolo e vincoli persistenti per l'intera conversazione",
+      "A definire l'architettura del modello e il numero di layer per la sessione",
+      "A autenticare la chiamata API e identificare quale account la sta inviando",
+      "A comprimere la cronologia della conversazione così che i turni più vecchi usino meno token"
+    ],
+    "correct": 0,
+    "explanation": "Il system prompt stabilisce la personalità, le regole e i vincoli del modello per l'intera sessione. Viene eseguito prima di ogni turno dell'utente ed è il meccanismo principale per controllare il comportamento del modello in produzione.",
+    "stage": "post"
+  },
+  {
+    "question": "Come si verifica se una modifica al prompt ha davvero migliorato la qualità dell'output?",
+    "options": [
+      "Eseguendo entrambi i prompt su un test set eterogeneo e confrontando metriche come accuratezza e formato",
+      "Chiedendo al modello stesso se le nuove risposte sono migliori delle precedenti",
+      "Controllando il tempo di risposta dell'API e il numero di token del nuovo prompt in una chiamata di prova",
+      "Leggendo a mano alcuni output e decidendo a sensazione quale sembra migliore"
+    ],
+    "correct": 0,
+    "explanation": "Valutare le modifiche al prompt su una manciata di esempi non è affidabile. Un harness di valutazione sistematico, con casi di test eterogenei e metriche definite, mostra se le modifiche aiutano sull'intera distribuzione e non solo su esempi scelti ad arte.",
+    "stage": "post"
+  }
+]

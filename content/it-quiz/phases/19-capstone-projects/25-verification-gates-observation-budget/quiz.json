@@ -1,0 +1,78 @@
+{
+  "lesson": "phase-19/25-verification-gates-observation-budget",
+  "title": "Verification Gates and the Observation Budget",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Prima di leggere la lezione: qual è il motivo più forte per cui un harness ha bisogno di una catena di gate deterministici invece di un model-as-judge?",
+      "options": [
+        "I modelli sono troppo lenti per fare da giudici in produzione.",
+        "Le catene di gate permettono al modello di scrivere la propria policy.",
+        "Un model-as-judge produce sempre decisioni di consenso allucinate.",
+        "Il determinismo rende verificabile il motivo del rifiuto e la catena riproducibile."
+      ],
+      "correct": 3,
+      "explanation": "I vantaggi pratici sono la tracciabilità per l'audit e la riproducibilità. Si può anche collegare un modello giudice, ma il gate strutturale deve essere deterministico, così la decisione può essere riprodotta e rivista."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la lezione esegue WhitelistGate prima di BudgetGate nella catena?",
+      "options": [
+        "BudgetGate non può girare finché non è stato chiamato almeno un tool.",
+        "I rifiuti della whitelist sono economici, quindi evitano la costosa somma sul ledger.",
+        "Per convenzione negli agent la whitelist deve sempre essere l'ultimo gate.",
+        "L'ordine non conta perché GateChain rende casuale l'ordine di valutazione."
+      ],
+      "correct": 1,
+      "explanation": "I rifiuti economici vanno per primi. WhitelistGate è una ricerca hash O(1). BudgetGate deve sommare il ledger. Il cortocircuito sulla whitelist evita quel lavoro quando la chiamata è strutturalmente illegale."
+    },
+    {
+      "stage": "check",
+      "question": "Un ObservationLedger ha registrato un'osservazione da 60 token proveniente da read_file. L'harness poi rifiuta una chiamata successiva. Cosa registra il ledger sul rifiuto?",
+      "options": [
+        "Niente. Il ledger registra solo le osservazioni riuscite.",
+        "Il rifiuto viene aggiunto come Observation sintetica con il nome di chi ha rifiutato.",
+        "Una riga Observation da zero token con il tag refused.",
+        "Una riga Observation con token negativi che rappresenta il costo del rifiuto."
+      ],
+      "correct": 0,
+      "explanation": "Il ledger registra le osservazioni che il modello ha visto. Un rifiuto produce una GateDecision, non una Observation. I conteggi dei rifiuti stanno accanto al ledger, non al suo interno."
+    },
+    {
+      "stage": "check",
+      "question": "RecencyGate.window è impostato a 3. Il latest_turn del ledger è 5. Un nuovo ToolCall arriva al turno 10. Cosa succede?",
+      "options": [
+        "Il gate nega: lo scarto di 5 supera la finestra di 3.",
+        "Il gate consente: la chiamata è sull'ultimo turno.",
+        "Il gate consente: la finestra si applica alla dimensione del ledger, non allo scarto tra turni.",
+        "Il gate solleva un'eccezione perché il ledger è obsoleto."
+      ],
+      "correct": 0,
+      "explanation": "RecencyGate confronta (call.turn - ledger.latest_turn) con la finestra. 10 - 5 = 5, che è maggiore di 3, quindi il gate nega."
+    },
+    {
+      "stage": "post",
+      "question": "Vuoi aggiungere un tetto per singola chiamata sull'output (nessuna osservazione può superare 8000 token). Dove si colloca logicamente questo gate nella catena?",
+      "options": [
+        "Non può essere un gate perché la dimensione si conosce solo dopo l'esecuzione del tool.",
+        "Prima di WhitelistGate, perché la dimensione è la proprietà più economica da controllare.",
+        "Dentro BudgetGate, così i limiti si compongono.",
+        "Dopo BudgetGate, perché il budget cumulativo domina sempre."
+      ],
+      "correct": 0,
+      "explanation": "La dimensione dell'output non è nota al momento della valutazione del gate. L'harness applica il tetto dopo l'esecuzione del tool, troncando l'osservazione prima che il modello la veda. I gate valutano gli input, non gli output."
+    },
+    {
+      "stage": "post",
+      "question": "Un revisore ti chiede di dimostrare che l'agent non ha mai eseguito una chiamata a un tool negata durante una sessione. A quale artefatto lo rimandi?",
+      "options": [
+        "Allo snapshot di ObservationLedger, che contiene solo osservazioni riuscite.",
+        "All'output di pytest, che registra l'esito dei test.",
+        "Alla trascrizione della chat del modello, che contiene il suo stesso resoconto.",
+        "All'elenco dei record ChainOutcome, che contiene ogni decisione per chiamata con i motivi del rifiuto."
+      ],
+      "correct": 3,
+      "explanation": "I record ChainOutcome riportano le decisioni per singola chiamata e i motivi dei rifiuti. Il ledger e la trascrizione possono supportare l'affermazione, ma l'artefatto verificabile sono le decisioni della catena."
+    }
+  ]
+}

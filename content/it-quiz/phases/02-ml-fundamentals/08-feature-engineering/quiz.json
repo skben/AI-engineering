@@ -1,0 +1,67 @@
+[
+  {
+    "id": "feateng-pre-1",
+    "stage": "pre",
+    "question": "Perché il feature engineering ha spesso più impatto che scegliere un algoritmo più sofisticato?",
+    "options": [
+      "Il feature engineering rende il codice di addestramento molto più veloce per epoch",
+      "Il feature engineering elimina in seguito la necessità di un test set separato",
+      "Gli algoritmi sofisticati non possono elaborare i dati grezzi senza feature costruite a mano",
+      "Buone feature mettono in luce pattern che i dati grezzi nascondono, e così bastano modelli semplici"
+    ],
+    "correct": 3,
+    "explanation": "La rappresentazione dei dati conta più dell'algoritmo. Una feature ben costruita come il BMI (peso/altezza^2) espone direttamente il pattern rilevante, rendendo competitiva con ensemble complessi anche una semplice regressione logistica."
+  },
+  {
+    "id": "feateng-pre-2",
+    "stage": "pre",
+    "question": "Cos'è la codifica one-hot?",
+    "options": [
+      "Riscalare ogni feature numerica nell'intervallo da 0 a 1, colonna per colonna",
+      "Una colonna binaria per ogni categoria, con esattamente una impostata a 1 per riga",
+      "Sostituire ogni categoria con la sua frequenza nel dataset",
+      "Codificare la variabile target come una probabilità tra 0 e 1"
+    ],
+    "correct": 1,
+    "explanation": "La codifica one-hot crea una colonna binaria per ogni categoria distinta. Per una feature colore con valori rosso/blu/verde produce tre colonne: is_red, is_blue, is_green."
+  },
+  {
+    "id": "feateng-post-1",
+    "stage": "post",
+    "question": "Qual è il rischio di data leakage con il target encoding?",
+    "options": [
+      "Rende il modello troppo lento da addestrare perché aggiunge una colonna per classe",
+      "Le medie del target possono far trapelare informazioni del test set se non sono calcolate solo sui dati di addestramento",
+      "Funziona solo con target binari, quindi i dati multiclasse non possono usarlo",
+      "Crea troppe feature sparse, una per ogni valore di categoria distinto"
+    ],
+    "correct": 1,
+    "explanation": "Il target encoding sostituisce ogni categoria con la media del target per quella categoria. Se è calcolato sull'intero dataset (inclusi i dati di test), le etichette di test trapelano nelle feature di addestramento e gonfiano le stime di prestazione."
+  },
+  {
+    "id": "feateng-post-2",
+    "stage": "post",
+    "question": "TF-IDF pesa una parola in base alla sua inverse document frequency. Qual è l'effetto?",
+    "options": [
+      "Tutte le parole ottengono lo stesso peso indipendentemente dalla frequenza",
+      "Le parole rare e distintive ottengono un peso più alto, mentre quelle comuni un peso più basso",
+      "Viene mantenuta solo la parola più frequente di ogni documento",
+      "Le parole comuni come 'the' ottengono un peso alto perché compaiono spesso"
+    ],
+    "correct": 1,
+    "explanation": "IDF = log(documenti totali / documenti che contengono la parola). Le parole comuni (presenti in molti documenti) ottengono un IDF basso. Le parole rare e distintive ottengono un IDF alto e pesano di più nella rappresentazione."
+  },
+  {
+    "id": "feateng-post-3",
+    "stage": "post",
+    "question": "Hai due feature con correlazione 0.98. Perché potresti rimuoverne una?",
+    "options": [
+      "Feature fortemente correlate causano sempre un crash dell'addestramento in ogni modello",
+      "Sono ridondanti, e tenerle entrambe aumenta il rischio di overfitting senza aggiungere segnale",
+      "Feature correlate rendono i dati non stazionari e rovinano la divisione del test",
+      "Una correlazione sopra 0.5 significa che le feature misurano cose diverse"
+    ],
+    "correct": 1,
+    "explanation": "Feature con r=0.98 sono quasi ridondanti. Tenerle entrambe aggiunge un duplicato rumoroso che aumenta dimensionalità, rischio di overfitting e multicollinearità senza dare nuova informazione sul target."
+  }
+]

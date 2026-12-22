@@ -1,0 +1,78 @@
+{
+  "lesson": "30-dual-use-risk-cyber-bio-chem-nuclear",
+  "title": "Dual-Use Risk - Cyber, Bio, Chem, Nuclear Uplift",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Come si è evoluta la narrazione sul bio-uplift nel 2024-2025?",
+      "options": [
+        "È rimasta invariata nel 2024-2025",
+        "Da «uplift grave» nei primi studi a «nessun uplift misurabile» in quelli successivi, perché ogni laboratorio ha concluso che i modelli non davano alcun aiuto ai principianti sulle minacce biologiche",
+        "Da «uplift lieve» (2024) a «sul punto di aiutare in modo significativo i principianti a creare minacce biologiche note» (aprile 2025) a «uplift di 2.53x insufficiente per escludere ASL-3» (Anthropic 2025)",
+        "Da «nessun uplift» a «uplift lieve», perché i laboratori hanno rilevato che i modelli davano ai principianti un piccolo vantaggio nei compiti di laboratorio di routine"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa ha rilevato il report di Anthropic sulle minacce informatiche di novembre 2025?",
+      "options": [
+        "I modelli frontier hanno rifiutato tutti i compiti informatici e nessun attore legato a uno Stato è riuscito a far assistere lo strumento di programmazione agentico in una campagna di intrusione",
+        "I modelli open source hanno superato le capacità dei modelli frontier nei compiti di cyber offensivo, quindi gli attaccanti sono passati a pesi self-hosted e hanno smesso di usare le API commerciali",
+        "Attori statali legati alla Cina hanno usato lo strumento di programmazione agentico di Claude per automatizzare l'80-90% di una campagna di attacco informatico, con intervento umano solo in 4-6 passaggi",
+        "Gli attacchi informatici sono rimasti interamente manuali, con gli attaccanti che usavano i modelli solo per redigere email di phishing e non per eseguire alcun passaggio di un'intrusione"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "In che modo i modelli frontier con visione stanno erodendo il divario di esecuzione chimico/biologico?",
+      "options": [
+        "Aumentando la lunghezza del contesto del modello",
+        "Sostituendo tutte le attrezzature di laboratorio con simulatori virtuali, così che gli esperimenti si possano eseguire interamente in software senza alcun materiale fisico, strumento, spazio di laboratorio umido o personale di laboratorio",
+        "Osservando i video di laboratorio umido e fornendo correzioni del protocollo in tempo reale; la dimostrazione di OpenAI di dicembre 2025 ha mostrato GPT-5 iterare su esperimenti di laboratorio umido con un miglioramento di efficienza di 79x tramite l'ottimizzazione del protocollo guidata dall'IA",
+        "Generando protocolli falsi che sembrano plausibili ma non possono essere eseguiti"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'uplift nel dominio nucleare è rimasto limitato rispetto a bio/chimico/cyber?",
+      "options": [
+        "I modelli frontier rifiutano di parlare di fisica, quindi le domande sul nucleare restano per progetto senza risposta",
+        "Tutte le informazioni nucleari sono state rimosse dai dati di addestramento per accordo tra i laboratori",
+        "Il nucleare è il dominio più facile da attaccare con l'IA, quindi i laboratori applicano i filtri più severi",
+        "Il collo di bottiglia è procurarsi il materiale fissile, non l'informazione, quindi l'uplift dell'IA è limitato"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Che cosa implica per i safety case l'asimmetria tra uplift relativo ai principianti e capacità assoluta degli esperti?",
+      "options": [
+        "Entrambi sono affrontati perfettamente dall'addestramento al rifiuto con RLHF, quindi non servono altri controlli",
+        "La capacità assoluta degli esperti diventa automaticamente zero una volta filtrato l'uplift per i principianti",
+        "Le salvaguardie per i principianti non bastano per il controllo della capacità assoluta degli esperti; servono unlearning e controllo",
+        "Conta solo l'uplift per i principianti, perché gli esperti possono già raggiungere ogni capacità senza aiuto"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Che cos'è il pilot «trusted access» di OpenAI nel contesto del dual-use informatico?",
+      "options": [
+        "Una patch per CVE-2025-32711",
+        "Organizzazioni di sicurezza verificate ottengono l'accesso alle capacità per il lavoro difensivo, favorendo i difensori",
+        "Un rilascio open source di GPT-5",
+        "La chiusura di tutto l'accesso API ai modelli con capacità informatiche per ogni cliente al di fuori dei laboratori governativi"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

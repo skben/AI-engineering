@@ -1,0 +1,78 @@
+{
+  "lesson": "45-delegate-with-isolation",
+  "title": "Delegate with Isolation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quando è giustificata la delega parallela?",
+      "options": [
+        "Quando il lavoro ha una reale indipendenza nelle decisioni, nei percorsi o nei tempi di attesa",
+        "Per ogni task che supera i dieci minuti di tempo reale per agent",
+        "Ogni volta che nel pool condiviso di agent del team sono disponibili più agent",
+        "Solo per i task di documentazione, perché non possono entrare in conflitto con il codice"
+      ],
+      "correct": 0,
+      "explanation": "Il parallelismo aiuta solo quando le unità possono avanzare senza decisioni mutabili o proprietà condivise."
+    },
+    {
+      "stage": "check",
+      "question": "Quale garanzia l'isolamento del filesystem non offre?",
+      "options": [
+        "Proprietà esclusiva di design e percorsi",
+        "Esecuzione indipendente dei comandi",
+        "Branch recuperabili",
+        "Directory separate"
+      ],
+      "correct": 0,
+      "explanation": "Due worktree isolati possono comunque implementare design in conflitto."
+    },
+    {
+      "stage": "check",
+      "question": "Perché ogni unità di lavoro deve indicare una prova?",
+      "options": [
+        "Per evitare un handoff tra worker e integratore",
+        "Per aumentare la concorrenza nel pool di agent",
+        "Perché l'integratore riceva evidenze riproducibili",
+        "Perché il worker possa dichiarare il successo senza review"
+      ],
+      "correct": 2,
+      "explanation": "L'integratore deve verificare i risultati, non fidarsi dei riepiloghi."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa dovrebbe succedere quando due unità possiedono percorsi sovrapposti?",
+      "options": [
+        "Lasciar vincere l'ultimo worker",
+        "Fare il merge senza review",
+        "Eseguirle più velocemente",
+        "Bloccare e riprogettare la suddivisione"
+      ],
+      "correct": 3,
+      "explanation": "Una proprietà di scrittura sovrapposta crea conflitti e ambiguità evitabili."
+    },
+    {
+      "stage": "post",
+      "question": "Che cos'è l'autonomia calibrata?",
+      "options": [
+        "Solo lavoro manuale, con un umano che approva ogni singola modifica proposta dall'agent",
+        "Libertà dove evidenze e rollback sono solidi; checkpoint dove la posta in gioco è alta",
+        "Automazione completa, senza checkpoint umani prima di qualsiasi azione irreversibile",
+        "Approvazioni casuali, dove un dado decide quali azioni un umano deve rivedere"
+      ],
+      "correct": 1,
+      "explanation": "L'autorità dovrebbe seguire la conseguenza e la reversibilità."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è la responsabilità finale dell'integratore?",
+      "options": [
+        "Eliminare gli handoff una volta che l'unità di ogni worker è stata integrata",
+        "Scegliere un modello più grande per ogni unità che ha fallito la propria prova",
+        "Riscrivere ogni unità perché lo stile coincida con quello dell'integratore",
+        "Eseguire il verification gate completo tra le unità e far rispettare lo scope"
+      ],
+      "correct": 3,
+      "explanation": "La prova della singola unità non sostituisce l'evidenza di integrazione end-to-end."
+    }
+  ]
+}

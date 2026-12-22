@@ -1,0 +1,39 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché l'addestramento della diffusione può scegliere direttamente un qualsiasi timestep t invece di simulare passo passo la catena di Markov in avanti?",
+      "options": ["È un'approssimazione che salta i passi intermedi e aggiunge un piccolo bias a x_t", "È richiesto dall'autograd di PyTorch, che non può fare backpropagation attraverso una catena di 1000 passi", "Perché x_t è indipendente da x_0", "Comporre passi di rumore gaussiano dà ancora una gaussiana, quindi q(x_t|x_0) si campiona in forma chiusa"],
+      "correct": 3,
+      "explanation": "Le addizioni gaussiane ripetute si chiudono in forma analitica. Il prodotto cumulativo alpha_bar_t codifica 'quanto segnale resta dopo t passi', e puoi campionare x_t direttamente senza eseguire la catena. Per questo l'addestramento della diffusione costa O(1) per passo invece di O(T)."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa predice in realtà la rete neurale di un DDPM?",
+      "options": ["Direttamente l'immagine successiva x_{t-1}, come copia leggermente meno rumorosa dell'input", "L'etichetta di classe dell'input, che il denoiser usa poi per rimuovere il rumore", "Il rumore epsilon aggiunto al passo t, da cui si ricava la media di x_{t-1}", "Il rapporto segnale-rumore al passo t, da cui si calcola il livello di rumore"],
+      "correct": 2,
+      "explanation": "DDPM parametrizza il modello per predire epsilon. Date la predizione del rumore e la schedule del rumore, media e varianza gaussiane di x_{t-1} sono in forma chiusa. Predire epsilon invece di x_0 o x_{t-1} semplifica la loss in una semplice MSE e dà gradienti numericamente migliori."
+    },
+    {
+      "stage": "post",
+      "question": "Perché DDIM raggiunge una qualità dei campioni simile a DDPM con circa 20 volte meno passi?",
+      "options": ["DDIM genera immagini più piccole e le ingrandisce con un decoder separato alla fine", "DDIM campiona lungo una traiettoria ODE deterministica che tollera molti meno passi", "DDIM usa un'architettura più veloce con meno blocchi U-Net della rete DDPM", "DDIM cambia l'obiettivo di addestramento per predire direttamente x_0, quindi i modelli vanno riaddestrati"],
+      "correct": 1,
+      "explanation": "L'osservazione chiave di DDIM è che il processo inverso, riparametrizzato in modo deterministico, diventa un'ODE che pochi passi approssimano bene. Il modello (pesi e loss) è invariato rispetto a DDPM; cambia solo il sampler. Un checkpoint DDPM si può usare indifferentemente con un sampler DDIM, DPM-Solver o Euler."
+    },
+    {
+      "stage": "post",
+      "question": "Tracci `alpha_bar_t` per una schedule di beta lineare con T=1000 e vedi che scende quasi a zero entro t=600. Perché è importante?",
+      "options": ["Non è importante, perché la rete si addestra solo sui primi centinaia di timestep", "alpha_bar_t deve essere zero a t=T, quindi raggiungerlo a t=600 significa che la schedule ha un bug", "PyTorch richiede una schedule lineare e il calo anticipato indica che un limite di beta è stato impostato male", "L'ultimo 40% dei timestep è quasi puro rumore e spreca capacità; le schedule coseno aiutano"],
+      "correct": 3,
+      "explanation": "Le schedule di beta lineari concludono il processo di diffusione troppo presto. A t=600 il segnale è già distrutto; addestrare e campionare tra t=600 e 1000 non aggiunge nulla. Le schedule coseno (Nichol & Dhariwal) mantengono il segnale più a lungo, ed è per questo che i modelli moderni le usano, specialmente a risoluzioni più basse."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il condizionamento sul tempo viene aggiunto alla U-Net tramite un embedding sinusoidale invece di un timestep one-hot?",
+      "options": ["Il one-hot romperebbe la regola della catena, perché l'indice di un timestep non è differenziabile", "I vettori one-hot sono troppo grandi: 1000 timestep non entrerebbero affatto sulla GPU", "È regolare in t, quindi la rete può interpolare tra timestep che non ha mai visto", "Il sinusoidale è richiesto da BatchNorm perché ha bisogno di input periodici per normalizzare"],
+      "correct": 2,
+      "explanation": "Gli embedding sinusoidali danno alla rete una rappresentazione continua di t a più frequenze. Ogni timestep è un punto unico in quello spazio di embedding e timestep vicini hanno embedding vicini. Questo permette al modello di generalizzare su tutti i valori di T con molti meno parametri di un embedding appreso per ogni timestep. Stessa idea della positional encoding nei transformer."
+    }
+  ]
+}

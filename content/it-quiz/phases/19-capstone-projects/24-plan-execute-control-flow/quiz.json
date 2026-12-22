@@ -1,0 +1,90 @@
+{
+  "lesson": "24-plan-execute-control-flow",
+  "title": "Plan-Execute Control Flow",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è la responsabilità del planner in un agent plan-execute?",
+      "options": [
+        "Gestire il transport JSON-RPC tra modello e tool",
+        "Produrre per l'executor un elenco ordinato di step tipizzati",
+        "Imporre i timeout su ogni step mentre l'executor lo esegue",
+        "Chiamare il dispatcher su ogni step e raccogliere i risultati"
+      ],
+      "correct": 1,
+      "explanation": "Il planner emette piani strutturati. L'executor li esegue. Mescolare i due ruoli è la trappola della chain-of-thought da cui questa lezione si sta allontanando."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché expected_outcome fa parte della forma di Step anche se l'executor non lo controlla?",
+      "options": [
+        "Perché offre ai replanner e ai tracer una condizione di successo dichiarata",
+        "Perché il modello si addestra su di esso nei successivi cicli di fine-tuning",
+        "Perché il dispatcher lo usa come chiave di cache per i risultati degli step",
+        "Perché il registro lo richiede per registrare lo schema di ogni tool"
+      ],
+      "correct": 0,
+      "explanation": "Il replanner lo legge quando rivede il piano. Il tracer lo mostra nella timeline. È un contratto leggibile da un umano sullo step."
+    },
+    {
+      "stage": "check",
+      "question": "Quando uno step fallisce e il replanner restituisce un nuovo piano, cosa emette l'executor sullo stream di eventi?",
+      "options": [
+        "session.complete con status=failed",
+        "tool.error seguito da session.start",
+        "plan.diff con gli id degli step rimossi/aggiunti/rivisti",
+        "Niente: il replan è silenzioso"
+      ],
+      "correct": 2,
+      "explanation": "plan.diff rende visibile la revisione. Una riscrittura silenziosa è il bug che vogliamo evitare."
+    },
+    {
+      "stage": "check",
+      "question": "Perché avere max_steps e max_replans come budget separati?",
+      "options": [
+        "Perché gli step limitano l'esecuzione mentre i replan limitano le chiamate al planner",
+        "Perché il dispatcher rifiuta i piani illimitati in fase di validazione",
+        "Perché asyncio richiede entrambi i limiti per schedulare ogni task",
+        "Perché il registro conta replan e step in un'unica tabella"
+      ],
+      "correct": 0,
+      "explanation": "max_replans intercetta un planner che continua a restituire lo stesso piano difettoso. max_steps intercetta un piano fuori controllo che continua a crescere."
+    },
+    {
+      "stage": "check",
+      "question": "Quale reason viene restituito quando il planner restituisce una lista vuota alla prima chiamata?",
+      "options": [
+        "replan_budget",
+        "step_budget",
+        "no_plan",
+        "goal_met"
+      ],
+      "correct": 2,
+      "explanation": "Nessun piano, nessuna esecuzione. La sessione termina con reason=no_plan e status=failed."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa contiene PlanDiff.revised?",
+      "options": [
+        "Gli id degli step che il planner ha chiesto di saltare",
+        "Gli id degli step il cui tool_name o args sono cambiati tra le revisioni",
+        "Gli id degli step presenti nel nuovo piano che non erano nel vecchio",
+        "Gli id degli step presenti nel vecchio piano che non sono nel nuovo"
+      ],
+      "correct": 1,
+      "explanation": "revised è l'insieme degli id la cui firma (tool_name, args) è cambiata attraverso la revisione."
+    },
+    {
+      "stage": "post",
+      "question": "Quando l'executor esaurisce max_replans, qual è il SessionResult.reason risultante?",
+      "options": [
+        "step_budget",
+        "replan_budget",
+        "no_plan",
+        "goal_met"
+      ],
+      "correct": 1,
+      "explanation": "replan_budget. Lo status è failed. La history conserva ogni step eseguito, compresi i fallimenti che hanno innescato i replan."
+    }
+  ]
+}

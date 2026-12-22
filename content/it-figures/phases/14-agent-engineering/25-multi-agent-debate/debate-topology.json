@@ -1,0 +1,21 @@
+{
+  "Multi-agent debate — full mesh vs sparse star": "Dibattito multi-agent — mesh completa vs stella sparsa",
+  "full mesh  everyone reads everyone": "mesh completa  tutti leggono tutti",
+  "alpha": "alpha",
+  "beta": "beta",
+  "gamma": "gamma",
+  "N=3, R=2  12 critique ops": "N=3, R=2  12 operazioni di critica",
+  "sparse star  hub-and-spoke": "stella sparsa  hub e raggi",
+  "hub": "hub",
+  "spoke1": "raggio1",
+  "spoke2": "raggio2",
+  "spoke3": "raggio3",
+  "spoke4": "raggio4",
+  "N=5, R=2  16 critique ops (vs 40 full mesh)": "N=5, R=2  16 operazioni di critica (vs 40 con mesh completa)",
+  "when debate helps vs when it hurts": "quando il dibattito aiuta e quando danneggia",
+  "HELPS: factuality (cross-check), rule-following (chess), open-ended reasoning": "AIUTA: fattualità (verifica incrociata), rispetto delle regole (scacchi), ragionamento aperto",
+  "HURTS: latency-sensitive UX, cost-bound flows, simple factual lookup": "DANNEGGIA: UX sensibile alla latenza, flussi vincolati dal costo, semplice ricerca di fatti",
+  "Society of Minds: cross-model (ChatGPT + Bard) beats either alone": "Society of Minds: cross-model (ChatGPT + Bard) batte ciascuno da solo",
+  "sparse topology: matches accuracy at fraction of token cost": "topologia sparsa: stessa accuratezza a una frazione del costo in token",
+  "reach for debate when single-shot is wrong &gt; 5% of the time; otherwise cheaper patterns win.": "ricorri al dibattito quando il single-shot sbaglia &gt; 5% delle volte; altrimenti pattern più economici vincono."
+}

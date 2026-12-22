@@ -1,0 +1,78 @@
+{
+  "lesson": "06-mcp-fundamentals",
+  "title": "MCP Fundamentals: Stateless Requests and JSON-RPC",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa crea uno stato di protocollo tra due richieste MCP 2026-07-28?",
+      "options": [
+        "La connessione HTTP",
+        "Nulla nel nucleo del protocollo",
+        "Mcp-Session-Id",
+        "Il processo stdio"
+      ],
+      "correct": 1,
+      "explanation": "Il nucleo del protocollo moderno è stateless. Ogni richiesta porta con sé la propria versione e le proprie capability."
+    },
+    {
+      "stage": "check",
+      "question": "Quali due campi di params._meta sono obbligatori in ogni richiesta moderna?",
+      "options": [
+        "clientInfo e requestedCacheScope",
+        "protocolVersion e clientCapabilities",
+        "sessionId e serverCapabilities",
+        "serverInfo e supportedVersions"
+      ],
+      "correct": 1,
+      "explanation": "Versione del protocollo e capability del client sono obbligatorie. L'identità del client è raccomandata."
+    },
+    {
+      "stage": "check",
+      "question": "Quale metodo deve implementare ogni server MCP moderno per la scoperta anticipata?",
+      "options": [
+        "tools/list",
+        "initialize",
+        "server/discover",
+        "notifications/initialized"
+      ],
+      "correct": 2,
+      "explanation": "server/discover dichiara le versioni supportate, le capability, le istruzioni e l'identità del server."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa significa il codice di errore -32022?",
+      "options": [
+        "Metodo non trovato nel server",
+        "Errore interno del server",
+        "Header della richiesta non corrispondente",
+        "Versione del protocollo non supportata"
+      ],
+      "correct": 3,
+      "explanation": "UnsupportedProtocolVersionError include la versione richiesta e le versioni supportate dal server."
+    },
+    {
+      "stage": "post",
+      "question": "Quale risultato richiede ttlMs e cacheScope in MCP 2026-07-28?",
+      "options": [
+        "Un errore JSON-RPC",
+        "Un risultato di tools/list",
+        "Un risultato di tools/call",
+        "Una notifica di annullamento"
+      ],
+      "correct": 1,
+      "explanation": "I risultati delle liste e resources/read sono risultati memorizzabili in cache, con hint di cache obbligatori."
+    },
+    {
+      "stage": "post",
+      "question": "Come dovrebbe un server scegliere le capability per la richiesta corrente?",
+      "options": [
+        "Leggerle da Mcp-Session-Id",
+        "Dedurle dal processo",
+        "Riusare la dichiarazione della prima richiesta",
+        "Leggerle dai metadati della richiesta corrente"
+      ],
+      "correct": 3,
+      "explanation": "Un server non deve dedurre le capability moderne dallo stato della connessione o della richiesta precedente."
+    }
+  ]
+}

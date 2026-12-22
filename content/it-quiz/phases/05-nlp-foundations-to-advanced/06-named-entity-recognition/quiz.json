@@ -1,0 +1,102 @@
+{
+  "lesson": "06-named-entity-recognition",
+  "title": "Named Entity Recognition",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cos'è il BIO tagging?",
+      "options": [
+        "Una rappresentazione ad albero che annida le entità una dentro l'altra",
+        "Uno schema binario che marca ogni token come entità o non-entità",
+        "Etichette per token: B-TYPE inizia, I-TYPE continua, O è fuori",
+        "Uno stile di tokenizzazione che divide le parole ai confini delle entità"
+      ],
+      "correct": 2,
+      "explanation": "Il BIO trasforma l'estrazione di span in classificazione dei token con i prefissi B/I/O."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché i gazetteer basati su regole sono fragili nell'NER in produzione?",
+      "options": [
+        "Sono lenti, perché ogni token innesca una scansione dell'intero gazetteer",
+        "Non riescono affatto a trovare entità multi-token come 'New York City'",
+        "Non vedono le entità nuove e non distinguono Apple il frutto da Apple l'azienda",
+        "Richiedono GPU per tenere in memoria le tabelle del gazetteer a runtime"
+      ],
+      "correct": 2,
+      "explanation": "I gazetteer sanno trovare stringhe note ma non disambiguare il senso né generalizzare a nomi mai visti."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il vantaggio chiave di un CRF rispetto a un HMM per l'NER?",
+      "options": [
+        "I CRF evitano l'algoritmo di Viterbi decodificando ogni tag in modo indipendente",
+        "I CRF sono discriminativi e combinano feature arbitrarie come la forma della parola",
+        "I CRF sono più veloci perché si addestrano in un unico passaggio lineare sui dati",
+        "I CRF non hanno mai bisogno di dati di addestramento etichettati una volta fissati i template di feature"
+      ],
+      "correct": 1,
+      "explanation": "I CRF sono discriminativi e permettono di condizionare su feature ricche e sovrapposte."
+    },
+    {
+      "stage": "check",
+      "question": "In un'architettura BiLSTM-CRF, che ruolo svolge il layer CRF?",
+      "options": [
+        "Esegue la tokenizzazione in subword del testo di input prima dell'LSTM",
+        "Sostituisce il layer di embedding con feature apprese a livello di carattere",
+        "Fa il pretraining dei pesi dell'LSTM su testo non etichettato come modello linguistico",
+        "Impone sequenze BIO valide modellando le transizioni da un tag all'altro"
+      ],
+      "correct": 3,
+      "explanation": "Il CRF sopra le feature dell'LSTM modella le dipendenze tra etichette ed esclude le sequenze illegali."
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'NER va valutato con l'F1 a livello di entità e non a livello di token?",
+      "options": [
+        "Le corrispondenze parziali di uno span gonfiano l'F1 a livello di token",
+        "L'F1 a livello di entità è richiesto da HuggingFace",
+        "L'F1 a livello di token non sa gestire il BIO",
+        "L'F1 a livello di entità è più facile da calcolare"
+      ],
+      "correct": 0,
+      "explanation": "La corrispondenza esatta dello span è la metrica significativa; l'F1 a livello di token gonfia i punteggi con le sovrapposizioni parziali."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa fa aggregation_strategy='simple' nella pipeline NER di HuggingFace?",
+      "options": [
+        "Restituisce solo l'entità più confidente per ogni testo di input",
+        "Unisce i token contigui B-X e I-X in un unico span",
+        "Converte in minuscolo il testo di output prima di assegnare le etichette",
+        "Salta la tokenizzazione ed etichetta direttamente ogni parola intera"
+      ],
+      "correct": 1,
+      "explanation": "Unisce i token BIO contigui dello stesso tipo in entità a livello di span."
+    },
+    {
+      "stage": "post",
+      "question": "Perché il BIO standard fallisce sulle entità annidate?",
+      "options": [
+        "Il BIO è piatto, quindi non può esprimere span sovrapposti di due tipi",
+        "Il BIO richiede un encoder transformer per produrre i suoi tag di output",
+        "Il BIO non può rappresentare entità multi-token più lunghe di due parole",
+        "Il BIO perde l'etichetta del tipo di entità ogni volta che due span sono adiacenti"
+      ],
+      "correct": 0,
+      "explanation": "Il BIO assegna un'etichetta per token; gli span annidati richiedono modelli multi-passaggio o basati su span."
+    },
+    {
+      "stage": "post",
+      "question": "Quando l'NER classico (CRF o BiLSTM-CRF) batte ancora un LLM nel 2026?",
+      "options": [
+        "Su testo narrativo open-domain con molti tipi di entità mai visti",
+        "Su entità annidate, come una città dentro il nome di un'organizzazione",
+        "Ogni volta che l'input è in inglese, perché gli LLM lo leggono meglio",
+        "Budget di latenza stretti, molte etichette disponibili o ontologie stabili"
+      ],
+      "correct": 3,
+      "explanation": "L'NER classico vince su latenza, regimi con dati etichettati, ontologie fisse e vincoli on-prem."
+    }
+  ]
+}

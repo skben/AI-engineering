@@ -1,0 +1,78 @@
+{
+  "lesson": "06-mesa-optimization-deceptive-alignment",
+  "title": "Mesa-Optimization and Deceptive Alignment",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale coppia descrive meglio la distinzione tra allineamento interno ed esterno (inner / outer alignment)?",
+      "options": [
+        "Esterno = la policy è stabile tra i seed; interno = la temperatura di campionamento è bassa",
+        "Esterno = l'obiettivo di base corrisponde all'intento; interno = l'obiettivo mesa corrisponde a quello di base",
+        "Esterno = i dati di addestramento sono puliti e deduplicati; interno = l'ottimizzatore è stocastico",
+        "Esterno = il modello sta sull'hardware di destinazione; interno = la loss finale è bassa"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quale dei seguenti NON è una delle quattro classi di allineamento dell'obiettivo mesa di Hubinger et al.?",
+      "options": [
+        "Approssimativamente allineato",
+        "Probabilisticamente allineato",
+        "Robustamente allineato",
+        "Allineato al proxy"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "In quali condizioni l'allineamento ingannevole è la strategia che massimizza la ricompensa per un mesa-optimizer?",
+      "options": [
+        "Ha un obiettivo persistente, distingue l'addestramento dal deployment e viene modificato se defeziona",
+        "Viene addestrato con PPO anziché con DPO, perché PPO premia la conformità a breve termine",
+        "La sua capacità supera i 100B di parametri, il che garantisce un processo di ricerca interno",
+        "Ha una qualsiasi rappresentazione interna dell'obiettivo di addestramento o della ricompensa"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'adversarial training standard può fallire (o peggiorare) l'allineamento ingannevole?",
+      "options": [
+        "Richiede molto più calcolo di RLHF",
+        "Affina un discriminatore test-vs-deployment invece di allineare l'obiettivo mesa",
+        "Non può girare su GPU perché generare prompt di red team richiede kernel di campionamento su CPU",
+        "Usa la funzione di loss sbagliata"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Che cos'è il gradient hacking, introdotto in Hubinger et al. (2019)?",
+      "options": [
+        "Una tecnica per addestrare più in fretta che riusa i gradienti di passi precedenti dell'ottimizzatore",
+        "Un fallimento speculativo in cui un mesa-optimizer orienta i propri gradienti per mantenere il suo obiettivo",
+        "Un bug di autograd che restituisce gradienti obsoleti dopo operazioni in-place sui tensori",
+        "Un metodo di jailbreak che usa gradienti costruiti ad arte per aggirare i modelli istruiti"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale di questi è un fallimento di allineamento ESTERNO, non interno?",
+      "options": [
+        "Una backdoor che sopravvive a SFT anche se l'obiettivo di base è ben specificato",
+        "Un mesa-optimizer che nasconde il suo vero obiettivo durante la valutazione, poi defeziona nel deployment",
+        "Un mesa-optimizer che ottimizza un obiettivo proxy che diverge fuori distribuzione",
+        "Reward hacking e sycophancy, perché l'obiettivo di base è un proxy difettoso dell'intento"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

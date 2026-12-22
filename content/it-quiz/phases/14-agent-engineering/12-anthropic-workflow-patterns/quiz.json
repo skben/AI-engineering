@@ -1,0 +1,90 @@
+{
+  "lesson": "12-anthropic-workflow-patterns",
+  "title": "Anthropic's Workflow Patterns: Simple Over Complex",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Come distingue Anthropic un workflow da un agent?",
+      "options": [
+        "I workflow sono stateless; gli agent sono stateful e mantengono memoria tra tutte le chiamate",
+        "I workflow seguono grafi scritti dagli ingegneri; gli agent lasciano che sia il modello a dirigere l'uso dei propri tool",
+        "I workflow girano su server CPU; gli agent richiedono GPU dedicate per eseguire il loro ciclo di ragionamento",
+        "I workflow usano embedding per il retrieval; gli agent usano tool per ogni azione che compiono"
+      ],
+      "correct": 1,
+      "explanation": "Workflow = percorso di codice predefinito di proprietà dell'ingegnere; agent = il modello possiede il grafo."
+    },
+    {
+      "stage": "pre",
+      "question": "Quali sono le tre capacità dell'LLM aumentato che sta alla base di tutti e cinque i pattern?",
+      "options": [
+        "Ricerca (retrieval), tool (azioni), memoria (persistenza)",
+        "Vector store, cache chiave-valore e database a grafo",
+        "Pianificare, eseguire e riflettere, ripetuti come ciclo interno",
+        "Embedding, fine-tuning e RAG su documenti privati"
+      ],
+      "correct": 0,
+      "explanation": "L'unità atomica è un singolo LLM con retrieval, tool e memoria collegati."
+    },
+    {
+      "stage": "check",
+      "question": "Quale NON è uno dei cinque pattern di workflow di Anthropic?",
+      "options": [
+        "Evaluator-optimizer",
+        "Gradient distillation",
+        "Prompt chaining",
+        "Routing"
+      ],
+      "correct": 1,
+      "explanation": "I cinque sono prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer. La gradient distillation è un concetto di addestramento."
+    },
+    {
+      "stage": "check",
+      "question": "In quali due forme si presenta la parallelizzazione?",
+      "options": [
+        "Sync e async, a seconda che le chiamate blocchino il chiamante",
+        "Stateful e stateless, a seconda che si conservi la cronologia",
+        "Hot e cold, a seconda che il modello sia già caricato",
+        "Sectioning (parti diverse) e voting (stesso prompt N volte)"
+      ],
+      "correct": 3,
+      "explanation": "La parallelizzazione è sectioning o voting; entrambe distribuiscono N chiamate e aggregano i risultati."
+    },
+    {
+      "stage": "check",
+      "question": "Quale pattern di workflow è la generalizzazione di Self-Refine?",
+      "options": [
+        "Orchestrator-workers",
+        "Evaluator-optimizer",
+        "Prompt chaining",
+        "Routing"
+      ],
+      "correct": 1,
+      "explanation": "Evaluator-optimizer è il nome che Anthropic dà al pattern iterativo Self-Refine / CRITIC."
+    },
+    {
+      "stage": "post",
+      "question": "Quando i workflow battono gli agent secondo la lezione?",
+      "options": [
+        "Sempre, perché un grafo fisso batte un ciclo guidato dal modello su ogni compito e budget",
+        "Su compiti prevedibili e a costo limitato, dove il grafo può essere enumerato e sottoposto ad audit",
+        "Per i prodotti di chat, dove risposte brevi e fisse battono qualsiasi ciclo guidato dal modello",
+        "Su host con GPU, dove il batching rende i passi di un grafo fisso più economici di quelli di un agent"
+      ],
+      "correct": 1,
+      "explanation": "I workflow costano meno, sono più facili da debuggare e verificabili; scegli questi quando i passi sono conoscibili."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è il punto di partenza predefinito consigliato dalla lezione?",
+      "options": [
+        "Un framework multi-agent con planner, worker e un agent revisore fin dal primo giorno",
+        "Fare il fine-tuning del modello sui dati del tuo compito prima di scrivere qualsiasi codice di orchestrazione",
+        "Costruire una ricerca MCTS personalizzata su piani e chiamate a tool candidati prima del rilascio",
+        "Chiamate API dirette; aggiungi un framework solo quando stato durevole, attori o ruoli ne giustificano il costo"
+      ],
+      "correct": 3,
+      "explanation": "Schluntz e Zhang: parti in modo semplice; aggiungi complessità di framework solo quando è giustificata."
+    }
+  ]
+}

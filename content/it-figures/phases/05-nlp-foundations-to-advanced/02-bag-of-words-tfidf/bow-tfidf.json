@@ -1,0 +1,20 @@
+{
+  "3 documents": "3 documenti",
+  "d0: \"the cat sat\"": "d0: \"the cat sat\"",
+  "d1: \"the dog sat\"": "d1: \"the dog sat\"",
+  "d2: \"the cat ran\"": "d2: \"the cat ran\"",
+  "vocab:": "vocabolario:",
+  "the, cat, sat,": "the, cat, sat,",
+  "dog, ran": "dog, ran",
+  "count": "conteggio",
+  "BoW · d0": "BoW · d0",
+  "BoW · d1": "BoW · d1",
+  "BoW · d2": "BoW · d2",
+  "* IDF": "* IDF",
+  "down-weight": "riduci peso di",
+  "\"the\"": "\"the\"",
+  "TF-IDF · d0": "TF-IDF · d0",
+  "TF-IDF · d1": "TF-IDF · d1",
+  "TF-IDF · d2": "TF-IDF · d2",
+  "order discarded. rarity rewarded. sparse, interpretable, fast.": "ordine scartato. rarità premiata. sparso, interpretabile, veloce."
+}

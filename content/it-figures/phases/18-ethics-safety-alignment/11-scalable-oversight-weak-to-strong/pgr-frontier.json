@@ -1,0 +1,20 @@
+{
+  "Scalable oversight: PGR and the three mechanisms": "Supervisione scalabile: PGR e i tre meccanismi",
+  "Performance Gap Recovered (PGR)": "Performance Gap Recovered (PGR)",
+  "weak accuracy -&gt;": "accuratezza del debole -&gt;",
+  "PGR": "PGR",
+  "three scalable-oversight mechanisms": "tre meccanismi di supervisione scalabile",
+  "debate (Irving 2018)": "debate (Irving 2018)",
+  "two U's argue; weak judge picks. mixed 2024 evidence.": "due U discutono; un giudice debole sceglie. prove miste nel 2024.",
+  "recursive reward modeling (Leike 2018)": "recursive reward modeling (Leike 2018)",
+  "U helps train RM for U+1. overseer tracks U.": "U aiuta ad addestrare l'RM per U+1. il supervisore segue U.",
+  "task decomposition (Christiano 2018)": "scomposizione del compito (Christiano 2018)",
+  "break hard task into checkable sub-tasks.": "dividi il compito difficile in sotto-compiti verificabili.",
+  "complementarity with W2SG": "complementarità con W2SG",
+  "scalable oversight: improves label quality.": "supervisione scalabile: migliora la qualità delle etichette.",
+  "W2SG: closes gap from whatever labels.": "W2SG: chiude il divario con qualunque etichetta.",
+  "combined (Lang 2025): better PGR on NLP tasks.": "combinati (Lang 2025): PGR migliore su task NLP.",
+  "PGR is a measurable, not a solution. Burns et al. 2023 are explicit: the weak-strong gap they study is capability-shaped.": "il PGR è una misura, non una soluzione. Burns et al. 2023 lo dicono: il divario debole-forte che studiano riguarda le capacità.",
+  "superalignment question -- can humans oversee superhuman models? -- depends on whether the gap transfers to alignment-shaped settings.": "la domanda sul superallineamento -- gli umani possono supervisionare modelli sovrumani? -- dipende dal fatto che il divario si trasferisca a contesti di allineamento.",
+  "organizational: OpenAI Superalignment dissolved 05/2024; agenda continues at Anthropic, MATS, Redwood, Apollo, METR.": "organizzazione: OpenAI Superalignment sciolto 05/2024; l'agenda continua in Anthropic, MATS, Redwood, Apollo, METR."
+}

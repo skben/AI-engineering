@@ -1,0 +1,78 @@
+{
+  "lesson": "20-shadow-canary-progressive",
+  "title": "Shadow Traffic, Canary Rollout, and Progressive Deployment for LLMs",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è l'ordine giusto di shadow, canary e A/B testing per il rollout di un LLM?",
+      "options": [
+        "Saltare del tutto lo shadow, partire dal canary con traffico pieno, poi fare l'A/B quando le metriche sembrano stabili",
+        "Shadow (confronto a impatto zero), poi canary (traffico reale con gate), poi A/B per le alternative",
+        "Prima il canary sul traffico reale, poi lo shadow per il confronto a impatto zero, poi l'A/B per le alternative",
+        "Prima l'A/B per alternative distinte, poi lo shadow per il confronto, poi il canary sul traffico reale"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Su quale insieme di cinque metriche la lezione basa i gate delle progressioni canary?",
+      "options": [
+        "Temperatura della GPU, velocità delle ventole, profondità della coda, assorbimento di potenza, throughput del tokenizer, clock della memoria",
+        "Solo il throughput misurato in token al secondo sul load balancer, mediato su base oraria",
+        "Percentili di latenza, costo per richiesta, tasso di errori/rifiuti, lunghezza dell'output, tasso di feedback degli utenti",
+        "Solo l'accuratezza sul set di eval offline, rieseguita ogni notte sul golden dataset congelato"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Circa quanta varianza di accuratezza tra un'esecuzione e l'altra, a parità di input, cita la lezione per gli LLM?",
+      "options": [
+        "Meno dello 0.1%",
+        "Fino a circa il 15%, per la non associatività del floating point sulla GPU e la varianza della dimensione del batch",
+        "Sempre il 50%",
+        "Output identici tra un'esecuzione e l'altra, perché l'inferenza è deterministica bit per bit sulle GPU"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "A cosa serve lo shadow mode, secondo la lezione?",
+      "options": [
+        "A un test di qualità completo che sostituisce le eval offline, dato che il traffico replicato copre ogni caso d'uso degli utenti",
+        "A uno smoke test per esplosioni di costo, variazioni di lunghezza, rifiuti ed errori gravi, non a una garanzia di qualità",
+        "A sostituire il rollback, dato che il traffico replicato permette di annullare subito una modifica sbagliata al modello",
+        "All'ultimo passo del rollout in produzione, che invia tutto il traffico reale al modello candidato in una volta sola"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Qual è il corretto design del rollback secondo la lezione?",
+      "options": [
+        "Entrare via SSH in ogni pod per sostituire i file del modello e riavviare il processo di serving",
+        "Rifare il deploy con il digest del modello precedente attraverso l'intera pipeline CI, impiegando ore",
+        "Cambiare un flag di policy e ripristinare in pochi secondi il digest del modello fissato",
+        "Aspettare la prossima finestra di rilascio e distribuire con essa il digest del modello precedente"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché il costo è elencato come gate insieme a latenza e qualità?",
+      "options": [
+        "Un modello migliore del 20% può costare 3x di più per chiamata; senza un gate sul costo, l'economia unitaria crolla",
+        "Il costo è lo stesso tra i provider, quindi non richiede un monitoraggio separato dalla latenza",
+        "Il costo è limitato automaticamente da ogni provider tramite limiti mensili rigidi per chiave",
+        "Il costo è una metrica di vanità che i team finanziari monitorano ma che i gate di engineering dovrebbero ignorare"
+      ],
+      "correct": 0,
+      "explanation": ""
+    }
+  ]
+}

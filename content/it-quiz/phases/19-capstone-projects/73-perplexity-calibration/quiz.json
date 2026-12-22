@@ -1,0 +1,78 @@
+{
+  "lesson": "73-perplexity-calibration",
+  "title": "Perplexity and Calibration",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa implica una perplexity di 1.0 per un modello linguistico sul corpus di test?",
+      "options": [
+        "Il modello è rotto, perché una perplexity così bassa significa che i logit sono andati in overflow",
+        "Il modello assegna probabilità 1 a ogni token effettivo; è un modello perfetto",
+        "Il modello è uniforme sul vocabolario e dà a ogni token la stessa probabilità",
+        "Il corpus è vuoto, quindi la media su zero token è definita per convenzione come uno"
+      ],
+      "correct": 1,
+      "explanation": "La perplexity è uguale a exp(media della negative log-likelihood). Quando ogni token ha probabilità 1, la NLL è zero e exp(0) è 1."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché l'harness richiede log-probabilità non negative dall'adapter?",
+      "options": [
+        "Numpy va in crash sui negativi: le sue routine exp sollevano un errore per qualsiasi input sotto zero",
+        "Gli estremi dei bin nell'ECE presuppongono la positività, quindi i negativi cadono fuori da ogni bin",
+        "La perplexity non è definita per valori negativi perché l'esponenziale di una somma negativa è sotto uno",
+        "Le log-probabilità negative (-log p) sono non negative per definizione; un valore negativo significa che l'adapter ha inviato log p"
+      ],
+      "correct": 3,
+      "explanation": "-log p di una probabilità è non negativo. Un valore negativo è una violazione del contratto che darebbe in silenzio una perplexity < 1, impossibile."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa misura l'expected calibration error?",
+      "options": [
+        "Il divario medio tra confidenza a livello di bin e accuratezza a livello di bin, pesato per la dimensione del bin",
+        "La cross-entropy delle predizioni, mediata sui bin e pesata per le dimensioni dei bin",
+        "La distanza assoluta media tra etichette predette e vere, mediata su tutte le predizioni",
+        "La varianza dell'output della softmax, mediata sui bin e pesata per la loro dimensione"
+      ],
+      "correct": 0,
+      "explanation": "L'ECE raggruppa le predizioni in bin per confidenza, misura il divario tra confidenza media e accuratezza media per ogni bin e lo pesa per la dimensione del bin."
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'implementazione restituisce anche populated_bins insieme al valore di ECE?",
+      "options": [
+        "È il denominatore del Brier score quando i bin vengono mediati tra i task",
+        "Serve a numpy per allocare l'array dell'istogramma che contiene i conteggi dei bin",
+        "Segnala quando sono popolati troppo pochi bin perché il numero singolo sia affidabile",
+        "Serve per i diagrammi di affidabilità (reliability diagram), che l'harness salva come file PNG per ogni modello"
+      ],
+      "correct": 2,
+      "explanation": "Con pochi bin popolati l'ECE è dominata dal rumore. Riportare il conteggio dei bin popolati permette al runner di rifiutarsi di pubblicare un numero singolo fuorviante."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa cattura il Brier score che l'ECE non cattura?",
+      "options": [
+        "Non ha bisogno di etichette ground-truth perché confronta le predizioni tra loro",
+        "È più veloce da calcolare perché usa un solo passaggio sulle etichette invece di due",
+        "Funziona solo su esiti binari, quindi i task multi-classe non possono essere valutati con esso",
+        "Penalizza direttamente la miscalibrazione locale, dato che è l'errore quadratico per ogni predizione"
+      ],
+      "correct": 3,
+      "explanation": "L'ECE guarda solo le medie per bin. Il Brier eleva al quadrato l'errore per ogni predizione, quindi coglie il caso in cui gli errori si compensano dentro un bin: la media del bin coincide, ma le singole predizioni al suo interno sono mal calibrate."
+    },
+    {
+      "stage": "post",
+      "question": "Perché la calibrazione è un report per modello e non una metrica per task?",
+      "options": [
+        "La calibrazione è troppo lenta da calcolare per ogni task, quindi gira una volta per modello dopo che tutti i task sono finiti",
+        "I task non hanno probabilità, quindi sono gli adapter del modello a dover produrre i numeri di calibrazione",
+        "L'ECE richiede che il runner conosca l'architettura del modello, che varia da task a task in una singola esecuzione dell'harness",
+        "I singoli task hanno troppe poche predizioni per stimare le statistiche dei bin, quindi il report aggrega l'intera eval"
+      ],
+      "correct": 3,
+      "explanation": "La calibrazione per singolo task è dominata dal rumore. Il runner raggruppa le coppie confidenza/correttezza di tutti i task prima di calcolare ECE, Brier e il reliability diagram."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "60-projection-layer-modality-align",
+  "title": "Projection Layer for Modality Alignment",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché l'encoder di visione produce token che il decoder di testo non può consumare direttamente?",
+      "options": [
+        "I token dell'immagine sono cifrati dall'encoder di visione",
+        "I token dell'immagine hanno una lunghezza di sequenza troppo corta",
+        "Sono in un formato di file diverso, perché l'encoder li salva su disco come blocchi JPEG",
+        "I token dell'immagine vivono in una base appresa nel pretraining visivo, senza alcun legame con i vettori delle parole del decoder"
+      ],
+      "correct": 3,
+      "explanation": "I due encoder apprendono basi indipendenti; serve un modulo ponte per allinearle in uno spazio condiviso."
+    },
+    {
+      "stage": "pre",
+      "question": "Perché in pratica basta l'MLP a due layer per l'allineamento tra modalità?",
+      "options": [
+        "Le proiezioni a un solo layer sono vietate perché una singola mappa lineare non può cambiare la dimensione del vettore",
+        "PyTorch richiede due layer in qualsiasi modulo che mappi tra due dimensioni di embedding diverse",
+        "Una GELU tra due proiezioni lineari è empiricamente sufficiente ad allineare feature in stile CLIP con il testo",
+        "Proiezioni più profonde sono illegali secondo la licenza dei pesi congelati dell'encoder di visione"
+      ],
+      "correct": 2,
+      "explanation": "LLaVA e i suoi discendenti usano questo MLP a due layer perché la non linearità corregge disallineamenti di curvatura che una singola mappa lineare non può gestire."
+    },
+    {
+      "stage": "check",
+      "question": "Perché l'encoder di visione è congelato durante questa fase di allineamento?",
+      "options": [
+        "In questa lezione l'encoder è uno stub vuoto, quindi non ha pesi che possano essere aggiornati",
+        "L'encoder da 86M di parametri non può essere riaddestrato su un piccolo corpus mock, ma la proiezione da 1.3M può allinearsi",
+        "Congelato significa tempo reale più breve, perché i backward pass saltano l'encoder e dimezzano ogni passo",
+        "PyTorch non supporta l'addestramento dell'encoder una volta caricati i suoi pesi da un checkpoint"
+      ],
+      "correct": 1,
+      "explanation": "Congelare l'encoder e la tabella del testo fa sì che la proiezione sia l'unica cosa che apprende, ed è la forma operativa di ogni VLM basato su adapter."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa restituisce cosine_alignment_loss(image_emb, text_emb) quando i due vettori puntano in direzioni opposte?",
+      "options": [
+        "Infinito",
+        "1.0",
+        "0.0",
+        "2.0"
+      ],
+      "correct": 3,
+      "explanation": "La loss è 1 - cos(angolo). I vettori antiparalleli hanno cos = -1, quindi la loss è 1 - (-1) = 2.0."
+    },
+    {
+      "stage": "check",
+      "question": "Perché si usa il pooling CLS per ottenere un singolo vettore a livello di immagine da 197 token?",
+      "options": [
+        "Risparmia spazio su disco perché gli altri 196 token non devono più essere scritti nella cache delle feature",
+        "PyTorch somma automaticamente i token all'output dell'encoder, quindi CLS è uno dei termini di quella somma",
+        "I token delle patch non sono usati dopo l'encoder, quindi un token qualsiasi porta tutto il segnale dell'immagine",
+        "Le didascalie sono un vettore per campione, quindi il lato immagine ne ha bisogno di uno; CLS è il riepilogo integrato dell'encoder"
+      ],
+      "correct": 3,
+      "explanation": "L'allineamento confronta un vettore immagine con un vettore didascalia; il pooling CLS produce quel vettore immagine senza parametri extra."
+    },
+    {
+      "stage": "post",
+      "question": "Quale sistema di produzione corrisponde più direttamente al pattern della lezione 60?",
+      "options": [
+        "LLaVA 1.5: encoder di visione congelato, LLM congelato, si addestra solo una proiezione MLP a due layer",
+        "PaLM: un modello linguistico decoder solo testo, senza alcun encoder di visione né layer di proiezione",
+        "AlphaFold: un modello di struttura delle proteine che predice coordinate 3D da sequenze di amminoacidi",
+        "Stable Diffusion: un modello di diffusione latente che rimuove il rumore dalle immagini a partire da un prompt di testo"
+      ],
+      "correct": 0,
+      "explanation": "L'addestramento di prima fase di LLaVA è esattamente questo: encoder e LM congelati con un ponte MLP a due layer come unico elemento addestrabile."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "27-skill-evals-packaging-and-portability",
+  "title": "Skill Evals, Packaging, and Portability",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale insieme di valutazione rivela meglio se la descrizione di una skill va in over-triggering nel modello della lezione?",
+      "options": [
+        "Prompt positivi chiari più prompt vicini che dovrebbero restare negativi",
+        "Una dimostrazione end-to-end riuscita sull'host dell'autore",
+        "Un elenco di estensioni di file supportate e delle versioni di host testate",
+        "Solo prompt copiati parola per parola dal nome e dal corpo della skill"
+      ],
+      "correct": 0,
+      "explanation": "I positivi facili misurano se il compito previsto può attivare la skill. I negativi quasi corrispondenti misurano se compiti adiacenti la attivano per errore, cosa necessaria per calcolare i falsi positivi e la precisione."
+    },
+    {
+      "stage": "check",
+      "question": "Un test di trigger ha 8 veri positivi e 2 falsi positivi. Qual è la sua precisione?",
+      "options": [
+        "0.8 di recall, ma la precisione non si può calcolare",
+        "0.8",
+        "0.2",
+        "1.0"
+      ],
+      "correct": 1,
+      "explanation": "La precisione è il numero di veri positivi diviso per tutti i positivi predetti: 8 / (8 + 2) = 0.8. La recall richiede il conteggio dei falsi negativi, che questo scenario non fornisce."
+    },
+    {
+      "stage": "check",
+      "question": "Perché confrontare gli artefatti di baseline e con-skill usando le stesse asserzioni?",
+      "options": [
+        "Per garantire che la skill funzioni in ogni host in grado di caricare il bundle",
+        "Per eliminare in seguito la necessità di test di trigger e controlli lint strutturali",
+        "Per lasciare che la skill modifichi il risultato atteso mentre la valutazione è in corso",
+        "Per misurare se la skill migliora l'output, non solo se si attiva"
+      ],
+      "correct": 3,
+      "explanation": "L'attivazione non è il risultato. Un contratto di artefatto condiviso verifica se caricare la skill cambia intestazioni richieste, evidenze, schema o contenuti vietati, mantenendo la misura confrontabile con la baseline."
+    },
+    {
+      "stage": "check",
+      "question": "Un host carica SKILL.md ma scarta `references/` e `scripts/` durante l'installazione. Come dovrebbe classificare una matrice di portabilità un bundle che richiede entrambi?",
+      "options": [
+        "Nativo, perché il frontmatter è stato caricato e il corpo è stato letto correttamente",
+        "Adapter necessario, con l'elenco delle capability mancanti per file e script",
+        "Non supportato, anche se un adapter potrebbe preservare file e script",
+        "Portabile con garanzia dopo aver rinominato la directory in modo che coincida con il nome della skill"
+      ],
+      "correct": 1,
+      "explanation": "L'host comprende il file di base, quindi non è del tutto non supportato. Tuttavia non può soddisfare in modo nativo i requisiti dichiarati dal pacchetto, e la matrice dovrebbe nominare il lavoro esatto dell'adapter invece di ridurre la portabilità a sì o no."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa aggiunge un tasso su esecuzioni ripetute rispetto a una singola valutazione di trigger superata?",
+      "options": [
+        "Un sostituto del lint strutturale del pacchetto e della progettazione dei casi di trigger",
+        "Il permesso per la skill di eseguire gli script inclusi senza revisione",
+        "Evidenza sulla coerenza tra più esecuzioni di ciascun caso",
+        "Un comando di invocazione universale dell'host condiviso da ogni host di agent"
+      ],
+      "correct": 2,
+      "explanation": "Una singola esecuzione può nascondere il non determinismo. I tassi per caso su esecuzioni ripetute rivelano attivazioni o produzione di artefatti instabili, mentre lint strutturale, permessi del runtime e adapter dell'host restano questioni separate."
+    },
+    {
+      "stage": "post",
+      "question": "Quale gate di rilascio è il più completo per un bundle di Agent Skill?",
+      "options": [
+        "Il bundle ha molti file di riferimento, una descrizione lunga e supera il lint strutturale sulla macchina dell'autore",
+        "La skill funziona sulla macchina dell'autore, non ha un'esecuzione di baseline e un prompt positivo la attiva",
+        "SKILL.md esiste, il frontmatter è valido e un prompt positivo la attiva sull'host dell'autore",
+        "Tutti e sei i livelli passano, i digest corrispondono alle loro sorgenti e un'attestazione esterna fidata vincola la radice delle evidenze"
+      ],
+      "correct": 3,
+      "explanation": "I sei livelli sono: struttura del pacchetto; instradamento dei trigger con precisione, recall e stabilità su esecuzioni ripetute; comportamento di istruzioni e artefatti; correttezza degli script; sicurezza e autorità; packaging e portabilità, inclusa un'installazione pulita verificata dal manifest. Ogni livello deve passare. I digest locali legati alle sorgenti rilevano le discrepanze ma possono essere ricalcolati con fixture rietichettate, quindi la prontezza per la produzione richiede anche un'attestazione esterna il cui SHA-256 fidato esatto vincoli l'intera radice delle evidenze."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché un modello video 2D+pool fallisce sul dataset Something-Something V2?",
+      "options": [
+        "L'architettura del modello è incompatibile con le clip e le dimensioni variabili del dataset",
+        "Le immagini sono troppo piccole, quindi le feature per frame perdono il dettaglio fine che ogni etichetta richiede",
+        "Ci sono troppe classi e un vettore di feature aggregato non riesce a separarne 174",
+        "Le etichette dipendono dalla direzione del movimento e l'average pooling, invariante all'ordine, non distingue la direzione"
+      ],
+      "correct": 3,
+      "explanation": "Le etichette di Something-Something sono letteralmente 'X si è mosso da sinistra a destra' contro 'X si è mosso da destra a sinistra'. I due casi sembrano identici in un singolo frame, e fare la media degli embedding dei frame è invariante all'ordine, quindi pool(f1, f2, ..., fT) == pool(fT, ..., f2, f1). Le etichette definite dal movimento richiedono un modello che presti attenzione all'ordine temporale."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cos'è il trucco dell'inflation di I3D?",
+      "options": [
+        "Un metodo per comprimere i video in modo che più clip entrino in ogni batch di addestramento su GPU",
+        "Uno scheduler del learning rate che gonfia il tasso durante le prime epoch di addestramento",
+        "Un modo per pre-addestrare su più immagini generando frame video extra da foto statiche",
+        "Copiare i kernel 2D pre-addestrati lungo un asse temporale, divisi per kernel_T, per inizializzare una CNN 3D"
+      ],
+      "correct": 3,
+      "explanation": "L'inflation avvia i modelli video 3D a partire da solidi pesi 2D di ImageNet. Un kernel 2D 3x3 diventa un kernel 3D 3x3x3 replicandolo lungo T con un riscalamento 1/kernel_T. Trasferisce direttamente nel modello video le feature di oggetti e texture apprese su ImageNet, ed è per questo che I3D è stato il primo modello 3D a battere seriamente le baseline 2D+pool."
+    },
+    {
+      "stage": "post",
+      "question": "Una convoluzione fattorizzata (2+1)D divide una convoluzione 3D in quali due operazioni?",
+      "options": [
+        "Una convoluzione spaziale 1x3x3 seguita da una convoluzione temporale 3x1x1, con BN+ReLU in mezzo",
+        "Due convoluzioni 3D, una con stride 1 e una con stride temporale e padding più grandi",
+        "Una convoluzione temporale seguita da una convoluzione depthwise, con una skip connection attorno a entrambe",
+        "Una convoluzione a gruppi sull'asse del tempo seguita da una convoluzione pointwise 1x1 sui canali"
+      ],
+      "correct": 0,
+      "explanation": "(2+1)D fattorizza il kernel 3x3x3 in (1x3x3) e poi (3x1x1). Le due convoluzioni hanno una non linearità in mezzo (BN+ReLU), che aumenta il potere espressivo per parametro. Su Kinetics, R(2+1)D-34 supera un R3D-34 equivalente con meno parametri — la non linearità aggiuntiva fa un lavoro reale."
+    },
+    {
+      "stage": "post",
+      "question": "In un transformer video, che cosa significa 'divided attention'?",
+      "options": [
+        "Un'attenzione che salta layer alterni, così solo metà dei blocchi presta attenzione ai token",
+        "Un'attenzione su una metà dei token scelta a caso e ricampionata a ogni blocco del transformer",
+        "Ogni blocco applica prima l'attenzione temporale tra i frame, poi l'attenzione spaziale dentro ogni frame",
+        "Un'attenzione applicata solo durante l'addestramento e sostituita da average pooling in inferenza"
+      ],
+      "correct": 2,
+      "explanation": "L'attenzione spazio-temporale congiunta completa costa O((T*H*W)^2), irrealizzabile per video lunghi. La divided attention (TimeSformer) alterna attenzione temporale e spaziale dentro ogni blocco, portando il costo a O(T^2 + (H*W)^2). Scambia una perdita teorica di espressività con un addestramento trattabile; in pratica la divided attention eguaglia o batte quella congiunta sulla maggior parte dei benchmark."
+    },
+    {
+      "stage": "post",
+      "question": "Il tuo modello su Kinetics-400 riporta il 76% di accuratezza per clip e l'82% per video. Che cosa ti dice il divario?",
+      "options": [
+        "Il test set è troppo piccolo, quindi l'accuratezza per video poggia su molti meno campioni di quella per clip",
+        "Il modello è rotto, perché l'accuratezza per video dovrebbe essere identica a quella per clip",
+        "Le predizioni per singola clip sono rumorose e la media di più clip per video stabilizza il risultato",
+        "L'accuratezza per clip è sempre inferiore a quella per video per definizione della metrica"
+      ],
+      "correct": 2,
+      "explanation": "L'accuratezza per clip valuta il modello su una singola finestra campionata; l'accuratezza per video fa la media delle predizioni su più finestre. Un divario di 6 punti significa che il modello è sensibile a quale finestra hai campionato. Colmare il divario significa che il modello ha generalizzato meglio sulla distribuzione temporale di ogni video — ed è ciò che vuoi in deployment. Riporta sempre entrambi i numeri."
+    }
+  ]
+}

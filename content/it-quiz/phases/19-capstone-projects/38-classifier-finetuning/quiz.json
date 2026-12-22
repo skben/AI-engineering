@@ -1,0 +1,78 @@
+{
+  "lesson": "phase-19/38-classifier-finetuning",
+  "title": "Classifier Fine-Tuning by Head Swap",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Prima di leggere: un modello linguistico pre-addestrato ha un body da 5M parametri e una head di output che proietta su un vocabolario da 30K. Vuoi un classificatore a 2 classi. Qual è la prima mossa più difendibile?",
+      "options": [
+        "Congelare la head e addestrare solo il body.",
+        "Scartare il body e addestrare da zero un nuovo transformer sul set etichettato da 800 esempi.",
+        "Tenere la head originale ma mascherare tutti i logit tranne due.",
+        "Sostituire solo la head con un layer lineare a 2 classi e decidere in seguito se addestrare il body."
+      ],
+      "correct": 3,
+      "explanation": "Il body è la parte costosa e codifica struttura utile appresa nel pre-addestramento. Sostituisci prima la head. Se congelare il body è una decisione separata, guidata dalla dimensione dei dati e dal drift di dominio."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la lezione usa il mean pooling pesato con l'attention mask invece di una semplice media lungo l'asse della sequenza?",
+      "options": [
+        "La media semplice ignora la dimensione del batch e fa la media su tutti gli esempi.",
+        "Il mean pooling richiede il masking per convenzione anche quando non ci sono posizioni di padding.",
+        "La media semplice non è matematicamente definita per gli output di un transformer con attenzione.",
+        "Le posizioni di padding aggiungono hidden state irrilevanti che diluiscono il vettore aggregato."
+      ],
+      "correct": 3,
+      "explanation": "I token di padding non portano segnale, ma il body produce comunque hidden state per essi. Senza masking, le posizioni di padding corrompono la rappresentazione aggregata, soprattutto sulle sequenze corte in un batch riempito fino all'esempio più lungo."
+    },
+    {
+      "stage": "check",
+      "question": "In `train_classifier`, l'optimizer è costruito con `[p for p in model.parameters() if p.requires_grad]`. Che cosa impone questo idioma?",
+      "options": [
+        "Ottimizza solo il sottoinsieme addestrabile, così head-only e full-FT condividono un unico percorso.",
+        "Dice a PyTorch di fare comunque autograd attraverso i parametri congelati, per il logging.",
+        "Ignora silenziosamente la head quando il body è congelato, per risparmiare memoria dell'optimizer.",
+        "È richiesto dal costruttore di Adam, che rifiuta del tutto i parametri congelati."
+      ],
+      "correct": 0,
+      "explanation": "L'optimizer aggiorna solo i parametri nella sua lista. Filtrando su `requires_grad`, la stessa funzione di addestramento funziona per entrambi i regimi; ciò che cambia è la chiamata di freeze, non il loop."
+    },
+    {
+      "stage": "check",
+      "question": "La precision è 0.9 e la recall è 0.6 sulla classe spam. Quanto vale l'F1?",
+      "options": [
+        "0.30",
+        "0.50",
+        "0.75",
+        "0.72"
+      ],
+      "correct": 3,
+      "explanation": "L'F1 è la media armonica di precision e recall: 2 * 0.9 * 0.6 / (0.9 + 0.6) = 1.08 / 1.5 = 0.72."
+    },
+    {
+      "stage": "post",
+      "question": "Riaddestri il modello con full fine-tuning allo stesso learning rate dell'addestramento head-only. L'F1 crolla a 0.55 da 0.90. Qual è la causa più probabile?",
+      "options": [
+        "PyTorch disattiva silenziosamente i gradienti durante il full fine-tuning.",
+        "I parametri del body richiedevano un learning rate più piccolo di quello della head.",
+        "La loss cross-entropy non è definita per problemi a due classi.",
+        "Adam è incompatibile con gli obiettivi di classificazione."
+      ],
+      "correct": 1,
+      "explanation": "Un body pre-addestrato di solito richiede un learning rate più piccolo di una head nuova. Un pattern comune sono due gruppi di parametri: LR alto sulla head, LR più basso sul body. Lo stesso LR per entrambi distrugge il segnale del pre-addestramento."
+    },
+    {
+      "stage": "post",
+      "question": "Il tuo team vuole fare il deploy del classificatore e chiede come registrare quale regime ha prodotto il checkpoint di produzione. Quale artefatto risponde a questa domanda in modo riproducibile?",
+      "options": [
+        "Il valore finale della loss, poiché la loss head-only è sempre più alta di quella full-FT.",
+        "Il conteggio `trainable` in `TrainReport`, che differisce di ordini di grandezza tra i regimi.",
+        "La confusion matrix, che identifica in modo univoco il regime.",
+        "La terna precision-recall-F1."
+      ],
+      "correct": 1,
+      "explanation": "`trainable` registra il numero di parametri che hanno ricevuto gradienti durante l'addestramento. Head-only ha circa `hidden * num_classes`; full FT ha l'intero modello. Quel numero è la traccia di audit."
+    }
+  ]
+}

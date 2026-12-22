@@ -1,0 +1,102 @@
+{
+  "lesson": "15-topic-modeling",
+  "title": "Topic Modeling — LDA and BERTopic",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Che cosa assume LDA su ogni documento?",
+      "options": [
+        "I documenti mescolano più topic; ogni topic è una distribuzione sulle parole",
+        "I documenti sono frasi singole tratte da un unico vocabolario condiviso",
+        "Ogni documento appartiene a esattamente un topic fissato prima dell'addestramento",
+        "I documenti sono generati indipendentemente da qualsiasi struttura di topic"
+      ],
+      "correct": 0,
+      "explanation": "Il modello generativo di LDA è a appartenenza mista: ogni documento ha una distribuzione di topic e ogni topic una distribuzione di parole."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa usa BERTopic per formare i cluster di topic?",
+      "options": [
+        "Embedding sentence-transformer, riduzione con UMAP, poi clustering HDBSCAN",
+        "Esegue BM25 seguito da k-means",
+        "Addestra end-to-end un LSTM che predice un'etichetta di topic per ogni documento",
+        "Una softmax diretta sul vocabolario, poi prende le parole principali per classe"
+      ],
+      "correct": 0,
+      "explanation": "BERTopic = embedding + UMAP + HDBSCAN, con TF-IDF basato sulle classi per le parole del topic."
+    },
+    {
+      "stage": "check",
+      "question": "Perché LDA di scikit-learn si aspetta conteggi grezzi (CountVectorizer) e non TF-IDF?",
+      "options": [
+        "L'implementazione Python di LDA non sa leggere matrici a valori float",
+        "Il modello di LDA è definito su conteggi interi; TF-IDF lo distorce",
+        "Limiti di memoria, perché le matrici TF-IDF sono più dense di quelle di conteggio",
+        "TF-IDF è troppo lento da calcolare su corpus di qualsiasi dimensione realistica"
+      ],
+      "correct": 1,
+      "explanation": "La verosimiglianza di LDA presuppone conteggi; fornire valori TF-IDF viola l'assunzione del modello."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa significa l'etichetta -1 di HDBSCAN in un output di BERTopic?",
+      "options": [
+        "Documenti outlier che il clustering non ha saputo assegnare con confidenza",
+        "Un cluster di stopword formato dalle parole funzionali più comuni",
+        "Una categoria riservata ai documenti segnalati come spam",
+        "Il topic principale, primo in classifica per numero di documenti"
+      ],
+      "correct": 0,
+      "explanation": "HDBSCAN marca con -1 i punti non assegnati a un cluster; in BERTopic sono i documenti che non rientrano in alcun topic."
+    },
+    {
+      "stage": "check",
+      "question": "Quale metrica di coerenza è lo standard più comune per valutare i topic model?",
+      "options": [
+        "BLEU tra le parole principali del topic e una lista di riferimento",
+        "La coerenza c_v su finestre scorrevoli delle parole principali",
+        "L'accuratezza rispetto a categorie etichettate dei documenti",
+        "Solo la perplexity, su un insieme di documenti di controllo"
+      ],
+      "correct": 1,
+      "explanation": "La coerenza c_v (Röder et al., 2015) è la metrica automatica canonica di coerenza dei topic."
+    },
+    {
+      "stage": "post",
+      "question": "Quando LDA è di solito più adatto di BERTopic?",
+      "options": [
+        "Quando gli embedding sono rumorosi perché il corpus ha poco testo pulito",
+        "Quando serve in output esattamente un'etichetta di topic rigida per documento",
+        "Con documenti lunghi, dove l'appartenenza mista aiuta e gli embedding troncano",
+        "Su tweet brevi, dove ogni testo ha abbastanza parole da contare bene"
+      ],
+      "correct": 2,
+      "explanation": "I documenti lunghi traggono vantaggio dal modello a appartenenza mista di LDA; gli encoder BERT troncano gli input."
+    },
+    {
+      "stage": "post",
+      "question": "Perché BERTopic di solito vince sui testi brevi (tweet, titoli)?",
+      "options": [
+        "I testi brevi hanno meno topic, quindi il clustering richiede meno dati",
+        "È più veloce, perché salta l'addestramento del modello sui documenti",
+        "Supporta più lingue del vocabolario di conteggi di LDA",
+        "Gli embedding catturano il significato dove i conteggi di parole sono troppo sparsi"
+      ],
+      "correct": 3,
+      "explanation": "Gli embedding BERT offrono similarità semantica per i testi brevi, dove le statistiche di sovrapposizione di parole falliscono."
+    },
+    {
+      "stage": "post",
+      "question": "Qual è una modalità di fallimento comune di LDA per cui conviene monitorare i topic?",
+      "options": [
+        "Topic assegnati a troppo pochi documenti del corpus",
+        "Topic che corrispondono perfettamente alle categorie etichettate",
+        "Topic spazzatura che assorbono stopword o termini molto frequenti",
+        "Miscele documento-topic che sommano a 1 su tutti i topic"
+      ],
+      "correct": 2,
+      "explanation": "LDA può creare topic spazzatura che assorbono le stopword; min_df/max_df più stretti e il filtraggio delle stopword li attenuano."
+    }
+  ]
+}

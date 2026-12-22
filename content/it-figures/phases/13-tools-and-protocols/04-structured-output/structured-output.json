@@ -1,0 +1,23 @@
+{
+  "three failure modes, two enforcement points": "tre modi di fallire, due punti di controllo",
+  "prompt-for-JSON (no strict mode)": "prompt per JSON (senza strict mode)",
+  "generate freely": "genera liberamente",
+  "parse JSON": "parsa il JSON",
+  "validate against schema": "valida rispetto allo schema",
+  "FAIL 1: parse error": "FALLIMENTO 1: errore di parsing",
+  "FAIL 2: schema violation": "FALLIMENTO 2: schema violato",
+  "SUCCESS: typed payload": "SUCCESSO: payload tipizzato",
+  "retry on failure (max 3x)": "riprova se fallisce (max 3x)",
+  "expensive but necessary without strict mode": "costoso ma necessario senza strict mode",
+  "strict mode / constrained decoding": "strict mode / decoding vincolato",
+  "decode with schema-aware logit mask": "decode con maschera di logit basata sullo schema",
+  "grammar FSM rejects invalid next-tokens": "la FSM della grammatica scarta i next token non validi",
+  "output parses (always)": "l'output si parsa (sempre)",
+  "output validates (always)": "l'output è valido (sempre)",
+  "REFUSAL: typed reason": "RIFIUTO: motivo tipizzato",
+  "OpenAI     : response_format strict:true": "OpenAI     : response_format strict:true",
+  "Anthropic  : input_schema on tool_use": "Anthropic  : input_schema su tool_use",
+  "Gemini     : responseSchema + grammar": "Gemini     : responseSchema + grammar",
+  "Open       : outlines / guidance / lm-format-enforcer": "Open       : outlines / guidance / lm-format-enforcer",
+  "under strict, only the refusal branch stays; the retry loop collapses.": "con strict resta solo il ramo del rifiuto; il ciclo di retry sparisce."
+}

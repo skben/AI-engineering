@@ -1,0 +1,90 @@
+{
+  "lesson": "35-initialization-scripts",
+  "title": "Initialization Scripts for Agents",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa elimina uno script di init?",
+      "options": [
+        "I token di autenticazione che scadono a metà di una lunga sessione dell'agent",
+        "I rate limit del provider che rallentano l'agent quando fa troppe chiamate",
+        "La latenza dell'inferenza, perché lo script mette su disco in cache ogni risposta del modello",
+        "La tassa di setup per sessione: sondare il runtime ed elencare il repo ogni volta"
+      ],
+      "correct": 3,
+      "explanation": "Lo script paga la tassa una volta sola e scrive le risposte in init_report.json, che l'agent legge."
+    },
+    {
+      "stage": "pre",
+      "question": "Qual è il contratto di fallimento dello script di init?",
+      "options": [
+        "Fallire in modo rumoroso, veloce e in un solo punto; rifiutare di partire su un workbench rotto",
+        "Riuscire sempre, anche se manca un prerequisito, e registrare un avviso",
+        "Riprovare all'infinito finché ogni sonda dei prerequisiti passa, poi avviare l'agent",
+        "Fallire in modo morbido e continuare, segnalando dopo l'esecuzione ogni parte rotta del workbench"
+      ],
+      "correct": 0,
+      "explanation": "Il punto è proprio rifiutare di partire quando il workbench è rotto; un fallback silenzioso vanifica lo scopo."
+    },
+    {
+      "stage": "check",
+      "question": "Quale NON è una delle sonde elencate dalla lezione?",
+      "options": [
+        "Temperature di campionamento token per token",
+        "Risolvibilità del comando di test",
+        "Disponibilità delle dipendenze",
+        "Versioni del runtime"
+      ],
+      "correct": 0,
+      "explanation": "Le sonde includono versioni del runtime, dipendenze, comando di test, percorsi, variabili d'ambiente, freschezza dello stato, ultimo commit noto come buono."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la lezione dice che l'init deve essere idempotente?",
+      "options": [
+        "È richiesto da JSON Schema, che rifiuta qualsiasi script non idempotente",
+        "L'idempotenza fa risparmiare, perché una seconda esecuzione salta ogni chiamata a pagamento al modello",
+        "Una seconda esecuzione non fa nulla tranne aggiornare un timestamp, quindi CI, hook e slash command possono chiamarlo",
+        "Soddisfa SOC 2"
+      ],
+      "correct": 2,
+      "explanation": "L'idempotenza rende sicuro chiamare l'init da molti punti di ingresso (hook, CI, slash command)."
+    },
+    {
+      "stage": "check",
+      "question": "Cos'è l'ancoraggio all'ultimo commit noto come buono (last-known-good)?",
+      "options": [
+        "Il primo commit del repo, usato come base fissa per ogni diff successivo",
+        "Confrontare HEAD con un file LKG; rifiutare di partire se il diff supera un budget senza approvazione",
+        "Il commit più recente del team lead, trattato come base fidata per i diff",
+        "Il merge base di HEAD e main, ricalcolato a ogni esecuzione dello script di init"
+      ],
+      "correct": 1,
+      "explanation": "AI Code Review di Cloudflare delimita i revisori rispetto all'LKG per evitare che la deriva si accumuli tra le sessioni."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa fa il pattern del lock file con TTL?",
+      "options": [
+        "Scrive prereqs.lock dopo una sonda riuscita; le esecuzioni entro 24 ore saltano le sonde costose se l'hash del manifest corrisponde",
+        "Blocca il repo alle modifiche mentre lo script di init gira e lo sblocca quando ogni sonda passa",
+        "Disattiva le esecuzioni CI per 24 ore ogni volta che lo script di init trova un lock file obsoleto sull'host di build",
+        "Blocca ogni scrittura sul repo per 24 ore dopo che una qualsiasi sonda fallisce, finché un umano non lo sblocca"
+      ],
+      "correct": 0,
+      "explanation": "Stessa forma delle cache a livelli di Docker: sonda idempotente più hash del contenuto significa skip."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa non dovrebbe MAI comparire nel percorso critico dell'init?",
+      "options": [
+        "Chiamate di rete, chiamate a LLM, controlli di licenza; le sonde sono deterministiche e durano meno di 3 secondi",
+        "La lettura del lockfile; lo script non deve mai fidarsi di una sonda in cache",
+        "Letture del filesystem locale; l'accesso al disco rende lo script lento e instabile",
+        "La lettura di variabili d'ambiente, perché lo script di init non dovrebbe dipendere dall'ambiente del chiamante"
+      ],
+      "correct": 0,
+      "explanation": "Una sonda che chiama un LLM è un workflow, non una sonda; mantieni l'init deterministico."
+    }
+  ]
+}

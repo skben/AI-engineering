@@ -1,0 +1,78 @@
+{
+  "lesson": "32-program-anatomy-elf-from-scratch",
+  "title": "Program Anatomy: An ELF Reader From Scratch",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quale regola si applica a ogni target di analisi nelle lezioni da 32 a 36?",
+      "options": [
+        "Il target è un programma che hai scritto e compilato tu",
+        "Il target è un programma con una source map pubblicata",
+        "Il target è un programma più piccolo di un megabyte",
+        "Il target è qualsiasi programma installato sul tuo computer"
+      ],
+      "correct": 0,
+      "explanation": "Il percorso analizza solo codice di tua proprietà. Questo mantiene ogni lezione entro le regole di autorizzazione di 17 U.S.C. 1201(f), della Direttiva 2009/24/CE, di Sega e di Connectix."
+    },
+    {
+      "stage": "check",
+      "question": "Un simbolo in un oggetto rilocabile ha st_value 0x10 e st_shndx 2, e la sezione 2 ha sh_offset 0x40 e sh_addr 0. Dove si trovano i suoi byte nel file?",
+      "options": [
+        "All'offset di file 0x50, l'offset della sezione più il valore",
+        "All'offset di file 0x42, l'indice della sezione più il valore",
+        "All'offset di file 0x10, perché st_value è un offset di file",
+        "All'offset di file 0x40, l'inizio della sua sezione"
+      ],
+      "correct": 0,
+      "explanation": "In un oggetto st_value è un offset all'interno della sezione del simbolo. L'offset nel file è sh_offset + st_value - sh_addr, qui 0x40 + 0x10 - 0 = 0x50."
+    },
+    {
+      "stage": "check",
+      "question": "Un record in .rela.text riporta offset 0x36, R_X86_64_PC32, .rodata+0x10, e l'istruzione lea che contiene il campo termina a 0x3a. Dove punta la lea dopo il linking?",
+      "options": [
+        "A .rodata+0x36, l'offset del campo",
+        "A .rodata+0x10, l'addendo indica la destinazione",
+        "A .text+0x10, le rilocazioni puntano sempre dentro la sezione patchata",
+        "A .rodata+0x14, perché S + A - P viene sommato alla fine dell'istruzione"
+      ],
+      "correct": 3,
+      "explanation": "Il processore somma il valore memorizzato a 0x3a. Il valore memorizzato è S + A - P con P = 0x36, quindi il risultato è .rodata + 0x10 + 4 = .rodata + 0x14."
+    },
+    {
+      "stage": "check",
+      "question": "Quale struttura legge il loader ELF per mappare un eseguibile in memoria?",
+      "options": [
+        "La string table, trovata tramite e_shstrndx",
+        "La program header table, trovata tramite e_phoff",
+        "La symbol table, trovata tramite .symtab",
+        "La section header table, trovata tramite e_shoff"
+      ],
+      "correct": 1,
+      "explanation": "I program header sono la vista di esecuzione. Un eseguibile strippato può non avere affatto una section header table e girare comunque."
+    },
+    {
+      "stage": "post",
+      "question": "Come trova un lettore Mach-O la lunghezza di una funzione a partire da una voce nlist_64?",
+      "options": [
+        "Legge il campo n_desc, che memorizza la dimensione della funzione in byte",
+        "Prende l'indirizzo del simbolo successivo nella stessa sezione meno questo",
+        "Legge la dimensione dal record section_64 che contiene il simbolo",
+        "Legge la dimensione dal comando LC_SYMTAB, un campo per ogni simbolo"
+      ],
+      "correct": 1,
+      "explanation": "nlist_64 ha n_strx, n_type, n_sect, n_desc e n_value, e nessun campo di dimensione. Lo st_size di ELF non ha un equivalente Mach-O in un file oggetto."
+    },
+    {
+      "stage": "post",
+      "question": "Perché i test della lezione confrontano il lettore con il testo catturato di llvm-objdump invece di eseguire lo strumento?",
+      "options": [
+        "Perché il testo catturato si analizza più in fretta che eseguire lo strumento in ogni test",
+        "Perché llvm-objdump non può leggere oggetti rilocabili senza un sysroot Linux",
+        "Perché il confronto gira su qualsiasi macchina e l'oracolo non può derivare",
+        "Perché il corso vieta ogni strumento esterno, compreso il compilatore"
+      ],
+      "correct": 2,
+      "explanation": "La fixture contiene l'output dello strumento di una versione nota. I test non richiedono alcuno strumento installato, e una release successiva dello strumento non può cambiare ciò con cui il lettore viene confrontato."
+    }
+  ]
+}

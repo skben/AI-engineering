@@ -1,0 +1,3 @@
+{
+  "re-36-prove-equal": "Le celle e i byte blu coincidono con l'originale. L'ambra marca una cella o un byte che differisce. La colonna tratteggiata è il campo di rilocazione, azzerato su entrambi i lati prima del confronto. La riga delle costanti contiene le cinque voci di tabella a cui punta la rilocazione. Il verdetto conta celle, byte non mascherati e voci di tabella."
+}

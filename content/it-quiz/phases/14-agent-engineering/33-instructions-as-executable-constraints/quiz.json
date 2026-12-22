@@ -1,0 +1,90 @@
+{
+  "lesson": "33-instructions-as-executable-constraints",
+  "title": "Agent Instructions as Executable Constraints",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è la differenza tra una regola aspirazionale e una regola operativa?",
+      "options": [
+        "Le regole aspirazionali richiedono l'approvazione di un manager prima che l'agent possa seguirne una qualsiasi",
+        "Le regole aspirazionali non hanno controlli («sii cauto»); le regole operative portano un controllo che il workbench può eseguire",
+        "Le regole aspirazionali sono funzioni a pagamento del workbench; quelle operative sono gratuite e open source",
+        "Le regole operative sono più lunghe, perché elencano ogni file e ogni comando nei minimi dettagli"
+      ],
+      "correct": 1,
+      "explanation": "Le regole operative sono verificabili; quelle aspirazionali sono desideri."
+    },
+    {
+      "stage": "pre",
+      "question": "Con quali cinque categorie la lezione copre la maggior parte delle regole?",
+      "options": [
+        "Plan, act, reflect, refine, ship, come passi di un ciclo dell'agent",
+        "Read, write, exec, fork, exit, come system call di un processo",
+        "Low, medium, high, critical, fatal, come livelli di gravità di una regola",
+        "Avvio, divieti, definition of done, incertezza, approvazione"
+      ],
+      "correct": 3,
+      "explanation": "Le cinque sono avvio, divieti, definition of done, gestione dell'incertezza e limiti di approvazione."
+    },
+    {
+      "stage": "check",
+      "question": "Quale tag di gravità ferma l'esecuzione e richiede un override dell'operatore?",
+      "options": [
+        "soft",
+        "warn",
+        "block",
+        "info"
+      ],
+      "correct": 2,
+      "explanation": "block è il fallimento duro; warn annota; info riporta."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la lezione consiglia di assegnare la gravità nel momento in cui si scrive la regola?",
+      "options": [
+        "I linter lo richiedono e rifiutano qualsiasi file di regole privo di un campo di gravità impostato",
+        "I team indeboliscono la gravità sotto la pressione delle scadenze; scriverla subito costringe a calibrarla",
+        "Sta meglio in markdown, e questo rende più facile scorrere a colpo d'occhio i file di regole lunghi",
+        "Risparmia token, perché le regole con tag vengono compresse prima che il modello le legga"
+      ],
+      "correct": 1,
+      "explanation": "La calibrazione della gravità deve essere deliberata, non aggiunta a posteriori sotto pressione."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa fa il pattern markdown come sorgente, JSON come cache?",
+      "options": [
+        "Sostituisce il markdown con il JSON, così il file markdown viene eliminato dopo il primo commit riuscito",
+        "Cifra le regole nel file markdown e conserva la chiave di decifrazione nel file di cache JSON",
+        "Disattiva la revisione del file markdown una volta che la cache JSON viene rigenerata a ogni merge request",
+        "agent-rules.md è scritto a mano; agent-rules.lock.json è una cache per il percorso critico ricostruita da un hook pre-commit"
+      ],
+      "correct": 3,
+      "explanation": "Il markdown resta rivedibile; il parsing JSON resta fuori dal percorso critico."
+    },
+    {
+      "stage": "post",
+      "question": "Cos'è la scadenza delle regole come funzione di forzatura?",
+      "options": [
+        "Le regole più vecchie di 24 ore falliscono in modo chiuso e bloccano ogni azione dell'agent finché non vengono rinnovate",
+        "Ogni regola ha un expires_at (predefinito 90 giorni); le regole mai attivate vanno in revisione trimestrale",
+        "Le regole scadono automaticamente con un timer e dopo non serve alcuna revisione umana",
+        "Le regole scadono quando la cache è piena, e le più vecchie vengono espulse per prime"
+      ],
+      "correct": 1,
+      "explanation": "I dati di Cloudflare mostravano che gli insiemi con scadenza restavano sotto le 30 regole; quelli senza arrivavano a oltre 80 inutilizzate."
+    },
+    {
+      "stage": "post",
+      "question": "Che relazione c'è tra regole e guardrail dei framework?",
+      "options": [
+        "Le regole sostituiscono i guardrail una volta che l'agent è in deploy",
+        "Ne basta uno solo, quindi i team dovrebbero scegliere quello più economico da mantenere",
+        "I guardrail applicano le regole a runtime; l'insieme di regole è il contratto leggibile che implementano",
+        "I guardrail sono un'alternativa alle regole"
+      ],
+      "correct": 2,
+      "explanation": "Servono entrambi: il runtime intercetta le violazioni; l'insieme di regole dimostra che il runtime fa la cosa giusta."
+    }
+  ]
+}

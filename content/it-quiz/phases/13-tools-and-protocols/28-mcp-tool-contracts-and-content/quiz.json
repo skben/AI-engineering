@@ -1,0 +1,78 @@
+{
+  "lesson": "28-mcp-tool-contracts-and-content",
+  "title": "MCP Tool Contracts and Content",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Uno strumento pubblica un outputSchema di tipo array. Quale valore di structuredContent è valido?",
+      "options": [
+        "Qualsiasi valore JSON, perché outputSchema è solo documentazione indicativa",
+        "Solo un oggetto, perché i risultati strutturati di MCP sono solo oggetti",
+        "Un array i cui elementi soddisfano lo schema pubblicato",
+        "Un blocco di testo senza structuredContent"
+      ],
+      "correct": 2,
+      "explanation": "structuredContent può essere qualsiasi valore JSON, compreso un array, ma deve essere conforme a outputSchema quando lo strumento ne pubblica uno."
+    },
+    {
+      "stage": "check",
+      "question": "Un risultato di tools/list contiene nextCursor come stringa vuota. Cosa dovrebbe fare il client?",
+      "options": [
+        "Trattare la stringa vuota come fine della paginazione e smettere di fare richieste",
+        "Inviare un'altra richiesta di lista con esattamente la stringa vuota come cursore",
+        "Sostituirla con il cursore zero e richiedere di nuovo la prima pagina",
+        "Decodificarla come base64 per scoprire il numero della pagina successiva da richiedere"
+      ],
+      "correct": 1,
+      "explanation": "I valori dei cursori sono opachi. Una stringa vuota è un cursore valido e non nullo e va rispedita esattamente così com'è."
+    },
+    {
+      "stage": "check",
+      "question": "Quale parametro dovrebbe essere rifiutato da una policy di deployment rigorosa quando è marcato con x-mcp-header?",
+      "options": [
+        "Un campo stringa token replicato come Token",
+        "Un campo intero shard replicato come Shard",
+        "Un campo stringa region replicato come Region",
+        "Un campo booleano dry_run replicato come Dry-Run"
+      ],
+      "correct": 0,
+      "explanation": "Il protocollo sconsiglia di replicare valori sensibili. Una policy di ammissione rigorosa lato client dovrebbe rifiutare i campi token, password, secret, credential e PII."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è la differenza principale tra un blocco resource_link e un blocco embedded resource?",
+      "options": [
+        "Un resource link punta a dati recuperati più tardi; una embedded resource li porta subito",
+        "Un resource link è autorizzato automaticamente per sempre, mentre uno incorporato scade",
+        "Una embedded resource deve comparire anche in resources/list, mentre un link può non comparire",
+        "Solo i resource link possono includere un URI, mentre le embedded resource non possono indicarne uno"
+      ],
+      "correct": 0,
+      "explanation": "Un link rimanda il recupero e richiede autorizzazione quando viene seguito. Una embedded resource inserisce i dati nel risultato corrente."
+    },
+    {
+      "stage": "post",
+      "question": "Come dovrebbe gestire un client un singolo descrittore di strumento malformato in una pagina di tools/list?",
+      "options": [
+        "Rifiutare quello strumento continuando a valutare gli strumenti non correlati",
+        "Riparare il descrittore in silenzio",
+        "Esporlo ma aggiungere un avviso al prompt del modello",
+        "Trattare ogni esecuzione di strumento come una notifica JSON-RPC"
+      ],
+      "correct": 0,
+      "explanation": "L'ammissione dei descrittori avviene per singolo strumento. Una definizione malformata va esclusa senza rendere indisponibili gli strumenti validi."
+    },
+    {
+      "stage": "post",
+      "question": "Quale fallimento appartiene a un errore JSON-RPC anziché a un risultato di strumento con isError true?",
+      "options": [
+        "Una fonte di report è temporaneamente non disponibile",
+        "Un'API a valle restituisce un errore azionabile specifico dello strumento",
+        "Una regola di business rifiuta una data richiesta",
+        "Il nome dello strumento richiesto non esiste"
+      ],
+      "correct": 3,
+      "explanation": "Uno strumento sconosciuto impedisce il dispatch del protocollo e appartiene a un errore JSON-RPC. I fallimenti di esecuzione su cui un modello può agire usano isError true."
+    }
+  ]
+}

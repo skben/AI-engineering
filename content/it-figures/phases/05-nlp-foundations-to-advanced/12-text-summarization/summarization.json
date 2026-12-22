@@ -1,0 +1,22 @@
+{
+  "extractive (TextRank)": "estrattivo (TextRank)",
+  "s1": "s1",
+  "s2": "s2",
+  "s3": "s3",
+  "s4": "s4",
+  "s5": "s5",
+  "s6": "s6",
+  "PageRank picks most connected sentences": "PageRank sceglie le frasi più connesse",
+  "verbatim. never hallucinates.": "testuale. non allucina mai.",
+  "risk: misses distributed content.": "rischio: perde il contenuto diffuso.",
+  "abstractive (BART / T5 / Pegasus)": "astrattivo (BART / T5 / Pegasus)",
+  "article (500-2000 tokens)": "articolo (500-2000 token)",
+  "tokens in": "token in ingresso",
+  "transformer enc-dec": "transformer enc-dec",
+  "cross-attention": "cross-attention",
+  "new text (60-200 tok)": "nuovo testo (60-200 tok)",
+  "generates new tokens, not selects": "genera nuovi token, non seleziona",
+  "fluent, compressive.": "fluido, compresso.",
+  "risk: hallucinated entities,": "rischio: entità allucinate,",
+  "flipped polarity, wrong numbers.": "polarità invertita, numeri errati."
+}

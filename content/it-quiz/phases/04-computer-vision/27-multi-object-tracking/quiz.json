@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa fa l'algoritmo ungherese nel tracking-by-detection?",
+      "options": [
+        "Addestra il detector su coppie di track e rilevamenti abbinati a ogni frame",
+        "Predice le traiettorie future di ogni track a partire dalle sue posizioni recenti del box",
+        "Filtra i rilevamenti a bassa confidenza prima che arrivino al filtro di Kalman",
+        "Risolve un'assegnazione uno-a-uno a costo minimo tra track e rilevamenti"
+      ],
+      "correct": 3,
+      "explanation": "Ogni frame del tracking-by-detection risolve un problema di assegnazione: M track, N rilevamenti, trovare il miglior abbinamento uno-a-uno. L'algoritmo ungherese è l'algoritmo polinomiale ottimo per questo. Il costo di solito è 1 - IoU (maggiore sovrapposizione = costo minore). scipy.optimize.linear_sum_assignment è l'implementazione standard. SORT, DeepSORT, ByteTrack, BoT-SORT lo usano tutti."
+    },
+    {
+      "stage": "pre",
+      "question": "Qual è il contributo distintivo di ByteTrack?",
+      "options": [
+        "Un nuovo backbone con attenzione deformabile progettato per scene affollate di pedoni",
+        "Un embedding di aspetto che re-identifica una persona dopo una lunga occlusione dalla vista",
+        "Un nuovo filtro di Kalman il cui stato traccia anche le variazioni di proporzioni e dimensioni del box",
+        "Un secondo passaggio di associazione che abbina le track rimaste ai rilevamenti a bassa confidenza"
+      ],
+      "correct": 3,
+      "explanation": "La maggior parte dei tracker scarta i rilevamenti sotto una soglia di confidenza (~0.5). ByteTrack li tiene e lancia un secondo passaggio ungherese per provare ad abbinarli alle track che non hanno trovato corrispondenza con alcun rilevamento ad alta confidenza. Questo recupera le brevi occlusioni e gli incroci, migliorando sensibilmente l'IDF1 su MOT17 senza alcuna feature di aspetto appresa. La sua semplicità lo rende il default in Ultralytics e Roboflow Supervision."
+    },
+    {
+      "stage": "post",
+      "question": "Come fa il tracker basato su memoria di SAM 2 a evitare un'associazione esplicita in stile ungherese?",
+      "options": [
+        "Memorizza le feature di ogni istanza in una memory bank e vi applica la cross-attention a ogni frame",
+        "Esegue internamente SORT sui centroidi delle maschere del frame precedente per collegare le istanze",
+        "Usa un filtro di Kalman sul centroide di ogni maschera per predirne la posizione al frame successivo",
+        "Richiede ID etichettati a mano per frame, quindi l'utente deve marcare ogni istanza ogni volta"
+      ],
+      "correct": 0,
+      "explanation": "SAM 2 sostituisce il ciclo rileva-poi-associa con un segmentatore condizionato dalla memoria. La memory bank contiene le feature dell'istanza dai frame precedenti. A ogni nuovo frame, il decoder applica la cross-attention tra le feature del nuovo frame e la memoria, e la maschera risultante è la stessa istanza, senza alcun passaggio di assegnazione esterno. Questo gestisce bene le occlusioni lunghe, perché la memoria resta anche quando l'istanza scompare per molti frame."
+    },
+    {
+      "stage": "post",
+      "question": "Per un video di sorveglianza in cui mantenere coerente l'ID di ogni persona è il requisito principale, quale metrica dovresti riportare?",
+      "options": [
+        "IDF1, la media armonica di precisione e recall degli ID, che misura la conservazione dell'identità",
+        "L'accuratezza top-1",
+        "MOTA, che combina mancati rilevamenti, falsi positivi e scambi di ID in un unico punteggio",
+        "FID, la distanza di Fréchet tra le statistiche delle feature di frame reali e generati"
+      ],
+      "correct": 0,
+      "explanation": "MOTA mescola errori di rilevamento e di associazione, quindi un tracker con molti falsi positivi può nascondere i propri fallimenti sugli ID. IDF1 è pensato per la domanda \"chi è chi nel tempo\": abbina globalmente le track predette a quelle di riferimento su tutto il video e calcola l'F1 sulle etichette di identità. Per sorveglianza e analisi della folla, IDF1 è la metrica da riportare; HOTA è lo standard accademico più ampio."
+    },
+    {
+      "stage": "post",
+      "question": "SAM 3.1 Object Multiplex (marzo 2026) introduce una memoria condivisa tra molte istanze tracciate. Cosa rende possibile?",
+      "options": [
+        "Un tracking multi-oggetto efficiente: un'unica memoria condivisa sostituisce N bank separate per istanza",
+        "Un nuovo obiettivo di addestramento che insegna al tracker a predire ogni maschera futura",
+        "Una minore accuratezza, perché condividere un'unica memoria tra le istanze ne fonde le identità",
+        "Un'inferenza solo cloud, perché la memoria condivisa richiede più RAM di quella di qualsiasi dispositivo edge"
+      ],
+      "correct": 0,
+      "explanation": "Prima di Multiplex, SAM 2 / SAM 3 tracciavano ogni oggetto con una propria memory bank; il costo cresceva linearmente con il numero di istanze. Multiplex (marzo 2026) introduce un'unica memoria condivisa con query token per istanza che recuperano le feature specifiche di ciascuna. Il tracking di molti oggetti (folle, traffico, operatori di magazzino) diventa efficiente per la prima volta con un tracker basato su memoria."
+    }
+  ]
+}

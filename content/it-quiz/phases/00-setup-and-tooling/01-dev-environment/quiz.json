@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché i progetti di AI hanno bisogno di un ambiente virtuale separato?",
+      "options": [
+        "Python richiede gli ambienti virtuali per importare i pacchetti",
+        "Isolano le dipendenze, così i diversi progetti non entrano in conflitto",
+        "Gli ambienti virtuali fanno girare il codice più velocemente",
+        "Gli ambienti virtuali danno accesso alla GPU"
+      ],
+      "correct": 1,
+      "explanation": "Gli ambienti virtuali isolano le versioni dei pacchetti per ogni progetto. Senza di loro, aggiornare PyTorch per un progetto può rompere un altro progetto che dipende da una versione più vecchia."
+    },
+    {
+      "stage": "pre",
+      "question": "Che cosa offre CUDA per i carichi di lavoro di AI?",
+      "options": [
+        "Un framework web per il deploy dei modelli dietro un'API",
+        "Un gestore di pacchetti Python che installa librerie di ML",
+        "Una piattaforma per il calcolo matriciale parallelo sulle GPU NVIDIA",
+        "Un runtime per container che impacchetta i modelli per servirli"
+      ],
+      "correct": 2,
+      "explanation": "CUDA è la piattaforma di calcolo parallelo di NVIDIA. Ti permette di eseguire operazioni matriciali su migliaia di core GPU contemporaneamente. PyTorch e TensorFlow la usano dietro le quinte."
+    },
+    {
+      "stage": "post",
+      "question": "Nello stack dell'ambiente a quattro livelli, quale livello va installato per primo?",
+      "options": [
+        "Runtime dei linguaggi (Python, Node.js)",
+        "Fondamenta di sistema (OS, shell, driver GPU)",
+        "Gestori di pacchetti (pip, npm, cargo)",
+        "Librerie AI/ML (PyTorch, JAX)"
+      ],
+      "correct": 1,
+      "explanation": "Si installa dal basso verso l'alto: prima le fondamenta di sistema (OS, driver), poi i gestori di pacchetti, poi i runtime dei linguaggi, infine le librerie di AI. Ogni livello dipende da quello sottostante."
+    },
+    {
+      "stage": "post",
+      "question": "A cosa serve uv in un progetto di AI in Python?",
+      "options": [
+        "Un monitor della GPU che mostra la memoria usata da ogni processo",
+        "Un installer e resolver di pacchetti Python molto veloce",
+        "Una libreria per visualizzare i grafi delle reti neurali",
+        "Un compilatore CUDA che costruisce kernel GPU personalizzati"
+      ],
+      "correct": 1,
+      "explanation": "uv è un installer di pacchetti Python veloce, scritto in Rust. Sostituisce pip con una risoluzione e un'installazione delle dipendenze molto più rapide, spesso da 10 a 100 volte."
+    },
+    {
+      "stage": "post",
+      "question": "Come verifichi che PyTorch possa accedere alla tua GPU?",
+      "options": [
+        "python -c 'import gpu'",
+        "import torch; print(torch.cuda.is_available())",
+        "import torch; print(torch.__version__)",
+        "nvidia-smi --query-gpu=name --format=csv"
+      ],
+      "correct": 1,
+      "explanation": "torch.cuda.is_available() restituisce True se PyTorch può accedere alle GPU CUDA. Su Apple Silicon usa torch.backends.mps.is_available() per Metal Performance Shaders."
+    }
+  ]
+}

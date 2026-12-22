@@ -1,0 +1,78 @@
+{
+  "lesson": "21-ab-testing-llm-features",
+  "title": "A/B Testing LLM Features — GrowthBook, Statsig, and the Vibes Problem",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è la distinzione precisa tra eval e A/B test nella lezione?",
+      "options": [
+        "Servono solo gli A/B test, perché il traffico reale randomizzato espone ogni fallimento che le eval trovano",
+        "Le eval sono rivolte agli utenti con traffico reale randomizzato, mentre gli A/B test sono insiemi etichettati offline",
+        "Le eval chiedono \"il modello sa fare il lavoro?\" offline; gli A/B test chiedono \"agli utenti importa?\" sul traffico reale",
+        "Sono intercambiabili, perché entrambi misurano se il modello fa il lavoro per gli utenti"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Cosa fa CUPED per un esperimento?",
+      "options": [
+        "Disabilita la correzione per confronti multipli, così molte metriche possono essere lette con un unico livello alpha",
+        "Toglie per regressione la varianza del periodo precedente prima di confrontare il periodo successivo, riducendo spesso la varianza del 30-70%",
+        "Aumenta la dimensione del campione portando più utenti dal periodo precedente in ciascun braccio del test",
+        "Sostituisce del tutto il testing sequenziale, così gli esperimenti girano fino a un orizzonte fisso senza sbirciare"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Perché servono correzioni per confronti multipli (Bonferroni o Benjamini-Hochberg) quando si eseguono molti A/B?",
+      "options": [
+        "Accelerano gli esperimenti lasciando che ogni braccio si fermi appena il suo p-value scende sotto 0.05",
+        "Servono solo per i test sequenziali, dove il continuo sbirciare gonfia il tasso di errore",
+        "Sono richieste dal GDPR ogni volta che gli esperimenti assegnano gli utenti a più di due varianti",
+        "20 test al 95% di confidenza producono un falso positivo per puro caso; le correzioni controllano FWER o FDR"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Cosa rileva l'SRM (sample ratio mismatch)?",
+      "options": [
+        "Prestazioni lente del tokenizer che falsano la latenza di una variante rispetto all'altro braccio",
+        "Perdite di PII, con identificatori utente nei log di assegnazione di uno dei due bracci dell'esperimento",
+        "Un bug di assegnazione per cui la suddivisione effettiva diverge da quella prevista (ad es. 47/53 invece di 50/50)",
+        "Memory leak nella piattaforma di sperimentazione che fanno crescere l'heap in diversi giorni di runtime"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché il non-determinismo degli LLM richiede di aggiungere un margine alla dimensione del campione?",
+      "options": [
+        "Il non-determinismo riduce i campioni necessari, perché output più rumorosi rendono ogni prova più informativa",
+        "Viola le ipotesi IID, quindi la dimensione effettiva del campione cala; moltiplica la dimensione richiesta per circa 1.3-1.5x",
+        "È irrilevante per i calcoli di potenza, dato che la varianza è la stessa del codice deterministico",
+        "Conta solo offline, dove le eval ripetono i prompt, e non per il traffico reale randomizzato"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Come mette a confronto la lezione Statsig e GrowthBook?",
+      "options": [
+        "GrowthBook è closed source e con licenza per postazione, mentre Statsig è l'opzione open source con licenza MIT",
+        "Funzionalità identiche, dato che entrambi sono strumenti open source warehouse-native con licenza MIT",
+        "Statsig è solo warehouse-native, mentre GrowthBook è il SaaS ospitato tutto-in-uno senza opzione self-host",
+        "Statsig è un SaaS tutto-in-uno (acquisito da OpenAI a settembre 2025); GrowthBook è open source MIT e warehouse-native"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

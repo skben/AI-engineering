@@ -1,0 +1,17 @@
+{
+  "causal mask — one triangle, half a decade of progress": "maschera causale — un triangolo, mezzo decennio di progressi",
+  "unmasked (BERT-style)": "senza maschera (stile BERT)",
+  "every position sees every position": "ogni posizione vede ogni posizione",
+  "fits encoders (classification, embeddings)": "adatta agli encoder (classificazione, embedding)",
+  "causal (GPT-style)": "causale (stile GPT)",
+  "position i attends to positions ≤ i only": "la posizione i guarda solo le posizioni ≤ i",
+  "fits decoders (GPT, Llama, Claude)": "adatta ai decoder (GPT, Llama, Claude)",
+  "what the mask enables": "cosa permette la maschera",
+  "training": "addestramento",
+  "full N-token forward pass, N parallel next-token losses in one batch": "forward pass completo di N token, N loss next-token parallele in un batch",
+  "inference": "inferenza",
+  "autoregressive: feed tokens 1..t, generate t+1, repeat. KV cache (lesson 12) avoids re-computation": "autoregressiva: inserisci i token 1..t, genera t+1, ripeti. La KV cache (lezione 12) evita il ricalcolo",
+  "loss": "loss",
+  "cross-entropy shift-by-one: predict t_{i+1} from t_{0..i}": "cross-entropy con shift di uno: predici t_{i+1} da t_{0..i}",
+  "the mask is added before softmax; exp(-inf) = 0; masked positions get zero weight.": "la maschera si somma prima del softmax; exp(-inf) = 0; le posizioni mascherate hanno peso zero."
+}

@@ -1,0 +1,19 @@
+{
+"mcp-tool-call": "Seleziona un caso di wire. Il validatore confronta i metadati speculari, controlla la revisione, smista un envelope e ricava l'unica forma di risposta legale.",
+"t3-dispatch-loop": "Seleziona un frame di input. Il parser e il dispatcher calcolano se stdout riceve un risultato abbinato, un errore abbinato o uno stream corrotto.",
+"tp-client-merge": "Introduci una collisione di catalogo, scegli una policy e ispeziona la tabella di routing prima che qualsiasi tools/call venga serializzata.",
+"tp-transport-handshake": "Cambia il caso HTTP e ispeziona quale corpo di risposta o stream è legale. Ogni messaggio JSON-RPC moderno entra tramite POST /mcp.",
+"t3-primitive-sort": "Scegli una capability di un project tracker, poi classificala come Tool, Resource o Prompt. Il laboratorio rivela il wire nativo solo dopo aver ricavato la primitiva attesa.",
+"t3-sampling-flip": "Cambia una proprietà di retry e ispeziona dove si ferma lo scambio a più round. Lo stato valido viene restituito tale e quale, mai analizzato né modificato dal client.",
+"t3-roots-boundary": "Seleziona un caso di percorso o capability. Il server si ferma al primo confine che non può provare la validità dell'operazione richiesta.",
+"tp-task-lifecycle": "Seleziona un metodo o una transizione di task. L'RPC esterna si completa in modo indipendente dallo snapshot del task working, input_required, completed, failed o cancelled.",
+"t3-ui-sandbox": "Seleziona un caso di ciclo di vita o di autorità. L'evidenza tiene le richieste core MCP, la risorsa ui:// e il bridge postMessage dell'iframe come contratti separati.",
+"tp-tool-poisoning": "Cambia un descrittore scoperto o un argomento di chiamata, poi scegli una policy di approvazione. Il gate di autorità calcola esecuzione, revisione, quarantena o rifiuto.",
+"t3-scope-stepup": "Cambia un fatto tra issuer, resource, redirect, token o scope. La validazione segue un ordine fisso e mostra quando serve un nuovo flusso di autorizzazione.",
+"t3-gateway-funnel": "Seleziona una condizione di rilascio. Il gateway confronta i metadati del Registry con un risultato server/discover corrente e il suo digest canonico approvato del descrittore.",
+"t3-jwks-rotate": "Seleziona un evento di token o di cache. Il resource server segue un unico percorso di validazione limitato per chiavi in cache, refresh, introspection, revoca, algoritmi, tempo e interruzioni.",
+"mcp-contract-pipeline": "Cambia un confine del contratto e ispeziona se il consumer riceve un risultato valido, un errore del tool, un errore di protocollo o un fallimento di redazione.",
+"mcp-reliability-race": "Scegli una race deterministica, poi scegli se osservare, chiudere la richiesta in corso o inviare tasks/cancel. Il ledger mostra lo stato durevole risultante.",
+"mcp-registry-admission": "Cambia un fatto della supply chain, poi esegui l'ammissione. Il risultato deriva da prova del publisher, provenienza dell'artefatto, stato del Registry, revoca, discovery live e pin del descrittore.",
+"mcp-conformance-operations": "Seleziona una fixture e un runner. Il workbench normalizza la trascrizione, la confronta con l'oracolo del contratto e produce una decisione di rilascio."
+}

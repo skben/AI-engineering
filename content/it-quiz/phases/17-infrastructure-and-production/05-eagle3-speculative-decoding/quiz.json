@@ -1,0 +1,78 @@
+{
+  "lesson": "05-eagle3-speculative-decoding",
+  "title": "EAGLE-3 Speculative Decoding in Production",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché la speculative decoding sfrutta un divario che esiste nel decode semplice?",
+      "options": [
+        "Il decode non beneficia del batching, quindi ogni passo gestisce una sola sequenza",
+        "Il decode è memory-bound, quindi il calcolo resta inattivo mentre i pesi arrivano in streaming dalla HBM",
+        "Il decode è compute-bound, quindi il lavoro extra di verifica non costa nulla in più",
+        "Il decode richiede più banda di rete del prefill, lasciando le NIC sature"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa misura il tasso di accettazione alpha?",
+      "options": [
+        "L'overhead di latenza aggiunto dal draft model a ogni passo di verifica",
+        "La frazione di token proposti dal draft accettati dal modello target",
+        "Il tasso di hit della KV cache su prefissi di prompt ripetuti",
+        "La frazione di memoria GPU usata dal draft model durante il decode"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa cambia in EAGLE-3 rispetto a EAGLE-2 e porta alpha a circa 0.6-0.8 sulla chat generale?",
+      "options": [
+        "La draft head è addestrata su più layer del target, non solo sull'ultimo",
+        "Usa un draft model di dimensioni complete della stessa famiglia del target",
+        "Esegue la draft head sulla CPU mentre il modello target resta sulla GPU",
+        "Elimina il passo di verifica, così i token bozza sono accettati senza controlli"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Sotto quale alpha circa la lezione dice che la speculative decoding diventa netta perdita ad alta concorrenza sulla maggior parte dell'hardware del 2026?",
+      "options": [
+        "0.85",
+        "0.95",
+        "0.05",
+        "0.55"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale metrica dovresti osservare con più attenzione dopo aver attivato EAGLE-3, anche se la ITL media cala?",
+      "options": [
+        "L'utilizzo della memoria GPU, perché la draft head aggiunge un grande ingombro di pesi",
+        "Il tempo di cold start, perché la draft head deve caricarsi prima della prima richiesta",
+        "La latenza E2E media",
+        "La ITL P99, perché i doppi passaggi dei draft rifiutati possono serializzarsi a batch pieno"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Perché secondo la lezione la speculative decoding è opt-in (non predefinita) in vLLM 2026?",
+      "options": [
+        "È incompatibile con PagedAttention perché i token bozza richiedono memoria KV contigua",
+        "Richiede una licenza commerciale separata dai maintainer di vLLM per ogni deployment",
+        "Funziona sulle GPU Blackwell e fallisce su Hopper perché mancano i kernel FP4",
+        "Il tasso di accettazione varia con il carico di lavoro, quindi attivarla senza misurare alpha è rischioso"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

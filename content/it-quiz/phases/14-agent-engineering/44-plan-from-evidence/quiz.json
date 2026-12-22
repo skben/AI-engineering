@@ -1,0 +1,78 @@
+{
+  "lesson": "44-plan-from-evidence",
+  "title": "Plan from Evidence",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Cosa distingue un piano di esecuzione da una to-do list?",
+      "options": [
+        "Un modello consigliato per ogni passo",
+        "Un numero fisso di passi per ogni piano",
+        "Più prosa che descrive ogni passo nel dettaglio",
+        "Un grafo di dipendenze con evidenze e prove"
+      ],
+      "correct": 3,
+      "explanation": "Dipendenze, ricevute e prova di completamento rendono il piano eseguibile e riprendibile."
+    },
+    {
+      "stage": "check",
+      "question": "Perché definire un contratto condiviso prima delle sue implementazioni?",
+      "options": [
+        "Per evitare la documentazione, dato che il contratto la sostituisce",
+        "Per rimandare tutto il lavoro finché il contratto non è approvato",
+        "Perché le superfici dipendenti non inventino comportamenti in conflitto",
+        "Perché un solo agent alla volta possa lavorare sul contratto"
+      ],
+      "correct": 2,
+      "explanation": "Un contratto fissato sblocca il lavoro parallelo sicuro sulle superfici dipendenti."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa rivela di solito un ciclo di dipendenze?",
+      "options": [
+        "Un buon parallelismo tra gli elementi di lavoro di un'ondata",
+        "Una decisione nascosta irrisolta o una scomposizione sbagliata",
+        "Un'esecuzione rapida dell'intero piano in un'unica ondata",
+        "Evidenze solide dietro ogni elemento di lavoro del piano"
+      ],
+      "correct": 1,
+      "explanation": "Gli elementi di lavoro ciclici non possono stabilire un punto di partenza valido."
+    },
+    {
+      "stage": "check",
+      "question": "Quando due elementi di lavoro possono condividere un'ondata di esecuzione?",
+      "options": [
+        "Quando le loro dipendenze sono soddisfatte e sono per il resto indipendenti",
+        "Quando toccano gli stessi file e modificano le stesse righe contemporaneamente",
+        "Quando nessuno dei due ha una prova, così entrambi possono essere verificati insieme più tardi",
+        "Quando entrambi sono abbastanza importanti da far volere al team che siano fatti insieme"
+      ],
+      "correct": 0,
+      "explanation": "Un'ondata contiene tutto il lavoro indipendente attualmente sbloccato."
+    },
+    {
+      "stage": "post",
+      "question": "Perché allegare un'evidenza a ogni elemento di lavoro?",
+      "options": [
+        "Per mostrare perché la modifica è pertinente e permettere a nuove evidenze di rivederla",
+        "Per sostituire i test, dato che l'evidenza dimostra già che la modifica funziona",
+        "Per decorare il piano con link che lo facciano sembrare accurato",
+        "Per rispettare un obiettivo di token fissato per ogni sezione del piano"
+      ],
+      "correct": 0,
+      "explanation": "L'evidenza deve giustificare il piano ed essere in grado di cambiarlo."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa rende un piano riprendibile?",
+      "options": [
+        "Un solo worker per tutto, così un solo contesto contiene l'intero piano",
+        "Un lungo prompt iniziale che ripete il task e ogni regola",
+        "Elementi piccoli con stato, artefatti, dipendenze e prova",
+        "Una cronologia della chat che mantiene nel contesto ogni turno precedente"
+      ],
+      "correct": 2,
+      "explanation": "Lo stato durevole degli elementi permette a un'altra sessione di continuare senza riscoprire tutto."
+    }
+  ]
+}

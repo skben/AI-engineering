@@ -1,0 +1,78 @@
+{
+  "lesson": "27-finops-llms",
+  "title": "FinOps for LLMs — Unit Economics and Multi-Tenant Attribution",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché il FinOps tradizionale non funziona sulla spesa per gli LLM?",
+      "options": [
+        "Gli LLM non costano denaro al momento dell'inferenza",
+        "I cloud provider si rifiutano di dettagliare l'uso degli LLM, quindi nessun team cliente ha dati di costo per chiamata",
+        "Le fatture degli LLM sono sempre gratuite sotto una quota mensile",
+        "I costi sono transazioni di token, non uptime, e i tag non si propagano; marca ogni chiamata con utente, task e tenant"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quali tre dimensioni di attribuzione richiede la lezione di strumentare fin dal primo giorno?",
+      "options": [
+        "Provider, modello, versione dell'API, ciascuno marcato come tag di fatturazione sulla fattura",
+        "Regione, AZ, datacenter, ciascuno marcato come tag di fatturazione sulla fattura",
+        "Per utente (user_id), per task (task_id + route), per tenant (tenant_id)",
+        "GPU, CPU, RAM, ciascuno marcato come tag di risorsa su ogni nodo"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Quali quattro livelli di token vanno scorporati nell'attribuzione dei costi?",
+      "options": [
+        "GPU, CPU, RAM, storage",
+        "Cache, modello, gateway, osservabilità",
+        "Input, output, rete, disco",
+        "Prompt, strumento, memoria, risposta"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Qual è il trigger del kill-switch nella scala di enforcement?",
+      "options": [
+        "Spesa superiore a $1 in un minuto",
+        "Qualsiasi risposta 5xx",
+        "Z-score della spesa del tenant > 4",
+        "Latenza P50 > 2s"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale metrica unitaria raccomanda la lezione al posto di $/M token?",
+      "options": [
+        "Costo per secondo di tempo reale trascorso dentro ogni chiamata al modello",
+        "Costo per ora di GPU, misurato a livello di fattura cloud per ogni pool di nodi",
+        "Costo per risultato di prodotto (ad es. costo per ticket di supporto risolto)",
+        "Costo per istanza di gateway, diviso per il numero di richieste instradate"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Quale pattern di attribuzione la lezione definisce come il più accurato usato dai team maturi?",
+      "options": [
+        "Solo tag-and-aggregate, raggruppando le righe della fattura per etichetta",
+        "Allocazione basata su modello che ripartisce la fattura in base all'uso stimato",
+        "Telemetry joiner: unire le trace alla fatturazione tramite ID di trace",
+        "Campionamento ed estrapolazione da un percento delle richieste"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

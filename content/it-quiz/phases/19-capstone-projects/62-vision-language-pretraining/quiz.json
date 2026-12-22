@@ -1,0 +1,78 @@
+{
+  "lesson": "62-vision-language-pretraining",
+  "title": "Vision-Language Pretraining",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Quali due capacità distinte addestra in un unico modello la combinazione di InfoNCE e LM loss?",
+      "options": [
+        "Ranking (trovare l'immagine giusta per una didascalia) e generazione (scrivere una didascalia per un'immagine)",
+        "Compressione delle immagini in codici discreti e decompressione di quei codici in pixel",
+        "Velocità (meno FLOP per immagine in inferenza) e accuratezza (loss più bassa sul training set)",
+        "Tokenizzazione (dividere le didascalie in subword) e detokenizzazione (unire le subword in testo)"
+      ],
+      "correct": 0,
+      "explanation": "InfoNCE gestisce il ranking; la LM loss gestisce la generazione. CoCa, BLIP e simili combinano entrambe in un unico passaggio di addestramento."
+    },
+    {
+      "stage": "pre",
+      "question": "In InfoNCE, per un batch di N coppie, quante coppie positive e quante negative si formano?",
+      "options": [
+        "N positive lungo la diagonale e N negative lungo l'antidiagonale della matrice",
+        "N positive lungo la diagonale della matrice di similarità e N*(N-1) negative fuori diagonale",
+        "1 positiva per batch lungo la diagonale e N negative per ogni riga della matrice",
+        "N^2 positive"
+      ],
+      "correct": 1,
+      "explanation": "Le N coppie corrispondenti stanno sulla diagonale; tutto ciò che è fuori diagonale è un negativo."
+    },
+    {
+      "stage": "check",
+      "question": "Perché la temperatura contrastiva è di solito un parametro appreso?",
+      "options": [
+        "Evita di usare Adam sui due encoder",
+        "PyTorch lo richiede perché la loss di cross-entropy rifiuta i logit che non sono stati riscalati da un parametro",
+        "Un tau appreso è più veloce su GPU perché il compilatore fonde il matmul di similarità con la softmax",
+        "Regolarla a mano è fragile; un tau appreso segue la nitidezza giusta della softmax mentre la scala degli embedding evolve"
+      ],
+      "correct": 3,
+      "explanation": "CLIP ha introdotto il log-tau appreso, in modo che la softmax contrastiva resti nel regime utile mentre le norme degli embedding crescono."
+    },
+    {
+      "stage": "check",
+      "question": "Quali sotto-moduli ricevono il gradiente dalla LM loss ma non dalla loss contrastiva?",
+      "options": [
+        "Il proiettore MLP",
+        "L'encoder visivo",
+        "L'encoder lato testo",
+        "Il decoder con cross-attention"
+      ],
+      "correct": 3,
+      "explanation": "La loss contrastiva non tocca il decoder; la LM loss non tocca l'encoder lato testo basato su mean-pool."
+    },
+    {
+      "stage": "check",
+      "question": "Che cosa ottiene ignore_index=PAD_ID nella cross-entropy della LM?",
+      "options": [
+        "Accelera la loss riducendo la dimensione del vocabolario dei logit nelle posizioni di padding",
+        "Cifra i token di padding così il decoder non può leggerli come parte del testo della didascalia generata",
+        "Esclude dalla loss le posizioni di padding, così il modello non viene penalizzato per i token dopo la didascalia",
+        "Riordina i token in modo che il padding passi all'inizio di ogni didascalia prima di calcolare la loss"
+      ],
+      "correct": 2,
+      "explanation": "Le posizioni di padding non portano alcun segnale; ignorarle evita che la loss impari a predire il pad."
+    },
+    {
+      "stage": "post",
+      "question": "Perché una demo di 50 step su dati sintetici basta per considerare completa la lezione?",
+      "options": [
+        "Il modello raggiunge lo stato dell'arte a 50 step perché le didascalie sintetiche sono facili da imparare",
+        "50 step è il massimo supportato dall'optimizer prima che scada la sua schedule del learning rate",
+        "La demo dimostra che il flusso dei gradienti funziona end to end; in produzione si usa la stessa struttura su dati reali",
+        "I dati reali cambierebbero l'architettura, quindi la lezione si ferma prima che quel passo diventi necessario"
+      ],
+      "correct": 2,
+      "explanation": "Le dinamiche mostrate (entrambe le loss calano, nessun NaN, tau stabile) sono le stesse che mostrerebbe un addestramento su un miliardo di immagini, solo su scala maggiore."
+    }
+  ]
+}

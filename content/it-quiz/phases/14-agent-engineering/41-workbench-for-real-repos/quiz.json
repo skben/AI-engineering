@@ -1,0 +1,90 @@
+{
+  "lesson": "41-workbench-for-real-repos",
+  "title": "The Workbench on a Real Repo",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Qual è lo scopo di eseguire lo stesso task con una pipeline solo-prompt e con una guidata dal workbench?",
+      "options": [
+        "Fare il benchmark delle GPU confrontando il throughput di token delle due pipeline",
+        "Confrontare i modelli eseguendo le due pipeline sulle API di vendor diversi",
+        "Produrre un report prima/dopo che uno scettico possa verificare, con numeri e non con argomenti",
+        "Scegliere un vendor, usando la pipeline più veloce come offerta vincente in un contratto"
+      ],
+      "correct": 2,
+      "explanation": "Sono i numeri a far valere le ragioni; il caso si costruisce su un task realistico, non su un esempio giocattolo."
+    },
+    {
+      "stage": "pre",
+      "question": "Quale NON è uno dei cinque risultati misurati?",
+      "options": [
+        "files_outside_scope",
+        "model_perplexity",
+        "acceptance_met",
+        "tests_actually_run"
+      ],
+      "correct": 1,
+      "explanation": "I cinque sono tests_actually_run, acceptance_met, files_outside_scope, handoff_quality, reviewer_total."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa ha misurato Anatomy of an Agent Harness di LangChain su Terminal Bench 2.0?",
+      "options": [
+        "Il modello migliore ha perso 25 posizioni in classifica dopo che il suo harness è stato semplificato",
+        "Le modifiche all'harness non hanno spostato affatto la posizione di nessun modello in classifica",
+        "Tutti i modelli sono convergenti nelle prime tre posizioni una volta resi uguali gli harness",
+        "Un modello è passato da fuori dai primi 30 al quinto posto cambiando l'harness"
+      ],
+      "correct": 3,
+      "explanation": "Una differenza di venticinque posizioni sullo stesso modello è la prova principale di harness contro modello."
+    },
+    {
+      "stage": "check",
+      "question": "Quale tasso di fallimento per i progetti agent aziendali cita il paper su preprints.org?",
+      "options": [
+        "8%",
+        "Circa l'88% non arriva in produzione; i fallimenti si concentrano sul runtime",
+        "Circa il 50%",
+        "Nessuno fallisce prima di arrivare in produzione una volta che c'è un verification gate"
+      ],
+      "correct": 1,
+      "explanation": "Il preprint Harness Engineering for Language Agents riconduce i fallimenti a problemi di runtime (stato obsoleto, retry fragili, contesto cresciuto troppo)."
+    },
+    {
+      "stage": "check",
+      "question": "Cosa succede all'accuratezza di base di WebAgent in condizioni di contesto lungo?",
+      "options": [
+        "Resta stabile, entro un punto dal punteggio con contesto corto",
+        "Scende dal 40-50% a meno del 10%, soprattutto per cicli e perdita dell'obiettivo",
+        "Sale del 30%",
+        "Si dimezza ma resta sopra il 30%, anche con i contesti più lunghi"
+      ],
+      "correct": 1,
+      "explanation": "Il crollo con contesto lungo è ciò che il Ralph Loop e l'handoff packet servono ad assorbire."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa dice la lezione sui falsi negativi (casi in cui il solo prompt è più veloce)?",
+      "options": [
+        "Fatti in un solo passaggio, lint di una riga ed esecuzioni di formatter sono più veloci solo-prompt; elencali onestamente",
+        "Dimostrano che il workbench fallisce sui task piccoli",
+        "Non esistono, perché il workbench è più veloce di un'esecuzione solo-prompt su ogni task",
+        "Invalidano la tesi dell'harness"
+      ],
+      "correct": 0,
+      "explanation": "Elencare onestamente i casi in cui il solo prompt è più veloce mantiene credibile l'argomento a favore dell'harness."
+    },
+    {
+      "stage": "post",
+      "question": "Dove citi il report di questa lezione?",
+      "options": [
+        "Agli hackathon, dove i team presentano prodotti agent per vincere premi",
+        "In una revisione interna delle risorse umane su quali ingegneri usano di più il budget dell'agent",
+        "Quando qualcuno vuole togliere il verification gate 'solo per questo sprint'",
+        "Solo nelle presentazioni di marketing, come prova che il prodotto fa risparmiare tempo agli ingegneri"
+      ],
+      "correct": 2,
+      "explanation": "I numeri viaggiano più lontano della spiegazione; cita il report quando la pressione cerca di aggirare le superfici."
+    }
+  ]
+}

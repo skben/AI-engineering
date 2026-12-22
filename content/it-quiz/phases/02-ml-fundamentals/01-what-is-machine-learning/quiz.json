@@ -1,0 +1,67 @@
+[
+  {
+    "id": "ml-intro-pre-1",
+    "stage": "pre",
+    "question": "Nell'apprendimento supervisionato, che cosa riceve il modello durante l'addestramento?",
+    "options": [
+      "Solo le feature di input, senza una colonna target",
+      "Un segnale di ricompensa dopo ogni azione che compie",
+      "Un insieme di regole scritte a mano da un esperto del dominio",
+      "Coppie input-output con le risposte corrette"
+    ],
+    "correct": 3,
+    "explanation": "L'apprendimento supervisionato si addestra su coppie input-output (dati etichettati). Il modello impara a mappare gli input sugli output corretti noti."
+  },
+  {
+    "id": "ml-intro-pre-2",
+    "stage": "pre",
+    "question": "A cosa serve dividere i dati in set di addestramento e di test?",
+    "options": [
+      "A stimare quanto bene il modello generalizza su dati mai visti",
+      "A bilanciare il numero di esempi per classe scartando campioni della classe maggioritaria",
+      "A velocizzare l'addestramento adattando il modello su un sottoinsieme più piccolo",
+      "A fare un backup dei dati nel caso in cui i file di addestramento si corrompano"
+    ],
+    "correct": 0,
+    "explanation": "Il set di test misura la generalizzazione. Se valuti sui dati di addestramento, misuri la memorizzazione, non l'apprendimento."
+  },
+  {
+    "id": "ml-intro-post-1",
+    "stage": "post",
+    "question": "Un modello ottiene il 98% di accuratezza sui dati di addestramento ma il 55% sui dati di test. Di che cosa è un esempio?",
+    "options": [
+      "Data drift: la distribuzione di test è cambiata dopo l'addestramento",
+      "Underfitting: il modello è troppo semplice per cogliere i pattern",
+      "Overfitting: ha memorizzato il rumore invece dei pattern generali",
+      "Buona generalizzazione: il modello ha appreso i pattern veri"
+    ],
+    "correct": 2,
+    "explanation": "Un grande divario tra accuratezza di addestramento (alta) e accuratezza di test (bassa) è il segno tipico dell'overfitting. Il modello ha memorizzato i dati di addestramento."
+  },
+  {
+    "id": "ml-intro-post-2",
+    "stage": "post",
+    "question": "Un sito di e-commerce vuole raggruppare i clienti in segmenti in base al comportamento d'acquisto, senza etichette predefinite. Di quale tipo di ML si tratta?",
+    "options": [
+      "Apprendimento non supervisionato (clustering)",
+      "Apprendimento supervisionato (regressione)",
+      "Apprendimento supervisionato (classificazione)",
+      "Apprendimento per rinforzo"
+    ],
+    "correct": 0,
+    "explanation": "Trovare raggruppamenti naturali nei dati senza etichette predefinite si chiama clustering, una forma di apprendimento non supervisionato."
+  },
+  {
+    "id": "ml-intro-post-3",
+    "stage": "post",
+    "question": "Quale scenario NON è un buon caso d'uso per il machine learning?",
+    "options": [
+      "Rilevare transazioni fraudolente in un flusso di milioni di pagamenti",
+      "Prevedere l'abbandono dei clienti dai dati storici sul loro comportamento",
+      "Classificare immagini di lesioni cutanee come benigne o maligne",
+      "Convertire temperature da Celsius a Fahrenheit"
+    ],
+    "correct": 3,
+    "explanation": "La conversione da Celsius a Fahrenheit è una formula fissa (F = 9/5 * C + 32). Regole semplici e ben definite non hanno bisogno del ML. Il ML aggiungerebbe complessità senza alcun beneficio."
+  }
+]

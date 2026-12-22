@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Perché un tokenizer BPE di base si rompe su input multilingue o su codice?",
+    "options": [
+      "Il BPE funziona solo su input ASCII, quindi qualsiasi byte non ASCII genera un errore di decodifica",
+      "Il BPE è intrinsecamente monolingue, quindi ogni lingua richiede un proprio algoritmo",
+      "Servono byte fallback, gestione Unicode e pre-tokenizzazione per dividere in modo sensato",
+      "Il testo multilingue non può essere tokenizzato"
+    ],
+    "correct": 2,
+    "explanation": "Un'implementazione BPE ingenua può non gestire i caratteri Unicode multibyte, può unire in modo errato oltre i confini di parola e può non avere un fallback a livello di byte per i caratteri fuori dal vocabolario addestrato.",
+    "stage": "pre"
+  },
+  {
+    "question": "Qual è il ruolo della regex di pre-tokenizzazione in un tokenizer di produzione?",
+    "options": [
+      "Elimina punteggiatura e cifre così i merge vedono solo semplici lettere",
+      "Riduce le sequenze di spazi bianchi a un solo spazio prima che inizino i merge",
+      "Converte tutto il testo in minuscolo così le varianti di maiuscole condividono un unico token",
+      "Divide prima il testo in blocchi simili a parole così i merge non attraversano mai i confini"
+    ],
+    "correct": 3,
+    "explanation": "La regex di pre-tokenizzazione divide il testo in blocchi (tipicamente ai confini di parola, numeri e punteggiatura) in modo che i merge BPE avvengano solo dentro i blocchi. Senza di essa, il BPE potrebbe unire 'end' con lo spazio prima della parola successiva.",
+    "stage": "pre"
+  },
+  {
+    "question": "Che cos'è un token speciale e perché i tokenizer sono progettati per gestirli?",
+    "options": [
+      "Token riservati come <|endoftext|> o [PAD] che corrispondono a singoli ID fissi",
+      "Token i cui embedding hanno la norma più alta, mantenuti per potenziare l'attenzione",
+      "Token che compaiono solo in fase di valutazione e vengono rimossi durante l'addestramento",
+      "I token più frequenti del corpus, che ricevono per primi gli ID più bassi"
+    ],
+    "correct": 0,
+    "explanation": "I token speciali hanno scopi strutturali: segnare i confini dei documenti, fare padding delle sequenze, indicare inizio/fine della generazione. Devono essere riconosciuti e codificati con i loro ID esatti, non spezzati in sottoparole.",
+    "stage": "post"
+  },
+  {
+    "question": "Come si valuta se un tokenizer personalizzato è buono?",
+    "options": [
+      "Misurando il rapporto di compressione su testi diversi rispetto a tokenizer come tiktoken",
+      "Verificando se riesce a tokenizzare qualche nome di esempio e alcune parole brevi",
+      "Misurando la velocità di codifica grezza su un solo grande file inglese, nient'altro",
+      "Contando le voci del vocabolario e preferendo il tokenizer che ne ha di più"
+    ],
+    "correct": 0,
+    "explanation": "Il rapporto di compressione (byte per token o token per parola) misura l'efficienza. Un buon tokenizer produce meno token per lo stesso testo, quindi più contenuto sta nella finestra di contesto. Confronta tra lingue e domini.",
+    "stage": "post"
+  },
+  {
+    "question": "Perché il BPE a livello di byte è preferito alla tokenizzazione a livello di parola per gli LLM moderni?",
+    "options": [
+      "La tokenizzazione a livello di parola è più accurata ma troppo lenta per contesti lunghi",
+      "Codifica qualsiasi input senza token sconosciuti pur imparando merge di sottoparole",
+      "È più veloce perché salta le regole di merge e legge ogni byte grezzo così com'è",
+      "Produce vocabolari più grandi che memorizzano ogni parola vista in addestramento"
+    ],
+    "correct": 1,
+    "explanation": "I tokenizer a livello di parola non gestiscono le parole mai viste (producendo token [UNK]). Il BPE a livello di byte parte dai byte grezzi (garantendo la copertura di qualsiasi input) e impara merge per le sequenze comuni, bilanciando copertura ed efficienza.",
+    "stage": "post"
+  }
+]

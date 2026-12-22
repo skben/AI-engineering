@@ -1,0 +1,78 @@
+{
+  "lesson": "48-discover-the-real-workflow",
+  "title": "Discover the Real Workflow",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Perché partire dal comportamento attuale invece che dalle feature richieste?",
+      "options": [
+        "Il workflow reale mostra workaround, passaggi di consegne, stato e vincoli",
+        "Le feature non sono mai utili, perché gli utenti non sanno dire di cosa hanno bisogno",
+        "Garantisce la prontezza per la produzione una volta mappato il workflow",
+        "Evita gli utenti, perché le interviste richiedono troppo tempo per essere organizzate ed eseguite"
+      ],
+      "correct": 0,
+      "explanation": "I requisiti emergono da come il lavoro avviene davvero, non solo da ciò che le persone chiedono."
+    },
+    {
+      "stage": "check",
+      "question": "Qual è l'evidenza diretta più forte?",
+      "options": [
+        "Un utente dice cosa succede di solito",
+        "Una roadmap",
+        "Una trace di sistema dell'azione",
+        "Un'ipotesi del team"
+      ],
+      "correct": 2,
+      "explanation": "Una trace osserva direttamente il comportamento, senza riportarlo né dedurlo."
+    },
+    {
+      "stage": "check",
+      "question": "Quali quattro superfici del workflow meritano particolare attenzione?",
+      "options": [
+        "Branch, commit, tag, release e merge queue",
+        "Attrito, stato nascosto, autorità ed eccezioni",
+        "Colore, font, layout, animazione e iconografia",
+        "Modello, token, temperatura, prompt e campionamento"
+      ],
+      "correct": 1,
+      "explanation": "Queste superfici contengono spesso il problema reale e il rischio."
+    },
+    {
+      "stage": "check",
+      "question": "Perché conservare le varianti del workflow?",
+      "options": [
+        "Una media può non descrivere nessuno e nascondere differenze di ruolo legittime",
+        "Le varianti sono più facili da codificare di un singolo workflow unificato",
+        "Tutti gli utenti sono identici, quindi una sola variante copre ogni ruolo",
+        "Elimina il bisogno di evidenze, perché le varianti condividono un'unica fonte"
+      ],
+      "correct": 0,
+      "explanation": "Le differenze possono codificare ruoli, policy, competenze o stato ereditato."
+    },
+    {
+      "stage": "post",
+      "question": "Cosa comunica un rapporto di evidenza diretta?",
+      "options": [
+        "Il costo di deploy per workflow, sommato su tutti i team osservati ogni mese",
+        "L'accuratezza del modello sui task del workflow, misurata su un test set etichettato",
+        "La completezza delle feature del prodotto, misurata rispetto all'elenco originale delle richieste",
+        "Quanta parte del workflow poggia sull'osservazione anziché su resoconti o deduzioni"
+      ],
+      "correct": 3,
+      "explanation": "Mantiene visibile la solidità delle evidenze."
+    },
+    {
+      "stage": "post",
+      "question": "Che cos'è un passo nascosto del workflow?",
+      "options": [
+        "Un'API pubblica che espone il workflow ad altri team e strumenti",
+        "Uno unit test che verifica il passo del workflow nella build continua",
+        "Una transizione CSS che rivela un passo nella schermata del workflow al passaggio del mouse",
+        "Lavoro tenuto in memoria, in chat o in appunti personali fuori dal processo formale"
+      ],
+      "correct": 3,
+      "explanation": "Lo stato nascosto spiega spesso perché il processo visibile è incompleto."
+    }
+  ]
+}

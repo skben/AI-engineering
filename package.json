@@ -1,14 +1,18 @@
 {
-  "name": "ai-engineer-docs",
+  "name": "ai-engineering-da-zero",
   "version": "1.0.0",
   "private": true,
-  "description": "Bilingual (en/zh) static docs site for the AI Engineering from Scratch curriculum. Zero npm dependencies.",
+  "description": "Edizione italiana statica del corso AI Engineering from Scratch. Zero dipendenze npm.",
   "type": "commonjs",
   "scripts": {
-    "export-zh": "node scripts/export-zh.mjs",
+    "fetch-upstream": "node scripts/fetch-upstream.mjs",
     "build": "node build.js",
     "serve": "node scripts/serve.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "check": "node scripts/check-it.mjs all --quiet",
+    "prep": "node scripts/prep-it.mjs",
+    "normalize": "node scripts/normalize-it.mjs",
+    "extract-caps": "node scripts/extract-figure-caps.js"
   },
   "engines": {
     "node": ">=18"
